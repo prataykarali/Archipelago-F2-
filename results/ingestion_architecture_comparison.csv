@@ -1,0 +1,4 @@
+architecture,total_time_ms,s1_rights_ms,s2_dedup_ms,s3_parse_ms,s4_s5_extract_ms,s6_qualify_ms,s7_s9_publish_ms,crash_recovery_s5_ms,rights_rejected,deduplicated,dup_race_anomalies,sources_ingested,passages_created,library_metadata_bypassed,relationships_total,verified_active,contested_active,quarantined,quarantine_leak_count,restricted_canary_leaks,cold_rebuild_deterministic
+I-A,15103.98,4.79,3.3,104.7,6033.75,22.36,2411.44,6522.81,3,9,0,235,2083,34,156,104,1,51,0,0,True
+I-B+I-A,13904.55,3.87,2.09,170.6,5847.79,11.03,1979.56,5887.44,3,9,0,235,2083,34,156,104,1,51,0,0,True
+I-C-sim,8950.34,3.09,1.56,86.45,6044.21,10.95,1775.89,1027.72,3,0,9,244,2098,39,156,104,1,51,0,0,True

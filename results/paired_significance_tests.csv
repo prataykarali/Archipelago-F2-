@@ -1,0 +1,25 @@
+comparator,metric,n_queries,mean_delta_f2_minus_comp,ci95_low,ci95_high,wilcoxon_p_raw,wilcoxon_p_holm
+Baseline: BM25,ndcg10_multi,24,0.0833,0.0127,0.162,0.04951,0.990203
+Baseline: BM25,aspect_cov,24,0.0389,-0.0139,0.0897,0.104201,1.0
+Baseline: BM25,ndcg10_simple,16,0.0132,0.0,0.0355,0.179712,1.0
+Baseline: Dense Vector,ndcg10_multi,24,0.0949,0.0154,0.1814,0.07157,1.0
+Baseline: Dense Vector,aspect_cov,24,0.1503,0.0834,0.2232,0.001276,0.028079
+Baseline: Dense Vector,ndcg10_simple,16,0.0132,-0.028,0.0675,0.59298,1.0
+Baseline: Hybrid RRF,ndcg10_multi,24,0.0545,-0.0071,0.1295,0.82126,1.0
+Baseline: Hybrid RRF,aspect_cov,24,0.1196,0.0581,0.1943,0.001364,0.028643
+Baseline: Hybrid RRF,ndcg10_simple,16,-0.0047,-0.042,0.0278,0.654721,1.0
+Baseline: Hybrid RRF + Reranker,ndcg10_multi,24,0.0033,-0.0057,0.0116,0.091161,1.0
+Baseline: Hybrid RRF + Reranker,aspect_cov,24,0.0687,0.0425,0.096,0.000608,0.0146
+Baseline: Hybrid RRF + Reranker,ndcg10_simple,16,0.0016,0.0,0.0047,0.317311,1.0
+Baseline: Unqualified GraphRAG,ndcg10_multi,24,0.0212,-0.0238,0.0818,0.592177,1.0
+Baseline: Unqualified GraphRAG,aspect_cov,24,-0.0116,-0.0508,0.0299,0.503257,1.0
+Baseline: Unqualified GraphRAG,ndcg10_simple,16,0.0279,-0.0167,0.0823,0.343028,1.0
+Pure Parallel R-B,ndcg10_multi,24,0.0,0.0,0.0,1.0,1.0
+Pure Parallel R-B,aspect_cov,24,0.0,0.0,0.0,1.0,1.0
+Pure Parallel R-B,ndcg10_simple,16,0.0,0.0,0.0,1.0,1.0
+Sequential Hybrid R-A,ndcg10_multi,24,0.0,0.0,0.0,1.0,1.0
+Sequential Hybrid R-A,aspect_cov,24,0.0,0.0,0.0,1.0,1.0
+Sequential Hybrid R-A,ndcg10_simple,16,0.0,0.0,0.0,1.0,1.0
+ABL-01: No Graph,ndcg10_multi,24,0.0033,-0.0057,0.0116,0.091161,1.0
+ABL-01: No Graph,aspect_cov,24,0.0687,0.0425,0.096,0.000608,0.0146
+ABL-01: No Graph,ndcg10_simple,16,0.0016,0.0,0.0047,0.317311,1.0

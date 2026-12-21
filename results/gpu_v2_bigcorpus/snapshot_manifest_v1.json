@@ -1,0 +1,26 @@
+{
+  "snapshot_version": "v1",
+  "created_at": "2026-12-20T06:36:07.717956+00:00",
+  "embed_model": "Snowflake/snowflake-arctic-embed-m-v1.5",
+  "embed_dim": 768,
+  "faiss_vectors": 12662,
+  "faiss_sha256": "f75e0fed9568f9e3028f7ebc0d868205c1c6ad400d05ac0bc96ee4d6adb5b240",
+  "vector_provenance_sha256": "41ef38d600b82264efbc931342026edcaf71797ea183b05ac66b38d84e839893",
+  "kuzu": {
+    "kuzu_available": true,
+    "kuzu_documents": 131,
+    "kuzu_passages": 12662,
+    "kuzu_concepts": 17831,
+    "kuzu_relationships": 6977,
+    "kuzu_verified_rels": 1539,
+    "kuzu_quarantined_rels": 1470,
+    "incremental_v2_doc_count": 132,
+    "v1_immutable_after_rollback": true,
+    "parity_exact": true
+  },
+  "academic_entities": {
+    "papers": 131,
+    "researchers": 94,
+    "venues": 3
+  }
+}

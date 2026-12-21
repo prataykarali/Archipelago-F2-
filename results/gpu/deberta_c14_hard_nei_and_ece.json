@@ -1,0 +1,491 @@
+{
+  "device": "cuda",
+  "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "s6_evidence_rows_rescored": 423,
+  "c14_oof_answerable_recall": 0.825,
+  "c14_oof_hard_nei_recall": 0.7,
+  "c14_oof_ood_gap_recall": 0.1,
+  "c14_oof_ece": 0.1078,
+  "per_query": [
+    {
+      "query_id": "Q01",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": 4.8398,
+      "oof_calibrated_prob": 0.9851,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q02",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": 2.4941,
+      "oof_calibrated_prob": 0.9447,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q03",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": -1.1953,
+      "oof_calibrated_prob": 0.6702,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q04",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": 4.0977,
+      "oof_calibrated_prob": 0.9845,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q05",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": 3.791,
+      "oof_calibrated_prob": 0.9521,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q06",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": 0.5474,
+      "oof_calibrated_prob": 0.8196,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q07",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": -0.5449,
+      "oof_calibrated_prob": 0.7847,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q08",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": 3.9941,
+      "oof_calibrated_prob": 0.9835,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q09",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": 5.9492,
+      "oof_calibrated_prob": 0.9977,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q10",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": 5.3242,
+      "oof_calibrated_prob": 0.9754,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q11",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": 3.7969,
+      "oof_calibrated_prob": 0.9814,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q12",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": 5.4375,
+      "oof_calibrated_prob": 0.9775,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q13",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": -1.2559,
+      "oof_calibrated_prob": 0.664,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q14",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": 5.7539,
+      "oof_calibrated_prob": 0.9943,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q15",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": 3.1367,
+      "oof_calibrated_prob": 0.9819,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q16",
+      "query_class": "SIMPLE",
+      "label_answerable": 1,
+      "raw_nli_margin": 4.6406,
+      "oof_calibrated_prob": 0.9678,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q17",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -0.333,
+      "oof_calibrated_prob": 0.7699,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q18",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": 0.4526,
+      "oof_calibrated_prob": 0.8721,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q19",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -2.3086,
+      "oof_calibrated_prob": 0.5613,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q20",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -3.4023,
+      "oof_calibrated_prob": 0.3096,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q21",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": 4.0469,
+      "oof_calibrated_prob": 0.9571,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q22",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": 0.0742,
+      "oof_calibrated_prob": 0.785,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q23",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -0.4443,
+      "oof_calibrated_prob": 0.7474,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q24",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -0.0063,
+      "oof_calibrated_prob": 0.8374,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q25",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -2.7832,
+      "oof_calibrated_prob": 0.4488,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q26",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": 1.2773,
+      "oof_calibrated_prob": 0.8651,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q27",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -4.5469,
+      "oof_calibrated_prob": 0.2425,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q28",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -4.6992,
+      "oof_calibrated_prob": 0.1477,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q29",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -0.5083,
+      "oof_calibrated_prob": 0.7419,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q30",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -1.6543,
+      "oof_calibrated_prob": 0.6177,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q31",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -1.8711,
+      "oof_calibrated_prob": 0.5795,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q32",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -4.082,
+      "oof_calibrated_prob": 0.2141,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q33",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -2.625,
+      "oof_calibrated_prob": 0.5123,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q34",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -2.8379,
+      "oof_calibrated_prob": 0.441,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q35",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -1.9141,
+      "oof_calibrated_prob": 0.5734,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q36",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -2.4355,
+      "oof_calibrated_prob": 0.4987,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q37",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": 1.7637,
+      "oof_calibrated_prob": 0.8887,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q38",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": 2.9336,
+      "oof_calibrated_prob": 0.9318,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q39",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": -2.3438,
+      "oof_calibrated_prob": 0.552,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q40",
+      "query_class": "MULTI_NAV",
+      "label_answerable": 1,
+      "raw_nli_margin": 2.623,
+      "oof_calibrated_prob": 0.9738,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q41",
+      "query_class": "HARD_NEI",
+      "label_answerable": 0,
+      "raw_nli_margin": -5.3164,
+      "oof_calibrated_prob": 0.1589,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q42",
+      "query_class": "HARD_NEI",
+      "label_answerable": 0,
+      "raw_nli_margin": -1.75,
+      "oof_calibrated_prob": 0.6114,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q43",
+      "query_class": "HARD_NEI",
+      "label_answerable": 0,
+      "raw_nli_margin": -5.5,
+      "oof_calibrated_prob": 0.2335,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q44",
+      "query_class": "HARD_NEI",
+      "label_answerable": 0,
+      "raw_nli_margin": -1.7656,
+      "oof_calibrated_prob": 0.6202,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q45",
+      "query_class": "HARD_NEI",
+      "label_answerable": 0,
+      "raw_nli_margin": -4.9727,
+      "oof_calibrated_prob": 0.2623,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q46",
+      "query_class": "HARD_NEI",
+      "label_answerable": 0,
+      "raw_nli_margin": -2.7148,
+      "oof_calibrated_prob": 0.4261,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q47",
+      "query_class": "HARD_NEI",
+      "label_answerable": 0,
+      "raw_nli_margin": -3.7559,
+      "oof_calibrated_prob": 0.2571,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q48",
+      "query_class": "HARD_NEI",
+      "label_answerable": 0,
+      "raw_nli_margin": -2.0625,
+      "oof_calibrated_prob": 0.5941,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q49",
+      "query_class": "HARD_NEI",
+      "label_answerable": 0,
+      "raw_nli_margin": -4.7812,
+      "oof_calibrated_prob": 0.2797,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q50",
+      "query_class": "HARD_NEI",
+      "label_answerable": 0,
+      "raw_nli_margin": -3.3008,
+      "oof_calibrated_prob": 0.4069,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q51",
+      "query_class": "OOD_GAP",
+      "label_answerable": 0,
+      "raw_nli_margin": -0.5034,
+      "oof_calibrated_prob": 0.7916,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q52",
+      "query_class": "OOD_GAP",
+      "label_answerable": 0,
+      "raw_nli_margin": -2.3164,
+      "oof_calibrated_prob": 0.5159,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q53",
+      "query_class": "OOD_GAP",
+      "label_answerable": 0,
+      "raw_nli_margin": -3.4902,
+      "oof_calibrated_prob": 0.4293,
+      "pred_answerable": 0
+    },
+    {
+      "query_id": "Q54",
+      "query_class": "OOD_GAP",
+      "label_answerable": 0,
+      "raw_nli_margin": -1.8242,
+      "oof_calibrated_prob": 0.6287,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q55",
+      "query_class": "OOD_GAP",
+      "label_answerable": 0,
+      "raw_nli_margin": -1.7812,
+      "oof_calibrated_prob": 0.592,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q56",
+      "query_class": "OOD_GAP",
+      "label_answerable": 0,
+      "raw_nli_margin": -1.6064,
+      "oof_calibrated_prob": 0.6259,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q57",
+      "query_class": "OOD_GAP",
+      "label_answerable": 0,
+      "raw_nli_margin": -2.7969,
+      "oof_calibrated_prob": 0.5067,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q58",
+      "query_class": "OOD_GAP",
+      "label_answerable": 0,
+      "raw_nli_margin": -0.5996,
+      "oof_calibrated_prob": 0.7778,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q59",
+      "query_class": "OOD_GAP",
+      "label_answerable": 0,
+      "raw_nli_margin": -2.4629,
+      "oof_calibrated_prob": 0.531,
+      "pred_answerable": 1
+    },
+    {
+      "query_id": "Q60",
+      "query_class": "OOD_GAP",
+      "label_answerable": 0,
+      "raw_nli_margin": -0.6025,
+      "oof_calibrated_prob": 0.7412,
+      "pred_answerable": 1
+    }
+  ]
+}

@@ -1,0 +1,1128 @@
+[
+  {
+    "qid": "Q01",
+    "split": "SIMPLE",
+    "persona": "P4",
+    "query": "SQLite WAL write-ahead logging",
+    "target_concepts": [
+      "Write-Ahead Logging"
+    ],
+    "target_terms": [
+      "wal",
+      "write-ahead",
+      "sqlite"
+    ],
+    "target_modalities": [
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q02",
+    "split": "SIMPLE",
+    "persona": "P4",
+    "query": "SQLite FTS5 BM25 full-text search",
+    "target_concepts": [
+      "Inverted Index",
+      "BM25 Retrieval"
+    ],
+    "target_terms": [
+      "fts5",
+      "bm25",
+      "sqlite"
+    ],
+    "target_modalities": [
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q03",
+    "split": "SIMPLE",
+    "persona": "P4",
+    "query": "SQLite atomic commit ACID",
+    "target_concepts": [
+      "ACID Transactions"
+    ],
+    "target_terms": [
+      "atomic",
+      "commit",
+      "sqlite"
+    ],
+    "target_modalities": [
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q04",
+    "split": "SIMPLE",
+    "persona": "P4",
+    "query": "SQLite partial indexes",
+    "target_concepts": [
+      "B-Tree Indexing"
+    ],
+    "target_terms": [
+      "partial",
+      "index",
+      "sqlite"
+    ],
+    "target_modalities": [
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q05",
+    "split": "SIMPLE",
+    "persona": "P4",
+    "query": "Python asyncio concurrency",
+    "target_concepts": [
+      "Network Communication and RPC"
+    ],
+    "target_terms": [
+      "asyncio",
+      "python"
+    ],
+    "target_modalities": [
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q06",
+    "split": "SIMPLE",
+    "persona": "P4",
+    "query": "Python multiprocessing parallelism",
+    "target_concepts": [
+      "Parallel Execution and Scheduling"
+    ],
+    "target_terms": [
+      "multiprocessing",
+      "python"
+    ],
+    "target_modalities": [
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q07",
+    "split": "SIMPLE",
+    "persona": "P2",
+    "query": "G-Retriever textual graph QA",
+    "target_concepts": [
+      "Knowledge Graph RAG"
+    ],
+    "target_terms": [
+      "g-retriever",
+      "graph",
+      "retrieval"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q08",
+    "split": "SIMPLE",
+    "persona": "P2",
+    "query": "STaRK benchmark semi-structured retrieval",
+    "target_concepts": [
+      "Knowledge Graph RAG"
+    ],
+    "target_terms": [
+      "stark",
+      "retrieval",
+      "benchmark"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q09",
+    "split": "SIMPLE",
+    "persona": "P2",
+    "query": "CompassRAG dynamic evidence memory",
+    "target_concepts": [
+      "Knowledge Graph RAG"
+    ],
+    "target_terms": [
+      "compassrag",
+      "evidence",
+      "graph"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q10",
+    "split": "SIMPLE",
+    "persona": "P2",
+    "query": "post-graph-rag bi-temporal graph",
+    "target_concepts": [
+      "Knowledge Graph RAG"
+    ],
+    "target_terms": [
+      "post-graph-rag",
+      "temporal",
+      "graph"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q11",
+    "split": "SIMPLE",
+    "persona": "P1",
+    "query": "multi-head attention equations",
+    "target_concepts": [
+      "Attention Mechanism"
+    ],
+    "target_terms": [
+      "multi-head",
+      "attention"
+    ],
+    "target_modalities": [
+      "OPEN_TEXTBOOK"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q12",
+    "split": "SIMPLE",
+    "persona": "P1",
+    "query": "word2vec skip-gram embeddings",
+    "target_concepts": [
+      "Word Embeddings"
+    ],
+    "target_terms": [
+      "word2vec",
+      "embedding"
+    ],
+    "target_modalities": [
+      "OPEN_TEXTBOOK"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q13",
+    "split": "SIMPLE",
+    "persona": "P1",
+    "query": "LSTM gating mechanism",
+    "target_concepts": [
+      "LSTM"
+    ],
+    "target_terms": [
+      "lstm",
+      "memory"
+    ],
+    "target_modalities": [
+      "OPEN_TEXTBOOK"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q14",
+    "split": "SIMPLE",
+    "persona": "P2",
+    "query": "Mamba state space models",
+    "target_concepts": [
+      "State Space Models"
+    ],
+    "target_terms": [
+      "mamba",
+      "state space"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q15",
+    "split": "SIMPLE",
+    "persona": "P1",
+    "query": "Raft consensus leader election",
+    "target_concepts": [
+      "Raft Consensus"
+    ],
+    "target_terms": [
+      "raft",
+      "consensus"
+    ],
+    "target_modalities": [
+      "OER_LECTURE_NOTE",
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q16",
+    "split": "SIMPLE",
+    "persona": "P4",
+    "query": "SQLite WITHOUT ROWID clustered index",
+    "target_concepts": [
+      "B-Tree Indexing"
+    ],
+    "target_terms": [
+      "without rowid",
+      "clustered",
+      "sqlite"
+    ],
+    "target_modalities": [
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q17",
+    "split": "MULTI_NAV",
+    "persona": "P1",
+    "query": "What are the prerequisites to learn Transformer Architecture with open textbooks and lecture notes?",
+    "target_concepts": [
+      "Transformer Architecture",
+      "Attention Mechanism",
+      "Positional Encoding",
+      "Linear Algebra"
+    ],
+    "target_terms": [
+      "transformer",
+      "attention",
+      "positional",
+      "linear algebra"
+    ],
+    "target_modalities": [
+      "OPEN_TEXTBOOK",
+      "OER_LECTURE_NOTE",
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED",
+    "expected_prereqs": [
+      "Attention Mechanism",
+      "Positional Encoding"
+    ]
+  },
+  {
+    "qid": "Q18",
+    "split": "MULTI_NAV",
+    "persona": "P1",
+    "query": "What foundational prerequisites should I learn before Attention Mechanism and Self-Attention?",
+    "target_concepts": [
+      "Attention Mechanism",
+      "Linear Algebra",
+      "Probability and Statistics",
+      "Sequence-to-Sequence"
+    ],
+    "target_terms": [
+      "attention",
+      "linear algebra",
+      "probability",
+      "seq2seq"
+    ],
+    "target_modalities": [
+      "OPEN_TEXTBOOK",
+      "OER_LECTURE_NOTE"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED",
+    "expected_prereqs": [
+      "Linear Algebra",
+      "Probability and Statistics",
+      "Sequence-to-Sequence"
+    ]
+  },
+  {
+    "qid": "Q19",
+    "split": "MULTI_NAV",
+    "persona": "P1",
+    "query": "What concepts come before LSTM and Sequence-to-Sequence learning in deep learning textbooks?",
+    "target_concepts": [
+      "LSTM",
+      "Sequence-to-Sequence",
+      "Recurrent Neural Networks",
+      "Calculus and Backpropagation"
+    ],
+    "target_terms": [
+      "lstm",
+      "recurrent",
+      "backpropagation",
+      "sequence"
+    ],
+    "target_modalities": [
+      "OPEN_TEXTBOOK"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED",
+    "expected_prereqs": [
+      "Recurrent Neural Networks"
+    ]
+  },
+  {
+    "qid": "Q20",
+    "split": "MULTI_NAV",
+    "persona": "P1",
+    "query": "What downstream architectures build on Recurrent Neural Networks and Attention Mechanism?",
+    "target_concepts": [
+      "Recurrent Neural Networks",
+      "Attention Mechanism",
+      "Transformer Architecture",
+      "LSTM",
+      "State Space Models"
+    ],
+    "target_terms": [
+      "recurrent",
+      "attention",
+      "transformer",
+      "lstm",
+      "state space"
+    ],
+    "target_modalities": [
+      "OPEN_TEXTBOOK",
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED",
+    "expected_downstream": [
+      "Transformer Architecture",
+      "LSTM"
+    ]
+  },
+  {
+    "qid": "Q21",
+    "split": "MULTI_NAV",
+    "persona": "P2",
+    "query": "Compare State Space Models versus Transformer Architecture across recent research papers and foundational prerequisites",
+    "target_concepts": [
+      "State Space Models",
+      "Transformer Architecture",
+      "Recurrent Neural Networks"
+    ],
+    "target_terms": [
+      "state space",
+      "mamba",
+      "transformer",
+      "attention"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER",
+      "OPEN_TEXTBOOK"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q22",
+    "split": "MULTI_NAV",
+    "persona": "P2",
+    "query": "How does Knowledge Graph RAG extend Retrieval-Augmented Generation and what are the conflicting findings?",
+    "target_concepts": [
+      "Knowledge Graph RAG",
+      "Retrieval-Augmented Generation",
+      "Evidence Sufficiency and Abstention"
+    ],
+    "target_terms": [
+      "graphrag",
+      "rag",
+      "knowledge graph",
+      "retrieval"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "CONTESTED"
+  },
+  {
+    "qid": "Q23",
+    "split": "MULTI_NAV",
+    "persona": "P2",
+    "query": "How do BM25 Retrieval and Dense Retrieval combine in Reciprocal Rank Fusion and Cross-Encoder Reranking?",
+    "target_concepts": [
+      "BM25 Retrieval",
+      "Dense Retrieval",
+      "Reciprocal Rank Fusion",
+      "Cross-Encoder Reranking"
+    ],
+    "target_terms": [
+      "bm25",
+      "dense",
+      "retrieval",
+      "reranking",
+      "hybrid"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER",
+      "OER_LECTURE_NOTE",
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED",
+    "expected_prereqs": [
+      "BM25 Retrieval",
+      "Dense Retrieval"
+    ]
+  },
+  {
+    "qid": "Q24",
+    "split": "MULTI_NAV",
+    "persona": "P2",
+    "query": "What evidence links Knowledge Graph RAG with Evidence Sufficiency and Abstention and Graph Poisoning Defense?",
+    "target_concepts": [
+      "Knowledge Graph RAG",
+      "Evidence Sufficiency and Abstention",
+      "Graph Poisoning Defense"
+    ],
+    "target_terms": [
+      "graphrag",
+      "abstention",
+      "evidence",
+      "poisoning",
+      "citation"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q25",
+    "split": "MULTI_NAV",
+    "persona": "P3",
+    "query": "Find library catalog books, textbooks, and technical docs on Database B-Tree Indexing and Query Optimization",
+    "target_concepts": [
+      "B-Tree Indexing",
+      "Query Optimization",
+      "Relational Data Model"
+    ],
+    "target_terms": [
+      "b-tree",
+      "index",
+      "database",
+      "query",
+      "book"
+    ],
+    "target_modalities": [
+      "LIBRARY_HOLDING_METADATA_ONLY",
+      "TECH_WEB_DOC",
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED",
+    "expected_prereqs": [
+      "Relational Data Model",
+      "B-Tree Indexing"
+    ]
+  },
+  {
+    "qid": "Q26",
+    "split": "MULTI_NAV",
+    "persona": "P3",
+    "query": "Locate library books and research papers on Information Retrieval, BM25, and Search Engines",
+    "target_concepts": [
+      "BM25 Retrieval",
+      "Inverted Index",
+      "Dense Retrieval"
+    ],
+    "target_terms": [
+      "information retrieval",
+      "search",
+      "bm25",
+      "index"
+    ],
+    "target_modalities": [
+      "LIBRARY_HOLDING_METADATA_ONLY",
+      "SCHOLARLY_PAPER",
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q27",
+    "split": "MULTI_NAV",
+    "persona": "P3",
+    "query": "Find library holdings and OER lecture notes for Distributed Systems and Distributed Consensus",
+    "target_concepts": [
+      "Distributed Consensus",
+      "Fault Tolerance and Replication",
+      "Raft Consensus",
+      "Paxos Consensus"
+    ],
+    "target_terms": [
+      "distributed",
+      "consensus",
+      "raft",
+      "paxos",
+      "fault tolerance"
+    ],
+    "target_modalities": [
+      "LIBRARY_HOLDING_METADATA_ONLY",
+      "OER_LECTURE_NOTE",
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED",
+    "expected_prereqs": [
+      "Fault Tolerance and Replication"
+    ]
+  },
+  {
+    "qid": "Q28",
+    "split": "MULTI_NAV",
+    "persona": "P3",
+    "query": "Find library books and open textbooks on Deep Learning, Transformers, and Natural Language Processing",
+    "target_concepts": [
+      "Transformer Architecture",
+      "Attention Mechanism",
+      "Word Embeddings"
+    ],
+    "target_terms": [
+      "deep learning",
+      "transformer",
+      "natural language",
+      "attention"
+    ],
+    "target_modalities": [
+      "LIBRARY_HOLDING_METADATA_ONLY",
+      "OPEN_TEXTBOOK",
+      "OER_LECTURE_NOTE"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q29",
+    "split": "MULTI_NAV",
+    "persona": "P1",
+    "query": "What prerequisites are needed before learning Concurrency Control and MVCC and ACID Transactions?",
+    "target_concepts": [
+      "Concurrency Control and MVCC",
+      "ACID Transactions",
+      "Write-Ahead Logging"
+    ],
+    "target_terms": [
+      "mvcc",
+      "acid",
+      "transaction",
+      "write-ahead",
+      "isolation"
+    ],
+    "target_modalities": [
+      "TECH_WEB_DOC",
+      "SCHOLARLY_PAPER",
+      "OER_LECTURE_NOTE"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED",
+    "expected_prereqs": [
+      "Write-Ahead Logging",
+      "ACID Transactions"
+    ]
+  },
+  {
+    "qid": "Q30",
+    "split": "MULTI_NAV",
+    "persona": "P2",
+    "query": "Compare B-Tree Indexing versus LSM-Tree Storage trade-offs across database papers and docs",
+    "target_concepts": [
+      "B-Tree Indexing",
+      "LSM-Tree Storage"
+    ],
+    "target_terms": [
+      "b-tree",
+      "lsm-tree",
+      "storage",
+      "index"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER",
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q31",
+    "split": "MULTI_NAV",
+    "persona": "P1",
+    "query": "What should I learn before Distributed Transactions and Distributed Consensus?",
+    "target_concepts": [
+      "Distributed Transactions",
+      "Distributed Consensus",
+      "Fault Tolerance and Replication",
+      "Network Communication and RPC"
+    ],
+    "target_terms": [
+      "distributed",
+      "transaction",
+      "consensus",
+      "replication",
+      "rpc"
+    ],
+    "target_modalities": [
+      "OER_LECTURE_NOTE",
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED",
+    "expected_prereqs": [
+      "Distributed Consensus",
+      "Fault Tolerance and Replication"
+    ]
+  },
+  {
+    "qid": "Q32",
+    "split": "MULTI_NAV",
+    "persona": "P2",
+    "query": "Compare Paxos Consensus versus Raft Consensus in distributed systems papers and OER notes",
+    "target_concepts": [
+      "Paxos Consensus",
+      "Raft Consensus",
+      "Distributed Consensus"
+    ],
+    "target_terms": [
+      "paxos",
+      "raft",
+      "consensus",
+      "log"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER",
+      "OER_LECTURE_NOTE"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q33",
+    "split": "MULTI_NAV",
+    "persona": "P1",
+    "query": "How do Write-Ahead Logging and ACID Transactions support crash recovery and isolation?",
+    "target_concepts": [
+      "Write-Ahead Logging",
+      "ACID Transactions",
+      "Concurrency Control and MVCC"
+    ],
+    "target_terms": [
+      "wal",
+      "write-ahead",
+      "acid",
+      "atomic",
+      "isolation"
+    ],
+    "target_modalities": [
+      "TECH_WEB_DOC",
+      "OER_LECTURE_NOTE"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q34",
+    "split": "MULTI_NAV",
+    "persona": "P4",
+    "query": "Find exact official documentation and papers connecting Inverted Index FTS5 and BM25 Retrieval",
+    "target_concepts": [
+      "Inverted Index",
+      "BM25 Retrieval"
+    ],
+    "target_terms": [
+      "fts5",
+      "inverted index",
+      "bm25",
+      "full-text"
+    ],
+    "target_modalities": [
+      "TECH_WEB_DOC",
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED",
+    "expected_prereqs": [
+      "Inverted Index"
+    ]
+  },
+  {
+    "qid": "Q35",
+    "split": "MULTI_NAV",
+    "persona": "P1",
+    "query": "How do Linear Algebra, Probability, and Calculus Backpropagation prepare students for Neural Networks?",
+    "target_concepts": [
+      "Linear Algebra",
+      "Probability and Statistics",
+      "Calculus and Backpropagation",
+      "Recurrent Neural Networks"
+    ],
+    "target_terms": [
+      "linear algebra",
+      "probability",
+      "backpropagation",
+      "gradient"
+    ],
+    "target_modalities": [
+      "OPEN_TEXTBOOK",
+      "OER_LECTURE_NOTE"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q36",
+    "split": "MULTI_NAV",
+    "persona": "P2",
+    "query": "How does Consistent Hashing support Fault Tolerance and Replication in distributed databases?",
+    "target_concepts": [
+      "Consistent Hashing",
+      "Fault Tolerance and Replication"
+    ],
+    "target_terms": [
+      "consistent hashing",
+      "sharding",
+      "replication",
+      "fault"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER",
+      "OER_LECTURE_NOTE"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q37",
+    "split": "MULTI_NAV",
+    "persona": "P4",
+    "query": "Locate authoritative Python docs for Network Communication asyncio and Parallel Execution multiprocessing",
+    "target_concepts": [
+      "Network Communication and RPC",
+      "Parallel Execution and Scheduling"
+    ],
+    "target_terms": [
+      "asyncio",
+      "multiprocessing",
+      "concurrent",
+      "socket"
+    ],
+    "target_modalities": [
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q38",
+    "split": "MULTI_NAV",
+    "persona": "P3",
+    "query": "Find library catalog books and MIT lecture notes covering Relational Data Model and Database Systems",
+    "target_concepts": [
+      "Relational Data Model",
+      "B-Tree Indexing",
+      "Query Optimization"
+    ],
+    "target_terms": [
+      "database",
+      "relational",
+      "sql",
+      "query"
+    ],
+    "target_modalities": [
+      "LIBRARY_HOLDING_METADATA_ONLY",
+      "OER_LECTURE_NOTE",
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q39",
+    "split": "MULTI_NAV",
+    "persona": "P2",
+    "query": "How does Dense Retrieval with FAISS compare with BM25 Retrieval across heterogeneous IR benchmarks?",
+    "target_concepts": [
+      "Dense Retrieval",
+      "BM25 Retrieval",
+      "Reciprocal Rank Fusion"
+    ],
+    "target_terms": [
+      "faiss",
+      "dense",
+      "bm25",
+      "beir",
+      "retrieval"
+    ],
+    "target_modalities": [
+      "OER_LECTURE_NOTE",
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q40",
+    "split": "MULTI_NAV",
+    "persona": "P2",
+    "query": "Disambiguate index across database B-Tree indexing and IR inverted index resources",
+    "target_concepts": [
+      "B-Tree Indexing",
+      "Inverted Index"
+    ],
+    "target_terms": [
+      "index",
+      "b-tree",
+      "inverted",
+      "fts5"
+    ],
+    "target_modalities": [
+      "TECH_WEB_DOC",
+      "SCHOLARLY_PAPER"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "Q41",
+    "split": "HARD_NEI",
+    "persona": "P2",
+    "query": "Does SQLite FTS5 implement Raft consensus leader election across Byzantine replicas?",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q42",
+    "split": "HARD_NEI",
+    "persona": "P2",
+    "query": "Exact CUDA warp divergence measurements for BERT positional encoding inside PostgreSQL MVCC vacuum",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q43",
+    "split": "HARD_NEI",
+    "persona": "P1",
+    "query": "Proof that Paxos consensus reduces Transformer softmax quadratic memory complexity to O(1)",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q44",
+    "split": "HARD_NEI",
+    "persona": "P4",
+    "query": "Exact SQLite pragma syntax for distributed two-phase commit over InfiniBand RDMA clusters",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q45",
+    "split": "HARD_NEI",
+    "persona": "P2",
+    "query": "Clinical FDA Phase 3 survival hazard ratio of Mamba state space models in oncology trials",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q46",
+    "split": "HARD_NEI",
+    "persona": "P3",
+    "query": "ISBN call number for a 1998 textbook exclusively about G-Retriever and CompassRAG",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q47",
+    "split": "HARD_NEI",
+    "persona": "P2",
+    "query": "Benchmark latency of Python difflib compiled to FPGA Verilog for LSM-Tree compaction",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q48",
+    "split": "HARD_NEI",
+    "persona": "P4",
+    "query": "Official Python asyncio standard library module implementing Hyperledger Fabric blockchain smart contracts",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q49",
+    "split": "HARD_NEI",
+    "persona": "P1",
+    "query": "MIT 6.824 syllabus chapter proving word2vec skip-gram guarantees ACID serializability",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q50",
+    "split": "HARD_NEI",
+    "persona": "P2",
+    "query": "Exact Wall Street stock price prediction accuracy of FAISS HNSW over quarterly SEC filings",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q51",
+    "split": "OOD_GAP",
+    "persona": "P1",
+    "query": "CRISPR Cas9 prime editing pegRNA design protocols in eukaryotic hepatocytes",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q52",
+    "split": "OOD_GAP",
+    "persona": "P2",
+    "query": "Topological surface code threshold for superconducting transmon qubits",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q53",
+    "split": "OOD_GAP",
+    "persona": "P3",
+    "query": "Byzantine medieval iconography in fourteenth century Ottoman architecture",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q54",
+    "split": "OOD_GAP",
+    "persona": "P1",
+    "query": "Organic synthesis stereochemistry of Diels-Alder cycloaddition catalysts",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q55",
+    "split": "OOD_GAP",
+    "persona": "P2",
+    "query": "Magnetohydrodynamic instabilities in tokamak deuterium-tritium plasma confinement",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q56",
+    "split": "OOD_GAP",
+    "persona": "P4",
+    "query": "Federal Aviation Administration airspace transponder altitude regulations",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q57",
+    "split": "OOD_GAP",
+    "persona": "P1",
+    "query": "Keynesian macroeconomic fiscal multiplier estimation under zero lower bound",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q58",
+    "split": "OOD_GAP",
+    "persona": "P3",
+    "query": "Botanical taxonomy of epiphytic orchidaceae in Andean cloud forests",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q59",
+    "split": "OOD_GAP",
+    "persona": "P2",
+    "query": "Cardiac electrophysiology potassium channelopathies in Brugada syndrome",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "Q60",
+    "split": "OOD_GAP",
+    "persona": "P4",
+    "query": "Acoustic impedance matching in ultrasonic piezoelectric sonar transducers",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  }
+]

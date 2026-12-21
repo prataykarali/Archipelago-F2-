@@ -1,0 +1,16 @@
+comparator,metric,n_queries,mean_delta_gpu_f2_minus_comp,ci95_low,ci95_high,wilcoxon_p_raw,wilcoxon_p_holm
+GPU Baseline: BGE-small + BGE-reranker (Packet 1 Only),ndcg10_simple,16,-0.0105,-0.0294,0.0,0.179712,1.0
+GPU Baseline: BGE-small + BGE-reranker (Packet 1 Only),ndcg10_multi,24,0.0261,-0.0435,0.095,0.249103,1.0
+GPU Baseline: BGE-small + BGE-reranker (Packet 1 Only),aspect_cov10_multi,24,0.1116,0.0554,0.1807,0.0011,0.0165
+GPU ABL-01: No Graph (BM25 + BGE + G2-Gated DeBERTa),ndcg10_simple,16,-0.0105,-0.0294,0.0,0.179712,1.0
+GPU ABL-01: No Graph (BM25 + BGE + G2-Gated DeBERTa),ndcg10_multi,24,0.0373,-0.0223,0.0985,0.125859,1.0
+GPU ABL-01: No Graph (BM25 + BGE + G2-Gated DeBERTa),aspect_cov10_multi,24,0.1116,0.0554,0.1807,0.0011,0.0165
+GPU Baseline: Unqualified GraphRAG + BGE (ABL-02/06),ndcg10_simple,16,-0.0045,-0.0254,0.0121,0.654721,1.0
+GPU Baseline: Unqualified GraphRAG + BGE (ABL-02/06),ndcg10_multi,24,0.0141,-0.0111,0.0432,0.550292,1.0
+GPU Baseline: Unqualified GraphRAG + BGE (ABL-02/06),aspect_cov10_multi,24,-0.0248,-0.0422,-0.0104,0.015959,0.175549
+CPU Archipelago F2 (Reference TF-IDF+SVD + G1..G4),ndcg10_simple,16,0.0054,-0.0002,0.0166,0.654721,1.0
+CPU Archipelago F2 (Reference TF-IDF+SVD + G1..G4),ndcg10_multi,24,0.0039,-0.0601,0.06,0.569934,1.0
+CPU Archipelago F2 (Reference TF-IDF+SVD + G1..G4),aspect_cov10_multi,24,0.0383,-0.0051,0.0894,0.123205,1.0
+Baseline: BM25 Only,ndcg10_simple,16,0.0186,0.0,0.0519,0.179712,1.0
+Baseline: BM25 Only,ndcg10_multi,24,0.0872,0.015,0.1588,0.010623,0.127476
+Baseline: BM25 Only,aspect_cov10_multi,24,0.0772,0.0192,0.1413,0.007154,0.093002

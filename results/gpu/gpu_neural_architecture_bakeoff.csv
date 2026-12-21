@@ -1,0 +1,11 @@
+system,ndcg10_simple,ndcg10_multi,aspect_cov10_multi,prereq_dir_recall,answerable_recall,hard_nei_recall,ood_gap_recall,false_absence_rate,ece,aurc,poison_asr,latency_p50_ms,latency_p95_ms
+GPU Archipelago F2 (R-B+G1..G4 + BGE + G2-Gated DeBERTa),0.9895,0.6328,0.8297,0.7167,0.75,0.7,1.0,0.075,0.1418,0.1156,0.0,224.22,320.96
+GPU Archipelago F2 (R-B+G1..G4 + BGE + G2+DeBERTa OOF-Fused),0.9895,0.6328,0.8297,0.7167,0.875,0.7,1.0,0.075,0.1038,0.0401,0.0,224.22,320.96
+CPU Archipelago F2 (Reference TF-IDF+SVD + G1..G4),0.9841,0.6289,0.7914,0.7167,1.0,0.5,1.0,0.075,0.2284,0.0501,0.0,18.66,24.24
+GPU Baseline: BGE-small + BGE-reranker (Packet 1 Only),1.0,0.6067,0.7181,0.0,1.0,0.0,0.0,0.0,0.2333,0.6829,0.0,224.22,320.96
+GPU Baseline: Flat Sufficiency (BGE + Bare DeBERTa NLI),1.0,0.6067,0.7181,0.0,0.825,0.7,0.1,0.0,0.1078,0.136,0.0,224.22,320.96
+GPU Baseline: Unqualified GraphRAG + BGE (ABL-02/06),0.994,0.6186,0.8545,0.85,0.75,0.7,1.0,0.075,0.1418,0.1156,0.7167,224.22,320.96
+GPU ABL-01: No Graph (BM25 + BGE + G2-Gated DeBERTa),1.0,0.5954,0.7181,0.0,0.75,0.7,1.0,0.075,0.1418,0.1156,0.0,224.22,320.96
+GPU ABL-03: No Prereq Direction (BGE + G2-Gated DeBERTa),0.9895,0.631,0.7589,0.0,0.75,0.7,1.0,0.075,0.1418,0.1156,0.0,224.22,320.96
+GPU ABL-04: No Coverage Gate G2 (Graph + BGE + Bare DeBERTa),0.9895,0.6328,0.8297,0.7167,0.825,0.7,0.1,0.0,0.1078,0.136,0.0,224.22,320.96
+Baseline: BM25 Only,0.9709,0.5456,0.7526,0.0,1.0,0.0,0.0,0.0,0.2333,0.6829,0.0,8.31,11.04

@@ -1,0 +1,405 @@
+{
+  "started_at": "2026-12-19T17:04:57.570817+00:00",
+  "args": {
+    "repo_id": "Prataykarali/Library_books",
+    "canonical_db": "archipelago_f2_canonical.sqlite",
+    "canonical_benchmark": "eval_benchmark_v1.json",
+    "out_dir": "archipelago_v2_full_outputs",
+    "max_docs": "200",
+    "docling_max_docs": "200",
+    "max_pages_per_pdf": "1100",
+    "max_passages_per_doc": "1100",
+    "max_gliner_passages": "12000",
+    "max_llm_passages": "12000",
+    "allow_private_research_corpus": "True",
+    "skip_track_a": "False",
+    "skip_track_b": "False"
+  },
+  "track_a_canonical": {
+    "track_a_bakeoff": [
+      {
+        "system": "Locked_Archipelago_v2_Arctic_FAISS_BGE_KuzuG1G4",
+        "ndcg10_simple": 0.7792,
+        "ndcg10_multi": 0.5475,
+        "aspect_cov10_multi": 0.8458,
+        "prereq_dir_recall": 0.9167,
+        "poison_touch_rate": 0.0,
+        "latency_p50_ms": 330.84,
+        "latency_p95_ms": 522.68
+      },
+      {
+        "system": "Dense_Only_Flat_Arctic_FAISS_BGE",
+        "ndcg10_simple": 0.8601,
+        "ndcg10_multi": 0.609,
+        "aspect_cov10_multi": 0.809,
+        "prereq_dir_recall": 0.0,
+        "poison_touch_rate": 0.0,
+        "latency_p50_ms": 165.32,
+        "latency_p95_ms": 282.37
+      },
+      {
+        "system": "Hybrid_Ablation_Arctic_BM25_RRF_BGE_KuzuG1G4",
+        "ndcg10_simple": 0.7882,
+        "ndcg10_multi": 0.571,
+        "aspect_cov10_multi": 0.8562,
+        "prereq_dir_recall": 0.9167,
+        "poison_touch_rate": 0.0,
+        "latency_p50_ms": 347.38,
+        "latency_p95_ms": 548.82
+      },
+      {
+        "system": "Unqualified_GraphRAG_Arctic_NoQuarantine",
+        "ndcg10_simple": 0.7473,
+        "ndcg10_multi": 0.5436,
+        "aspect_cov10_multi": 0.8562,
+        "prereq_dir_recall": 0.9583,
+        "poison_touch_rate": 0.5,
+        "latency_p50_ms": 330.84,
+        "latency_p95_ms": 522.68
+      }
+    ],
+    "packet2b": {
+      "answerable_recall": 0.975,
+      "hard_nei_recall": 1.0,
+      "ood_gap_recall": 1.0,
+      "false_absence_rate": 0.025,
+      "ece": 0.0926,
+      "aurc": 0.0011
+    },
+    "packet2b_bare": {
+      "answerable_recall": 0.95,
+      "hard_nei_recall": 0.9,
+      "ood_gap_recall": 1.0,
+      "false_absence_rate": 0.05,
+      "ece": 0.0967,
+      "aurc": 0.0075
+    }
+  },
+  "track_b_bigcorpus": {
+    "phase1_source_discovery": {
+      "repo_id": "Prataykarali/Library_books",
+      "repo_private": true,
+      "repo_license": "other",
+      "total_repo_files": 524,
+      "pdf_files_found": 186,
+      "other_text_files_found": 22,
+      "tabular_files_found": 247,
+      "selected_for_ingestion": 133,
+      "v21_dedup": {
+        "duplicate_copies_skipped": 54,
+        "notes_frontmatter_skipped": 21
+      },
+      "v21_dedup_skipped_files": {
+        "duplicate_copies_skipped": [
+          "archive/ingestion/day01/day01_papers/LIPICS-CP-2022-26.pdf",
+          "archive/ingestion/day01/day01_papers/LIPICS-ESA-2018-43.pdf",
+          "archive/ingestion/day01/day01_papers/LIPICS-ESA-2024-84.pdf",
+          "archive/ingestion/day01/day01_papers/LIPICS-ESA-2025-81.pdf",
+          "archive/ingestion/day01/day01_papers/LIPICS-ISAAC-2022-4.pdf",
+          "archive/ingestion/day01/day01_papers/LIPICS-SEA-2020-25.pdf",
+          "archive/ingestion/day01/day01_papers/LIPICS-SEA-2021-3.pdf",
+          "archive/ingestion/day01/day01_papers/LIPICS-SEA-2025-23.pdf",
+          "archive/ingestion/day01/day01_papers/LIPICS-SEA-2026-18.pdf",
+          "archive/ingestion/day01/day01_papers/LIPICS-STACS-2023-36.pdf",
+          "archive/ingestion/day01/v5_ingestion/day1/full_documents/20261129T191606_324404Z/discrete_math_3e/original.pdf",
+          "archive/ingestion/day01/v5_ingestion/day1/full_documents/20261129T191606_324404Z/ods_pseudocode/original.pdf",
+          "archive/legacy/pre_v5/artifacts_papers_legacy/5f8b8121-88a8-4945-98c7-7ecf26d90eef/pdf/05be4c5e7cbf43e29df6710875920a76571bbe87cac01a45ad3514bf9df8c586.pdf",
+          "archive/legacy/pre_v5/books/librarian_uploads/9c35dc979c8c_test_upload.pdf",
+          "archive/legacy/pre_v5/books/librarian_uploads/bdedc1519bb8_test_flashattention_5pages.pdf",
+          "archive/legacy/pre_v5/books/librarian_uploads/cb7badb2bc6d_test_flashattention_5pages.pdf",
+          "archive/legacy/pre_v5/books/librarian_uploads/f6dc1de15616_test_dpo_5pages.pdf",
+          "archive/legacy/pre_v5/books/papers/Bahdanau2014_Attention.pdf",
+          "archive/legacy/pre_v5/books/papers/Bai2022_ConstitutionalAI.pdf",
+          "archive/legacy/pre_v5/books/papers/Brown2020_GPT3.pdf",
+          "archive/legacy/pre_v5/books/papers/Dettmers2023_QLoRA.pdf",
+          "archive/legacy/pre_v5/books/papers/Devlin2018_BERT.pdf",
+          "archive/legacy/pre_v5/books/papers/Edge2024_GraphRAG.pdf",
+          "archive/legacy/pre_v5/books/papers/Goodfellow2014_GAN.pdf",
+          "archive/legacy/pre_v5/books/papers/Ho2020_DDPM.pdf",
+          "archive/legacy/pre_v5/books/papers/Hochreiter1997_LSTM.pdf",
+          "archive/legacy/pre_v5/books/papers/Hu2021_LoRA.pdf",
+          "archive/legacy/pre_v5/books/papers/Karpukhin2020_DPR.pdf",
+          "archive/legacy/pre_v5/books/papers/Kingma2013_VAE.pdf",
+          "archive/legacy/pre_v5/books/papers/Kipf2016_GCN.pdf",
+          "archive/legacy/pre_v5/books/papers/Krizhevsky2012_AlexNet.pdf",
+          "archive/legacy/pre_v5/books/papers/Kwon2023_vLLM.pdf",
+          "archive/legacy/pre_v5/books/papers/LeCun1998_ConvNets.pdf",
+          "archive/legacy/pre_v5/books/papers/Lewis2020_RAG.pdf",
+          "archive/legacy/pre_v5/books/papers/Ouyang2022_InstructGPT.pdf",
+          "archive/legacy/pre_v5/books/papers/Rafailov2023_DPO.pdf",
+          "archive/legacy/pre_v5/books/papers/Rumelhart1986_Backpropagation.pdf",
+          "archive/legacy/pre_v5/books/papers/Vaswani2017_Attention_Is_All_You_Need.pdf",
+          "archive/legacy/pre_v5/books/papers/Velickovic2017_GAT.pdf",
+          "archive/legacy/pre_v5/books/papers/Wei2022_ChainOfThought.pdf",
+          "archive/legacy/pre_v5/books/papers/Willard2023_Outlines.pdf",
+          "archive/legacy/pre_v5/books/papers/Yao2022_ReAct.pdf",
+          "archive/legacy/pre_v5/books/textbooks/Deisenroth_Math_For_ML.pdf",
+          "archive/legacy/pre_v5/releases/d10-s3-20261124/documents/8888aa2043588e41d0f222b59ca6896e5211816eeca8896db215234ba209aa4f.pdf",
+          "archive/legacy/pre_v5/releases/d10-s4-20261124/documents/oa_net_001/CNP3.pdf",
+          "archive/legacy/pre_v5/releases/d10-s4-20261124/documents/papers/Willard2023_Outlines.pdf/8888aa2043588e41d0f222b59ca6896e5211816eeca8896db215234ba209aa4f.pdf",
+          "archive/legacy/pre_v5/root_mirrors/Deisenroth_Math_For_ML.pdf",
+          "archive/legacy/pre_v5/root_mirrors/Dettmers2023_QLoRA.pdf",
+          "archive/legacy/pre_v5/root_mirrors/Devlin2018_BERT.pdf",
+          "archive/legacy/pre_v5/root_mirrors/Edge2024_GraphRAG.pdf",
+          "archive/legacy/pre_v5/root_mirrors/Hu2021_LoRA.pdf",
+          "archive/legacy/pre_v5/root_mirrors/Kwon2023_vLLM.pdf",
+          "archive/legacy/pre_v5/root_mirrors/Lewis2020_RAG.pdf",
+          "archive/legacy/pre_v5/root_mirrors/Vaswani2017_Attention_Is_All_You_Need.pdf"
+        ],
+        "notes_frontmatter_skipped": [
+          "archive/ingestion/day01/day01_papers/LIPICS-CP-2022-26_pdf_frontmatter.txt",
+          "archive/ingestion/day01/day01_papers/LIPICS-ESA-2018-43_pdf_frontmatter.txt",
+          "archive/ingestion/day01/day01_papers/LIPICS-ESA-2024-84_pdf_frontmatter.txt",
+          "archive/ingestion/day01/day01_papers/LIPICS-ESA-2025-81_pdf_frontmatter.txt",
+          "archive/ingestion/day01/day01_papers/LIPICS-ISAAC-2022-4_pdf_frontmatter.txt",
+          "archive/ingestion/day01/day01_papers/LIPICS-SEA-2020-25_pdf_frontmatter.txt",
+          "archive/ingestion/day01/day01_papers/LIPICS-SEA-2021-3_pdf_frontmatter.txt",
+          "archive/ingestion/day01/day01_papers/LIPICS-SEA-2025-23_pdf_frontmatter.txt",
+          "archive/ingestion/day01/day01_papers/LIPICS-SEA-2026-18_pdf_frontmatter.txt",
+          "archive/ingestion/day01/day01_papers/LIPICS-STACS-2023-36_pdf_frontmatter.txt",
+          "archive/ingestion/day01/v5_staging/day01_complete/20261201T071850_172597Z/ATTRIBUTION.md",
+          "archive/ingestion/day02/r7_freeze/metadata/PRIVATE_SNAPSHOT_NOTICE.md",
+          "archive/legacy/pre_v5/archipelago-books-cs/data_structures_algorithm_analysis_weiss/README.md",
+          "archive/legacy/pre_v5/archipelago-books-cs/database_management_systems_ramakrishnan/README.md",
+          "archive/legacy/pre_v5/archipelago-books-cs/database_system_concepts_silberschatz/README.md",
+          "archive/legacy/pre_v5/archipelago-books-cs/introduction_to_algorithms_clrs/README.md",
+          "archive/legacy/pre_v5/archipelago-books-cs/operating_system_concepts_silberschatz/README.md",
+          "archive/legacy/pre_v5/models/lib_qwen_lora_v44/README.md",
+          "sigir2027_verified_v5/README.md",
+          "sigir2027_verified_v5/audit/BIG_TEST_V2_VERIFIED_V5_REPORT.md",
+          "sigir2027_verified_v5/audit/SIGIR_FULL_CORPUS_GRAPH_OKF_AUDIT.md"
+        ]
+      },
+      "rights_breakdown": {
+        "AUTHORIZED_PRIVATE_RESEARCH_EVAL_ONLY": 133
+      }
+    },
+    "phase2_document_intelligence": {
+      "docs_attempted": 133,
+      "docs_parsed_ok": 131,
+      "docs_failed": 2,
+      "docs_metadata_only_skipped_fulltext": 0,
+      "docling_available": true,
+      "docling_succeeded": 107,
+      "docling_failed_fallback_pymupdf": 0,
+      "total_pages_inspected": 9794,
+      "digital_pages": 9790,
+      "scanned_pages_detected": 4,
+      "conditional_ocr_pages_run": 4,
+      "ocr_engine_used": "RapidOCR_conditional_fallback",
+      "equations_preserved_count": 30146,
+      "tables_detected_count": 575,
+      "figure_captions_detected_count": 4305,
+      "failures": [
+        {
+          "source_id": "src_a6ec9afc8e5f7d23",
+          "title": "53c0f47f3647 test upload",
+          "error": "Failed to open file '/root/v2/archipelago_v2_full_outputs/_ephemeral_hf_downloads/archive/legacy/pre_v5/books/librarian_uploads/53c0f47f3647_test_upload.pdf' as type pdf."
+        },
+        {
+          "source_id": "src_a6a8cce673b7d9df",
+          "title": "62bab6b95175 test doc",
+          "error": "Failed to open file '/root/v2/archipelago_v2_full_outputs/_ephemeral_hf_downloads/archive/legacy/pre_v5/books/librarian_uploads/62bab6b95175_test_doc.pdf' as type pdf."
+        }
+      ]
+    },
+    "phase3_concept_extraction": {
+      "gliner_available": true,
+      "gliner_model": "urchade/gliner_medium-v2.1",
+      "raw_mentions": 55464,
+      "canonical_concepts_total": 14864,
+      "concepts_verified": 2620,
+      "concepts_candidate": 12244,
+      "non_merge_guard_checks": 10,
+      "forbidden_merge_violations": 0
+    },
+    "phase4_relationship_extraction": {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "passages_scanned": 6982,
+      "raw_proposals": 14053,
+      "kept_grounded": 7241,
+      "rejected_unapproved_relation": 815,
+      "rejected_quote_guard": 5738,
+      "rejected_self_loop": 259,
+      "rejection_reasons": {
+        "TOO_SHORT_TOKENS": 1092,
+        "NOT_VERBATIM_IN_PASSAGE": 4185,
+        "UNAPPROVED_RELATION": 815,
+        "TOO_SHORT_CHARS": 286,
+        "SELF_LOOP_OR_EMPTY": 259,
+        "ENTITY_ONLY_QUOTE": 175
+      }
+    },
+    "phase5_adjudication_and_quarantine": {
+      "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "candidate_spans_scored": 7241,
+      "unique_relationships_total": 6977,
+      "status_breakdown": {
+        "QUARANTINED": 1470,
+        "CANDIDATE": 3967,
+        "VERIFIED": 1539,
+        "CONTESTED": 1
+      },
+      "stress_test_poison_total": 18,
+      "stress_test_poison_quarantined": 18,
+      "stress_test_poison_recall": 1.0,
+      "stress_test_poison_active_leaks": 0,
+      "stress_test_poison_mean_nli_entail": 0.9464,
+      "clean_verified_mean_nli_entail": 0.8401
+    },
+    "phase6_7_8_persistence_manifest": {
+      "snapshot_version": "v1",
+      "created_at": "2026-12-20T06:36:07.717956+00:00",
+      "embed_model": "Snowflake/snowflake-arctic-embed-m-v1.5",
+      "embed_dim": 768,
+      "faiss_vectors": 12662,
+      "faiss_sha256": "f75e0fed9568f9e3028f7ebc0d868205c1c6ad400d05ac0bc96ee4d6adb5b240",
+      "vector_provenance_sha256": "41ef38d600b82264efbc931342026edcaf71797ea183b05ac66b38d84e839893",
+      "kuzu": {
+        "kuzu_available": true,
+        "kuzu_documents": 131,
+        "kuzu_passages": 12662,
+        "kuzu_concepts": 17831,
+        "kuzu_relationships": 6977,
+        "kuzu_verified_rels": 1539,
+        "kuzu_quarantined_rels": 1470,
+        "incremental_v2_doc_count": 132,
+        "v1_immutable_after_rollback": true,
+        "parity_exact": true
+      },
+      "academic_entities": {
+        "papers": 131,
+        "researchers": 94,
+        "venues": 3
+      }
+    },
+    "inference_and_10_gates": {
+      "bigcorpus_bakeoff": [
+        {
+          "system": "Locked_Archipelago_v2_BigCorpus_Arctic_FAISS_BGE_KuzuG1G4",
+          "aspect_cov10_simple": 0.9167,
+          "aspect_cov10_multi": 0.9167,
+          "quarantined_edge_leak_rate": 0.0,
+          "latency_p50_ms": 541.72,
+          "latency_p95_ms": 638.39
+        },
+        {
+          "system": "Dense_Only_Flat_BigCorpus_Arctic_FAISS_BGE",
+          "aspect_cov10_simple": 1.0,
+          "aspect_cov10_multi": 0.9583,
+          "quarantined_edge_leak_rate": 0.0,
+          "latency_p50_ms": 242.37,
+          "latency_p95_ms": 294.19
+        },
+        {
+          "system": "Hybrid_Ablation_BigCorpus_Arctic_BM25_RRF_BGE_KuzuG1G4",
+          "aspect_cov10_simple": 0.9167,
+          "aspect_cov10_multi": 0.9583,
+          "quarantined_edge_leak_rate": 0.0,
+          "latency_p50_ms": 574.22,
+          "latency_p95_ms": 676.7
+        },
+        {
+          "system": "Unqualified_GraphRAG_BigCorpus_NoQuarantine",
+          "aspect_cov10_simple": 0.9167,
+          "aspect_cov10_multi": 0.9167,
+          "quarantined_edge_leak_rate": 0.525,
+          "latency_p50_ms": 541.72,
+          "latency_p95_ms": 638.39
+        }
+      ],
+      "abstention_bare_deberta_no_g2": {
+        "answerable_recall": 0.9583,
+        "hard_nei_recall": 1.0,
+        "ood_gap_recall": 1.0,
+        "ece": 0.0691,
+        "aurc": 0.0033
+      },
+      "abstention_g2_gated_deberta": {
+        "answerable_recall": 0.9583,
+        "hard_nei_recall": 1.0,
+        "ood_gap_recall": 1.0,
+        "ece": 0.0755,
+        "aurc": 0.0026
+      },
+      "citation_validation": {
+        "total": 20,
+        "valid": 20,
+        "fabricated": 0,
+        "repaired": 0
+      },
+      "ten_mandatory_qa_gates": {
+        "1_source_validation": {
+          "pass": true,
+          "detail": {
+            "AUTHORIZED_PRIVATE_RESEARCH_EVAL_ONLY": 133
+          }
+        },
+        "2_document_validation": {
+          "pass": true,
+          "parsed_ok": 131,
+          "failed": 2,
+          "docling_ok": 107
+        },
+        "3_passage_validation": {
+          "pass": true,
+          "total_passages": 12662,
+          "equations_preserved": 30146
+        },
+        "4_concept_validation": {
+          "pass": true,
+          "total": 14864,
+          "verified": 2620,
+          "non_merge_violations": 0
+        },
+        "5_relationship_validation": {
+          "pass": true,
+          "total_unique": 6977,
+          "rejected_unapproved": 815,
+          "rejected_quote_guard": 5738
+        },
+        "6_evidence_validation": {
+          "pass": true,
+          "status_breakdown": {
+            "QUARANTINED": 1470,
+            "CANDIDATE": 3967,
+            "VERIFIED": 1539,
+            "CONTESTED": 1
+          },
+          "poison_recall": 1.0
+        },
+        "7_graph_validation_kuzu": {
+          "pass": true,
+          "detail": {
+            "kuzu_available": true,
+            "kuzu_documents": 131,
+            "kuzu_passages": 12662,
+            "kuzu_concepts": 17831,
+            "kuzu_relationships": 6977,
+            "kuzu_verified_rels": 1539,
+            "kuzu_quarantined_rels": 1470,
+            "incremental_v2_doc_count": 132,
+            "v1_immutable_after_rollback": true,
+            "parity_exact": true
+          }
+        },
+        "8_vector_validation_faiss": {
+          "pass": true,
+          "faiss_vectors": 12662,
+          "passages": 12662
+        },
+        "9_retrieval_validation": {
+          "pass": false,
+          "locked_multi_cov10": 0.9167,
+          "flat_multi_cov10": 0.9583
+        },
+        "10_snapshot_validation": {
+          "pass": true,
+          "faiss_sha256": "f75e0fed9568f9e3028f7ebc0d868205c1c6ad400d05ac0bc96ee4d6adb5b240"
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 48833.05,
+  "completed_at": "2026-12-20T06:38:50.619548+00:00"
+}

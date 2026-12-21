@@ -1,0 +1,106 @@
+{
+  "queries_audited": 12,
+  "total_citations_emitted": 20,
+  "valid_citations": 20,
+  "fabricated_or_out_of_packet_citations": 0,
+  "citation_validity_rate": 1.0,
+  "repaired_answers": 0,
+  "samples": [
+    {
+      "qid": "BIG_QA_01",
+      "split": "SIMPLE",
+      "abstained": false,
+      "citations_found": 2,
+      "invalid_citations_removed": 0,
+      "answer_preview": "[SYNTHESIZED]\n\nAttention Mechanism is a method used in machine learning models, particularly in sequence-to-sequence tasks, to focus on relevant parts of the input data. It works by calculating weight coefficients based on a Query and a Key, which are derived from the input data. This calculation involves two main stages: first, determining the sim"
+    },
+    {
+      "qid": "BIG_QA_02",
+      "split": "SIMPLE",
+      "abstained": false,
+      "citations_found": 1,
+      "invalid_citations_removed": 0,
+      "answer_preview": "[SYNTHESIZED]\n\nThe model in the context of engineering and software systems refers to a simplified representation of reality designed to help understand complex systems while omitting unnecessary details. For instance, a map might show highways and cities but omit elevation and building details to focus on relevant information for navigation.\n\nIn t"
+    },
+    {
+      "qid": "BIG_QA_03",
+      "split": "SIMPLE",
+      "abstained": false,
+      "citations_found": 3,
+      "invalid_citations_removed": 0,
+      "answer_preview": "[SYNTHESIZED]\n\nData refers to factual information such as measurements or statistics about objects and concepts, which can include people, places, events, actions, or various other entities [psg_518a7628f4704707]. Data serves as the foundation for discussions and calculations. In the context of scientific inquiry, data consists of observations gath"
+    },
+    {
+      "qid": "BIG_QA_04",
+      "split": "SIMPLE",
+      "abstained": true,
+      "citations_found": 3,
+      "invalid_citations_removed": 0,
+      "answer_preview": "ABSTAIN\n\n[psg_e1693297e5ce684b] provides a specific example of a genetic algorithm, which is a type of algorithm but does not give a general definition of what an algorithm is or how it works. The passage describes a genetic algorithm as a search method inspired by natural selection, where solutions are represented as chromosomes and a population o"
+    },
+    {
+      "qid": "BIG_MULTI_01",
+      "split": "MULTI_NAV",
+      "abstained": false,
+      "citations_found": 0,
+      "invalid_citations_removed": 0,
+      "answer_preview": "[SYNTHESIZED]\n\nThe running program connects to executing instructions through the operating system. When a program runs, it is transformed from a collection of instructions stored on disk into an active process managed by the operating system. The operating system takes control of the program's execution, managing its state and interactions with va"
+    },
+    {
+      "qid": "BIG_MULTI_02",
+      "split": "MULTI_NAV",
+      "abstained": true,
+      "citations_found": 3,
+      "invalid_citations_removed": 0,
+      "answer_preview": "ABSTAIN\n\n[psg_28c62fd9264f57cd] discusses learned indexes from a theoretical perspective, framing them as parameterized functions and deriving lower bounds on their model size. However, this passage does not directly compare learned indexes to machine learning models or provide a connection between the two.\n\n[psg_01cc220584f07adb] describes the str"
+    },
+    {
+      "qid": "BIG_MULTI_03",
+      "split": "MULTI_NAV",
+      "abstained": true,
+      "citations_found": 3,
+      "invalid_citations_removed": 0,
+      "answer_preview": "ABSTAIN\n\n[psg_a2bc058dbfe29790] discusses the properties of an oblivious subspace embedding but does not directly compare it to matrix approximation or regression tasks. \n\n[psg_d4053f11d3928b89] mentions adapting the subspace embedding construction to leverage scores but does not explicitly connect this to matrix approximation or regression tasks.\n"
+    },
+    {
+      "qid": "BIG_MULTI_04",
+      "split": "MULTI_NAV",
+      "abstained": true,
+      "citations_found": 2,
+      "invalid_citations_removed": 0,
+      "answer_preview": "ABSTAIN\n\n[psg_fe71d44775a6bb1de] mentions the use of the cumulant method to transform the derivative in \\(t\\) into matrix directional derivatives, which is a key step in bounding the universality error. However, it does not directly compare the cumulant method to bounding the edge universality error of isotropic random matrices.\n\nThe passage [psg_6"
+    },
+    {
+      "qid": "BIG_HARDNEI_01",
+      "split": "HARD_NEI",
+      "abstained": true,
+      "citations_found": 3,
+      "invalid_citations_removed": 0,
+      "answer_preview": "ABSTAIN\n\n[psg_0e1d980e0e21d171] discusses the concept of attention mechanisms in neural networks but does not provide any specific accuracy figures or details about the 2029 Martian Telemetry Benchmark or the use of 12-bit photonic weights.\n\n[psg_8f38adb0adff6c6f] mentions comparative evaluation experiments and provides some accuracy figures, but i"
+    },
+    {
+      "qid": "BIG_HARDNEI_02",
+      "split": "HARD_NEI",
+      "abstained": true,
+      "citations_found": 0,
+      "invalid_citations_removed": 0,
+      "answer_preview": "ABSTAIN\n\nThe provided evidence packet does not contain any information about a model achieving 99.94% zero-shot accuracy on a 2029 Martian Telemetry Benchmark using 12-bit photonic weights. The packet includes details about various models' performance on different benchmarks such as EmoSet, Emotion6, UnBiasedEmo, CIFAR10, and MNIST, as well as some"
+    },
+    {
+      "qid": "BIG_OOD_01",
+      "split": "OOD_GAP",
+      "abstained": true,
+      "citations_found": 0,
+      "invalid_citations_removed": 0,
+      "answer_preview": "ABSTAIN\n\nThe provided evidence packets do not contain any information related to the optimal soil nitrogen-to-phosphorus ratio for hydroponic saffron bulbs in Iceland. The first two documents appear to be related to mathematical models or possibly some form of data processing, but they do not address agricultural practices or nutrient ratios for sa"
+    },
+    {
+      "qid": "BIG_OOD_02",
+      "split": "OOD_GAP",
+      "abstained": true,
+      "citations_found": 0,
+      "invalid_citations_removed": 0,
+      "answer_preview": "ABSTAIN\n\nThe provided documents appear to be encoded in a non-standard format and contain no readable text that would allow for a comparison between 14th-century Florentine wool guild taxation tariffs and Venetian glassblower charters. Therefore, there is insufficient information to make any comparisons or draw conclusions based on the given eviden"
+    }
+  ]
+}

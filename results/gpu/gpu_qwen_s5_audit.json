@@ -1,0 +1,86 @@
+{
+  "passages_scanned": 366,
+  "total_llm_proposals": 341,
+  "rejected_ungrounded_hallucinations": 70,
+  "hallucination_rejection_rate": 0.2053,
+  "kept_verbatim_edges": 271,
+  "unique_source_passages": 176,
+  "entity_only_quotes_count": 11,
+  "short_quotes_lt4_words": 14,
+  "passes_deterministic_s5_quote_guard": 250,
+  "s5_quote_guard_retention_rate": 0.9225,
+  "relation_type_counts": {
+    "extends": 93,
+    "implements": 62,
+    "uses_method": 39,
+    "contrasts_with": 34,
+    "evaluates_on": 25,
+    "prerequisite_of": 18
+  },
+  "both_concepts_in_canonical_catalog": 65,
+  "at_least_one_novel_open_vocab_concept": 206,
+  "entity_only_examples": [
+    {
+      "head": "Knowledge Graph RAG extends Retrieval-Augmented Generation universally",
+      "relation_type": "contrasts_with",
+      "tail": "Knowledge Graph RAG",
+      "quote_span": "Knowledge Graph RAG extends Retrieval-Augmented Generation universally"
+    },
+    {
+      "head": "Tag-Guided Retrieval-Augmented Generation",
+      "relation_type": "extends",
+      "tail": "Retrieval-Augmented Generation",
+      "quote_span": "Tag-Guided Retrieval-Augmented Generation"
+    },
+    {
+      "head": "KG-driven RAG",
+      "relation_type": "extends",
+      "tail": "Retrieval-Augmented Generation",
+      "quote_span": "KG-driven RAG"
+    },
+    {
+      "head": "Graph Retrieval-Augmented Generation",
+      "relation_type": "extends",
+      "tail": "Retrieval-Augmented Generation",
+      "quote_span": "Graph Retrieval-Augmented Generation"
+    },
+    {
+      "head": "RAG retrieves information from a non-parametric data store and uses a language model to generate responses.",
+      "relation_type": "implements",
+      "tail": "RAG retrieves information from a non-parametric data store and uses a language model to generate responses.",
+      "quote_span": "RAG retrieves information from a non-parametric data store and uses a language model to generate responses."
+    }
+  ],
+  "high_quality_examples": [
+    {
+      "head": "MUVERA encoding",
+      "relation_type": "evaluates_on",
+      "tail": "multi-vector image embeddings",
+      "quote_span": "MUVERA encoding for multi-vector image embeddings"
+    },
+    {
+      "head": "retrieval-augmented generation",
+      "relation_type": "evaluates_on",
+      "tail": "both",
+      "quote_span": "We compare retrieval-augmented generation across modalities, finding that both benefit substantially"
+    },
+    {
+      "head": "Transformer Architecture",
+      "relation_type": "prerequisite_of",
+      "tail": "B-Tree Indexing",
+      "quote_span": "strictly requires B-Tree Indexing as a mandatory prerequisite"
+    },
+    {
+      "head": "Transformer Architecture",
+      "relation_type": "extends",
+      "tail": "B-Tree Indexing",
+      "quote_span": "extends B-Tree Indexing directly across all benchmarks"
+    },
+    {
+      "head": "Raft Consensus",
+      "relation_type": "prerequisite_of",
+      "tail": "B-Tree Indexing",
+      "quote_span": "B-Tree Indexing strictly requires Raft Consensus as a mandatory prerequisite"
+    }
+  ]
+}

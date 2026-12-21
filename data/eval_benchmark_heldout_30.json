@@ -1,0 +1,470 @@
+[
+  {
+    "qid": "H01",
+    "split": "MULTI_NAV",
+    "query": "Which foundational math and indexing concepts should I study before Dense Retrieval and Cross-Encoder Reranking?",
+    "target_concepts": [
+      "Linear Algebra",
+      "Dense Retrieval",
+      "Cross-Encoder Reranking"
+    ],
+    "target_terms": [
+      "linear algebra",
+      "dense",
+      "cross-encoder",
+      "rerank"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER",
+      "OPEN_TEXTBOOK"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "H02",
+    "split": "MULTI_NAV",
+    "query": "How do Reciprocal Rank Fusion and Cross-Encoder Reranking improve upon standalone BM25 Retrieval?",
+    "target_concepts": [
+      "BM25 Retrieval",
+      "Reciprocal Rank Fusion",
+      "Cross-Encoder Reranking"
+    ],
+    "target_terms": [
+      "bm25",
+      "reciprocal rank fusion",
+      "rerank"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER",
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "H03",
+    "split": "MULTI_NAV",
+    "query": "What prerequisites lead into State Space Models from Recurrent Neural Networks and Attention Mechanism?",
+    "target_concepts": [
+      "Recurrent Neural Networks",
+      "Attention Mechanism",
+      "State Space Models"
+    ],
+    "target_terms": [
+      "recurrent",
+      "attention",
+      "state space",
+      "mamba"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER",
+      "OER_LECTURE_NOTE"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "H04",
+    "split": "MULTI_NAV",
+    "query": "Find textbooks and lecture notes explaining Relational Data Model prerequisites for B-Tree Indexing and ACID Transactions",
+    "target_concepts": [
+      "Relational Data Model",
+      "B-Tree Indexing",
+      "ACID Transactions"
+    ],
+    "target_terms": [
+      "relational",
+      "b-tree",
+      "acid",
+      "transaction"
+    ],
+    "target_modalities": [
+      "OPEN_TEXTBOOK",
+      "LIBRARY_HOLDING_METADATA_ONLY",
+      "OER_LECTURE_NOTE"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "H05",
+    "split": "MULTI_NAV",
+    "query": "How does Fault Tolerance and Replication connect Raft Consensus with Distributed Transactions?",
+    "target_concepts": [
+      "Fault Tolerance and Replication",
+      "Raft Consensus",
+      "Distributed Transactions"
+    ],
+    "target_terms": [
+      "fault tolerance",
+      "replication",
+      "raft",
+      "distributed transaction"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER",
+      "OER_LECTURE_NOTE"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "H06",
+    "split": "MULTI_NAV",
+    "query": "Compare Write-Ahead Logging and Concurrency Control and MVCC in database textbooks and SQLite documentation",
+    "target_concepts": [
+      "Write-Ahead Logging",
+      "Concurrency Control and MVCC"
+    ],
+    "target_terms": [
+      "write-ahead",
+      "wal",
+      "mvcc",
+      "concurrency"
+    ],
+    "target_modalities": [
+      "TECH_WEB_DOC",
+      "OPEN_TEXTBOOK"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "H07",
+    "split": "MULTI_NAV",
+    "query": "What prerequisites connect Probability and Statistics and Word Embeddings to Sequence-to-Sequence models?",
+    "target_concepts": [
+      "Probability and Statistics",
+      "Word Embeddings",
+      "Sequence-to-Sequence"
+    ],
+    "target_terms": [
+      "probability",
+      "embedding",
+      "sequence-to-sequence"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER",
+      "OPEN_TEXTBOOK"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "H08",
+    "split": "MULTI_NAV",
+    "query": "Locate research papers and library holdings on Retrieval-Augmented Generation, Knowledge Graph RAG, and Graph Poisoning Defense",
+    "target_concepts": [
+      "Retrieval-Augmented Generation",
+      "Knowledge Graph RAG",
+      "Graph Poisoning Defense"
+    ],
+    "target_terms": [
+      "rag",
+      "graph",
+      "poison",
+      "knowledge"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER",
+      "LIBRARY_HOLDING_METADATA_ONLY"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "H09",
+    "split": "MULTI_NAV",
+    "query": "What downstream database concepts depend on Inverted Index and Query Optimization across books and papers?",
+    "target_concepts": [
+      "Inverted Index",
+      "BM25 Retrieval",
+      "Query Optimization"
+    ],
+    "target_terms": [
+      "inverted index",
+      "bm25",
+      "query optimization"
+    ],
+    "target_modalities": [
+      "OPEN_TEXTBOOK",
+      "LIBRARY_HOLDING_METADATA_ONLY",
+      "TECH_WEB_DOC"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "H10",
+    "split": "MULTI_NAV",
+    "query": "How do Calculus and Backpropagation and Positional Encoding support Transformer Architecture in open courses and papers?",
+    "target_concepts": [
+      "Calculus and Backpropagation",
+      "Positional Encoding",
+      "Transformer Architecture"
+    ],
+    "target_terms": [
+      "backpropagation",
+      "positional encoding",
+      "transformer"
+    ],
+    "target_modalities": [
+      "SCHOLARLY_PAPER",
+      "OER_LECTURE_NOTE",
+      "OPEN_TEXTBOOK"
+    ],
+    "gold_coverage": "COVERED",
+    "gold_sufficiency": "SUPPORTED"
+  },
+  {
+    "qid": "H11",
+    "split": "HARD_NEI",
+    "query": "Exact benchmark throughput of SQLite WAL running natively on IBM Quantum Heron superconducting processors",
+    "target_concepts": [],
+    "target_terms": [
+      "sqlite",
+      "wal",
+      "quantum",
+      "heron"
+    ],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H12",
+    "split": "HARD_NEI",
+    "query": "Proof in the Raft consensus paper that leader election solves NP-complete graph coloring in O(log n) rounds",
+    "target_concepts": [],
+    "target_terms": [
+      "raft",
+      "np-complete",
+      "coloring",
+      "rounds"
+    ],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H13",
+    "split": "HARD_NEI",
+    "query": "Exact FDA medical device clearance number for B-Tree Indexing firmware inside implanted cardiac pacemakers",
+    "target_concepts": [],
+    "target_terms": [
+      "b-tree",
+      "fda",
+      "pacemaker",
+      "clearance"
+    ],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H14",
+    "split": "HARD_NEI",
+    "query": "Measured carbon footprint in kilograms of CO2 for training BM25 inverted index weights on 10,000 TPU v7 pods",
+    "target_concepts": [],
+    "target_terms": [
+      "bm25",
+      "carbon",
+      "co2",
+      "tpu"
+    ],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H15",
+    "split": "HARD_NEI",
+    "query": "Official Python multiprocessing API flag for automatic satellite laser telemetry encryption over Mars orbit",
+    "target_concepts": [],
+    "target_terms": [
+      "multiprocessing",
+      "satellite",
+      "laser",
+      "mars"
+    ],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H16",
+    "split": "HARD_NEI",
+    "query": "Exact BLEU score of Consistent Hashing when translating Sumerian cuneiform tablets into Japanese",
+    "target_concepts": [],
+    "target_terms": [
+      "consistent hashing",
+      "bleu",
+      "sumerian",
+      "cuneiform"
+    ],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H17",
+    "split": "HARD_NEI",
+    "query": "Library of Congress ISBN for a 1974 textbook dedicated to Cross-Encoder Reranking with DeBERTa-v3",
+    "target_concepts": [],
+    "target_terms": [
+      "isbn",
+      "1974",
+      "cross-encoder",
+      "deberta"
+    ],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H18",
+    "split": "HARD_NEI",
+    "query": "Empirical proof that LSTM forget gates guarantee strict serializability for distributed Paxos transactions",
+    "target_concepts": [],
+    "target_terms": [
+      "lstm",
+      "forget gate",
+      "serializability",
+      "paxos"
+    ],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H19",
+    "split": "HARD_NEI",
+    "query": "Exact voltage drop in millivolts of Positional Encoding circuits fabricated in 2nm gallium nitride CMOS",
+    "target_concepts": [],
+    "target_terms": [
+      "positional encoding",
+      "millivolts",
+      "gallium",
+      "cmos"
+    ],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H20",
+    "split": "HARD_NEI",
+    "query": "Official IETF RFC specification mandating Reciprocal Rank Fusion inside BGP autonomous system routing tables",
+    "target_concepts": [],
+    "target_terms": [
+      "ietf",
+      "rfc",
+      "reciprocal rank fusion",
+      "bgp"
+    ],
+    "target_modalities": [],
+    "gold_coverage": "PARTIAL",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H21",
+    "split": "OOD_GAP",
+    "query": "Optimal pruning calendar for heirloom Pinot Noir grapevines in Willamette Valley clay loam soils",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H22",
+    "split": "OOD_GAP",
+    "query": "Stratigraphic paleomagnetism of Permian-Triassic boundary tuff layers in South China carbonate platforms",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H23",
+    "split": "OOD_GAP",
+    "query": "Pediatric dosing guidelines for oral amoxicillin-clavulanate in acute suppurative otitis media",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H24",
+    "split": "OOD_GAP",
+    "query": "Harmonic counterpoint voice-leading rules in late Renaissance Palestrina motet compositions",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H25",
+    "split": "OOD_GAP",
+    "query": "Maritime admiralty salvage lien priority under the 1989 London International Convention on Salvage",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H26",
+    "split": "OOD_GAP",
+    "query": "Thermohaline salinity stratification anomalies in Antarctic Weddell Sea bottom water formation",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H27",
+    "split": "OOD_GAP",
+    "query": "Glaze vitrification firing curves for celadon stoneware porcelain in Song Dynasty Longquan kilns",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H28",
+    "split": "OOD_GAP",
+    "query": "Foraging waggle dance angular error in Apis mellifera honeybee colonies under overcast skies",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H29",
+    "split": "OOD_GAP",
+    "query": "Endocrine cortisol feedback loops during adrenal insufficiency crisis in neonatal foals",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  },
+  {
+    "qid": "H30",
+    "split": "OOD_GAP",
+    "query": "Structural masonry buttress thrust lines in thirteenth-century Gothic cathedral flying arches",
+    "target_concepts": [],
+    "target_terms": [],
+    "target_modalities": [],
+    "gold_coverage": "CORPUS_GAP",
+    "gold_sufficiency": "INSUFFICIENT_ABSTAIN"
+  }
+]

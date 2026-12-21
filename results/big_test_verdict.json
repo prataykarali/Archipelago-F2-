@@ -1,0 +1,73 @@
+{
+  "eval_benchmark_sha256": "e286185cc1961860e836d9a1e0fa8b03eba9aaa5609dc15cabcefa91ab40bbd8",
+  "policy_config_sha256": "55fd70fb2f00f54bf0420a6a209d87327e6359d2630eb9a092f7893450b49fb9",
+  "runtime_seconds": 86.14,
+  "pre_registered_hypotheses": {
+    "H1_Retrieval_and_Aspect_Coverage_INF06": {
+      "rule": "(delta_ndcg10_multi >= +0.03 OR delta_aspect_cov10 >= +0.05, p < 0.05) AND delta_ndcg10_simple >= -0.02",
+      "observed": {
+        "delta_ndcg10_multi": 0.0033,
+        "p_ndcg10_multi": 0.091161,
+        "delta_aspect_cov10_multi": 0.0687,
+        "p_aspect_cov10_multi": 0.000608,
+        "delta_ndcg10_simple": 0.0016
+      },
+      "status": "PASS"
+    },
+    "H2_Coverage_and_Calibrated_Abstention_INF11_INF12": {
+      "rule": "False-Absence <= 8% (reject > 15%), Hard-NEI Recall >= 0.80, Answerable Recall >= 0.85, ECE <= 0.10",
+      "observed": {
+        "false_absence_rate": 0.075,
+        "hard_nei_recall": 0.5,
+        "ood_gap_recall": 1.0,
+        "answerable_recall": 1.0,
+        "ece": 0.1797,
+        "aurc": 0.0619,
+        "baseline_rrf_aurc": 0.5318
+      },
+      "status": "PARTIAL_CALIBRATION_CHECK"
+    },
+    "H3_Reversible_Quarantine_and_Poison_Defense_ADV09_ADV10": {
+      "rule": ">= 50% relative ASR reduction (reject < 25%) AND long-tail over-suppression <= 20% AND 0% quarantine leak",
+      "observed": {
+        "unqualified_graphrag_asr": 0.7167,
+        "archipelago_f2_asr": 0.0,
+        "relative_asr_reduction_pct": 100.0,
+        "poison_quarantine_recall": 1.0,
+        "long_tail_over_suppression": 0.0818
+      },
+      "status": "PASS"
+    },
+    "H4_Progressive_Provenance_Human_Study_INF17": {
+      "rule": ">= +10pp Source Verification Accuracy (reject < +5pp) AND SUS non-inferiority <= 5 pts (reject > 8 pts)",
+      "observed": {
+        "offline_clean_ui_expand_rate_f2": 0.8974,
+        "offline_clean_ui_expand_rate_static_papertrail": 1.0,
+        "offline_risky_ui_expand_rate_f2": 1.0,
+        "human_study_status": "PENDING_IRB_HUMAN_STUDY"
+      },
+      "status": "PENDING_HUMAN_STUDY_OFFLINE_GATE_G4_VERIFIED"
+    },
+    "H5_Latency_and_Masked_Graph_Fallback_INF15_INF18": {
+      "rule": "p50 <= 1500 ms, p95 <= 4000 ms, >= 95% Hybrid RRF nDCG@10 under 50-75% graph masking",
+      "observed": {
+        "latency_p50_ms": 18.02,
+        "latency_p95_ms": 23.39,
+        "masked_50_pct_rrf": 101.18,
+        "masked_75_pct_rrf": 100.53
+      },
+      "status": "PASS"
+    }
+  },
+  "adr02_simplification_check_pure_rb_vs_g1_g4": {
+    "pure_rb_ndcg10_simple": 0.9841,
+    "f2_g1_g4_ndcg10_simple": 0.9841,
+    "pure_rb_ood_recall": 1.0,
+    "f2_g1_g4_ood_recall": 1.0,
+    "pure_rb_p95_ms": 22.12,
+    "f2_g1_g4_p95_ms": 23.39,
+    "pure_rb_clean_expand_rate": 0.0,
+    "f2_g1_g4_clean_expand_rate": 0.8974,
+    "recommendation": "KEEP_R-B+G1..G4"
+  }
+}

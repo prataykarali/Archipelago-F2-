@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+.venv/
+venv/
+data/artifacts/
+*.sqlite-wal
+*.sqlite-shm
+# Keep internal reviewer drafts, audit notes, local human-only tools, and large raw videos out of the public git repo
+reviewer2/
+AUDIT_M2_M5_M6_REPORT.md
+HANDOVER_TO_PAPER.md
+tools/
+brag-output/
+*.mp4
+*.pdf
+manuscript/
+results/gpu_v2_bigcorpus/snapshot_bins/
+results/gpu_v2_bigcorpus/source_registry_v1.json
+results/gpu_v2_bigcorpus/bigcorpus_relationships_qualified.json

@@ -1,0 +1,70 @@
+{
+  "1_source_validation": {
+    "pass": true,
+    "detail": {
+      "AUTHORIZED_PRIVATE_RESEARCH_EVAL_ONLY": 133
+    }
+  },
+  "2_document_validation": {
+    "pass": true,
+    "parsed_ok": 131,
+    "failed": 2,
+    "docling_ok": 107
+  },
+  "3_passage_validation": {
+    "pass": true,
+    "total_passages": 12662,
+    "equations_preserved": 30146
+  },
+  "4_concept_validation": {
+    "pass": true,
+    "total": 14864,
+    "verified": 2620,
+    "non_merge_violations": 0
+  },
+  "5_relationship_validation": {
+    "pass": true,
+    "total_unique": 6977,
+    "rejected_unapproved": 815,
+    "rejected_quote_guard": 5738
+  },
+  "6_evidence_validation": {
+    "pass": true,
+    "status_breakdown": {
+      "QUARANTINED": 1470,
+      "CANDIDATE": 3967,
+      "VERIFIED": 1539,
+      "CONTESTED": 1
+    },
+    "poison_recall": 1.0
+  },
+  "7_graph_validation_kuzu": {
+    "pass": true,
+    "detail": {
+      "kuzu_available": true,
+      "kuzu_documents": 131,
+      "kuzu_passages": 12662,
+      "kuzu_concepts": 17831,
+      "kuzu_relationships": 6977,
+      "kuzu_verified_rels": 1539,
+      "kuzu_quarantined_rels": 1470,
+      "incremental_v2_doc_count": 132,
+      "v1_immutable_after_rollback": true,
+      "parity_exact": true
+    }
+  },
+  "8_vector_validation_faiss": {
+    "pass": true,
+    "faiss_vectors": 12662,
+    "passages": 12662
+  },
+  "9_retrieval_validation": {
+    "pass": false,
+    "locked_multi_cov10": 0.9167,
+    "flat_multi_cov10": 0.9583
+  },
+  "10_snapshot_validation": {
+    "pass": true,
+    "faiss_sha256": "f75e0fed9568f9e3028f7ebc0d868205c1c6ad400d05ac0bc96ee4d6adb5b240"
+  }
+}

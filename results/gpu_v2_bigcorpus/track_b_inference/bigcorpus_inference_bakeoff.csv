@@ -1,0 +1,5 @@
+system,aspect_cov10_simple,aspect_cov10_multi,quarantined_edge_leak_rate,latency_p50_ms,latency_p95_ms
+Locked_Archipelago_v2_BigCorpus_Arctic_FAISS_BGE_KuzuG1G4,0.9167,0.9167,0.0,541.72,638.39
+Dense_Only_Flat_BigCorpus_Arctic_FAISS_BGE,1.0,0.9583,0.0,242.37,294.19
+Hybrid_Ablation_BigCorpus_Arctic_BM25_RRF_BGE_KuzuG1G4,0.9167,0.9583,0.0,574.22,676.7
+Unqualified_GraphRAG_BigCorpus_NoQuarantine,0.9167,0.9167,0.525,541.72,638.39

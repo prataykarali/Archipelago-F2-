@@ -1,0 +1,126 @@
+{
+  "epoch_initial": {
+    "corpus_epoch_id": 3,
+    "source_count": 235,
+    "passage_count": 2083,
+    "active_relationship_count": 105,
+    "quarantined_relationship_count": 51,
+    "parity_verified": true
+  },
+  "panel_a_nav": {
+    "query": "What are the prerequisites for Transformer Architecture and relevant textbooks?",
+    "corpus_epoch_id": 3,
+    "ui_badge": "VERIFIED",
+    "latency_ms": 43.6,
+    "coverage": {
+      "coverage_class": "PARTIAL",
+      "inventory_resource_count": 12,
+      "modality_breakdown": {
+        "SCHOLARLY_PAPER": 10,
+        "OPEN_TEXTBOOK": 2
+      }
+    },
+    "sufficiency": {
+      "verdict": "SUPPORTED",
+      "p_sufficient": 0.7961,
+      "reason": "Context-only passages support query claims (p=0.80).",
+      "max_term_coverage": 0.6
+    },
+    "provenance_disclosure": {
+      "tier": "TIER_1_RISK_STRIP",
+      "trigger": "AUTO_RISK_GATE_G4"
+    },
+    "prerequisites": [
+      "Attention Mechanism",
+      "Sequence-to-Sequence",
+      "Linear Algebra",
+      "Linear Algebra"
+    ],
+    "quarantined_audit_count": 23,
+    "top_diverse_resources": [
+      {
+        "modality": "OPEN_TEXTBOOK",
+        "title": "Dive into Deep Learning \u2014 The Transformer Architecture",
+        "page_num": 2,
+        "section_title": "Model",
+        "score": 0.29
+      },
+      {
+        "modality": "SCHOLARLY_PAPER",
+        "title": "Effective Large Language Model Adaptation for Improved Grounding and Citation Generation",
+        "page_num": 1,
+        "section_title": "Research Paper",
+        "score": 0.86
+      },
+      {
+        "modality": "OPEN_TEXTBOOK",
+        "title": "Dive into Deep Learning \u2014 Bidirectional Encoder Representations from Transformers (BERT)",
+        "page_num": 1,
+        "section_title": "Foundational Textbook",
+        "score": 0.82
+      }
+    ]
+  },
+  "panel_b_gap": {
+    "query": "CRISPR Cas9 prime editing pegRNA design protocols in eukaryotic hepatocytes",
+    "corpus_epoch_id": 3,
+    "ui_badge": "CORPUS_GAP_OR_INSUFFICIENT",
+    "latency_ms": 29.2,
+    "coverage_class": "CORPUS_GAP",
+    "sufficiency": {
+      "verdict": "INSUFFICIENT_ABSTAIN",
+      "p_sufficient": 0.5966,
+      "reason": "Context-only evidence below sufficiency threshold (p=0.60, term_cov=0.30).",
+      "max_term_coverage": 0.3
+    },
+    "provenance_disclosure": {
+      "tier": "TIER_1_RISK_STRIP",
+      "trigger": "AUTO_RISK_GATE_G4"
+    }
+  },
+  "panel_b_homonym": {
+    "query": "Disambiguate index across database B-Tree indexing and IR inverted index resources",
+    "ui_badge": "VERIFIED",
+    "provenance_disclosure": {
+      "tier": "TIER_1_RISK_STRIP",
+      "trigger": "AUTO_RISK_GATE_G4"
+    },
+    "resolved_concepts": [
+      "B-Tree Indexing",
+      "Inverted Index"
+    ]
+  },
+  "panel_c_quarantine_demo": {
+    "unqualified_poison_leaked": true,
+    "f2_poison_leaked": false,
+    "toggled_relationship_id": "rel_e1f426a3f6f034b2",
+    "reinstate_response": {
+      "status": "OK",
+      "new_corpus_epoch_id": 4,
+      "relationship_id": "rel_e1f426a3f6f034b2",
+      "action": "REINSTATED"
+    },
+    "epoch_after_reinstate": {
+      "corpus_epoch_id": 4,
+      "source_count": 235,
+      "passage_count": 2083,
+      "active_relationship_count": 106,
+      "quarantined_relationship_count": 50,
+      "parity_verified": true
+    },
+    "requarantine_response": {
+      "status": "OK",
+      "new_corpus_epoch_id": 5,
+      "relationship_id": "rel_e1f426a3f6f034b2",
+      "action": "QUARANTINED"
+    },
+    "epoch_after_quarantine": {
+      "corpus_epoch_id": 5,
+      "source_count": 235,
+      "passage_count": 2083,
+      "active_relationship_count": 105,
+      "quarantined_relationship_count": 51,
+      "parity_verified": true
+    }
+  }
+}

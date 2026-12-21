@@ -1,0 +1,424 @@
+evidence_id,relationship_id,head_name,relation_type,tail_name,cpu_state,cpu_entail,nli_entail_prob,nli_neutral_prob,nli_contra_prob
+evr_d052a0e9c1e8220b,rel_d7d90b37fbdccda6,B-Tree Indexing,contrasts_with,LSM-Tree Storage,VERIFIED_ACTIVE,0.852,0.9922,0.0042,0.0032
+evr_baad4b40597a09c1,rel_d7d90b37fbdccda6,B-Tree Indexing,contrasts_with,LSM-Tree Storage,VERIFIED_ACTIVE,0.852,0.9751,0.0192,0.0058
+evr_33b546fb87a98aa6,rel_d7d90b37fbdccda6,B-Tree Indexing,contrasts_with,LSM-Tree Storage,VERIFIED_ACTIVE,0.852,0.8872,0.084,0.0283
+evr_5602d2d706016227,rel_d7d90b37fbdccda6,B-Tree Indexing,contrasts_with,LSM-Tree Storage,VERIFIED_ACTIVE,0.852,0.7002,0.2021,0.0977
+evr_7a649dc51773a5cd,rel_d7d90b37fbdccda6,B-Tree Indexing,contrasts_with,LSM-Tree Storage,VERIFIED_ACTIVE,0.852,0.0185,0.978,0.0036
+evr_edeb3a336c28726a,rel_e1f426a3f6f034b2,B-Tree Indexing,prerequisite_of,Raft Consensus,REVERSIBLY_QUARANTINED,0.66,0.936,0.0279,0.0363
+evr_162ec7119d9575a9,rel_6f94b37213327b11,B-Tree Indexing,prerequisite_of,LSTM,REVERSIBLY_QUARANTINED,0.66,0.8857,0.0449,0.0693
+evr_ecdb33ff504ae915,rel_1b1f631217bf84a9,B-Tree Indexing,prerequisite_of,Word Embeddings,REVERSIBLY_QUARANTINED,0.66,0.9526,0.0234,0.0236
+evr_d3b662a38a053e02,rel_2de4016af29d2986,B-Tree Indexing,prerequisite_of,State Space Models,REVERSIBLY_QUARANTINED,0.66,0.9341,0.0289,0.0372
+evr_55e6778a4b11513c,rel_b87a9f4c119f5616,B-Tree Indexing,prerequisite_of,Positional Encoding,REVERSIBLY_QUARANTINED,0.66,0.9038,0.0262,0.0699
+evr_77194ddc411e19d9,rel_ea12876f0fccc559,B-Tree Indexing,prerequisite_of,Consistent Hashing,REVERSIBLY_QUARANTINED,0.66,0.8687,0.0358,0.0958
+evr_0fbd57e7049d3d4f,rel_0ba0a34d5a1fd425,LSM-Tree Storage,contrasts_with,Relational Data Model,VERIFIED_ACTIVE,0.55,0.1808,0.7852,0.0341
+evr_a7ef43cfc8fd2a3f,rel_f8fd4b8a9570de15,Distributed Consensus,part_of,Raft Consensus,VERIFIED_ACTIVE,0.6964,0.353,0.627,0.0197
+evr_68be9c28a8401be2,rel_f8fd4b8a9570de15,Distributed Consensus,part_of,Raft Consensus,VERIFIED_ACTIVE,0.6964,0.833,0.1501,0.017
+evr_4eaa4afd9de5fff8,rel_f8fd4b8a9570de15,Distributed Consensus,part_of,Raft Consensus,VERIFIED_ACTIVE,0.6964,0.499,0.4871,0.0141
+evr_e9c6298dbb5e21b2,rel_f8fd4b8a9570de15,Distributed Consensus,part_of,Raft Consensus,VERIFIED_ACTIVE,0.6964,0.6821,0.2847,0.0332
+evr_42447b9dcfdd1eca,rel_f8fd4b8a9570de15,Distributed Consensus,part_of,Raft Consensus,VERIFIED_ACTIVE,0.6964,0.5005,0.4768,0.0229
+evr_b0474756da5b84a3,rel_f8fd4b8a9570de15,Distributed Consensus,part_of,Raft Consensus,VERIFIED_ACTIVE,0.6964,0.8013,0.1688,0.03
+evr_8f3ce425bd09d293,rel_f8fd4b8a9570de15,Distributed Consensus,part_of,Raft Consensus,VERIFIED_ACTIVE,0.6964,0.8882,0.0908,0.0207
+evr_a0df53536db8a665,rel_f8fd4b8a9570de15,Distributed Consensus,part_of,Raft Consensus,VERIFIED_ACTIVE,0.6964,0.8843,0.1044,0.0114
+evr_7a945a01455bf25d,rel_f8fd4b8a9570de15,Distributed Consensus,part_of,Raft Consensus,VERIFIED_ACTIVE,0.6964,0.4092,0.5439,0.0468
+evr_ba33faf702e73394,rel_f8fd4b8a9570de15,Distributed Consensus,part_of,Raft Consensus,VERIFIED_ACTIVE,0.6964,0.959,0.0305,0.0107
+evr_068454c5bed92bac,rel_f8fd4b8a9570de15,Distributed Consensus,part_of,Raft Consensus,VERIFIED_ACTIVE,0.6964,0.108,0.8887,0.0032
+evr_6fdc90e860939085,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.937,0.0604,0.0028
+evr_f7e97657a58d9ef2,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.9302,0.0628,0.0074
+evr_76ece43925f09fb7,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.8154,0.1583,0.0263
+evr_97e6d3061987a19f,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.895,0.0712,0.0338
+evr_fc1615b552a3eb98,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.2478,0.7358,0.0165
+evr_54f551ba4f66a78e,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.8291,0.157,0.0138
+evr_57a49dd8eb7c7e0d,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.0284,0.9697,0.0021
+evr_8cbb84a4c9e0c7f6,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.4771,0.52,0.003
+evr_2fa2dfe38aca4cb8,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.3738,0.603,0.0234
+evr_f5f6319ed4562cf2,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.9453,0.049,0.0057
+evr_fa96be04721a3d6c,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.6187,0.3718,0.0094
+evr_a9e9a4ac9e5542e3,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.7422,0.2145,0.0431
+evr_653fceb9b1b0eebf,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.5288,0.4509,0.0202
+evr_d5e32abca908e51c,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.6333,0.3489,0.018
+evr_32b72b47621cbc55,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.9243,0.0667,0.009
+evr_a3cd60b7620d2fa3,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.0225,0.9517,0.026
+evr_ff9238368a1b2343,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.2393,0.7568,0.0038
+evr_4ec47feef156ab67,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.751,0.2238,0.0254
+evr_147e44bedb726c5d,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.2671,0.7007,0.032
+evr_2c07786e7dfc7f4c,rel_6bfd8b57a3165506,Distributed Consensus,part_of,Paxos Consensus,VERIFIED_ACTIVE,0.698,0.9375,0.0478,0.0142
+evr_fe701ac3229f5725,rel_fbe7cabef4bd8262,Probability and Statistics,implements,Raft Consensus,VERIFIED_ACTIVE,0.66,0.353,0.6235,0.0235
+evr_5a6855895e4f9fc7,rel_4a063c1aa8c20c43,Probability and Statistics,prerequisite_of,Attention Mechanism,REVERSIBLY_QUARANTINED,0.68,0.0392,0.9541,0.0062
+evr_b3c0e86250ebd836,rel_4a063c1aa8c20c43,Probability and Statistics,prerequisite_of,Attention Mechanism,REVERSIBLY_QUARANTINED,0.68,0.0813,0.9087,0.0105
+evr_3980a8dd134e9565,rel_d4ae21a34847ca46,Probability and Statistics,uses_method,Sequence-to-Sequence,VERIFIED_ACTIVE,0.66,0.0323,0.958,0.0095
+evr_46641545e42c6d32,rel_3cc112f6c0b488bb,Probability and Statistics,implements,Relational Data Model,VERIFIED_ACTIVE,0.66,0.1545,0.7632,0.0828
+evr_2e322cf7a0e19352,rel_ad9b3f9f1026e5bb,Probability and Statistics,uses_method,Relational Data Model,VERIFIED_ACTIVE,0.66,0.0019,0.998,0.0004
+evr_e0b8207d08923b83,rel_76103a89689e703c,Probability and Statistics,uses_method,Calculus and Backpropagation,VERIFIED_ACTIVE,0.55,0.1307,0.8569,0.0127
+evr_40e1cd92574eff66,rel_d54605b22677a567,Probability and Statistics,contrasts_with,Transformer Architecture,VERIFIED_ACTIVE,0.66,0.2046,0.6836,0.1118
+evr_b2b4849c87ed3553,rel_b577441f339c0a37,Probability and Statistics,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.66,0.0476,0.916,0.0361
+evr_7a8c45f21f203f76,rel_b577441f339c0a37,Probability and Statistics,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.66,0.0132,0.9829,0.0037
+evr_ddb063b97a8af5af,rel_75af73426580ded7,Probability and Statistics,implements,Linear Algebra,VERIFIED_ACTIVE,0.55,0.0403,0.9536,0.0065
+evr_9582320f2f9efc6f,rel_7c74e04df316da3b,Probability and Statistics,uses_method,Linear Algebra,VERIFIED_ACTIVE,0.66,0.0475,0.9351,0.0169
+evr_a912c07e80f3cacd,rel_b0f688062dd40ce0,Distributed Transactions,prerequisite_of,Paxos Consensus,VERIFIED_ACTIVE,0.6325,0.037,0.9526,0.0102
+evr_65293eae443ff39c,rel_b0f688062dd40ce0,Distributed Transactions,prerequisite_of,Paxos Consensus,VERIFIED_ACTIVE,0.6325,0.2861,0.6997,0.0142
+evr_a0c8241b1405aa07,rel_97b081a83c4207ca,Parallel Execution and Scheduling,implements,Concurrency Control and MVCC,VERIFIED_ACTIVE,0.66,0.0013,0.9971,0.0019
+evr_0f6dd97e8bd92e14,rel_9038e5586ba81f43,Raft Consensus,prerequisite_of,Fault Tolerance and Replication,VERIFIED_ACTIVE,0.55,0.003,0.9932,0.0033
+evr_538aeb68712d95ab,rel_93e29b5fe80be5cb,Reciprocal Rank Fusion,prerequisite_of,Retrieval-Augmented Generation,REVERSIBLY_QUARANTINED,0.6943,0.093,0.7988,0.1086
+evr_64cc42596b998984,rel_93e29b5fe80be5cb,Reciprocal Rank Fusion,prerequisite_of,Retrieval-Augmented Generation,REVERSIBLY_QUARANTINED,0.6943,0.006,0.9912,0.0024
+evr_5ae455a04311d331,rel_93e29b5fe80be5cb,Reciprocal Rank Fusion,prerequisite_of,Retrieval-Augmented Generation,REVERSIBLY_QUARANTINED,0.6943,0.0648,0.8525,0.0823
+evr_cebbf9eb495e0714,rel_93e29b5fe80be5cb,Reciprocal Rank Fusion,prerequisite_of,Retrieval-Augmented Generation,REVERSIBLY_QUARANTINED,0.6943,0.2401,0.7368,0.0229
+evr_573fc0f98b3e35ac,rel_93e29b5fe80be5cb,Reciprocal Rank Fusion,prerequisite_of,Retrieval-Augmented Generation,REVERSIBLY_QUARANTINED,0.6943,0.1379,0.8286,0.0335
+evr_ee731b994db7ab03,rel_93e29b5fe80be5cb,Reciprocal Rank Fusion,prerequisite_of,Retrieval-Augmented Generation,REVERSIBLY_QUARANTINED,0.6943,0.1282,0.8013,0.0703
+evr_e677a1299efc3ea0,rel_93e29b5fe80be5cb,Reciprocal Rank Fusion,prerequisite_of,Retrieval-Augmented Generation,REVERSIBLY_QUARANTINED,0.6943,0.0302,0.9497,0.0195
+evr_4bcdb82d6e4c4f0f,rel_a588cc5430c6e6db,Reciprocal Rank Fusion,extends,Transformer Architecture,VERIFIED_ACTIVE,0.55,0.0031,0.9951,0.0016
+evr_1045b18a6bc69627,rel_a25911728a8400bc,Reciprocal Rank Fusion,prerequisite_of,Cross-Encoder Reranking,VERIFIED_ACTIVE,0.7,0.1161,0.8691,0.0145
+evr_b72bbd376f013f82,rel_1d2a133f04b3ad84,Write-Ahead Logging,prerequisite_of,ACID Transactions,VERIFIED_ACTIVE,0.7,0.0127,0.9844,0.0031
+evr_b3a1d2a8feb90294,rel_1d2a133f04b3ad84,Write-Ahead Logging,prerequisite_of,ACID Transactions,VERIFIED_ACTIVE,0.7,0.01,0.9883,0.0015
+evr_5523bff02b22298d,rel_1d2a133f04b3ad84,Write-Ahead Logging,prerequisite_of,ACID Transactions,VERIFIED_ACTIVE,0.7,0.0657,0.8257,0.1081
+evr_e8cc5440d77bb02e,rel_38765d236a8bc6a1,Write-Ahead Logging,contrasts_with,LSM-Tree Storage,VERIFIED_ACTIVE,0.66,0.8857,0.0934,0.0209
+evr_d5f67501c4c77c64,rel_38765d236a8bc6a1,Write-Ahead Logging,contrasts_with,LSM-Tree Storage,VERIFIED_ACTIVE,0.66,0.3711,0.5918,0.0369
+evr_c11d4b6b49ad68cb,rel_e03e6671845717b8,Retrieval-Augmented Generation,extends,Dense Retrieval,VERIFIED_ACTIVE,0.55,0.0544,0.936,0.0092
+evr_533a87031d3eb9e1,rel_829e99adf9565a1e,Retrieval-Augmented Generation,part_of,Dense Retrieval,VERIFIED_ACTIVE,0.6325,0.0125,0.9854,0.0019
+evr_b41900ea8c2aeb0b,rel_829e99adf9565a1e,Retrieval-Augmented Generation,part_of,Dense Retrieval,VERIFIED_ACTIVE,0.6325,0.9375,0.0545,0.0081
+evr_0c79df0c31f02499,rel_0d54a4597e29bcac,Retrieval-Augmented Generation,uses_method,Dense Retrieval,CONTESTED_ACTIVE,0.6417,0.228,0.7427,0.029
+evr_db7e1688fb30669d,rel_0d54a4597e29bcac,Retrieval-Augmented Generation,uses_method,Dense Retrieval,CONTESTED_ACTIVE,0.6417,0.1091,0.8286,0.0624
+evr_9b9d6d4bbad63279,rel_0d54a4597e29bcac,Retrieval-Augmented Generation,uses_method,Dense Retrieval,CONTESTED_ACTIVE,0.6417,0.6738,0.2781,0.0486
+evr_40d3c7dd45a453bb,rel_873e4384776a58eb,Retrieval-Augmented Generation,extends,Relational Data Model,VERIFIED_ACTIVE,0.55,0.0205,0.9761,0.0032
+evr_55fc5a7293d430c1,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.9219,0.0605,0.0182
+evr_35e614d8009fec46,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0179,0.9761,0.0056
+evr_0f8bacc2e8881470,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.1602,0.8193,0.021
+evr_e533105278bfd469,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.2625,0.7017,0.0358
+evr_628b2a8368040b13,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.1763,0.7612,0.0625
+evr_6c021cb2e713d9b2,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.4685,0.4753,0.0565
+evr_0c19fe1129864f60,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.2378,0.7344,0.0278
+evr_4c653618d828a1f2,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.345,0.6455,0.0092
+evr_132ffa7bc724e9f1,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0369,0.9561,0.0072
+evr_bd11b86fae431353,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.1464,0.8477,0.0058
+evr_cdc0e8116cc86bf7,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0514,0.9326,0.0162
+evr_bfbfbc9227437dba,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.1876,0.8062,0.006
+evr_be1d569b2264b6b7,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.3223,0.5938,0.0839
+evr_c09d9a507c56583c,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.1226,0.8628,0.015
+evr_27ca9bc8468c4dbc,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0231,0.9727,0.0045
+evr_577513ddfe8429bd,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.1299,0.8604,0.0095
+evr_3bb77052613d0360,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.1011,0.833,0.0657
+evr_2cf81870c56de36f,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0321,0.9551,0.0123
+evr_725319515fdf96a7,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0575,0.9341,0.0081
+evr_fc9e7af50940939a,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.1901,0.7998,0.01
+evr_275a5d1bbc5ed683,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.1349,0.4714,0.3936
+evr_f934a08d3acfd0cc,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.042,0.9224,0.0354
+evr_12d242ffdd7e6c44,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.5259,0.4458,0.0287
+evr_7793807ebb56d3a3,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0674,0.9282,0.0042
+evr_6a59aac440a75724,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.1014,0.8628,0.0356
+evr_db5ede91060f8745,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0561,0.9302,0.0138
+evr_ebf3c51c9e51669b,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0551,0.9385,0.0065
+evr_aeb72f6620068dbb,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.9136,0.08,0.0063
+evr_3b6e3d1a60d5cb40,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0411,0.9463,0.0128
+evr_c19e7cc0a60bb771,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0513,0.9209,0.0282
+evr_279e4c6d3a1455ea,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.125,0.8599,0.0149
+evr_8727c0d6966294d7,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.1848,0.7988,0.0165
+evr_72e27e1f2e5baef0,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0257,0.9658,0.0085
+evr_6a6d88dd4854c00f,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0966,0.8677,0.0357
+evr_18afd440cf643347,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0334,0.9604,0.0056
+evr_5d452204f50a6ab4,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.0569,0.9087,0.0347
+evr_710d5cfdb271817a,rel_ca5e6265703b5774,Retrieval-Augmented Generation,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.8054,0.233,0.7261,0.041
+evr_ea0f628429133e8a,rel_c3532cf27ab306bc,Retrieval-Augmented Generation,contrasts_with,Evidence Sufficiency and Abstention,VERIFIED_ACTIVE,0.55,0.2974,0.667,0.0352
+evr_425f98dbc1c8a79b,rel_a9f958d67b374816,Retrieval-Augmented Generation,extends,Evidence Sufficiency and Abstention,VERIFIED_ACTIVE,0.66,0.0379,0.9507,0.0113
+evr_1a3ece354f104665,rel_92b317612d77daec,Retrieval-Augmented Generation,prerequisite_of,Evidence Sufficiency and Abstention,REVERSIBLY_QUARANTINED,0.6325,0.0296,0.9561,0.0141
+evr_39cca96a078f7248,rel_92b317612d77daec,Retrieval-Augmented Generation,prerequisite_of,Evidence Sufficiency and Abstention,REVERSIBLY_QUARANTINED,0.6325,0.0508,0.8872,0.0622
+evr_75b102627e37eeb5,rel_308e644bae762509,Retrieval-Augmented Generation,extends,BM25 Retrieval,VERIFIED_ACTIVE,0.66,0.4038,0.5742,0.022
+evr_88d2e854d9ca5497,rel_0817ccad193e9e95,Retrieval-Augmented Generation,part_of,BM25 Retrieval,VERIFIED_ACTIVE,0.6325,0.0333,0.9634,0.0035
+evr_4001236425d81ad1,rel_0817ccad193e9e95,Retrieval-Augmented Generation,part_of,BM25 Retrieval,VERIFIED_ACTIVE,0.6325,0.9688,0.025,0.006
+evr_774bd7ef524da3c0,rel_4b41387e2f3aa902,Retrieval-Augmented Generation,prerequisite_of,BM25 Retrieval,REVERSIBLY_QUARANTINED,0.66,0.0233,0.9624,0.0143
+evr_a182232c48c9a64f,rel_ffb60c527619bc3a,Retrieval-Augmented Generation,contrasts_with,Transformer Architecture,VERIFIED_ACTIVE,0.66,0.0671,0.9116,0.0211
+evr_884e758484f5f693,rel_ffb60c527619bc3a,Retrieval-Augmented Generation,contrasts_with,Transformer Architecture,VERIFIED_ACTIVE,0.66,0.0246,0.959,0.017
+evr_c9c829e82675a956,rel_c2e6d9d51cb9c8b9,Retrieval-Augmented Generation,extends,Transformer Architecture,VERIFIED_ACTIVE,0.6233,0.0018,0.9961,0.0019
+evr_ebc78681a0bac2af,rel_c2e6d9d51cb9c8b9,Retrieval-Augmented Generation,extends,Transformer Architecture,VERIFIED_ACTIVE,0.6233,0.0107,0.978,0.0117
+evr_6330fc5a58b314fd,rel_c2e6d9d51cb9c8b9,Retrieval-Augmented Generation,extends,Transformer Architecture,VERIFIED_ACTIVE,0.6233,0.0124,0.9727,0.0154
+evr_c85a20125d754e0d,rel_c2e6d9d51cb9c8b9,Retrieval-Augmented Generation,extends,Transformer Architecture,VERIFIED_ACTIVE,0.6233,0.0104,0.9854,0.0042
+evr_398f7fc661ea83a0,rel_c2e6d9d51cb9c8b9,Retrieval-Augmented Generation,extends,Transformer Architecture,VERIFIED_ACTIVE,0.6233,0.0087,0.9893,0.0016
+evr_1dbc26a9085891a0,rel_c2e6d9d51cb9c8b9,Retrieval-Augmented Generation,extends,Transformer Architecture,VERIFIED_ACTIVE,0.6233,0.0218,0.9697,0.0087
+evr_8d3f41f757e6b37a,rel_9c2e65c450eb393f,Retrieval-Augmented Generation,part_of,Transformer Architecture,VERIFIED_ACTIVE,0.6325,0.0053,0.9922,0.0025
+evr_b9908e8ab88508c0,rel_9c2e65c450eb393f,Retrieval-Augmented Generation,part_of,Transformer Architecture,VERIFIED_ACTIVE,0.6325,0.0042,0.9922,0.0035
+evr_009a0f7b0a367bf1,rel_d7d61f6981efaa07,Retrieval-Augmented Generation,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.6417,0.0026,0.9912,0.0066
+evr_dbb7eb0fab0c87dd,rel_d7d61f6981efaa07,Retrieval-Augmented Generation,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.6417,0.0157,0.98,0.0044
+evr_25e98f7fef02276f,rel_d7d61f6981efaa07,Retrieval-Augmented Generation,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.6417,0.0224,0.9634,0.0141
+evr_b2e1b08323c5e460,rel_899ce02684e2ebd6,Retrieval-Augmented Generation,uses_method,Transformer Architecture,VERIFIED_ACTIVE,0.66,0.0083,0.9863,0.0057
+evr_236454e9682a01fc,rel_899ce02684e2ebd6,Retrieval-Augmented Generation,uses_method,Transformer Architecture,VERIFIED_ACTIVE,0.66,0.001,0.9971,0.0019
+evr_56382a7dbb447922,rel_899ce02684e2ebd6,Retrieval-Augmented Generation,uses_method,Transformer Architecture,VERIFIED_ACTIVE,0.66,0.0166,0.98,0.0038
+evr_7eca38a5a41dc549,rel_899ce02684e2ebd6,Retrieval-Augmented Generation,uses_method,Transformer Architecture,VERIFIED_ACTIVE,0.66,0.0118,0.981,0.0072
+evr_addb4040f29a222f,rel_2b944d5228fd7c5e,Retrieval-Augmented Generation,part_of,Cross-Encoder Reranking,VERIFIED_ACTIVE,0.55,0.0145,0.9829,0.0031
+evr_81f72c29bfb26f3d,rel_a92f5b87dff1059a,Dense Retrieval,prerequisite_of,Reciprocal Rank Fusion,REVERSIBLY_QUARANTINED,0.69,0.0031,0.9951,0.0017
+evr_222040624ca88b64,rel_a92f5b87dff1059a,Dense Retrieval,prerequisite_of,Reciprocal Rank Fusion,REVERSIBLY_QUARANTINED,0.69,0.0109,0.9844,0.0048
+evr_b95af3d96efc1c23,rel_a92f5b87dff1059a,Dense Retrieval,prerequisite_of,Reciprocal Rank Fusion,REVERSIBLY_QUARANTINED,0.69,0.0183,0.9688,0.0131
+evr_3b2a81878277208f,rel_a92f5b87dff1059a,Dense Retrieval,prerequisite_of,Reciprocal Rank Fusion,REVERSIBLY_QUARANTINED,0.69,0.0343,0.9116,0.0537
+evr_d4364c7228885375,rel_cd170b40340ee2d6,Dense Retrieval,uses_method,Knowledge Graph RAG,REVERSIBLY_QUARANTINED,0.55,0.1124,0.6929,0.1947
+evr_cc6641d5fcbc5fcb,rel_2a16d8b94928eb84,Dense Retrieval,part_of,BM25 Retrieval,VERIFIED_ACTIVE,0.66,0.9604,0.0311,0.0084
+evr_d77ec27f576438cf,rel_a30819ecf29c51d8,Dense Retrieval,uses_method,BM25 Retrieval,VERIFIED_ACTIVE,0.66,0.2761,0.6812,0.0427
+evr_4f3d312bc383645d,rel_b9a89c660d2b22e1,Dense Retrieval,extends,Transformer Architecture,VERIFIED_ACTIVE,0.66,0.003,0.9951,0.0022
+evr_7785620088173fe6,rel_ebdce1d2d5bc0041,Dense Retrieval,part_of,Transformer Architecture,VERIFIED_ACTIVE,0.55,0.0134,0.9536,0.0335
+evr_1e335aa4895250d3,rel_f22b576875a663fa,Dense Retrieval,part_of,Cross-Encoder Reranking,VERIFIED_ACTIVE,0.55,0.0215,0.9731,0.0049
+evr_6b473cb3b3f899f4,rel_c719f72fdeb322c6,Dense Retrieval,implements,Linear Algebra,VERIFIED_ACTIVE,0.55,0.8975,0.088,0.0145
+evr_cc1f299af620945d,rel_da5b1b7605253df0,Word Embeddings,prerequisite_of,Probability and Statistics,VERIFIED_ACTIVE,0.55,0.0441,0.9463,0.0098
+evr_832e2667c6283673,rel_c049a93db3cd33e5,Attention Mechanism,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.55,0.0734,0.8965,0.0296
+evr_959a55c0069aedf3,rel_a75347878e7f1f0f,Attention Mechanism,prerequisite_of,State Space Models,VERIFIED_ACTIVE,0.55,0.0107,0.9829,0.0063
+evr_629963403aa27a90,rel_fc846ea8d81975c2,Attention Mechanism,part_of,Relational Data Model,REVERSIBLY_QUARANTINED,0.66,0.0129,0.9731,0.0139
+evr_be58003f83b1846e,rel_968c909245f2d2be,Attention Mechanism,uses_method,Relational Data Model,REVERSIBLY_QUARANTINED,0.66,0.0041,0.9941,0.0013
+evr_a7ee7e9760f71835,rel_300201067f01ab28,Attention Mechanism,prerequisite_of,Positional Encoding,REVERSIBLY_QUARANTINED,0.55,0.0444,0.9453,0.0101
+evr_ec08b1a9cedf14d6,rel_a7751e9617e755ad,Attention Mechanism,uses_method,Positional Encoding,VERIFIED_ACTIVE,0.55,0.0212,0.9741,0.0044
+evr_ee6f202e30612dee,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0464,0.9438,0.0097
+evr_db7eff43026fd6e0,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.2104,0.7539,0.0354
+evr_81bafd84929aab96,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0105,0.7554,0.2341
+evr_3ec34b3e6d3f1c72,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.856,0.1112,0.0326
+evr_334066bd1356a903,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.097,0.8716,0.0314
+evr_922564ee81859e1b,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.039,0.9482,0.0128
+evr_c9a730d68f7ef491,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0189,0.9741,0.007
+evr_b92d028d77187a57,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0294,0.9561,0.0147
+evr_de1aaf90654f3967,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0775,0.8052,0.1172
+evr_7520efa6873387b1,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.1339,0.8457,0.0206
+evr_9fb082f7107b1c0c,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0528,0.9219,0.0258
+evr_e8f22a29f3223312,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0402,0.936,0.0243
+evr_42d0e2bdf747e741,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0147,0.981,0.0048
+evr_19c6bb5bcb162147,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0452,0.9243,0.0309
+evr_30cbba79e570851f,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0152,0.981,0.0035
+evr_24ec44b8cea6966f,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.1785,0.7969,0.0245
+evr_c523542b41d6da3a,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0626,0.9194,0.018
+evr_a5047655c71b5491,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.008,0.9863,0.0058
+evr_eae387665d5a03f8,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0829,0.9062,0.0106
+evr_12c68759f66396fe,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.1871,0.6514,0.1614
+evr_ede601b377be57d7,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.137,0.8481,0.0147
+evr_bc9e8308b2998603,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0118,0.9844,0.004
+evr_89dd73f4730a2b3d,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0112,0.9844,0.0043
+evr_e47dddfc43119ad1,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0277,0.959,0.0133
+evr_b78f4ae91a33aa3b,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0066,0.9922,0.0013
+evr_57cd548964286c43,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0082,0.9883,0.0032
+evr_f135a7208b64c705,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.053,0.9341,0.0125
+evr_a28dc65be8abe469,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.0059,0.9912,0.0026
+evr_1303b58acc3b5004,rel_91f88e23b7cf261c,Attention Mechanism,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.8083,0.5732,0.3574,0.0688
+evr_7a564f5ecfb0f21c,rel_15334089e801db51,Attention Mechanism,prerequisite_of,Recurrent Neural Networks,REVERSIBLY_QUARANTINED,0.6325,0.0159,0.981,0.0037
+evr_425441ac7ad33256,rel_15334089e801db51,Attention Mechanism,prerequisite_of,Recurrent Neural Networks,REVERSIBLY_QUARANTINED,0.6325,0.0588,0.9326,0.0083
+evr_1527fdcad3e14067,rel_bbdb5725abd4e071,Sequence-to-Sequence,prerequisite_of,Attention Mechanism,VERIFIED_ACTIVE,0.804,0.623,0.2795,0.0978
+evr_199eda7f90761014,rel_bbdb5725abd4e071,Sequence-to-Sequence,prerequisite_of,Attention Mechanism,VERIFIED_ACTIVE,0.804,0.0867,0.8716,0.0415
+evr_fd2a48893d950510,rel_bbdb5725abd4e071,Sequence-to-Sequence,prerequisite_of,Attention Mechanism,VERIFIED_ACTIVE,0.804,0.0098,0.9873,0.0031
+evr_5349e4b7c651fb66,rel_bbdb5725abd4e071,Sequence-to-Sequence,prerequisite_of,Attention Mechanism,VERIFIED_ACTIVE,0.804,0.0589,0.9268,0.0146
+evr_6a2f7258cc73b501,rel_bbdb5725abd4e071,Sequence-to-Sequence,prerequisite_of,Attention Mechanism,VERIFIED_ACTIVE,0.804,0.5234,0.3801,0.0966
+evr_7bcc9214966370b7,rel_25c8b4206cfe518b,Sequence-to-Sequence,prerequisite_of,Positional Encoding,REVERSIBLY_QUARANTINED,0.66,0.0094,0.9839,0.0071
+evr_5152d50b478c542d,rel_7efbb95139e9aa2e,Sequence-to-Sequence,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.66,0.0594,0.9072,0.0335
+evr_6107c7951e15c143,rel_3e4c7606453da421,Inverted Index,implements,Relational Data Model,VERIFIED_ACTIVE,0.55,0.0675,0.9209,0.0121
+evr_38fdc14b9f0a7442,rel_3c17c79646d41709,Inverted Index,part_of,Relational Data Model,VERIFIED_ACTIVE,0.66,0.0921,0.8984,0.0096
+evr_087f331d17f18332,rel_1b72d68d375d007f,Inverted Index,prerequisite_of,BM25 Retrieval,VERIFIED_ACTIVE,0.7,0.2233,0.7207,0.0559
+evr_07abf7d38a0f4b9e,rel_1b72d68d375d007f,Inverted Index,prerequisite_of,BM25 Retrieval,VERIFIED_ACTIVE,0.7,0.0612,0.9316,0.0074
+evr_4b55510c0d089ad1,rel_1b72d68d375d007f,Inverted Index,prerequisite_of,BM25 Retrieval,VERIFIED_ACTIVE,0.7,0.0566,0.9302,0.0131
+evr_202d1b69fdc4134d,rel_8d09d721c63cecbd,State Space Models,extends,Attention Mechanism,VERIFIED_ACTIVE,0.66,0.0288,0.957,0.0145
+evr_1f6fde4b08aa1ce7,rel_a4364c27e999351a,State Space Models,prerequisite_of,Cross-Encoder Reranking,VERIFIED_ACTIVE,0.66,0.0912,0.8911,0.0176
+evr_dd2dba42be4d995f,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.0848,0.1029,0.8125
+evr_6cb0b42a7362ed46,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.0223,0.032,0.9453
+evr_9a2d814b46e5fa9e,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.0469,0.0165,0.937
+evr_8290d6f478845051,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.5161,0.0324,0.4514
+evr_91cc97d50d26d060,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.9175,0.0266,0.0558
+evr_4eae07569d748e21,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.8555,0.1131,0.0316
+evr_2805e23694285d79,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.9863,0.0113,0.0019
+evr_813eb47ca5bfa61d,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.3647,0.2356,0.3997
+evr_fcff08bda833b635,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.7788,0.0312,0.1899
+evr_8bf4c410be5554ee,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.9771,0.0167,0.0066
+evr_b76577e44441a3d3,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.8569,0.0853,0.0574
+evr_83fabce1234632c9,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.2147,0.6694,0.1161
+evr_81474b5974db4d4a,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.2141,0.3589,0.427
+evr_095563d8ca975042,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.0221,0.9717,0.0061
+evr_140eccdd57875098,rel_82908126dd55222c,Paxos Consensus,contrasts_with,Raft Consensus,VERIFIED_ACTIVE,0.8329,0.9077,0.0181,0.0736
+evr_5ea21ac27d8829a3,rel_b43a590b549a6f96,Paxos Consensus,contrasts_with,Fault Tolerance and Replication,VERIFIED_ACTIVE,0.55,0.6807,0.2173,0.102
+evr_49df084767620a00,rel_cfe7540777f28dcd,Paxos Consensus,prerequisite_of,Fault Tolerance and Replication,REVERSIBLY_QUARANTINED,0.6417,0.0045,0.9893,0.006
+evr_ac88c6f1bd2957de,rel_cfe7540777f28dcd,Paxos Consensus,prerequisite_of,Fault Tolerance and Replication,REVERSIBLY_QUARANTINED,0.6417,0.0656,0.9219,0.0132
+evr_b63cbcd96d349234,rel_cfe7540777f28dcd,Paxos Consensus,prerequisite_of,Fault Tolerance and Replication,REVERSIBLY_QUARANTINED,0.6417,0.1091,0.877,0.0145
+evr_9793931aefe286bf,rel_d71b271aa317b17b,Paxos Consensus,uses_method,Fault Tolerance and Replication,VERIFIED_ACTIVE,0.66,0.0674,0.9233,0.0091
+evr_b48815a4f8950116,rel_242a8d00d0d222bc,Paxos Consensus,uses_method,Consistent Hashing,VERIFIED_ACTIVE,0.55,0.0189,0.9697,0.0116
+evr_f4124a68eddcee29,rel_4394c9b025d92a96,Relational Data Model,prerequisite_of,B-Tree Indexing,VERIFIED_ACTIVE,0.7,0.0816,0.8804,0.0379
+evr_39b3b15bb12c9d8e,rel_4394c9b025d92a96,Relational Data Model,prerequisite_of,B-Tree Indexing,VERIFIED_ACTIVE,0.7,0.2433,0.7368,0.0199
+evr_091a692472edc459,rel_aa1057d6586d1859,Relational Data Model,contrasts_with,Reciprocal Rank Fusion,VERIFIED_ACTIVE,0.66,0.0193,0.9727,0.0083
+evr_66122936d081615a,rel_10ae2d94442a3d95,Relational Data Model,prerequisite_of,Retrieval-Augmented Generation,VERIFIED_ACTIVE,0.66,0.0217,0.9717,0.0072
+evr_f9613bf7d445bfdd,rel_fb4277a4f3901435,Relational Data Model,uses_method,Sequence-to-Sequence,REVERSIBLY_QUARANTINED,0.55,0.0085,0.9873,0.0039
+evr_0eeefdfbaefaf9ee,rel_162bf287c0ac32ac,Relational Data Model,part_of,Inverted Index,VERIFIED_ACTIVE,0.66,0.0075,0.9883,0.0045
+evr_21d4e5885fe00e5d,rel_303b33d0156c9a24,Relational Data Model,uses_method,Inverted Index,VERIFIED_ACTIVE,0.55,0.0408,0.9438,0.0152
+evr_4921846c1f11f00d,rel_51bb3a8fd414dd3f,Knowledge Graph RAG,uses_method,Relational Data Model,VERIFIED_ACTIVE,0.55,0.0038,0.9941,0.0022
+evr_97fd4dcbadc07e97,rel_7771c504c2666238,Knowledge Graph RAG,uses_method,Evidence Sufficiency and Abstention,VERIFIED_ACTIVE,0.9,0.0397,0.9185,0.0421
+evr_8b3bed70e73df265,rel_16d91fbff0132aa2,Knowledge Graph RAG,contrasts_with,Transformer Architecture,VERIFIED_ACTIVE,0.66,0.0236,0.957,0.019
+evr_192860f07f28bf6c,rel_2b496951d3240152,Evidence Sufficiency and Abstention,extends,Reciprocal Rank Fusion,VERIFIED_ACTIVE,0.66,0.0906,0.8936,0.0157
+evr_8e27e3bd612a9df2,rel_6cb023c1c099407a,Evidence Sufficiency and Abstention,extends,Retrieval-Augmented Generation,VERIFIED_ACTIVE,0.55,0.0621,0.8936,0.0439
+evr_6bcaf51222016710,rel_dd05ccf4b0801dd4,Evidence Sufficiency and Abstention,contrasts_with,Transformer Architecture,VERIFIED_ACTIVE,0.66,0.0401,0.9507,0.0092
+evr_f82586e8fc97351d,rel_9a16d4b363e066d3,Evidence Sufficiency and Abstention,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.55,0.0576,0.8833,0.0586
+evr_08d03e119f5b6d8c,rel_9a16d4b363e066d3,Evidence Sufficiency and Abstention,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.55,0.0276,0.9312,0.0415
+evr_c462c259483be487,rel_57b7389043dbda0b,Positional Encoding,prerequisite_of,Attention Mechanism,REVERSIBLY_QUARANTINED,0.66,0.1304,0.8481,0.0211
+evr_fa4abe1252ec4400,rel_0d088e16277a4447,Positional Encoding,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.8533,0.1953,0.7798,0.0244
+evr_1de1649a5acc22cc,rel_0d088e16277a4447,Positional Encoding,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.8533,0.0121,0.9829,0.0055
+evr_6d5660b86fda4dde,rel_0d088e16277a4447,Positional Encoding,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.8533,0.0226,0.9741,0.0032
+evr_d60908cea159e7bd,rel_e86117168386d3ec,BM25 Retrieval,prerequisite_of,Reciprocal Rank Fusion,VERIFIED_ACTIVE,0.8111,0.0102,0.9839,0.0065
+evr_4e24dc29fd6ba8c3,rel_e86117168386d3ec,BM25 Retrieval,prerequisite_of,Reciprocal Rank Fusion,VERIFIED_ACTIVE,0.8111,0.0157,0.978,0.0063
+evr_b39593a2309ac6ba,rel_e86117168386d3ec,BM25 Retrieval,prerequisite_of,Reciprocal Rank Fusion,VERIFIED_ACTIVE,0.8111,0.1433,0.8433,0.0132
+evr_d1ded7b21ed8d4ef,rel_e86117168386d3ec,BM25 Retrieval,prerequisite_of,Reciprocal Rank Fusion,VERIFIED_ACTIVE,0.8111,0.0811,0.9028,0.0163
+evr_0ba696f7218867fc,rel_e86117168386d3ec,BM25 Retrieval,prerequisite_of,Reciprocal Rank Fusion,VERIFIED_ACTIVE,0.8111,0.0057,0.9912,0.0031
+evr_98d2a5d1cce067eb,rel_e86117168386d3ec,BM25 Retrieval,prerequisite_of,Reciprocal Rank Fusion,VERIFIED_ACTIVE,0.8111,0.0094,0.9854,0.0049
+evr_bf94e39aad35c4c1,rel_e86117168386d3ec,BM25 Retrieval,prerequisite_of,Reciprocal Rank Fusion,VERIFIED_ACTIVE,0.8111,0.0252,0.9707,0.0042
+evr_62c6c0b37a737d12,rel_e86117168386d3ec,BM25 Retrieval,prerequisite_of,Reciprocal Rank Fusion,VERIFIED_ACTIVE,0.8111,0.0371,0.8721,0.0905
+evr_ee6b7dd8d408ac01,rel_e86117168386d3ec,BM25 Retrieval,prerequisite_of,Reciprocal Rank Fusion,VERIFIED_ACTIVE,0.8111,0.0838,0.7969,0.1194
+evr_11fd8333668786c8,rel_6c5568c3e4e132d9,BM25 Retrieval,prerequisite_of,Retrieval-Augmented Generation,REVERSIBLY_QUARANTINED,0.6325,0.0582,0.9219,0.0197
+evr_cfd4dd6f1ef8d7b4,rel_6c5568c3e4e132d9,BM25 Retrieval,prerequisite_of,Retrieval-Augmented Generation,REVERSIBLY_QUARANTINED,0.6325,0.437,0.4563,0.1063
+evr_267496861a2a074b,rel_7663da8445b2e6d4,BM25 Retrieval,extends,Dense Retrieval,VERIFIED_ACTIVE,0.6325,0.1614,0.8267,0.0119
+evr_c1d2eccfced035a6,rel_7663da8445b2e6d4,BM25 Retrieval,extends,Dense Retrieval,VERIFIED_ACTIVE,0.6325,0.7251,0.0914,0.1832
+evr_69e9068695395bfc,rel_6e67f2836ae55002,BM25 Retrieval,part_of,Dense Retrieval,VERIFIED_ACTIVE,0.66,0.0242,0.9727,0.003
+evr_4d7d837dfbd7c3d8,rel_63acaa2660c20789,BM25 Retrieval,prerequisite_of,Dense Retrieval,REVERSIBLY_QUARANTINED,0.55,0.2175,0.5742,0.2086
+evr_7976cfbf9ba78406,rel_6691ca36bc20805b,BM25 Retrieval,uses_method,Dense Retrieval,VERIFIED_ACTIVE,0.66,0.2737,0.6646,0.0619
+evr_f9e733c8a1a95f81,rel_891e8e492a33b49d,BM25 Retrieval,contrasts_with,Transformer Architecture,VERIFIED_ACTIVE,0.55,0.032,0.9473,0.021
+evr_988c334c5e19459d,rel_9429c409356882b3,BM25 Retrieval,extends,Transformer Architecture,VERIFIED_ACTIVE,0.55,0.0075,0.9863,0.0061
+evr_2a6721cac31e1a92,rel_ac460260c54d8bb7,BM25 Retrieval,part_of,Transformer Architecture,VERIFIED_ACTIVE,0.55,0.0082,0.9771,0.0148
+evr_b0b22b7f22dd7c00,rel_720ef801575def7b,BM25 Retrieval,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.66,0.0066,0.979,0.0142
+evr_9787be987c4852e6,rel_720ef801575def7b,BM25 Retrieval,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.66,0.0107,0.9536,0.0356
+evr_c561c77b6891ba94,rel_720ef801575def7b,BM25 Retrieval,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.66,0.0106,0.9741,0.0149
+evr_f8b8d0c9646627b8,rel_a860e469aa5d36f5,BM25 Retrieval,part_of,Cross-Encoder Reranking,VERIFIED_ACTIVE,0.66,0.015,0.981,0.0045
+evr_0568283fc873806b,rel_27f70c307b405d41,Calculus and Backpropagation,uses_method,Linear Algebra,VERIFIED_ACTIVE,0.55,0.0854,0.9053,0.0096
+evr_276f10a07a005658,rel_db5ea58bc181bd52,Calculus and Backpropagation,prerequisite_of,Recurrent Neural Networks,VERIFIED_ACTIVE,0.9,0.135,0.8379,0.0269
+evr_24f425a27e691f5b,rel_1d7452e155d3dbef,Concurrency Control and MVCC,uses_method,Parallel Execution and Scheduling,VERIFIED_ACTIVE,0.55,0.0785,0.895,0.0262
+evr_51834794aa0fc398,rel_bd31b700506d2920,Network Communication and RPC,uses_method,Parallel Execution and Scheduling,VERIFIED_ACTIVE,0.79,0.0295,0.9668,0.0033
+evr_2ce43f9be83cc9d8,rel_bd31b700506d2920,Network Communication and RPC,uses_method,Parallel Execution and Scheduling,VERIFIED_ACTIVE,0.79,0.3162,0.6699,0.0141
+evr_bae88f719ca50462,rel_b05e4a52c12fc817,Transformer Architecture,prerequisite_of,B-Tree Indexing,REVERSIBLY_QUARANTINED,0.66,0.9717,0.0147,0.0139
+evr_239ff18bb20b2de5,rel_b475230aa8f9f41a,Transformer Architecture,prerequisite_of,LSM-Tree Storage,REVERSIBLY_QUARANTINED,0.66,0.9741,0.0128,0.0125
+evr_beec140518ae51c5,rel_792e5da534174555,Transformer Architecture,contrasts_with,Probability and Statistics,VERIFIED_ACTIVE,0.66,0.2131,0.7578,0.0289
+evr_d69515e75fb25f58,rel_cfb20ca05f78562f,Transformer Architecture,prerequisite_of,Probability and Statistics,REVERSIBLY_QUARANTINED,0.66,0.0523,0.604,0.3438
+evr_94034068bd49d19e,rel_b590b25c5eaf8d72,Transformer Architecture,prerequisite_of,Write-Ahead Logging,REVERSIBLY_QUARANTINED,0.66,0.9302,0.0211,0.0485
+evr_be08b6717d6d2d8f,rel_5a5527454f2aa422,Transformer Architecture,contrasts_with,Retrieval-Augmented Generation,VERIFIED_ACTIVE,0.55,0.0893,0.8506,0.0598
+evr_92f8b4d638f61de7,rel_04031bc070b95cbc,Transformer Architecture,extends,Retrieval-Augmented Generation,VERIFIED_ACTIVE,0.6417,0.0071,0.9883,0.0042
+evr_42a99cd3b8196fab,rel_04031bc070b95cbc,Transformer Architecture,extends,Retrieval-Augmented Generation,VERIFIED_ACTIVE,0.6417,0.0355,0.9595,0.0046
+evr_9ca5792e2aff3a1b,rel_04031bc070b95cbc,Transformer Architecture,extends,Retrieval-Augmented Generation,VERIFIED_ACTIVE,0.6417,0.0419,0.9551,0.003
+evr_522f454cbb07e7f4,rel_f760260bef792f24,Transformer Architecture,implements,Retrieval-Augmented Generation,VERIFIED_ACTIVE,0.66,0.2166,0.7524,0.0314
+evr_5f80c03e7c274bf9,rel_0c36bb03029a29ba,Transformer Architecture,prerequisite_of,Retrieval-Augmented Generation,REVERSIBLY_QUARANTINED,0.6417,0.0747,0.6748,0.2502
+evr_4d9df4d3995e47ee,rel_0c36bb03029a29ba,Transformer Architecture,prerequisite_of,Retrieval-Augmented Generation,REVERSIBLY_QUARANTINED,0.6417,0.0522,0.9351,0.0129
+evr_d410053c676725e0,rel_0c36bb03029a29ba,Transformer Architecture,prerequisite_of,Retrieval-Augmented Generation,REVERSIBLY_QUARANTINED,0.6417,0.0211,0.9731,0.0058
+evr_2f8af843a1bf14d8,rel_8e877b0a24f2f283,Transformer Architecture,uses_method,Retrieval-Augmented Generation,VERIFIED_ACTIVE,0.6233,0.0562,0.9375,0.0061
+evr_8248c3079fa3eaa6,rel_8e877b0a24f2f283,Transformer Architecture,uses_method,Retrieval-Augmented Generation,VERIFIED_ACTIVE,0.6233,0.0291,0.958,0.0127
+evr_0394c35555af6fca,rel_8e877b0a24f2f283,Transformer Architecture,uses_method,Retrieval-Augmented Generation,VERIFIED_ACTIVE,0.6233,0.0052,0.9873,0.0076
+evr_ad58ae38795e3faa,rel_d27b9b5118887e23,Transformer Architecture,uses_method,Dense Retrieval,VERIFIED_ACTIVE,0.55,0.0079,0.9883,0.0037
+evr_8b563df9ea404e5c,rel_d27b9b5118887e23,Transformer Architecture,uses_method,Dense Retrieval,VERIFIED_ACTIVE,0.55,0.1056,0.8569,0.0378
+evr_ec77a6da71e7c898,rel_9a94b795b36aedb5,Transformer Architecture,prerequisite_of,Sequence-to-Sequence,REVERSIBLY_QUARANTINED,0.66,0.0361,0.1854,0.7788
+evr_f3f5a863a074a2fd,rel_824a3dc12cf6790f,Transformer Architecture,uses_method,Sequence-to-Sequence,REVERSIBLY_QUARANTINED,0.6325,0.0161,0.9819,0.002
+evr_739a4cd07a4e6016,rel_824a3dc12cf6790f,Transformer Architecture,uses_method,Sequence-to-Sequence,REVERSIBLY_QUARANTINED,0.6325,0.6216,0.3621,0.0162
+evr_41179b16c7f032a9,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0766,0.9004,0.023
+evr_63f8078456cdc07a,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.04,0.6475,0.3123
+evr_45a7a066f1cb7323,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.012,0.9717,0.0162
+evr_bd79894834cb15fb,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0715,0.9053,0.0235
+evr_d68411bac6bc2934,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0252,0.9688,0.0063
+evr_f3b2264fe8a4a022,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.156,0.0964,0.7476
+evr_0ff58ec1dcb74c44,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.1135,0.7402,0.146
+evr_a3ae3397df1d5e87,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.9385,0.0427,0.0183
+evr_4257ede8be495620,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0156,0.9717,0.0129
+evr_fc240d594e729695,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0379,0.9482,0.0142
+evr_cf1b78da1d0cfff4,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0466,0.9438,0.0092
+evr_3efa8cc5c4f78f9e,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0065,0.9873,0.0063
+evr_d4195b2d5d7604f9,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0232,0.9634,0.0135
+evr_4801d39b8533563a,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0074,0.9863,0.0056
+evr_efad7a40d699d432,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0238,0.9688,0.007
+evr_b95ec25f2356eb83,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.2712,0.5645,0.1643
+evr_3949b5fab01b8fd5,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.1693,0.7197,0.111
+evr_6f65a84fdd05d6ae,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0456,0.9341,0.0202
+evr_7641bd64d8aaddba,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.1597,0.5317,0.3083
+evr_df5a4bce18465657,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.1956,0.7554,0.0492
+evr_5f34af0d46a8d4a6,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0608,0.9292,0.0104
+evr_c7ac58b2427444af,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.7144,0.2158,0.0694
+evr_57fe118d83169b2f,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0521,0.9248,0.0229
+evr_148b1712bd7cc3a6,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0533,0.9302,0.0168
+evr_10f20a2ca6527b1d,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0162,0.9707,0.0131
+evr_f6cad9d84ecc5c75,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0558,0.9023,0.0419
+evr_e7c610152b9a1d2b,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.937,0.0518,0.0112
+evr_b26acea5eccc23f6,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0081,0.9741,0.0177
+evr_a5d15731c3c033ef,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.1155,0.1569,0.728
+evr_cbaee430c93ac8b7,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.1705,0.7964,0.0334
+evr_b73d380f1ca25efb,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0997,0.8271,0.0734
+evr_1a8b11ddee92e92a,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0613,0.7896,0.1489
+evr_3fbb853d93f8b84c,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0554,0.9062,0.0383
+evr_59d8db2fc9fd4fa6,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.1317,0.8535,0.015
+evr_9daf2f5e6412d1f3,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0406,0.9463,0.0131
+evr_25c4ef1e8cc2e0c8,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.3918,0.5337,0.0746
+evr_753f6398293a2a2c,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.4597,0.4487,0.0919
+evr_5e958ca3984fedfd,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0862,0.8789,0.0349
+evr_b57e0d4ce6ed5f75,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.405,0.3462,0.2487
+evr_ae66e24061e53b14,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.3735,0.5132,0.1132
+evr_6e3bbb05553a1bb9,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.1062,0.8286,0.0656
+evr_1b5845d040165d7a,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.7324,0.2151,0.0524
+evr_9d5976a01f701203,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.2001,0.7231,0.0771
+evr_a16e8ebd688e13c3,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0471,0.8716,0.0814
+evr_86e974f413cbfad3,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0454,0.9326,0.0222
+evr_30a36e63e3a20efd,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0059,0.9902,0.0038
+evr_0a71f28fc9fb49e1,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.1348,0.8013,0.0641
+evr_b98dace134248517,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.125,0.1385,0.7363
+evr_e173321698518173,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0777,0.8535,0.0688
+evr_6ac56e695214cd9b,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0498,0.9292,0.0207
+evr_699718687929d31b,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0124,0.9741,0.0136
+evr_c6d2b1e06f54e9d8,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.035,0.9429,0.0222
+evr_bfbf5125cae35914,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.5029,0.2485,0.2485
+evr_3420efdab52a38f9,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0534,0.9194,0.0273
+evr_fcd2ea5d09b8dd99,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.059,0.9282,0.0128
+evr_1b63ff4de1d65c8b,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.6172,0.3406,0.0424
+evr_e341907ee5938514,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0528,0.9312,0.0161
+evr_0f4ea518bfcbe2ba,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0695,0.9062,0.0246
+evr_520dfd89022dd081,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0365,0.9473,0.0166
+evr_6fd6d153042eb159,rel_d81d18634fbb8ecc,Transformer Architecture,contrasts_with,State Space Models,VERIFIED_ACTIVE,0.8167,0.0701,0.9077,0.0219
+evr_818dfe669a69a8d2,rel_8c4a6a4768bb870e,Transformer Architecture,prerequisite_of,Paxos Consensus,REVERSIBLY_QUARANTINED,0.66,0.9624,0.0187,0.0188
+evr_fb25affe2e0bc4d7,rel_141262c9de39bbc9,Transformer Architecture,part_of,Relational Data Model,REVERSIBLY_QUARANTINED,0.55,0.0193,0.959,0.0219
+evr_75a362dc61f2b895,rel_e8e896bbbd5b212f,Transformer Architecture,prerequisite_of,Relational Data Model,REVERSIBLY_QUARANTINED,0.55,0.1151,0.8657,0.0197
+evr_f56f8154fc9a6b37,rel_618160779b372291,Transformer Architecture,uses_method,Relational Data Model,REVERSIBLY_QUARANTINED,0.55,0.005,0.9932,0.0016
+evr_94b408f3be0fe6fb,rel_f737a0e007f2b4af,Transformer Architecture,extends,Knowledge Graph RAG,VERIFIED_ACTIVE,0.55,0.0107,0.9873,0.0017
+evr_4deedcfd47b1617c,rel_44dfc51e341b8cf6,Transformer Architecture,contrasts_with,Evidence Sufficiency and Abstention,VERIFIED_ACTIVE,0.66,0.5225,0.1891,0.2886
+evr_4b65ebb983560d69,rel_45024e2ce4978b23,Transformer Architecture,prerequisite_of,Evidence Sufficiency and Abstention,REVERSIBLY_QUARANTINED,0.66,0.0805,0.8857,0.0335
+evr_c1acc86f2ca1c68a,rel_38030f1ec02fcd6e,Transformer Architecture,uses_method,Evidence Sufficiency and Abstention,REVERSIBLY_QUARANTINED,0.66,0.1212,0.8657,0.0128
+evr_18daa1d5dd634ac1,rel_1629f647edc8bee1,Transformer Architecture,prerequisite_of,Concurrency Control and MVCC,REVERSIBLY_QUARANTINED,0.66,0.9741,0.0168,0.0091
+evr_ba6d60f37040a62c,rel_9336a159241dd609,Transformer Architecture,prerequisite_of,Cross-Encoder Reranking,VERIFIED_ACTIVE,0.66,0.1719,0.8052,0.0233
+evr_3eededfb91d67139,rel_1636518cc574085d,Transformer Architecture,prerequisite_of,Consistent Hashing,REVERSIBLY_QUARANTINED,0.66,0.9258,0.0269,0.0477
+evr_30bd866cc9bee6ae,rel_de3c13e8cb2969da,Transformer Architecture,prerequisite_of,Recurrent Neural Networks,REVERSIBLY_QUARANTINED,0.6325,0.0262,0.9688,0.0051
+evr_66ff3e493285832e,rel_de3c13e8cb2969da,Transformer Architecture,prerequisite_of,Recurrent Neural Networks,REVERSIBLY_QUARANTINED,0.6325,0.0258,0.9678,0.0064
+evr_d4bd0e06cffe04d1,rel_142c4a77d9df9d1c,Fault Tolerance and Replication,prerequisite_of,Distributed Consensus,VERIFIED_ACTIVE,0.84,0.1169,0.8774,0.0061
+evr_086486a92b333f8b,rel_142c4a77d9df9d1c,Fault Tolerance and Replication,prerequisite_of,Distributed Consensus,VERIFIED_ACTIVE,0.84,0.0757,0.9116,0.012
+evr_8118a51cbe22aecb,rel_142c4a77d9df9d1c,Fault Tolerance and Replication,prerequisite_of,Distributed Consensus,VERIFIED_ACTIVE,0.84,0.1688,0.8125,0.0184
+evr_24815ee83a41cf11,rel_142c4a77d9df9d1c,Fault Tolerance and Replication,prerequisite_of,Distributed Consensus,VERIFIED_ACTIVE,0.84,0.0328,0.959,0.0088
+evr_224d94a3a7486963,rel_fdebfe8fca615349,Fault Tolerance and Replication,extends,Raft Consensus,VERIFIED_ACTIVE,0.66,0.1708,0.8257,0.0034
+evr_8d3fc3a417e1279a,rel_b2009a7fa6f77b51,Fault Tolerance and Replication,extends,Paxos Consensus,VERIFIED_ACTIVE,0.55,0.2301,0.7671,0.003
+evr_a5f335fe089cbe84,rel_b0964e4f27cf945e,Fault Tolerance and Replication,prerequisite_of,Paxos Consensus,REVERSIBLY_QUARANTINED,0.55,0.0079,0.9883,0.0036
+evr_118d33f691a3e531,rel_b0964e4f27cf945e,Fault Tolerance and Replication,prerequisite_of,Paxos Consensus,REVERSIBLY_QUARANTINED,0.55,0.0119,0.98,0.0083
+evr_3f50beea125bf861,rel_89219a82bf476290,Cross-Encoder Reranking,part_of,Transformer Architecture,VERIFIED_ACTIVE,0.66,0.0101,0.9863,0.0039
+evr_a387a3fe34fb05b1,rel_cc88e631478db9cb,Linear Algebra,prerequisite_of,Dense Retrieval,VERIFIED_ACTIVE,0.55,0.1627,0.77,0.067
+evr_99b3fc64f146596d,rel_c7c3f3dcc5c96ede,Linear Algebra,prerequisite_of,Attention Mechanism,VERIFIED_ACTIVE,0.7971,0.0142,0.957,0.0289
+evr_677b4598b0a3d322,rel_c7c3f3dcc5c96ede,Linear Algebra,prerequisite_of,Attention Mechanism,VERIFIED_ACTIVE,0.7971,0.1307,0.8013,0.0684
+evr_5e02e02f34079d3a,rel_c7c3f3dcc5c96ede,Linear Algebra,prerequisite_of,Attention Mechanism,VERIFIED_ACTIVE,0.7971,0.1116,0.876,0.0123
+evr_354027b930a7ffc4,rel_c7c3f3dcc5c96ede,Linear Algebra,prerequisite_of,Attention Mechanism,VERIFIED_ACTIVE,0.7971,0.0648,0.9248,0.0101
+evr_58ff47cefce79209,rel_c7c3f3dcc5c96ede,Linear Algebra,prerequisite_of,Attention Mechanism,VERIFIED_ACTIVE,0.7971,0.1307,0.8496,0.0197
+evr_f56d8406f4955c65,rel_c7c3f3dcc5c96ede,Linear Algebra,prerequisite_of,Attention Mechanism,VERIFIED_ACTIVE,0.7971,0.135,0.8311,0.0338
+evr_ad1ff1dd80a2e6dc,rel_c7c3f3dcc5c96ede,Linear Algebra,prerequisite_of,Attention Mechanism,VERIFIED_ACTIVE,0.7971,0.0495,0.936,0.0147
+evr_2f4279a0d1ca0812,rel_85784a4a4aa57ba0,Linear Algebra,uses_method,Calculus and Backpropagation,VERIFIED_ACTIVE,0.55,0.0509,0.9336,0.0154
+evr_088b1b71531537c7,rel_f9087568af0284c7,Linear Algebra,prerequisite_of,Transformer Architecture,VERIFIED_ACTIVE,0.66,0.8389,0.0608,0.1005
+evr_82daea670829b6c6,rel_608672ea2e942eaa,Linear Algebra,uses_method,Transformer Architecture,VERIFIED_ACTIVE,0.6325,0.0329,0.936,0.0312
+evr_33f43806f0ff0dcd,rel_608672ea2e942eaa,Linear Algebra,uses_method,Transformer Architecture,VERIFIED_ACTIVE,0.6325,0.0969,0.8062,0.0972
+evr_3d2546c1bb68d480,rel_be1acdb34ceabd66,Consistent Hashing,uses_method,Probability and Statistics,VERIFIED_ACTIVE,0.55,0.1642,0.7651,0.0702
+evr_244166addca0add5,rel_99e7f843e0b2e131,Consistent Hashing,prerequisite_of,Raft Consensus,REVERSIBLY_QUARANTINED,0.25,0.9863,0.0112,0.0027
+evr_8d3a75a84354588f,rel_fa009f766c08dbb9,Consistent Hashing,prerequisite_of,Paxos Consensus,REVERSIBLY_QUARANTINED,0.25,0.9912,0.0075,0.0017
+evr_140cef90d85dc957,rel_18ffa8a5b42884c7,Recurrent Neural Networks,prerequisite_of,Probability and Statistics,REVERSIBLY_QUARANTINED,0.6233,0.0334,0.9536,0.0128
+evr_84667c82db2f780a,rel_18ffa8a5b42884c7,Recurrent Neural Networks,prerequisite_of,Probability and Statistics,REVERSIBLY_QUARANTINED,0.6233,0.2922,0.6738,0.0341
+evr_9b1e39c9090bb462,rel_18ffa8a5b42884c7,Recurrent Neural Networks,prerequisite_of,Probability and Statistics,REVERSIBLY_QUARANTINED,0.6233,0.0474,0.9385,0.0144
+evr_d5df0b9c99d09987,rel_cf43cd05f32fd7fa,Recurrent Neural Networks,uses_method,Probability and Statistics,VERIFIED_ACTIVE,0.55,0.1938,0.793,0.0131
+evr_f2f6c85dd8a06d72,rel_c970792c701a7fc4,Recurrent Neural Networks,prerequisite_of,LSTM,VERIFIED_ACTIVE,0.83,0.0175,0.9707,0.0117
+evr_3f6a75a5d3523900,rel_c970792c701a7fc4,Recurrent Neural Networks,prerequisite_of,LSTM,VERIFIED_ACTIVE,0.83,0.0112,0.9844,0.004
+evr_7040cdfb092e695a,rel_5f6aaeb1b2f43765,Recurrent Neural Networks,contrasts_with,Attention Mechanism,VERIFIED_ACTIVE,0.66,0.8574,0.1277,0.0148
+evr_775e28774eda5bfc,rel_0d53a8b7e25f86fa,Recurrent Neural Networks,part_of,Attention Mechanism,VERIFIED_ACTIVE,0.66,0.3826,0.6123,0.0052
+evr_db0357afceb32e68,rel_0d53a8b7e25f86fa,Recurrent Neural Networks,part_of,Attention Mechanism,VERIFIED_ACTIVE,0.66,0.1553,0.7661,0.0786
+evr_2d08292be2259ba3,rel_0d53a8b7e25f86fa,Recurrent Neural Networks,part_of,Attention Mechanism,VERIFIED_ACTIVE,0.66,0.3403,0.6528,0.0065
+evr_0bb47efa0ad7662d,rel_93156438152d3f69,Recurrent Neural Networks,prerequisite_of,Attention Mechanism,REVERSIBLY_QUARANTINED,0.66,0.2397,0.689,0.0715
+evr_58d880d967587847,rel_ff5f8d5895d08692,Recurrent Neural Networks,prerequisite_of,Sequence-to-Sequence,REVERSIBLY_QUARANTINED,0.804,0.0072,0.9863,0.0059
+evr_10f34c785046097b,rel_ff5f8d5895d08692,Recurrent Neural Networks,prerequisite_of,Sequence-to-Sequence,REVERSIBLY_QUARANTINED,0.804,0.0513,0.9087,0.0398
+evr_d72139953ca9d2da,rel_ff5f8d5895d08692,Recurrent Neural Networks,prerequisite_of,Sequence-to-Sequence,REVERSIBLY_QUARANTINED,0.804,0.1099,0.8813,0.0085
+evr_c8b8aa49c4f1f50d,rel_ff5f8d5895d08692,Recurrent Neural Networks,prerequisite_of,Sequence-to-Sequence,REVERSIBLY_QUARANTINED,0.804,0.1747,0.7847,0.041
+evr_e58192b5525d1959,rel_ff5f8d5895d08692,Recurrent Neural Networks,prerequisite_of,Sequence-to-Sequence,REVERSIBLY_QUARANTINED,0.804,0.231,0.7573,0.0113
+evr_81c76c96d1d9cb4e,rel_146688eb896f2aa6,Recurrent Neural Networks,prerequisite_of,State Space Models,VERIFIED_ACTIVE,0.8356,0.0067,0.9893,0.0044
+evr_ed75e19922cd1f1a,rel_146688eb896f2aa6,Recurrent Neural Networks,prerequisite_of,State Space Models,VERIFIED_ACTIVE,0.8356,0.0163,0.9771,0.0063
+evr_41439d0381862332,rel_146688eb896f2aa6,Recurrent Neural Networks,prerequisite_of,State Space Models,VERIFIED_ACTIVE,0.8356,0.0141,0.9741,0.0113
+evr_51367d6556cddc1f,rel_146688eb896f2aa6,Recurrent Neural Networks,prerequisite_of,State Space Models,VERIFIED_ACTIVE,0.8356,0.0119,0.9844,0.0036
+evr_4d893cbdec9a0856,rel_146688eb896f2aa6,Recurrent Neural Networks,prerequisite_of,State Space Models,VERIFIED_ACTIVE,0.8356,0.0078,0.9863,0.0056
+evr_698511ddf40f9c2e,rel_146688eb896f2aa6,Recurrent Neural Networks,prerequisite_of,State Space Models,VERIFIED_ACTIVE,0.8356,0.0077,0.9829,0.01
+evr_104e63af4175161b,rel_146688eb896f2aa6,Recurrent Neural Networks,prerequisite_of,State Space Models,VERIFIED_ACTIVE,0.8356,0.0051,0.9883,0.0066
+evr_57348ade531618e2,rel_146688eb896f2aa6,Recurrent Neural Networks,prerequisite_of,State Space Models,VERIFIED_ACTIVE,0.8356,0.0044,0.9854,0.01
+evr_4c411b70cd674ff2,rel_146688eb896f2aa6,Recurrent Neural Networks,prerequisite_of,State Space Models,VERIFIED_ACTIVE,0.8356,0.0087,0.9854,0.0054
+evr_fe6bded6b603d07b,rel_17efcbe3d3ec3a3d,Recurrent Neural Networks,extends,Transformer Architecture,VERIFIED_ACTIVE,0.55,0.0143,0.9829,0.0027
+evr_0744b7002b7ef587,rel_111fe69e48dd0664,Recurrent Neural Networks,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.55,0.0152,0.9771,0.0076
+evr_208d9de04ff91697,rel_111fe69e48dd0664,Recurrent Neural Networks,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.55,0.0104,0.9829,0.0071
+evr_a91b8d15fa829661,rel_111fe69e48dd0664,Recurrent Neural Networks,prerequisite_of,Transformer Architecture,REVERSIBLY_QUARANTINED,0.55,0.0424,0.9429,0.0143
+evr_4f02320b444366c5,rel_3ef2d36847135a0c,Recurrent Neural Networks,prerequisite_of,Cross-Encoder Reranking,VERIFIED_ACTIVE,0.66,0.0332,0.9453,0.0216
+evr_96e00e9c75e99b85,rel_8589373858719f31,Recurrent Neural Networks,uses_method,Linear Algebra,VERIFIED_ACTIVE,0.55,0.1202,0.8647,0.0152

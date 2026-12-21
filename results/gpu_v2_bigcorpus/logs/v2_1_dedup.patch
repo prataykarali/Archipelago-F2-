@@ -1,0 +1,92 @@
+--- lor_bigcorpus_archipelago_v2_runner.py	2026-12-19 15:12:19.465975000 +0000
++++ lor_bigcorpus_archipelago_v2_1_dedup_runner.py	2026-12-19 17:02:39.067291558 +0000
+@@ -804,7 +804,30 @@
+ 
+     registry: list[dict[str, Any]] = []
+     # Prefer raw PDFs/documents if present (books/papers repo)
+-    selected_files = (pdf_files + other_text_files)[:max_docs] if (pdf_files or other_text_files) else tabular_files[:10]
++    # v2.1 PATCH (selection hygiene only; no thresholds/metrics/labels changed):
++    # ingest each unique book/paper exactly once (dedup by HF content sha256), prefer the
++    # sigir2027_verified_v5 copy, and skip .txt/.md notes/frontmatter that duplicate PDFs.
++    dedup_log = {"duplicate_copies_skipped": [], "notes_frontmatter_skipped": []}
++    if os.environ.get("ARCHIPELAGO_DEDUP", "1") == "1" and (pdf_files or other_text_files):
++        sib = {s.rfilename: s for s in api.dataset_info(repo_id, files_metadata=True).siblings}
++        def _ckey(f):
++            s_ = sib.get(f)
++            return (s_.lfs.sha256 if (s_ is not None and s_.lfs) else (s_.blob_id if s_ is not None else f))
++        books = [f for f in (pdf_files + other_text_files) if f.lower().endswith((".pdf", ".epub"))]
++        dedup_log["notes_frontmatter_skipped"] = [f for f in other_text_files if not f.lower().endswith(".epub")]
++        books.sort(key=lambda f: (0 if f.startswith("sigir2027_verified_v5/") else 1, f))
++        seen_keys, uniq = set(), []
++        for f in books:
++            k = _ckey(f)
++            if k in seen_keys:
++                dedup_log["duplicate_copies_skipped"].append(f)
++                continue
++            seen_keys.add(k)
++            uniq.append(f)
++        selected_files = uniq[:max_docs]
++        print(f"[Phase 1] v2.1 dedup: {len(books)} PDF/EPUB files -> {len(uniq)} unique; skipped {len(dedup_log['duplicate_copies_skipped'])} duplicate copies and {len(dedup_log['notes_frontmatter_skipped'])} .txt/.md notes")
++    else:
++        selected_files = (pdf_files + other_text_files)[:max_docs] if (pdf_files or other_text_files) else tabular_files[:10]
+ 
+     for idx, relpath in enumerate(selected_files):
+         try:
+@@ -917,6 +940,8 @@
+         "other_text_files_found": len(other_text_files),
+         "tabular_files_found": len(tabular_files),
+         "selected_for_ingestion": len(registry),
++        "v21_dedup": {k: (len(v) if isinstance(v, list) else v) for k, v in dedup_log.items()},
++        "v21_dedup_skipped_files": dedup_log,
+         "rights_breakdown": dict(Counter(r["rights_status"] for r in registry)),
+     }
+     print(f"[Phase 1] Source Discovery Summary: {json.dumps(summary)}")
+@@ -1022,7 +1047,7 @@
+                         "span_sha256": sha256_text(ch[:2200]),
+                         "source_provenance": {"source_id": sid, "parser": parser_used, "rights": rec["rights_status"]},
+                     })
+-            elif lp and ext == ".pdf":
++            elif lp and ext in (".pdf", ".epub"):  # v2.1: PyMuPDF also opens EPUB
+                 pdf = fitz.open(lp)
+                 doc_pages_total = len(pdf)
+                 meta = pdf.metadata or {}
+@@ -1780,8 +1805,14 @@
+     kuzu_path = snap_dir / "archipelago_kuzu_v1"
+     try:
+         import kuzu
+-        if kuzu_path.exists():
+-            shutil.rmtree(kuzu_path)
++        # v2.1 PATCH: kuzu>=0.10 stores a database as a single file (+ .wal), not a directory.
++        def _rm_kuzu(pth):
++            for q_ in (pth, Path(str(pth) + ".wal")):
++                if q_.is_dir():
++                    shutil.rmtree(q_)
++                elif q_.exists():
++                    q_.unlink()
++        _rm_kuzu(kuzu_path)
+         db = kuzu.Database(str(kuzu_path))
+         conn = kuzu.Connection(db)
+         conn.execute("CREATE NODE TABLE Document(document_id STRING, title STRING, resource_type STRING, rights_status STRING, file_sha256 STRING, PRIMARY KEY (document_id))")
+@@ -1859,15 +1890,18 @@
+ 
+         # Test immutable snapshot v2 incremental append + rollback to v1
+         snap_v2_path = out_dir / "snapshot_v2_append_test"
+-        if snap_v2_path.exists():
+-            shutil.rmtree(snap_v2_path)
+-        shutil.copytree(kuzu_path, snap_v2_path)
++        _rm_kuzu(snap_v2_path)
++        conn.execute("CHECKPOINT")
++        if kuzu_path.is_dir():
++            shutil.copytree(kuzu_path, snap_v2_path)
++        else:
++            shutil.copy2(kuzu_path, snap_v2_path)
+         db2 = kuzu.Database(str(snap_v2_path))
+         conn2 = kuzu.Connection(db2)
+         conn2.execute("CREATE (:Document {document_id: 'doc_incremental_probe', title: 'Probe', resource_type: 'TEST', rights_status: 'OPEN', file_sha256: '0'})")
+         v2_docs = conn2.execute("MATCH (d:Document) RETURN COUNT(d)").get_next()[0]
+         del conn2, db2
+-        shutil.rmtree(snap_v2_path)
++        _rm_kuzu(snap_v2_path)
+         # Re-open v1 and confirm untouched (rollback/immutability verified!)
+         v1_docs_after = conn.execute("MATCH (d:Document) RETURN COUNT(d)").get_next()[0]
+         del conn, db

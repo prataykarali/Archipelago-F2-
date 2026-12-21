@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-19T12:40:44.742894+00:00",
+  "total_open_records": 235,
+  "by_modality": {
+    "SCHOLARLY_PAPER": 145,
+    "OPEN_TEXTBOOK": 15,
+    "OER_LECTURE_NOTE": 18,
+    "LIBRARY_HOLDING_METADATA_ONLY": 39,
+    "TECH_WEB_DOC": 18
+  },
+  "by_domain": {
+    "IR_ML": 148,
+    "DB": 47,
+    "DS": 40
+  },
+  "restricted_fixtures_count": 2,
+  "external_resources_audit": {
+    "Prataykarali/Library_books": {
+      "status": "NOT_RETRIEVED_HTTP_401",
+      "reason": "Stored HF_TOKEN rejected by Hugging Face Hub API (HTTP 401 Invalid username or password); plain-text chat token not stored for security. Ready for 1-command ingestion via src/ingestion/hf_library_adapter.py once HF_TOKEN is updated in Settings -> Credentials."
+    },
+    "arXiv_API": {
+      "status": "VERIFIED",
+      "count": 130
+    },
+    "Local_OA_PDFs": {
+      "status": "VERIFIED",
+      "count": 15
+    },
+    "GitHub_Open_Textbooks": {
+      "status": "VERIFIED",
+      "count": 15
+    },
+    "MIT_OCW_and_OER": {
+      "status": "VERIFIED",
+      "count": 18
+    },
+    "Open_Library_Catalog": {
+      "status": "VERIFIED",
+      "count": 39
+    },
+    "SQLite_and_Python_Docs": {
+      "status": "VERIFIED",
+      "count": 18
+    }
+  },
+  "corpus_sha256": "90afe13137a7a3c70d21adf5cc745d65e71e237b82e66196660f2f8c76617064"
+}
