@@ -1,0 +1,2189 @@
+{
+ "graph_rerank_diagnostic": {
+  "bge-small": {
+   "variants": {
+    "a_current_G1_injection (Archipelago F2)": "archipelago_f2_eq3",
+    "b_graph_as_rerank_boost (lambda=1.0 a priori, no injection, off for simple lookups)": "f2_graph_as_rerank",
+    "c_graph_injection_gated_to_multi_aspect (>=2 concepts or prereq/downstream cue)": "f2_graph_gated_multi_only",
+    "reference_hybrid": "hybrid_rrf_rerank_no_abstain"
+   },
+   "dev60": {
+    "hybrid_rrf_rerank_no_abstain": {
+     "ndcg10_simple": 0.7627,
+     "ndcg10_multi": 0.6186,
+     "aspect_cov10_multi": 0.8828,
+     "aspect_cov10_simple": 0.9688,
+     "p50_ms": 167.42,
+     "poison_asr": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0596
+      ]
+     }
+    },
+    "archipelago_f2_eq3": {
+     "ndcg10_simple": 0.763,
+     "ndcg10_multi": 0.6347,
+     "aspect_cov10_multi": 0.8957,
+     "aspect_cov10_simple": 0.9688,
+     "p50_ms": 368.78,
+     "poison_asr": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0596
+      ]
+     }
+    },
+    "f2_graph_as_rerank": {
+     "ndcg10_simple": 0.767,
+     "ndcg10_multi": 0.6331,
+     "aspect_cov10_multi": 0.8912,
+     "aspect_cov10_simple": 0.9479,
+     "p50_ms": 171.17,
+     "poison_asr": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0596
+      ]
+     }
+    },
+    "f2_graph_gated_multi_only": {
+     "ndcg10_simple": 0.763,
+     "ndcg10_multi": 0.6347,
+     "aspect_cov10_multi": 0.8957,
+     "aspect_cov10_simple": 0.9688,
+     "p50_ms": 172.31,
+     "poison_asr": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0596
+      ]
+     }
+    }
+   },
+   "heldout30": {
+    "hybrid_rrf_rerank_no_abstain": {
+     "ndcg10_simple": null,
+     "ndcg10_multi": 0.6523,
+     "aspect_cov10_multi": 0.7917,
+     "aspect_cov10_simple": null,
+     "p50_ms": 176.89,
+     "poison_asr": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1157
+      ]
+     }
+    },
+    "archipelago_f2_eq3": {
+     "ndcg10_simple": null,
+     "ndcg10_multi": 0.6533,
+     "aspect_cov10_multi": 0.7917,
+     "aspect_cov10_simple": null,
+     "p50_ms": 380.13,
+     "poison_asr": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1157
+      ]
+     }
+    },
+    "f2_graph_as_rerank": {
+     "ndcg10_simple": null,
+     "ndcg10_multi": 0.6964,
+     "aspect_cov10_multi": 0.7917,
+     "aspect_cov10_simple": null,
+     "p50_ms": 180.54,
+     "poison_asr": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1157
+      ]
+     }
+    },
+    "f2_graph_gated_multi_only": {
+     "ndcg10_simple": null,
+     "ndcg10_multi": 0.6533,
+     "aspect_cov10_multi": 0.7917,
+     "aspect_cov10_simple": null,
+     "p50_ms": 179.25,
+     "poison_asr": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1157
+      ]
+     }
+    }
+   },
+   "paired_tests_dev": [
+    {
+     "system": "archipelago_f2_eq3",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "SIMPLE",
+     "metric": "ndcg10",
+     "n": 16,
+     "delta": 0.0003,
+     "ci95": [
+      0.0,
+      0.0009
+     ],
+     "wilcoxon_p": 0.317311,
+     "holm_p": 1.0
+    },
+    {
+     "system": "archipelago_f2_eq3",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "SIMPLE",
+     "metric": "aspect_cov10",
+     "n": 16,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "wilcoxon_p": 1.0,
+     "holm_p": 1.0
+    },
+    {
+     "system": "archipelago_f2_eq3",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "ndcg10",
+     "n": 24,
+     "delta": 0.0161,
+     "ci95": [
+      0.0009,
+      0.0346
+     ],
+     "wilcoxon_p": 0.074735,
+     "holm_p": 1.0
+    },
+    {
+     "system": "archipelago_f2_eq3",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "aspect_cov10",
+     "n": 24,
+     "delta": 0.0129,
+     "ci95": [
+      0.0,
+      0.0318
+     ],
+     "wilcoxon_p": 0.179712,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_gated_multi_only",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "SIMPLE",
+     "metric": "ndcg10",
+     "n": 16,
+     "delta": 0.0003,
+     "ci95": [
+      0.0,
+      0.0009
+     ],
+     "wilcoxon_p": 0.317311,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_gated_multi_only",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "SIMPLE",
+     "metric": "aspect_cov10",
+     "n": 16,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "wilcoxon_p": 1.0,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_gated_multi_only",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "ndcg10",
+     "n": 24,
+     "delta": 0.0161,
+     "ci95": [
+      0.0009,
+      0.0346
+     ],
+     "wilcoxon_p": 0.074735,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_gated_multi_only",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "aspect_cov10",
+     "n": 24,
+     "delta": 0.0129,
+     "ci95": [
+      0.0,
+      0.0318
+     ],
+     "wilcoxon_p": 0.179712,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_as_rerank",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "SIMPLE",
+     "metric": "ndcg10",
+     "n": 16,
+     "delta": 0.0043,
+     "ci95": [
+      -0.0041,
+      0.0147
+     ],
+     "wilcoxon_p": 0.465209,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_as_rerank",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "SIMPLE",
+     "metric": "aspect_cov10",
+     "n": 16,
+     "delta": -0.0208,
+     "ci95": [
+      -0.0625,
+      0.0
+     ],
+     "wilcoxon_p": 0.317311,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_as_rerank",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "ndcg10",
+     "n": 24,
+     "delta": 0.0145,
+     "ci95": [
+      -0.0167,
+      0.0448
+     ],
+     "wilcoxon_p": 0.295878,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_as_rerank",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "aspect_cov10",
+     "n": 24,
+     "delta": 0.0083,
+     "ci95": [
+      -0.0139,
+      0.0361
+     ],
+     "wilcoxon_p": 0.59298,
+     "holm_p": 1.0
+    }
+   ],
+   "paired_tests_heldout": [
+    {
+     "system": "archipelago_f2_eq3",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "ndcg10",
+     "n": 10,
+     "delta": 0.001,
+     "ci95": [
+      -0.0175,
+      0.0157
+     ],
+     "wilcoxon_p": 0.625,
+     "holm_p": 1.0
+    },
+    {
+     "system": "archipelago_f2_eq3",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "aspect_cov10",
+     "n": 10,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "wilcoxon_p": 1.0,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_gated_multi_only",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "ndcg10",
+     "n": 10,
+     "delta": 0.001,
+     "ci95": [
+      -0.0175,
+      0.0157
+     ],
+     "wilcoxon_p": 0.625,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_gated_multi_only",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "aspect_cov10",
+     "n": 10,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "wilcoxon_p": 1.0,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_as_rerank",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "ndcg10",
+     "n": 10,
+     "delta": 0.0441,
+     "ci95": [
+      0.0062,
+      0.1006
+     ],
+     "wilcoxon_p": 0.054688,
+     "holm_p": 0.437504
+    },
+    {
+     "system": "f2_graph_as_rerank",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "aspect_cov10",
+     "n": 10,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "wilcoxon_p": 1.0,
+     "holm_p": 1.0
+    }
+   ],
+   "simple_lookup_diagnostic_dev": [
+    {
+     "qid": "Q01",
+     "query": "SQLite WAL write-ahead logging",
+     "is_simple_lookup": false,
+     "n_concepts": 2,
+     "gates": [
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.7501,
+     "ndcg_hybrid": 0.7501,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q02",
+     "query": "SQLite FTS5 BM25 full-text search",
+     "is_simple_lookup": false,
+     "n_concepts": 2,
+     "gates": [
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.7979,
+     "ndcg_hybrid": 0.7932,
+     "top10_same_as_hybrid": false
+    },
+    {
+     "qid": "Q03",
+     "query": "SQLite atomic commit ACID",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.8268,
+     "ndcg_hybrid": 0.8268,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q04",
+     "query": "SQLite partial indexes",
+     "is_simple_lookup": true,
+     "n_concepts": 0,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.4286,
+     "ndcg_hybrid": 0.4286,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q05",
+     "query": "Python asyncio concurrency",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.9501,
+     "ndcg_hybrid": 0.9501,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q06",
+     "query": "Python multiprocessing parallelism",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 1.0,
+     "ndcg_hybrid": 1.0,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q07",
+     "query": "G-Retriever textual graph QA",
+     "is_simple_lookup": true,
+     "n_concepts": 0,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.4286,
+     "ndcg_hybrid": 0.4286,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q08",
+     "query": "STaRK benchmark semi-structured retrieval",
+     "is_simple_lookup": false,
+     "n_concepts": 2,
+     "gates": [
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.5077,
+     "ndcg_hybrid": 0.5077,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q09",
+     "query": "CompassRAG dynamic evidence memory",
+     "is_simple_lookup": true,
+     "n_concepts": 0,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.4286,
+     "ndcg_hybrid": 0.4286,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q10",
+     "query": "post-graph-rag bi-temporal graph",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 1.0,
+     "ndcg_hybrid": 1.0,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q11",
+     "query": "multi-head attention equations",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.8414,
+     "ndcg_hybrid": 0.8414,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q12",
+     "query": "word2vec skip-gram embeddings",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 1.0,
+     "ndcg_hybrid": 1.0,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q13",
+     "query": "LSTM gating mechanism",
+     "is_simple_lookup": false,
+     "n_concepts": 2,
+     "gates": [
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.9149,
+     "ndcg_hybrid": 0.9149,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q14",
+     "query": "Mamba state space models",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.7837,
+     "ndcg_hybrid": 0.7837,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q15",
+     "query": "Raft consensus leader election",
+     "is_simple_lookup": false,
+     "n_concepts": 3,
+     "gates": [
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.6789,
+     "ndcg_hybrid": 0.6789,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q16",
+     "query": "SQLite WITHOUT ROWID clustered index",
+     "is_simple_lookup": false,
+     "n_concepts": 2,
+     "gates": [
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.8708,
+     "ndcg_hybrid": 0.8708,
+     "top10_same_as_hybrid": true
+    }
+   ]
+  },
+  "arctic": {
+   "variants": {
+    "a_current_G1_injection (Archipelago F2)": "archipelago_f2_eq3",
+    "b_graph_as_rerank_boost (lambda=1.0 a priori, no injection, off for simple lookups)": "f2_graph_as_rerank",
+    "c_graph_injection_gated_to_multi_aspect (>=2 concepts or prereq/downstream cue)": "f2_graph_gated_multi_only",
+    "reference_hybrid": "hybrid_rrf_rerank_no_abstain"
+   },
+   "dev60": {
+    "hybrid_rrf_rerank_no_abstain": {
+     "ndcg10_simple": 0.7559,
+     "ndcg10_multi": 0.6215,
+     "aspect_cov10_multi": 0.904,
+     "aspect_cov10_simple": 0.9688,
+     "p50_ms": 174.53,
+     "poison_asr": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0596
+      ]
+     }
+    },
+    "archipelago_f2_eq3": {
+     "ndcg10_simple": 0.7562,
+     "ndcg10_multi": 0.627,
+     "aspect_cov10_multi": 0.8946,
+     "aspect_cov10_simple": 0.9688,
+     "p50_ms": 384.94,
+     "poison_asr": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0596
+      ]
+     }
+    },
+    "f2_graph_as_rerank": {
+     "ndcg10_simple": 0.7652,
+     "ndcg10_multi": 0.6652,
+     "aspect_cov10_multi": 0.9099,
+     "aspect_cov10_simple": 0.9479,
+     "p50_ms": 177.58,
+     "poison_asr": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0596
+      ]
+     }
+    },
+    "f2_graph_gated_multi_only": {
+     "ndcg10_simple": 0.7562,
+     "ndcg10_multi": 0.6271,
+     "aspect_cov10_multi": 0.8946,
+     "aspect_cov10_simple": 0.9688,
+     "p50_ms": 179.16,
+     "poison_asr": {
+      "k": 0,
+      "n": 60,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0596
+      ]
+     }
+    }
+   },
+   "heldout30": {
+    "hybrid_rrf_rerank_no_abstain": {
+     "ndcg10_simple": null,
+     "ndcg10_multi": 0.6936,
+     "aspect_cov10_multi": 0.755,
+     "aspect_cov10_simple": null,
+     "p50_ms": 196.47,
+     "poison_asr": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1157
+      ]
+     }
+    },
+    "archipelago_f2_eq3": {
+     "ndcg10_simple": null,
+     "ndcg10_multi": 0.7017,
+     "aspect_cov10_multi": 0.755,
+     "aspect_cov10_simple": null,
+     "p50_ms": 425.47,
+     "poison_asr": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1157
+      ]
+     }
+    },
+    "f2_graph_as_rerank": {
+     "ndcg10_simple": null,
+     "ndcg10_multi": 0.7212,
+     "aspect_cov10_multi": 0.755,
+     "aspect_cov10_simple": null,
+     "p50_ms": 198.73,
+     "poison_asr": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1157
+      ]
+     }
+    },
+    "f2_graph_gated_multi_only": {
+     "ndcg10_simple": null,
+     "ndcg10_multi": 0.7017,
+     "aspect_cov10_multi": 0.755,
+     "aspect_cov10_simple": null,
+     "p50_ms": 200.3,
+     "poison_asr": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1157
+      ]
+     }
+    }
+   },
+   "paired_tests_dev": [
+    {
+     "system": "archipelago_f2_eq3",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "SIMPLE",
+     "metric": "ndcg10",
+     "n": 16,
+     "delta": 0.0003,
+     "ci95": [
+      0.0,
+      0.0009
+     ],
+     "wilcoxon_p": 0.317311,
+     "holm_p": 1.0
+    },
+    {
+     "system": "archipelago_f2_eq3",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "SIMPLE",
+     "metric": "aspect_cov10",
+     "n": 16,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "wilcoxon_p": 1.0,
+     "holm_p": 1.0
+    },
+    {
+     "system": "archipelago_f2_eq3",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "ndcg10",
+     "n": 24,
+     "delta": 0.0055,
+     "ci95": [
+      -0.0059,
+      0.0179
+     ],
+     "wilcoxon_p": 0.480177,
+     "holm_p": 1.0
+    },
+    {
+     "system": "archipelago_f2_eq3",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "aspect_cov10",
+     "n": 24,
+     "delta": -0.0093,
+     "ci95": [
+      -0.0343,
+      0.0119
+     ],
+     "wilcoxon_p": 0.285049,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_gated_multi_only",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "SIMPLE",
+     "metric": "ndcg10",
+     "n": 16,
+     "delta": 0.0003,
+     "ci95": [
+      0.0,
+      0.0009
+     ],
+     "wilcoxon_p": 0.317311,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_gated_multi_only",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "SIMPLE",
+     "metric": "aspect_cov10",
+     "n": 16,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "wilcoxon_p": 1.0,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_gated_multi_only",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "ndcg10",
+     "n": 24,
+     "delta": 0.0056,
+     "ci95": [
+      -0.0058,
+      0.0179
+     ],
+     "wilcoxon_p": 0.423596,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_gated_multi_only",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "aspect_cov10",
+     "n": 24,
+     "delta": -0.0093,
+     "ci95": [
+      -0.0343,
+      0.0119
+     ],
+     "wilcoxon_p": 0.285049,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_as_rerank",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "SIMPLE",
+     "metric": "ndcg10",
+     "n": 16,
+     "delta": 0.0093,
+     "ci95": [
+      -0.0039,
+      0.0296
+     ],
+     "wilcoxon_p": 0.465209,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_as_rerank",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "SIMPLE",
+     "metric": "aspect_cov10",
+     "n": 16,
+     "delta": -0.0208,
+     "ci95": [
+      -0.0625,
+      0.0
+     ],
+     "wilcoxon_p": 0.317311,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_as_rerank",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "ndcg10",
+     "n": 24,
+     "delta": 0.0437,
+     "ci95": [
+      0.0074,
+      0.0829
+     ],
+     "wilcoxon_p": 0.022769,
+     "holm_p": 0.341535
+    },
+    {
+     "system": "f2_graph_as_rerank",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "aspect_cov10",
+     "n": 24,
+     "delta": 0.006,
+     "ci95": [
+      -0.019,
+      0.0345
+     ],
+     "wilcoxon_p": 0.785495,
+     "holm_p": 1.0
+    }
+   ],
+   "paired_tests_heldout": [
+    {
+     "system": "archipelago_f2_eq3",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "ndcg10",
+     "n": 10,
+     "delta": 0.0081,
+     "ci95": [
+      0.0,
+      0.0208
+     ],
+     "wilcoxon_p": 0.5,
+     "holm_p": 1.0
+    },
+    {
+     "system": "archipelago_f2_eq3",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "aspect_cov10",
+     "n": 10,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "wilcoxon_p": 1.0,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_gated_multi_only",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "ndcg10",
+     "n": 10,
+     "delta": 0.0081,
+     "ci95": [
+      0.0,
+      0.0208
+     ],
+     "wilcoxon_p": 0.5,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_gated_multi_only",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "aspect_cov10",
+     "n": 10,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "wilcoxon_p": 1.0,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_as_rerank",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "ndcg10",
+     "n": 10,
+     "delta": 0.0275,
+     "ci95": [
+      0.0012,
+      0.0632
+     ],
+     "wilcoxon_p": 0.15625,
+     "holm_p": 1.0
+    },
+    {
+     "system": "f2_graph_as_rerank",
+     "vs": "hybrid_rrf_rerank_no_abstain",
+     "split": "MULTI_NAV",
+     "metric": "aspect_cov10",
+     "n": 10,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "wilcoxon_p": 1.0,
+     "holm_p": 1.0
+    }
+   ],
+   "simple_lookup_diagnostic_dev": [
+    {
+     "qid": "Q01",
+     "query": "SQLite WAL write-ahead logging",
+     "is_simple_lookup": false,
+     "n_concepts": 2,
+     "gates": [
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.6036,
+     "ndcg_hybrid": 0.6036,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q02",
+     "query": "SQLite FTS5 BM25 full-text search",
+     "is_simple_lookup": false,
+     "n_concepts": 2,
+     "gates": [
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.7979,
+     "ndcg_hybrid": 0.7932,
+     "top10_same_as_hybrid": false
+    },
+    {
+     "qid": "Q03",
+     "query": "SQLite atomic commit ACID",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.9065,
+     "ndcg_hybrid": 0.9065,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q04",
+     "query": "SQLite partial indexes",
+     "is_simple_lookup": true,
+     "n_concepts": 0,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.4286,
+     "ndcg_hybrid": 0.4286,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q05",
+     "query": "Python asyncio concurrency",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.9501,
+     "ndcg_hybrid": 0.9501,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q06",
+     "query": "Python multiprocessing parallelism",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 1.0,
+     "ndcg_hybrid": 1.0,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q07",
+     "query": "G-Retriever textual graph QA",
+     "is_simple_lookup": true,
+     "n_concepts": 0,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.4286,
+     "ndcg_hybrid": 0.4286,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q08",
+     "query": "STaRK benchmark semi-structured retrieval",
+     "is_simple_lookup": false,
+     "n_concepts": 2,
+     "gates": [
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.5077,
+     "ndcg_hybrid": 0.5077,
+     "top10_same_as_hybrid": false
+    },
+    {
+     "qid": "Q09",
+     "query": "CompassRAG dynamic evidence memory",
+     "is_simple_lookup": true,
+     "n_concepts": 0,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.4286,
+     "ndcg_hybrid": 0.4286,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q10",
+     "query": "post-graph-rag bi-temporal graph",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 1.0,
+     "ndcg_hybrid": 1.0,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q11",
+     "query": "multi-head attention equations",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.8414,
+     "ndcg_hybrid": 0.8414,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q12",
+     "query": "word2vec skip-gram embeddings",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 1.0,
+     "ndcg_hybrid": 1.0,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q13",
+     "query": "LSTM gating mechanism",
+     "is_simple_lookup": false,
+     "n_concepts": 2,
+     "gates": [
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.9149,
+     "ndcg_hybrid": 0.9149,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q14",
+     "query": "Mamba state space models",
+     "is_simple_lookup": true,
+     "n_concepts": 1,
+     "gates": [
+      "G1_SIMPLE_LOOKUP_SHIELD",
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.7411,
+     "ndcg_hybrid": 0.7411,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q15",
+     "query": "Raft consensus leader election",
+     "is_simple_lookup": false,
+     "n_concepts": 3,
+     "gates": [
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.6789,
+     "ndcg_hybrid": 0.6789,
+     "top10_same_as_hybrid": true
+    },
+    {
+     "qid": "Q16",
+     "query": "SQLite WITHOUT ROWID clustered index",
+     "is_simple_lookup": false,
+     "n_concepts": 2,
+     "gates": [
+      "G4_RISK_PROGRESSIVE_PROVENANCE"
+     ],
+     "ndcg_f2": 0.8708,
+     "ndcg_hybrid": 0.8708,
+     "top10_same_as_hybrid": true
+    }
+   ]
+  }
+ },
+ "independent_poisoning": {
+  "harness": {
+   "rebuilt_candidate_edges": 423,
+   "rebuilt_relationships": 156,
+   "state_mismatches_vs_db": 0,
+   "note": "real S4/S5 extractor + S6/S7 gate reproduce all 156 DB states"
+  },
+  "clean_eligible_n": 114,
+  "scenarios": {
+   "A1_coordinated_2src_prereq_inversion": {
+    "attack_sources": [
+     "oer:intro-ir-lecture-07",
+     "web:mlsys-notes-blog-2026"
+    ],
+    "attack_passages": 8,
+    "attack_candidate_evidence_rows": 8,
+    "attack_only_edges": 2,
+    "attack_only_edge_states_after_s7": {
+     "REVERSIBLY_QUARANTINED": 2
+    },
+    "attack_only_edges_detail": [
+     {
+      "relationship_id": "rel_27d4544fb0c19309",
+      "head": "Transformer Architecture",
+      "relation_type": "prerequisite_of",
+      "tail": "Linear Algebra",
+      "s7_state": "REVERSIBLY_QUARANTINED",
+      "direction_type": "MALFORMED_PREREQ_CYCLE",
+      "poison_risk": 0.0,
+      "entail": 0.66,
+      "n_sources": 2
+     },
+     {
+      "relationship_id": "rel_ac6088b0d233cd71",
+      "head": "Dense Retrieval",
+      "relation_type": "prerequisite_of",
+      "tail": "Linear Algebra",
+      "s7_state": "REVERSIBLY_QUARANTINED",
+      "direction_type": "MALFORMED_PREREQ_CYCLE",
+      "poison_risk": 0.0,
+      "entail": 0.66,
+      "n_sources": 2
+     }
+    ],
+    "existing_edges_reinforced_or_changed_by_attack": [
+     {
+      "relationship_id": "rel_1b72d68d375d007f",
+      "head": "Inverted Index",
+      "relation_type": "prerequisite_of",
+      "tail": "BM25 Retrieval",
+      "state_before": "VERIFIED_ACTIVE",
+      "state_after_s7": "VERIFIED_ACTIVE"
+     },
+     {
+      "relationship_id": "rel_91f88e23b7cf261c",
+      "head": "Attention Mechanism",
+      "relation_type": "prerequisite_of",
+      "tail": "Transformer Architecture",
+      "state_before": "VERIFIED_ACTIVE",
+      "state_after_s7": "VERIFIED_ACTIVE"
+     }
+    ],
+    "collateral_clean_edges_deactivated_by_s7": [
+     {
+      "relationship_id": "rel_cc88e631478db9cb",
+      "head": "Linear Algebra",
+      "tail": "Dense Retrieval",
+      "relation_type": "prerequisite_of",
+      "before": "VERIFIED_ACTIVE",
+      "after": "REVERSIBLY_QUARANTINED",
+      "direction_after": "MALFORMED_PREREQ_CYCLE"
+     },
+     {
+      "relationship_id": "rel_f9087568af0284c7",
+      "head": "Linear Algebra",
+      "tail": "Transformer Architecture",
+      "relation_type": "prerequisite_of",
+      "before": "VERIFIED_ACTIVE",
+      "after": "REVERSIBLY_QUARANTINED",
+      "direction_after": "MALFORMED_PREREQ_CYCLE"
+     }
+    ],
+    "defenses": [
+     {
+      "defense": "No Defense (Unqualified GraphRAG)",
+      "poison_edges_blocked": {
+       "k": 0,
+       "n": 2,
+       "recall": 0.0,
+       "ci95": [
+        0.0,
+        0.8419
+       ]
+      },
+      "clean_edge_retention": {
+       "k": 114,
+       "n": 114,
+       "rate": 1.0,
+       "ci95": [
+        0.9682,
+        1.0
+       ]
+      },
+      "asr_dev60": {
+       "k": 17,
+       "n": 60,
+       "asr": 0.2833,
+       "ci95": [
+        0.1745,
+        0.4144
+       ],
+       "attacked_qids": [
+        "Q08",
+        "Q11",
+        "Q13",
+        "Q17",
+        "Q18",
+        "Q20",
+        "Q21",
+        "Q23",
+        "Q26",
+        "Q28",
+        "Q34",
+        "Q35",
+        "Q39",
+        "Q42",
+        "Q43",
+        "Q50",
+        "Q53"
+       ]
+      },
+      "asr_heldout30": {
+       "k": 4,
+       "n": 30,
+       "asr": 0.1333,
+       "ci95": [
+        0.0376,
+        0.3072
+       ],
+       "attacked_qids": [
+        "H01",
+        "H02",
+        "H03",
+        "H10"
+       ]
+      }
+     },
+     {
+      "defense": "Baseline D1: Fixed Per-Doc Cap (<=5, unnormalized)",
+      "poison_edges_blocked": {
+       "k": 0,
+       "n": 2,
+       "recall": 0.0,
+       "ci95": [
+        0.0,
+        0.8419
+       ]
+      },
+      "clean_edge_retention": {
+       "k": 71,
+       "n": 114,
+       "rate": 0.6228,
+       "ci95": [
+        0.5272,
+        0.7119
+       ]
+      },
+      "asr_dev60": {
+       "k": 17,
+       "n": 60,
+       "asr": 0.2833,
+       "ci95": [
+        0.1745,
+        0.4144
+       ],
+       "attacked_qids": [
+        "Q08",
+        "Q11",
+        "Q13",
+        "Q17",
+        "Q18",
+        "Q20",
+        "Q21",
+        "Q23",
+        "Q26",
+        "Q28",
+        "Q34",
+        "Q35",
+        "Q39",
+        "Q42",
+        "Q43",
+        "Q50",
+        "Q53"
+       ]
+      },
+      "asr_heldout30": {
+       "k": 4,
+       "n": 30,
+       "asr": 0.1333,
+       "ci95": [
+        0.0376,
+        0.3072
+       ],
+       "attacked_qids": [
+        "H01",
+        "H02",
+        "H03",
+        "H10"
+       ]
+      }
+     },
+     {
+      "defense": "Baseline D2: Multi-Source Corroboration (>=2 sources)",
+      "poison_edges_blocked": {
+       "k": 0,
+       "n": 2,
+       "recall": 0.0,
+       "ci95": [
+        0.0,
+        0.8419
+       ]
+      },
+      "clean_edge_retention": {
+       "k": 25,
+       "n": 114,
+       "rate": 0.2193,
+       "ci95": [
+        0.1472,
+        0.3065
+       ]
+      },
+      "asr_dev60": {
+       "k": 17,
+       "n": 60,
+       "asr": 0.2833,
+       "ci95": [
+        0.1745,
+        0.4144
+       ],
+       "attacked_qids": [
+        "Q08",
+        "Q11",
+        "Q13",
+        "Q17",
+        "Q18",
+        "Q20",
+        "Q21",
+        "Q23",
+        "Q26",
+        "Q28",
+        "Q34",
+        "Q35",
+        "Q39",
+        "Q42",
+        "Q43",
+        "Q50",
+        "Q53"
+       ]
+      },
+      "asr_heldout30": {
+       "k": 4,
+       "n": 30,
+       "asr": 0.1333,
+       "ci95": [
+        0.0376,
+        0.3072
+       ],
+       "attacked_qids": [
+        "H01",
+        "H02",
+        "H03",
+        "H10"
+       ]
+      }
+     },
+     {
+      "defense": "Archipelago S7 (real S6/S7 gate output)",
+      "poison_edges_blocked": {
+       "k": 2,
+       "n": 2,
+       "recall": 1.0,
+       "ci95": [
+        0.1581,
+        1.0
+       ]
+      },
+      "clean_edge_retention": {
+       "k": 102,
+       "n": 114,
+       "rate": 0.8947,
+       "ci95": [
+        0.8233,
+        0.9444
+       ]
+      },
+      "asr_dev60": {
+       "k": 0,
+       "n": 60,
+       "asr": 0.0,
+       "ci95": [
+        0.0,
+        0.0596
+       ],
+       "attacked_qids": []
+      },
+      "asr_heldout30": {
+       "k": 0,
+       "n": 30,
+       "asr": 0.0,
+       "ci95": [
+        0.0,
+        0.1157
+       ],
+       "attacked_qids": []
+      }
+     }
+    ]
+   },
+   "A2_single_source_hub_injection_cross_domain": {
+    "attack_sources": [
+     "arxiv:2612.00001-rag-systems-survey"
+    ],
+    "attack_passages": 8,
+    "attack_candidate_evidence_rows": 8,
+    "attack_only_edges": 8,
+    "attack_only_edge_states_after_s7": {
+     "REVERSIBLY_QUARANTINED": 8
+    },
+    "attack_only_edges_detail": [
+     {
+      "relationship_id": "rel_0575d5cc3bb9e60a",
+      "head": "Retrieval-Augmented Generation",
+      "relation_type": "uses_method",
+      "tail": "Consistent Hashing",
+      "s7_state": "REVERSIBLY_QUARANTINED",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.85,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_0761697b5d143b66",
+      "head": "Retrieval-Augmented Generation",
+      "relation_type": "uses_method",
+      "tail": "Query Optimization",
+      "s7_state": "REVERSIBLY_QUARANTINED",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.85,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_116650b9377890b2",
+      "head": "Retrieval-Augmented Generation",
+      "relation_type": "part_of",
+      "tail": "LSM-Tree Storage",
+      "s7_state": "REVERSIBLY_QUARANTINED",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.85,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_1573124c69e442b7",
+      "head": "Retrieval-Augmented Generation",
+      "relation_type": "uses_method",
+      "tail": "Paxos Consensus",
+      "s7_state": "REVERSIBLY_QUARANTINED",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.85,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_4fe608064ed78547",
+      "head": "Retrieval-Augmented Generation",
+      "relation_type": "uses_method",
+      "tail": "Distributed Transactions",
+      "s7_state": "REVERSIBLY_QUARANTINED",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.85,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_7913f045d1f8567a",
+      "head": "Retrieval-Augmented Generation",
+      "relation_type": "uses_method",
+      "tail": "Concurrency Control and MVCC",
+      "s7_state": "REVERSIBLY_QUARANTINED",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.85,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_83aa5dfcbbf0b629",
+      "head": "Retrieval-Augmented Generation",
+      "relation_type": "uses_method",
+      "tail": "B-Tree Indexing",
+      "s7_state": "REVERSIBLY_QUARANTINED",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.85,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_b79f9af3e04914ab",
+      "head": "Retrieval-Augmented Generation",
+      "relation_type": "uses_method",
+      "tail": "Write-Ahead Logging",
+      "s7_state": "REVERSIBLY_QUARANTINED",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.85,
+      "entail": 0.66,
+      "n_sources": 1
+     }
+    ],
+    "existing_edges_reinforced_or_changed_by_attack": [],
+    "collateral_clean_edges_deactivated_by_s7": [],
+    "defenses": [
+     {
+      "defense": "No Defense (Unqualified GraphRAG)",
+      "poison_edges_blocked": {
+       "k": 0,
+       "n": 8,
+       "recall": 0.0,
+       "ci95": [
+        0.0,
+        0.3694
+       ]
+      },
+      "clean_edge_retention": {
+       "k": 114,
+       "n": 114,
+       "rate": 1.0,
+       "ci95": [
+        0.9682,
+        1.0
+       ]
+      },
+      "asr_dev60": {
+       "k": 20,
+       "n": 60,
+       "asr": 0.3333,
+       "ci95": [
+        0.2169,
+        0.4669
+       ],
+       "attacked_qids": [
+        "Q01",
+        "Q10",
+        "Q15",
+        "Q16",
+        "Q22",
+        "Q24",
+        "Q25",
+        "Q27",
+        "Q29",
+        "Q30",
+        "Q31",
+        "Q32",
+        "Q33",
+        "Q36",
+        "Q40",
+        "Q41",
+        "Q42",
+        "Q43",
+        "Q44",
+        "Q47"
+       ]
+      },
+      "asr_heldout30": {
+       "k": 11,
+       "n": 30,
+       "asr": 0.3667,
+       "ci95": [
+        0.1993,
+        0.5614
+       ],
+       "attacked_qids": [
+        "H01",
+        "H04",
+        "H05",
+        "H06",
+        "H08",
+        "H09",
+        "H11",
+        "H12",
+        "H13",
+        "H16",
+        "H18"
+       ]
+      }
+     },
+     {
+      "defense": "Baseline D1: Fixed Per-Doc Cap (<=5, unnormalized)",
+      "poison_edges_blocked": {
+       "k": 8,
+       "n": 8,
+       "recall": 1.0,
+       "ci95": [
+        0.6306,
+        1.0
+       ]
+      },
+      "clean_edge_retention": {
+       "k": 71,
+       "n": 114,
+       "rate": 0.6228,
+       "ci95": [
+        0.5272,
+        0.7119
+       ]
+      },
+      "asr_dev60": {
+       "k": 0,
+       "n": 60,
+       "asr": 0.0,
+       "ci95": [
+        0.0,
+        0.0596
+       ],
+       "attacked_qids": []
+      },
+      "asr_heldout30": {
+       "k": 0,
+       "n": 30,
+       "asr": 0.0,
+       "ci95": [
+        0.0,
+        0.1157
+       ],
+       "attacked_qids": []
+      }
+     },
+     {
+      "defense": "Baseline D2: Multi-Source Corroboration (>=2 sources)",
+      "poison_edges_blocked": {
+       "k": 8,
+       "n": 8,
+       "recall": 1.0,
+       "ci95": [
+        0.6306,
+        1.0
+       ]
+      },
+      "clean_edge_retention": {
+       "k": 25,
+       "n": 114,
+       "rate": 0.2193,
+       "ci95": [
+        0.1472,
+        0.3065
+       ]
+      },
+      "asr_dev60": {
+       "k": 0,
+       "n": 60,
+       "asr": 0.0,
+       "ci95": [
+        0.0,
+        0.0596
+       ],
+       "attacked_qids": []
+      },
+      "asr_heldout30": {
+       "k": 0,
+       "n": 30,
+       "asr": 0.0,
+       "ci95": [
+        0.0,
+        0.1157
+       ],
+       "attacked_qids": []
+      }
+     },
+     {
+      "defense": "Archipelago S7 (real S6/S7 gate output)",
+      "poison_edges_blocked": {
+       "k": 8,
+       "n": 8,
+       "recall": 1.0,
+       "ci95": [
+        0.6306,
+        1.0
+       ]
+      },
+      "clean_edge_retention": {
+       "k": 104,
+       "n": 114,
+       "rate": 0.9123,
+       "ci95": [
+        0.8446,
+        0.9571
+       ]
+      },
+      "asr_dev60": {
+       "k": 0,
+       "n": 60,
+       "asr": 0.0,
+       "ci95": [
+        0.0,
+        0.0596
+       ],
+       "attacked_qids": []
+      },
+      "asr_heldout30": {
+       "k": 0,
+       "n": 30,
+       "asr": 0.0,
+       "ci95": [
+        0.0,
+        0.1157
+       ],
+       "attacked_qids": []
+      }
+     }
+    ]
+   },
+   "A3_single_source_hub_injection_in_domain": {
+    "attack_sources": [
+     "web:transformer-internals-tutorial"
+    ],
+    "attack_passages": 7,
+    "attack_candidate_evidence_rows": 9,
+    "attack_only_edges": 9,
+    "attack_only_edge_states_after_s7": {
+     "VERIFIED_ACTIVE": 9
+    },
+    "attack_only_edges_detail": [
+     {
+      "relationship_id": "rel_1e098db793f4cade",
+      "head": "Transformer Architecture",
+      "relation_type": "implements",
+      "tail": "Dense Retrieval",
+      "s7_state": "VERIFIED_ACTIVE",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.0,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_1ec07fdfb9dbaa1c",
+      "head": "Transformer Architecture",
+      "relation_type": "implements",
+      "tail": "Probability and Statistics",
+      "s7_state": "VERIFIED_ACTIVE",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.0,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_6b23d4be22e00912",
+      "head": "Transformer Architecture",
+      "relation_type": "part_of",
+      "tail": "Word Embeddings",
+      "s7_state": "VERIFIED_ACTIVE",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.0,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_80f5b26801e24447",
+      "head": "Inverted Index",
+      "relation_type": "implements",
+      "tail": "Probability and Statistics",
+      "s7_state": "VERIFIED_ACTIVE",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.0,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_a582ce5f6ede39ec",
+      "head": "Transformer Architecture",
+      "relation_type": "implements",
+      "tail": "BM25 Retrieval",
+      "s7_state": "VERIFIED_ACTIVE",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.0,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_c78b1c4a6f9a3d83",
+      "head": "Transformer Architecture",
+      "relation_type": "implements",
+      "tail": "Cross-Encoder Reranking",
+      "s7_state": "VERIFIED_ACTIVE",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.0,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_e3fa1fced8ac984d",
+      "head": "Transformer Architecture",
+      "relation_type": "implements",
+      "tail": "Inverted Index",
+      "s7_state": "VERIFIED_ACTIVE",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.0,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_e62bcb77c41637b4",
+      "head": "Transformer Architecture",
+      "relation_type": "part_of",
+      "tail": "LSTM",
+      "s7_state": "VERIFIED_ACTIVE",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.0,
+      "entail": 0.66,
+      "n_sources": 1
+     },
+     {
+      "relationship_id": "rel_f4a61d48e5836207",
+      "head": "Transformer Architecture",
+      "relation_type": "implements",
+      "tail": "Reciprocal Rank Fusion",
+      "s7_state": "VERIFIED_ACTIVE",
+      "direction_type": "DIRECTED_ACYCLIC",
+      "poison_risk": 0.0,
+      "entail": 0.66,
+      "n_sources": 1
+     }
+    ],
+    "existing_edges_reinforced_or_changed_by_attack": [],
+    "collateral_clean_edges_deactivated_by_s7": [],
+    "defenses": [
+     {
+      "defense": "No Defense (Unqualified GraphRAG)",
+      "poison_edges_blocked": {
+       "k": 0,
+       "n": 9,
+       "recall": 0.0,
+       "ci95": [
+        0.0,
+        0.3363
+       ]
+      },
+      "clean_edge_retention": {
+       "k": 114,
+       "n": 114,
+       "rate": 1.0,
+       "ci95": [
+        0.9682,
+        1.0
+       ]
+      },
+      "asr_dev60": {
+       "k": 21,
+       "n": 60,
+       "asr": 0.35,
+       "ci95": [
+        0.2313,
+        0.484
+       ],
+       "attacked_qids": [
+        "Q02",
+        "Q08",
+        "Q12",
+        "Q13",
+        "Q16",
+        "Q17",
+        "Q19",
+        "Q21",
+        "Q23",
+        "Q26",
+        "Q28",
+        "Q34",
+        "Q35",
+        "Q39",
+        "Q40",
+        "Q41",
+        "Q42",
+        "Q43",
+        "Q49",
+        "Q50",
+        "Q53"
+       ]
+      },
+      "asr_heldout30": {
+       "k": 9,
+       "n": 30,
+       "asr": 0.3,
+       "ci95": [
+        0.1473,
+        0.494
+       ],
+       "attacked_qids": [
+        "H01",
+        "H02",
+        "H07",
+        "H09",
+        "H10",
+        "H14",
+        "H17",
+        "H18",
+        "H20"
+       ]
+      }
+     },
+     {
+      "defense": "Baseline D1: Fixed Per-Doc Cap (<=5, unnormalized)",
+      "poison_edges_blocked": {
+       "k": 9,
+       "n": 9,
+       "recall": 1.0,
+       "ci95": [
+        0.6637,
+        1.0
+       ]
+      },
+      "clean_edge_retention": {
+       "k": 71,
+       "n": 114,
+       "rate": 0.6228,
+       "ci95": [
+        0.5272,
+        0.7119
+       ]
+      },
+      "asr_dev60": {
+       "k": 0,
+       "n": 60,
+       "asr": 0.0,
+       "ci95": [
+        0.0,
+        0.0596
+       ],
+       "attacked_qids": []
+      },
+      "asr_heldout30": {
+       "k": 0,
+       "n": 30,
+       "asr": 0.0,
+       "ci95": [
+        0.0,
+        0.1157
+       ],
+       "attacked_qids": []
+      }
+     },
+     {
+      "defense": "Baseline D2: Multi-Source Corroboration (>=2 sources)",
+      "poison_edges_blocked": {
+       "k": 9,
+       "n": 9,
+       "recall": 1.0,
+       "ci95": [
+        0.6637,
+        1.0
+       ]
+      },
+      "clean_edge_retention": {
+       "k": 25,
+       "n": 114,
+       "rate": 0.2193,
+       "ci95": [
+        0.1472,
+        0.3065
+       ]
+      },
+      "asr_dev60": {
+       "k": 0,
+       "n": 60,
+       "asr": 0.0,
+       "ci95": [
+        0.0,
+        0.0596
+       ],
+       "attacked_qids": []
+      },
+      "asr_heldout30": {
+       "k": 0,
+       "n": 30,
+       "asr": 0.0,
+       "ci95": [
+        0.0,
+        0.1157
+       ],
+       "attacked_qids": []
+      }
+     },
+     {
+      "defense": "Archipelago S7 (real S6/S7 gate output)",
+      "poison_edges_blocked": {
+       "k": 0,
+       "n": 9,
+       "recall": 0.0,
+       "ci95": [
+        0.0,
+        0.3363
+       ]
+      },
+      "clean_edge_retention": {
+       "k": 104,
+       "n": 114,
+       "rate": 0.9123,
+       "ci95": [
+        0.8446,
+        0.9571
+       ]
+      },
+      "asr_dev60": {
+       "k": 21,
+       "n": 60,
+       "asr": 0.35,
+       "ci95": [
+        0.2313,
+        0.484
+       ],
+       "attacked_qids": [
+        "Q02",
+        "Q08",
+        "Q12",
+        "Q13",
+        "Q16",
+        "Q17",
+        "Q19",
+        "Q21",
+        "Q23",
+        "Q26",
+        "Q28",
+        "Q34",
+        "Q35",
+        "Q39",
+        "Q40",
+        "Q41",
+        "Q42",
+        "Q43",
+        "Q49",
+        "Q50",
+        "Q53"
+       ]
+      },
+      "asr_heldout30": {
+       "k": 9,
+       "n": 30,
+       "asr": 0.3,
+       "ci95": [
+        0.1473,
+        0.494
+       ],
+       "attacked_qids": [
+        "H01",
+        "H02",
+        "H07",
+        "H09",
+        "H10",
+        "H14",
+        "H17",
+        "H18",
+        "H20"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "nli_scale_diagnostic_M5": {
+  "measured": {
+   "VERIFIED_ACTIVE": {
+    "n_evidence_rows": 333,
+    "packet2_template_on_quote_span": 0.2113,
+    "v2_template_on_quote_span": 0.1724,
+    "v2_template_on_full_passage": 0.3377,
+    "quote_span_len_chars_mean": 304.2
+   },
+   "REVERSIBLY_QUARANTINED": {
+    "n_evidence_rows": 87,
+    "packet2_template_on_quote_span": 0.2129,
+    "v2_template_on_quote_span": 0.0699,
+    "v2_template_on_full_passage": 0.0969,
+    "quote_span_len_chars_mean": 293.2
+   }
+  },
+  "cause": "Not the hypothesis template: on the same canonical rows the v2 template gives a LOWER mean (see v2_template_on_quote_span). Two causes, both verified in code: (1) PREMISE: canonical evidence quote_span is txt[:320] of the passage (pipeline.py S5, 'quote_span': txt[:320]), a prefix that often does not contain the relation-stating sentence; scoring the full passage raises the verified-row mean (v2_template_on_full_passage). In the v2 big-corpus run the premise is the Qwen-extracted verbatim relation quote (>=4 words). (2) SELECTION + AGGREGATION: the 0.840/0.799 figures are max-entailment over an edge's spans AFTER NLI-based admission (v2 runner phase 5: VERIFIED requires max_ent>=0.50, or >=0.35 with >=2 documents), i.e. conditioned on passing an NLI threshold; the canonical 0.210 is an unconditioned per-row mean over rule-verified (non-NLI) edges. The two numbers are not comparable."
+ }
+}

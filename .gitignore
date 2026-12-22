@@ -12,6 +12,10 @@ data/artifacts/
 reviewer2/
 AUDIT_M2_M5_M6_REPORT.md
 HANDOVER_TO_PAPER.md
+LOCAL_CODER_HANDOVER.md
+SPRINT_LOG.md
+lor_gpu_packets/*PROMPT*.md
+key_*.csv
 tools/
 brag-output/
 *.mp4

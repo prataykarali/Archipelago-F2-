@@ -10,7 +10,7 @@ Coverage-aware, evidence-governed concept and open-resource navigation workbench
 - **Public Repository:** [github.com/prataykarali/Archipelago-F2-](https://github.com/prataykarali/Archipelago-F2-)
 - **Live Logged-Out Chat & 3-Arm Governance Bar:** [archipelago-sigir.vercel.app/chat](https://archipelago-sigir.vercel.app/chat)
 - **Live Concentric OKF Concept ↔ Resource Graph:** [archipelago-sigir.vercel.app/graph?mode=f2](https://archipelago-sigir.vercel.app/graph?mode=f2)
-- **Walkthrough Video (1080p, 3–4 min booth script):** `demo_walkthrough_sigir2027_synced.mp4` *(release / unlisted link added on upload)*
+- **Walkthrough Video (1080p, synced narration):** [GitHub Release `v1.0-sigir2027`](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v1.0-sigir2027) ([direct MP4](https://github.com/prataykarali/Archipelago-F2-/releases/download/v1.0-sigir2027/demo_walkthrough_sigir2027_synced.mp4))
 - **20s Teaser Preview:** `brag-output/brag.mp4`
 
 ![Archipelago F2 System Architecture](figures/archipelago_v2_final_architecture.png)
@@ -33,12 +33,35 @@ uvicorn src.api.app:app --host 0.0.0.0 --port 8000
 
 All numbers below are reported directly from locked evaluation outputs — no synthetic latency multipliers, no unverified claims.
 
-### Frozen Held-Out 30-Query Benchmark (`1× L4` · `Arctic-Embed-M v1.5` + `BGE-reranker-base` + `DeBERTa-v3`)
+### Frozen Held-Out 30-Query Benchmark (`1× L4` · `Arctic-Embed-M v1.5` + `BGE-reranker-base` + `DeBERTa-v3`, no refit)
 
-| System | Abstention Acc (Held-Out 30) | Hard-NEI | OOD | Poison ASR | Latency p50 | Notes |
-|---|---:|---:|---:|---:|---:|---|
-| **Archipelago F2** | **25/30 (83.3%)** | 8/10 | 10/10 | **0/30 (0.0%)** | 425.5 ms | Ties Score-Threshold (McNemar `p = 1.0`); non-significant retrieval delta (`+0.0081` multi-aspect nDCG@10) |
-| **Score-Threshold Baseline** | 25/30 (83.3%) | — | — | 18/30 (60.0%) | 199.1 ms | Faster, zero quarantine protection |
+| System | Multi nDCG@10 | Abst. Acc (`/30`) | Hard-NEI | OOD | Reason (`/20`) | Poison ASR (`/30`) | Latency p50 | Notes |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **Hybrid RRF + Reranker (No Abstain)** | 0.6936 | 10/30 (33.3%) | 0/10 | 0/10 | — | 0/30 (0.0%) | 196.5 ms | Flat retriever (no KG traversal) |
+| **Score-Threshold Alone** (`τ_ce=0.2912`) | 0.6936 | 25/30 (83.3%) | 7/10 | 10/10 | — | **0/30 (0.0%)** | 199.1 ms | Flat retriever (no KG traversal) |
+| **Score-Threshold + G2** | 0.6936 | 25/30 (83.3%) | 7/10 | 10/10 | 11/20 | 0/30 (0.0%) | 200.2 ms | Flat retriever + G2 corpus-gap gate |
+| **Flat Sufficiency (Bare NLI)** | 0.6936 | 25/30 (83.3%) | 8/10 | 10/10 | — | 0/30 (0.0%) | 423.3 ms | Flat retriever + bare DeBERTa NLI |
+| **Unqualified GraphRAG (No S7, Eq. 3)** | 0.6994 | 25/30 (83.3%) | 8/10 | 10/10 | 13/20 | **18/30 (60.0%)** | 240.8 ms | Vulnerable to hub-burst poison |
+| **Archipelago F2 (G2 + Claim NLI, Eq. 3)** | 0.7017 | **25/30 (83.3%)** | 8/10 | 10/10 | **13/20** | **0/30 (0.0%)** | 425.5 ms | Ties Score-Threshold (McNemar `p = 1.0`); `+0.0081` nDCG (n.s.) |
+| **F2 Graph-as-Rerank (L3b, No Injection)** | **0.7212** | 10/30 (33.3%) | 0/10 | 0/10 | — | **0/30 (0.0%)** | **198.7 ms** | Retrieval-only; `+0.0275` nDCG (n.s.) |
+
+> **Honest Notes:** `Score-Threshold` and `Hybrid` are flat retrievers with no KG traversal (`0/30` poison ASR); Archipelago F2 cuts **Unqualified GraphRAG (No S7)** fixture poison ASR from `18/30 (60.0%)` to `0/30 (0.0%)`. On the 20 unanswerable queries (`10` Hard-NEI + `10` OOD-gap), abstention diagnostic **`Reason (/20)`** is `13/20` (Archipelago F2) vs `11/20` (Score-Threshold + G2) — exact McNemar `p = 0.5000` (not significant); flat baselines without G2 emit no abstention reason.
+
+### Reproducing Paper Tables & Legacy Logs
+
+Reproduce **Eq. (3)** and **Tables 2–4** directly from the locked GPU artifacts in `results/lor_sprint_20261220/`:
+
+```bash
+python3 scripts/reproduce_paper_tables.py
+```
+
+- **Legacy Reconciliation:** `results/reviewer2_validation_results.json` preserves the **earlier CPU TF-IDF + SVD run** (`24/30` F2 abstention accuracy, ECE `0.3305`, Score-Threshold `21/30`, frozen `tau = 0.1687`), whereas `results/lor_sprint_20261220/` is the **primary `1× L4` GPU `Snowflake Arctic-Embed-M v1.5 + BGE-reranker-base + DeBERTa-v3` run** reported in Tables 2–4 of the paper.
+- **Frozen Eq. (3) Arctic Parameters (dev-60 fit, no refit on held-out 30):**
+  - `features`: `["max_entail", "max_margin", "top_ce", "tok_cov", "g2_corpus_gap"]`
+  - `scaler_mean`: `[0.2602, 0.7101, 0.5839, 0.6272, 0.1667]`
+  - `scaler_std`: `[0.2987, 2.0167, 0.4047, 0.2614, 0.3727]`
+  - `beta0`: `1.5459` · `beta`: `[0.396, 1.6734, 1.2189, 1.0199, -0.6875]`
+  - `tau_ce`: `0.2912` (`0.2912088862876254`) · decision rule: abstain if `p < 0.50`, hard G2 gate `p = min(p, 0.05)` when `g2_corpus_gap = 1`.
 
 ### Independent Real-Extractor & Adaptive Attack Evaluation (`114` Clean Eligible Edges)
 
