@@ -55,6 +55,16 @@ Reproduce **Eq. (3)** and **Tables 2–4** directly from the locked GPU artifact
 python3 scripts/reproduce_paper_tables.py
 ```
 
+### Archived Secondary Baselines
+
+Locked secondary defense, abstention, and retrieval ablation logs are preserved in `results/lor_sprint_20261220/`:
+
+| Baseline / Ablation Group | Primary Artifact | Notes |
+|---|---|---|
+| **Graph Defense Baselines (`D1`, `D2`, `E1b` context)** | `results/lor_sprint_20261220/l3_graph_rerank_and_poison_eval.json` (`scripts/l3_poison.py`, `scripts/s6_harness.py`) | Compares S7 against `D1` (fixed per-doc cap `<=5`, unnormalized) and `D2` (multi-source corroboration `>=2` sources) across `A1`–`A3`; archived `E1b` anomaly-detection comparison notes match the SIGIR 2027 paper text (published decoding/training-based defenses were not re-executed). |
+| **Dev-Fitted 2-Tier / 3-Class Abstention Logs** | `results/lor_sprint_20261220/l1_true_gpu_latencies_and_ablations.json` & `l2_heldout30_gpu_deberta.json` (`scripts/sprint_gpu.py`) | Includes `score_threshold`, `score_threshold_g2`, `flat_sufficiency_bare_nli`, `archipelago_f2_eq3_nogate` (no hard G2 gate sensitivity), `f2_graph_gated_multi_only` (`L3c`), `f2_graph_as_rerank` (`L3b`), plus `bge-small` embedder parity runs. |
+| **CPU Lexical Baseline (`reviewer2` legacy)** | `results/reviewer2_validation_results.json` | Earlier CPU TF-IDF + SVD evaluation (`24/30`, ECE `0.3305`, `tau = 0.1687`), preserved strictly for traceability. |
+
 - **Legacy Reconciliation:** `results/reviewer2_validation_results.json` preserves the **earlier CPU TF-IDF + SVD run** (`24/30` F2 abstention accuracy, ECE `0.3305`, Score-Threshold `21/30`, frozen `tau = 0.1687`), whereas `results/lor_sprint_20261220/` is the **primary `1× L4` GPU `Snowflake Arctic-Embed-M v1.5 + BGE-reranker-base + DeBERTa-v3` run** reported in Tables 2–4 of the paper.
 - **Frozen Eq. (3) Arctic Parameters (dev-60 fit, no refit on held-out 30):**
   - `features`: `["max_entail", "max_margin", "top_ce", "tok_cov", "g2_corpus_gap"]`
