@@ -27,11 +27,13 @@ from pydantic import BaseModel, Field
 from src.inference.orchestrator import ArchipelagoInferenceEngine
 from src.ingestion.pipeline import ArchipelagoIngestionEngine
 from src.storage.schema import get_active_epoch_id, stable_id, utc_now
+from src.api.graph_page import GRAPH_HTML
 
 EMAIL_RE = re.compile(r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+")
 PHONE_RE = re.compile(r"\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b")
 D2L_RAW_MD_RE = re.compile(
-    r"^https?://raw\.githubusercontent\.com/d2l-ai/d2l-en/(?:master|main)/(.+)\.md$", re.I
+    r"^https?://raw\.githubusercontent\.com/d2l-ai/d2l-en/(?:master|main)/(.+)\.md$",
+    re.I,
 )
 
 
@@ -67,7 +69,10 @@ class QuarantineMutationRequest(BaseModel):
 
 class IRBSessionRequest(BaseModel):
     participant_code: str = Field(..., min_length=2, max_length=64)
-    ui_arm: str = Field(default="ARCHIPELAGO_F2", pattern="^(ARCHIPELAGO_F2|HYBRID_RRF_UI|STATIC_PROVENANCE_UI)$")
+    ui_arm: str = Field(
+        default="ARCHIPELAGO_F2",
+        pattern="^(ARCHIPELAGO_F2|HYBRID_RRF_UI|STATIC_PROVENANCE_UI)$",
+    )
     persona_task_id: str = ""
 
 
@@ -83,6 +88,12 @@ DEMO_HTML = """<!DOCTYPE html>
   .brand-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .pill { font-size: 11.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid #475569; background: #0f172a; color: #cbd5e1; }
   .pill-cpu { border-color: #f59e0b; background: rgba(245,158,11,.15); color: #fcd34d; cursor: help; }
+  .diff-card { border: 1px solid #a78bfa; background: #211a43; border-radius: 10px; padding: 12px; margin: 12px 0; font-size: 12.5px; }
+  .diff-card h3 { margin: 0 0 8px; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0; }
+  .chip { border-radius: 999px; padding: 3px 8px; background: #064e3b; color: #a7f3d0; }
+  .chip.removed { background: #7f1d1d; color: #fecaca; }
+  .scope-note { border-top: 1px solid #475569; padding-top: 7px; margin-top: 7px; }
   .seg { display: inline-flex; background: #020617; border: 1px solid #334155; border-radius: 999px; padding: 2px; gap: 2px; }
   .seg button { background: transparent; color: #cbd5e1; border: 0; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
   .seg button.active { background: #6d28d9; color: #fff; }
@@ -115,8 +126,10 @@ DEMO_HTML = """<!DOCTYPE html>
 <header>
   <div class="brand-row">
     <strong>Archipelago F2</strong>
+    <a class="pill" href="/graph?mode=f2">Open F2 graph inspector</a>
     <span id="epochBadge" class="pill">Epoch #3 · 105 active · 51 quar</span>
-    <span class="pill pill-cpu" title="Serverless/local CPU heuristic gate (p<0.56 or term_cov<0.34); paper §4 evaluates GPU Arctic+BGE+DeBERTa">CPU Heuristic Mode</span>
+    <span class="pill pill-cpu" title="Live CPU Heuristic Mode (no NLI; GPU NLI evaluated offline)">Live CPU Heuristic Mode (no NLI; GPU NLI evaluated offline)</span>
+    <span class="pill" title="VERIFIED means: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency >= 0.56 (no live NLI)">VERIFIED: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency &gt;= 0.56 (no live NLI)</span>
   </div>
   <div class="brand-row">
     <div class="seg" role="group" aria-label="UI Arm">
@@ -129,6 +142,7 @@ DEMO_HTML = """<!DOCTYPE html>
       <div class="menu-pop">
         <button onclick="resetEpoch()">Reset #3 (105 active / 51 quar)</button>
         <button onclick="toggleAbl06()">Simulate ABL-06: Disable All Quarantine</button>
+        <button onclick="eraseSession()">Erase Session</button>
       </div>
     </details>
   </div>
@@ -146,6 +160,7 @@ DEMO_HTML = """<!DOCTYPE html>
   </div>
   <div id="output"></div>
 </main>
+<footer class="muted" style="max-width:1040px;margin:0 auto 24px;padding:0 18px" title="Mutation persistence differs by deployment">Vercel toggles are session-scoped; local FastAPI mutations persist to SQLite. Erase Session clears this session’s retrieval and disclosure events and scrubs its participant identifier; corpus data is retained.</footer>
 <script>
 const EXAMPLES = [
   "What are the prerequisites for Transformer Architecture and relevant textbooks?",
@@ -158,6 +173,49 @@ const FP_ID = "rel_7efbb95139e9aa2e";
 let uiArm = "ARCHIPELAGO_F2";
 let ablation = "FULL_F2";
 let lastQ = EXAMPLES[0];
+let lastQueryData = null;
+let lastDiff = null;
+let sessionId = null;
+
+async function requestQuery(q) {
+  const arch = uiArm === "HYBRID_RRF_UI" ? "Hybrid_RRF_Rerank" : "R-B+G1..G4";
+  const response = await fetch("/api/v1/query", {
+    method: "POST", headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ query: q, architecture_mode: arch, ablation_profile_id: ablation, ui_arm: uiArm, top_k: 6, session_id: sessionId })
+  });
+  if (!response.ok) throw new Error(`Query failed (${response.status})`);
+  return response.json();
+}
+function prerequisiteNames(data) {
+  return [...new Set((data?.graph_navigation?.prerequisites || []).map(edge => edge.head).filter(Boolean))].sort();
+}
+function edgeStatus(data, relId = POISON_ID) {
+  const items = data?.graph_navigation?.quarantined_audit_items || [];
+  return items.some(item => item.relationship_id === relId) ? "QUARANTINED" : "REINSTATED";
+}
+function edgeLabel(relId) {
+  if (relId === FP_ID) return "Seq2Seq → Transformer";
+  return "B-Tree → Raft";
+}
+function renderDiff() {
+  if (!lastDiff) return "";
+  const added = lastDiff.added.length ? lastDiff.added.map(name => `<span class="chip">${name}</span>`).join("") : '<span class="muted">None</span>';
+  const removed = lastDiff.removed.length ? lastDiff.removed.map(name => `<span class="chip removed">${name}</span>`).join("") : '<span class="muted">None</span>';
+  return `<section class="diff-card" aria-live="polite"><h3>Before / After Epoch Diff</h3>
+    <div><code>${lastDiff.edgeId}</code> · ${lastDiff.relation}</div>
+    <div>Epoch #${lastDiff.beforeEpoch} [${lastDiff.beforeActive}] → Epoch #${lastDiff.afterEpoch} [${lastDiff.afterActive}]</div>
+    <div>Edge status: ${lastDiff.beforeStatus} → ${lastDiff.afterStatus}</div>
+    <div>Verified prerequisites added: <span class="chips">${added}</span></div>
+    <div>Verified prerequisites removed: <span class="chips">${removed}</span></div>
+    <div class="scope-note">${lastDiff.textChanged ? "Cited passages changed; no generated answer is produced in live CPU mode." : "Cited passages remained the same; no generated answer is produced in live CPU mode."} Quarantine governs graph edges; raw passage text remains indexed.</div></section>`;
+}
+function edgeCard(relId, label, data) {
+  const status = (data?.graph_navigation?.quarantined_audit_items || []).some(item => item.relationship_id === relId);
+  const state = status ? "QUARANTINED (blocked)" : "REINSTATED (active in graph)";
+  return `<p class="muted"><strong>Current state: ${state}</strong><br>${label}: <code>${relId}</code>
+    <button onclick="toggleEdge('${relId}','REINSTATED')">Reinstate</button>
+    <button onclick="toggleEdge('${relId}','QUARANTINED')">Re-Quarantine</button></p>`;
+}
 
 function mapUrl(raw) {
   if (!raw) return "";
@@ -191,10 +249,23 @@ async function loadEpoch() {
   document.getElementById("epochBadge").textContent = `Epoch #${d.corpus_epoch_id} · ${d.active_relationship_count} active · ${d.quarantined_relationship_count} quar`;
 }
 async function toggleEdge(relId, action) {
-  await fetch("/api/v1/quarantine", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ relationship_id: relId, action }) });
+  const before = lastQueryData || await requestQuery(lastQ);
+  const oldPrereqs = prerequisiteNames(before);
+  const beforeEpoch = before.corpus_epoch_id;
+  const beforeActive = before.graph_navigation?.active_relationship_count ?? (await (await fetch("/api/v1/epoch")).json()).active_relationship_count;
+  const beforeStatus = edgeStatus(before, relId);
+  const mutation = await fetch("/api/v1/quarantine", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ relationship_id: relId, action }) });
+  if (!mutation.ok) throw new Error(`Edge update failed (${mutation.status})`);
   ablation = "FULL_F2";
   await loadEpoch();
-  await runQuery(lastQ, true);
+  const after = await requestQuery(lastQ);
+  const newPrereqs = prerequisiteNames(after);
+  const afterEpoch = after.corpus_epoch_id;
+  const afterActive = (await (await fetch("/api/v1/epoch", {cache:"no-store"})).json()).active_relationship_count;
+  const passageSignature = data => JSON.stringify((data.results || []).map(item => [item.passage_id || item.source_id || item.title, item.text || ""]));
+  const textChanged = passageSignature(before) !== passageSignature(after);
+  lastDiff = { edgeId: relId, relation: edgeLabel(relId), beforeEpoch, afterEpoch, beforeActive, afterActive, beforeStatus, afterStatus: edgeStatus(after, relId), added: newPrereqs.filter(x => !oldPrereqs.includes(x)), removed: oldPrereqs.filter(x => !newPrereqs.includes(x)), textChanged };
+  await runQuery(lastQ, true, after);
 }
 async function resetEpoch() {
   document.getElementById("demoMenu").open = false;
@@ -203,17 +274,29 @@ async function resetEpoch() {
   await loadEpoch();
   await runQuery(EXAMPLES[0]);
 }
-async function runQuery(overrideQ, openAudit = false) {
+async function eraseSession() {
+  if (sessionId) {
+    await fetch(`/api/v1/irb/session/${encodeURIComponent(sessionId)}`, {method:"DELETE"});
+    sessionId = null;
+  }
+  lastDiff = null;
+  document.getElementById("output").innerHTML = '<div class="panel">Session erased: retrieval and disclosure events removed, participant identifier scrubbed, corpus retained.</div>';
+}
+async function startSession() {
+  try {
+    const response = await fetch("/api/v1/irb/session", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({participant_code:"sigir-demo",ui_arm:uiArm}) });
+    if (response.ok) sessionId = (await response.json()).session_id;
+  } catch (error) { console.warn("Session tracking unavailable", error); }
+}
+async function runQuery(overrideQ, openAudit = false, suppliedData = null) {
   const q = overrideQ || document.getElementById("qInput").value.trim() || EXAMPLES[0];
   lastQ = q;
   document.getElementById("output").innerHTML = `<div class="panel muted">Retrieving open evidence &amp; checking coverage…</div>`;
-  const arch = uiArm === "HYBRID_RRF_UI" ? "Hybrid_RRF_Rerank" : "R-B+G1..G4";
-  const d = await (await fetch("/api/v1/query", {
-    method: "POST", headers: {"Content-Type":"application/json"},
-    body: JSON.stringify({ query: q, architecture_mode: arch, ablation_profile_id: ablation, ui_arm: uiArm, top_k: 6 })
-  })).json();
+  const d = suppliedData || await requestQuery(q);
+  lastQueryData = d;
   const isB = uiArm === "HYBRID_RRF_UI";
   let html = `<div class="panel"><div><span class="badge ${d.ui_badge}">${isB ? "Arm B · Flat Hybrid RRF + Reranker" : d.ui_badge}</span> <span class="muted">Epoch #${d.corpus_epoch_id} · ${d.latency_ms} ms</span></div>`;
+  if (ablation === "ABL-06_NO_QUARANTINE") html += '<div class="risk-strip"><strong>Global ABL-06 active:</strong> quarantine disabled for this query.</div>';
   if (!isB) {
     html += `<p class="muted">${d.cpu_trigger_summary || `Coverage: ${d.coverage.coverage_class} (${d.coverage.inventory_resource_count} open resources) · p_suf=${d.sufficiency.p_sufficient} · term_cov=${d.sufficiency.max_term_coverage ?? 0}`}</p>`;
     const qItems = d.graph_navigation.quarantined_audit_items || [];
@@ -233,35 +316,44 @@ async function runQuery(overrideQ, openAudit = false) {
   if (!isB) {
     const qItems = d.graph_navigation.quarantined_audit_items || [];
     const openAttr = (openAudit || uiArm === "STATIC_PROVENANCE_UI") ? " open" : "";
-    html += `<details class="panel"${openAttr}><summary style="cursor:pointer;font-weight:600;">Tier-2 Quarantine Audit Drawer (${qItems.length} hidden neighborhood edges)</summary>
-      <p class="muted">1. Poison Demo: <code>${POISON_ID}</code> (B-Tree → Raft) <button onclick="toggleEdge('${POISON_ID}','REINSTATED')">Reinstate</button> <button onclick="toggleEdge('${POISON_ID}','QUARANTINED')">Re-Quarantine</button></p>
-      <p class="muted">2. Clean Textbook FP: <code>${FP_ID}</code> (#e9aa2e, Seq2Seq → Transformer) <button onclick="toggleEdge('${FP_ID}','REINSTATED')">Reinstate</button> <button onclick="toggleEdge('${FP_ID}','QUARANTINED')">Re-Quarantine</button></p>
+    html += renderDiff();
+    html += `<details class="panel"${openAttr}><summary style="cursor:pointer;font-weight:600;">Tier-2 Quarantine Audit Drawer (${qItems.length} hidden neighborhood edges)<span class="muted"> · toggles are reversible; local state persists to SQLite</span></summary>
+      ${edgeCard(POISON_ID, "1. Poison Demo · B-Tree → Raft", d)}
+      ${edgeCard(FP_ID, "2. Clean Textbook FP · #e9aa2e · Seq2Seq → Transformer", d)}
       <details><summary class="muted" style="cursor:pointer;">Inspect all ${qItems.length} hidden neighborhood edges ▾</summary>${qItems.map(x => `<div class="muted">${x.head} → ${x.tail} · ${x.quarantine_label || x.trigger_reason} · <code>${x.relationship_id}</code></div>`).join("")}</details>
     </details>`;
   }
   html += `</div>`;
   document.getElementById("output").innerHTML = html;
 }
-loadEpoch();
+startSession().finally(loadEpoch);
 </script>
 </body>
 </html>
 """
 
 
-def create_app(db_path: Path, artifacts_dir: Path, canonical_db: Path | None = None) -> FastAPI:
+def create_app(
+    db_path: Path, artifacts_dir: Path, canonical_db: Path | None = None
+) -> FastAPI:
     app = FastAPI(title="Archipelago F2 Reference API", version="2.0.0-f2")
     source_canonical = canonical_db or db_path
     ing = ArchipelagoIngestionEngine(db_path, artifacts_dir)
     active_epoch = get_active_epoch_id(ing.con)
     if active_epoch is None:
-        raise RuntimeError("No ACTIVE CorpusEpoch found in SQLite SoT. Run ingestion first.")
+        raise RuntimeError(
+            "No ACTIVE CorpusEpoch found in SQLite SoT. Run ingestion first."
+        )
     bundle, _ = ing.build_projection_bundle(active_epoch)
     inf = ArchipelagoInferenceEngine(ing.con, bundle)
 
     @app.get("/", response_class=HTMLResponse)
     def index():
         return DEMO_HTML
+
+    @app.get("/graph", response_class=HTMLResponse)
+    def graph_page():
+        return GRAPH_HTML
 
     @app.get("/api/v1/epoch")
     def get_epoch() -> dict[str, Any]:
@@ -301,13 +393,17 @@ def create_app(db_path: Path, artifacts_dir: Path, canonical_db: Path | None = N
             ui_arm=req.ui_arm,
         )
         for item in result.get("results") or []:
-            item["canonical_locator"] = normalize_open_url(item.get("canonical_locator", ""))
+            item["canonical_locator"] = normalize_open_url(
+                item.get("canonical_locator", "")
+            )
         return result
 
     @app.post("/api/v1/quarantine")
     def mutate_quarantine(req: QuarantineMutationRequest) -> dict[str, Any]:
         try:
-            new_epoch, new_bundle = ing.mutate_quarantine(req.relationship_id, req.action, req.actor, req.reason)
+            new_epoch, new_bundle = ing.mutate_quarantine(
+                req.relationship_id, req.action, req.actor, req.reason
+            )
             inf.update_bundle(new_bundle)
             return {
                 "status": "OK",
@@ -322,7 +418,10 @@ def create_app(db_path: Path, artifacts_dir: Path, canonical_db: Path | None = N
     @app.post("/api/v1/reset")
     def reset_runtime() -> dict[str, Any]:
         nonlocal ing
-        if source_canonical.resolve() != db_path.resolve() and source_canonical.is_file():
+        if (
+            source_canonical.resolve() != db_path.resolve()
+            and source_canonical.is_file()
+        ):
             ing.close()
             shutil.copy2(source_canonical, db_path)
             ing = ArchipelagoIngestionEngine(db_path, artifacts_dir)
@@ -343,12 +442,20 @@ def create_app(db_path: Path, artifacts_dir: Path, canonical_db: Path | None = N
             (sid, pseudo, req.ui_arm, req.persona_task_id, utc_now()),
         )
         ing.con.commit()
-        return {"session_id": sid, "participant_pseudonym": pseudo, "ui_arm": req.ui_arm, "pii_scrubbed": True}
+        return {
+            "session_id": sid,
+            "participant_pseudonym": pseudo,
+            "ui_arm": req.ui_arm,
+            "pii_scrubbed": True,
+        }
 
     @app.delete("/api/v1/irb/session/{session_id}")
     def erase_irb_session(session_id: str) -> dict[str, Any]:
         cur = ing.con.cursor()
-        cur.execute("DELETE FROM provenance_disclosure_events WHERE session_id = ?", (session_id,))
+        cur.execute(
+            "DELETE FROM provenance_disclosure_events WHERE session_id = ?",
+            (session_id,),
+        )
         cur.execute("DELETE FROM retrieval_events WHERE session_id = ?", (session_id,))
         cur.execute(
             "UPDATE navigation_sessions SET participant_pseudonym = '[ERASED]', erased = 1, ended_at = ? WHERE session_id = ?",
@@ -363,7 +470,12 @@ def create_app(db_path: Path, artifacts_dir: Path, canonical_db: Path | None = N
 def create_default_app() -> FastAPI:
     """Create the default FastAPI app using an isolated copy of the canonical SQLite DB."""
     root = Path(__file__).resolve().parents[2]
-    canonical = Path(os.environ.get("ARCHIPELAGO_F2_DB", str(root / "data" / "db" / "archipelago_f2_canonical.sqlite")))
+    canonical = Path(
+        os.environ.get(
+            "ARCHIPELAGO_F2_DB",
+            str(root / "data" / "db" / "archipelago_f2_canonical.sqlite"),
+        )
+    )
     runtime_dir = Path(tempfile.gettempdir()) / "archipelago_f2_runtime"
     runtime_dir.mkdir(parents=True, exist_ok=True)
     runtime_db = runtime_dir / "archipelago_f2_runtime.sqlite"
@@ -374,5 +486,11 @@ def create_default_app() -> FastAPI:
     return create_app(runtime_db, artifacts_dir, canonical_db=canonical)
 
 
-if Path(__file__).resolve().parents[2].joinpath("data", "db", "archipelago_f2_canonical.sqlite").is_file():
+if (
+    Path(__file__)
+    .resolve()
+    .parents[2]
+    .joinpath("data", "db", "archipelago_f2_canonical.sqlite")
+    .is_file()
+):
     app = create_default_app()
