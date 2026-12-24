@@ -182,6 +182,18 @@ def test_fastapi_three_arm_ui_and_irb_pii_erasure():
             assert r_q.status_code == 200
             assert "[REDACTED_EMAIL]" in r_q.json()["query_text"]
 
+            r_flat = client.post(
+                "/api/v1/query",
+                json={
+                    "query": "What are the prerequisites for Transformer Architecture?",
+                    "session_id": sid,
+                    "ui_arm": "HYBRID_RRF_UI",
+                    "architecture_mode": "Hybrid_RRF_Rerank",
+                },
+            )
+            assert r_flat.status_code == 200
+            assert r_flat.json()["provenance_disclosure"]["trigger"] == "FLAT_BASELINE_NO_DISCLOSURE"
+
             r_del = client.delete(f"/api/v1/irb/session/{sid}")
             assert r_del.status_code == 200
             assert r_del.json()["status"] == "ERASED"
@@ -251,5 +263,3 @@ def test_c15_citation_completeness_and_anti_fabrication():
         res_abs = inf.validate_generated_answer_citations("ABSTAIN: Insufficient evidence.", {valid_pid}, is_abstained=True)
         assert res_abs["passed"] is True
         eng.close()
-
-

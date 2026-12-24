@@ -1064,12 +1064,13 @@ class ArchipelagoInferenceEngine:
                     storage_badge, json.dumps(gates_triggered), latency_ms, now,
                 ),
             )
-            self.con.execute(
-                """INSERT INTO provenance_disclosure_events(
-                    disclosure_id, event_id, session_id, disclosure_tier, trigger_source, target_entity_id, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                (stable_id("pde", ev_id, disclosure_tier), ev_id, session_id, disclosure_tier, disclosure_trigger, cids[0] if cids else "", now),
-            )
+            if disclosure_trigger != "FLAT_BASELINE_NO_DISCLOSURE":
+                self.con.execute(
+                    """INSERT INTO provenance_disclosure_events(
+                        disclosure_id, event_id, session_id, disclosure_tier, trigger_source, target_entity_id, created_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                    (stable_id("pde", ev_id, disclosure_tier), ev_id, session_id, disclosure_tier, disclosure_trigger, cids[0] if cids else "", now),
+                )
             self.con.commit()
             response["event_id"] = ev_id
 
