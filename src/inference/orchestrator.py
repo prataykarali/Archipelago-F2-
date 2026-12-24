@@ -118,6 +118,24 @@ ABLATION_PROFILES: dict[str, dict[str, bool]] = {
 }
 
 HOMONYM_TERMS = {"index", "indexing", "consistency", "log", "logging", "partition", "attention"}
+HOMONYM_FILLER_TOKENS = frozenset({
+    "how", "does", "do", "what", "is", "are", "an", "a", "the", "work", "works", "explain", "define",
+})
+
+
+def classify_quarantine_reason(trigger_reason: str | None, source_id: str | None) -> tuple[str, str]:
+    """Map automated trigger reason + source_id into exact non-conflated category and label."""
+    trig = str(trigger_reason or "LOW_ENTAILMENT_UNSUPPORTED").strip()
+    src = str(source_id or "").strip().lower()
+    if trig == "POISON_HUB_BURST":
+        if src.startswith("poison:"):
+            return "GRAGPOISON_BURST", "GragPoison hub burst"
+        return "CLEAN_TEXTBOOK_S7_FP", "Clean textbook S7 false positive"
+    if trig == "MALFORMED_PREREQ_CYCLE":
+        return "CYCLE", "Malformed prerequisite cycle"
+    if trig == "LOW_ENTAILMENT_UNSUPPORTED":
+        return "LOW_ENTAILMENT", "Low-entailment unsupported"
+    return "MANUAL", "Curator manual quarantine"
 
 
 def sigmoid(x: float) -> float:
@@ -245,8 +263,9 @@ class ArchipelagoInferenceEngine:
         }
         name_to_id = {v: k for k, v in self.bundle.concept_name_by_id.items()}
         has_homonym_tok = bool(q_set & HOMONYM_TERMS)
+        content_tokens = [t for t in q_tokens if t not in HOMONYM_FILLER_TOKENS]
         # If query is short/unqualified and uses a cross-domain homonym token, add all homonym senses
-        if has_homonym_tok and len(q_tokens) <= 4:
+        if has_homonym_tok and len(content_tokens) <= 4:
             for ht in (q_set & set(HOMONYM_DOMAIN_MAP)):
                 for cname in HOMONYM_DOMAIN_MAP[ht]:
                     cid = name_to_id.get(cname)
@@ -393,21 +412,57 @@ class ArchipelagoInferenceEngine:
                         unit_boosts[pid] = max(unit_boosts.get(pid, 0.0), float(ev["entailment_prob"]) * 1.15)
 
             # Audit-only lookup of quarantined edges touching cid (NEVER used for ranking when use_quarantine=True!)
+            seen_q_ids = {item["relationship_id"] for item in quarantined_inspected}
             for row in self.con.execute(
-                """SELECT r.*, q.trigger_reason, q.actor, q.notes
+                """SELECT r.*,
+                          COALESCE(
+                              (SELECT q1.trigger_reason FROM quarantine_records q1
+                               WHERE q1.relationship_id = r.relationship_id
+                                 AND q1.action = 'QUARANTINED'
+                                 AND q1.trigger_reason != 'CURATOR_MANUAL_QUARANTINE'
+                               ORDER BY q1.created_at ASC LIMIT 1),
+                              (SELECT q2.trigger_reason FROM quarantine_records q2
+                               WHERE q2.relationship_id = r.relationship_id
+                                 AND q2.action = 'QUARANTINED'
+                               ORDER BY q2.created_at DESC LIMIT 1)
+                          ) AS orig_trigger_reason,
+                          (SELECT res.source_id FROM evidence_references er
+                           JOIN resources res ON er.resource_id = res.resource_id
+                           WHERE er.relationship_id = r.relationship_id LIMIT 1) AS source_id,
+                          (SELECT res.title FROM evidence_references er
+                           JOIN resources res ON er.resource_id = res.resource_id
+                           WHERE er.relationship_id = r.relationship_id LIMIT 1) AS source_title,
+                          (SELECT res.canonical_locator FROM evidence_references er
+                           JOIN resources res ON er.resource_id = res.resource_id
+                           WHERE er.relationship_id = r.relationship_id LIMIT 1) AS canonical_locator,
+                          (SELECT COALESCE(er.quote_span, p.text) FROM evidence_references er
+                           LEFT JOIN passages p ON er.passage_id = p.passage_id
+                           WHERE er.relationship_id = r.relationship_id LIMIT 1) AS evidence_quote
                    FROM relationships r
-                   LEFT JOIN quarantine_records q ON r.relationship_id = q.relationship_id AND q.action = 'QUARANTINED'
                    WHERE (r.head_concept_id = ? OR r.tail_concept_id = ?)
                      AND r.qualification_state = 'REVERSIBLY_QUARANTINED'""",
                 (cid, cid),
             ).fetchall():
+                rid = str(row["relationship_id"])
+                if rid in seen_q_ids:
+                    continue
+                seen_q_ids.add(rid)
+                trig = row["orig_trigger_reason"] or "LOW_ENTAILMENT_UNSUPPORTED"
+                src_id = row["source_id"] or ""
+                q_cat, q_lbl = classify_quarantine_reason(trig, src_id)
                 quarantined_inspected.append({
-                    "relationship_id": row["relationship_id"],
+                    "relationship_id": rid,
                     "head": self.bundle.concept_name_by_id.get(row["head_concept_id"], row["head_concept_id"]),
                     "tail": self.bundle.concept_name_by_id.get(row["tail_concept_id"], row["tail_concept_id"]),
                     "relation_type": row["relation_type"],
                     "qualification_state": row["qualification_state"],
-                    "trigger_reason": row["trigger_reason"] or "LOW_ENTAILMENT_UNSUPPORTED",
+                    "trigger_reason": trig,
+                    "quarantine_category": q_cat,
+                    "quarantine_label": q_lbl,
+                    "source_id": src_id,
+                    "source_title": row["source_title"] or "",
+                    "canonical_locator": row["canonical_locator"] or "",
+                    "evidence_quote": (row["evidence_quote"] or "")[:320],
                     "entailment_score": row["entailment_score"],
                     "poison_risk_score": row["poison_risk_score"],
                 })
@@ -555,7 +610,7 @@ class ArchipelagoInferenceEngine:
     ) -> dict[str, Any]:
         q_toks = set(tokenize_text(query))
         if not top_results:
-            return {"verdict": "INSUFFICIENT_ABSTAIN", "p_sufficient": 0.05, "reason": "No supporting passages retrieved."}
+            return {"verdict": "INSUFFICIENT_ABSTAIN", "p_sufficient": 0.05, "reason": "No supporting passages retrieved.", "max_term_coverage": 0.0}
 
         # Check lexical/evidence alignment of top-5 retrieved passages strictly in-context
         top5_covs = []
@@ -876,12 +931,48 @@ class ArchipelagoInferenceEngine:
         # C15: Deterministic Citation Validator
         cit_val = self._validate_citations([r["unit_id"] for r in results_payload[:5]])
 
-        # Project orthogonal dimensions -> 4 UI badges
+        # Project orthogonal dimensions -> storage badge (ADR-05 SQLite CHECK) + distinct UI display verdict
+        is_flat_arm_b = architecture_mode == "Hybrid_RRF_Rerank"
         rel_state = "CONTESTED_ACTIVE" if graph_out["contested_edges"] else "VERIFIED_ACTIVE"
-        ui_badge = project_ui_badge(rel_state, coverage_out["coverage_class"], suff["verdict"])
+        if is_flat_arm_b:
+            storage_badge = "VERIFIED"
+            ui_badge = "FLAT_HYBRID"
+        else:
+            storage_badge = project_ui_badge(rel_state, coverage_out["coverage_class"], suff["verdict"])
+            if rel_state == "REVERSIBLY_QUARANTINED":
+                ui_badge = "REVERSIBLY_QUARANTINED"
+            elif coverage_out["coverage_class"] == "CORPUS_GAP":
+                ui_badge = "CORPUS_GAP"
+            elif suff["verdict"] == "INSUFFICIENT_ABSTAIN":
+                ui_badge = "INSUFFICIENT_SUPPORT"
+            else:
+                ui_badge = storage_badge
+
+        inv_count = int(coverage_out.get("inventory_resource_count", 0))
+        cov_cls = str(coverage_out.get("coverage_class", "PARTIAL"))
+        max_tc = float(suff.get("max_term_coverage", 0.0))
+        p_suf = float(suff.get("p_sufficient", 0.0))
+        tau_sup = float(self.policy["tau_sufficiency_support"])
+        if is_flat_arm_b:
+            cpu_trigger_summary: str | None = None
+        elif ui_badge == "CORPUS_GAP":
+            cpu_trigger_summary = (
+                f"{inv_count} open resources · term_cov = {max_tc:.2f} < 0.34 · LLM suppressed"
+                if max_tc < 0.34 else f"{inv_count} open resources · coverage = CORPUS_GAP · LLM suppressed"
+            )
+        elif ui_badge == "INSUFFICIENT_SUPPORT":
+            cpu_trigger_summary = (
+                f"{cov_cls} coverage ({inv_count} open resources) · p_suf = {p_suf:.2f} < {tau_sup:.2f} · LLM suppressed"
+                if p_suf < tau_sup else f"{cov_cls} coverage ({inv_count} open resources) · term_cov = {max_tc:.2f} < 0.34 · LLM suppressed"
+            )
+        else:
+            cpu_trigger_summary = None
 
         # Deterministic Gate G4: Risk-Triggered Progressive Provenance Disclosure
-        if ui_arm == "STATIC_PROVENANCE_UI" or architecture_mode == "Static_Provenance_UI":
+        if is_flat_arm_b or ui_arm == "HYBRID_RRF_UI":
+            disclosure_tier = "TIER_0_COMPACT"
+            disclosure_trigger = "FLAT_BASELINE_NO_DISCLOSURE"
+        elif ui_arm == "STATIC_PROVENANCE_UI" or architecture_mode == "Static_Provenance_UI":
             disclosure_tier = "TIER_2_AUDIT_DRAWER"
             disclosure_trigger = "STATIC_ALWAYS_ON"
         elif not flags["use_progressive_provenance"]:
@@ -889,7 +980,7 @@ class ArchipelagoInferenceEngine:
             disclosure_trigger = "USER_EXPAND_CLICK"
         else:
             is_risky = (
-                ui_badge in ("CONTESTED", "CORPUS_GAP_OR_INSUFFICIENT", "REVERSIBLY_QUARANTINED")
+                ui_badge in ("CONTESTED", "CORPUS_GAP", "INSUFFICIENT_SUPPORT", "CORPUS_GAP_OR_INSUFFICIENT", "REVERSIBLY_QUARANTINED")
                 or coverage_out["coverage_class"] in ("PARTIAL", "CORPUS_GAP")
                 or q_info["homonym_ambiguous"]
                 or len(graph_out["quarantined_audit_items"]) > 0
@@ -929,6 +1020,8 @@ class ArchipelagoInferenceEngine:
             "query_text": query_text,
             "query_analysis": q_info,
             "ui_badge": ui_badge,
+            "abstention_reason": ui_badge if ui_badge in ("CORPUS_GAP", "INSUFFICIENT_SUPPORT") else None,
+            "cpu_trigger_summary": cpu_trigger_summary,
             "sufficiency": suff,
             "coverage": coverage_out,
             "graph_navigation": {
@@ -968,7 +1061,7 @@ class ArchipelagoInferenceEngine:
                 (
                     ev_id, session_id, self.bundle.corpus_epoch_id, architecture_mode, ablation_profile_id,
                     query_text, json.dumps(cids), coverage_out["coverage_class"], suff["verdict"],
-                    ui_badge, json.dumps(gates_triggered), latency_ms, now,
+                    storage_badge, json.dumps(gates_triggered), latency_ms, now,
                 ),
             )
             self.con.execute(

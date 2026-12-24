@@ -2,37 +2,50 @@
 Archipelago F2 — Runnable FastAPI 3-Arm Interactive SIGIR 2027 Demo UI & Governance API.
 
 Provides:
-- GET  /                    : Interactive 3-arm web UI (Arm A: Archipelago F2 3-Tier Progressive Provenance,
-                              Arm B: Hybrid RRF UI, Arm C: Static PaperTrail-style Always-Expanded Provenance)
+- GET  /                    : Simplified student- & reviewer-friendly 3-arm web UI
+                              (Arm A: Progressive, Arm B: Flat Hybrid RRF, Arm C: Static Expanded)
 - POST /api/v1/query        : Epoch-pinned query execution (R-A / R-B / R-B+G1..G4 + ablation toggles)
-- POST /api/v1/quarantine   : C12 reversible curator quarantine / reinstatement with O(1) epoch bump
-- GET  /api/v1/epoch        : Active CorpusEpoch + publication parity metadata
+- POST /api/v1/quarantine   : Single-edge reversible quarantine / reinstatement with epoch bump
+- POST /api/v1/reset        : Reset local runtime SQLite cleanly back to canonical Epoch #3
+- GET  /api/v1/epoch        : Active CorpusEpoch + verified/contested/quarantined counts
 - POST /api/v1/irb/session  : Create pseudonymized IRB NavigationSession (PII-scrubbed, ARCH-GAP-07)
 - DELETE /api/v1/irb/session/{session_id} : Hard IRB participant telemetry erasure (ARCH-GAP-07)
 """
 
 from __future__ import annotations
 
-import re
+import os
 from pathlib import Path
+import re
+import shutil
+import tempfile
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
-
 from src.inference.orchestrator import ArchipelagoInferenceEngine
 from src.ingestion.pipeline import ArchipelagoIngestionEngine
 from src.storage.schema import get_active_epoch_id, stable_id, utc_now
 
 EMAIL_RE = re.compile(r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+")
 PHONE_RE = re.compile(r"\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b")
+D2L_RAW_MD_RE = re.compile(
+    r"^https?://raw\.githubusercontent\.com/d2l-ai/d2l-en/(?:master|main)/(.+)\.md$", re.I
+)
 
 
 def scrub_pii(text: str) -> str:
+    """Scrub emails and phone numbers prior to query execution or telemetry storage."""
     text = EMAIL_RE.sub("[REDACTED_EMAIL]", text)
-    text = PHONE_RE.sub("[REDACTED_PHONE]", text)
-    return text
+    return PHONE_RE.sub("[REDACTED_PHONE]", text)
+
+
+def normalize_open_url(canonical_locator: str) -> str:
+    """Map raw d2l-en GitHub Markdown URLs to rendered Apache-2.0 d2l.ai HTML pages."""
+    loc = str(canonical_locator or "").strip()
+    match = D2L_RAW_MD_RE.match(loc)
+    return f"https://d2l.ai/{match.group(1)}.html" if match else loc
 
 
 class QueryRequest(BaseModel):
@@ -65,81 +78,169 @@ DEMO_HTML = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Archipelago F2 — SIGIR 2027 Interactive Evidence-Governance Demo</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-  header { background: #1e1b4b; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
-  main { max-width: 1120px; margin: 24px auto; padding: 0 20px; }
-  .controls { display: flex; gap: 10px; flex-wrap: wrap; background: #fff; padding: 16px; border: 1px solid #e2e8f0; border-radius: 10px; }
-  input[type=text] { flex: 1; min-width: 280px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
-  select, button { padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; }
-  button { background: #4f46e5; color: #fff; border: none; cursor: pointer; font-weight: 600; }
-  button:hover { background: #4338ca; }
-  .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-  .VERIFIED { background: #dcfce7; color: #166534; }
-  .CONTESTED { background: #fef3c7; color: #92400e; }
-  .REVERSIBLY_QUARANTINED { background: #fee2e2; color: #991b1b; }
-  .CORPUS_GAP_OR_INSUFFICIENT { background: #e2e8f0; color: #334155; }
-  .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-top: 16px; }
-  .risk-strip { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 12px 16px; margin-top: 12px; border-radius: 6px; }
-  .card { border-bottom: 1px solid #f1f5f9; padding: 12px 0; }
-  .muted { color: #64748b; font-size: 13px; }
+  body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #0f172a; color: #f8fafc; }
+  header { background: #1e1b4b; border-bottom: 1px solid #334155; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .brand-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill { font-size: 11.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid #475569; background: #0f172a; color: #cbd5e1; }
+  .pill-cpu { border-color: #f59e0b; background: rgba(245,158,11,.15); color: #fcd34d; cursor: help; }
+  .seg { display: inline-flex; background: #020617; border: 1px solid #334155; border-radius: 999px; padding: 2px; gap: 2px; }
+  .seg button { background: transparent; color: #cbd5e1; border: 0; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .seg button.active { background: #6d28d9; color: #fff; }
+  details.menu { position: relative; }
+  details.menu > summary { list-style: none; cursor: pointer; font-size: 12px; padding: 5px 11px; border-radius: 999px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; }
+  .menu-pop { position: absolute; right: 0; top: calc(100% + 6px); min-width: 240px; background: #0f172a; border: 1px solid #475569; border-radius: 10px; padding: 6px; display: flex; flex-direction: column; gap: 4px; z-index: 20; }
+  .menu-pop button { text-align: left; background: transparent; color: #e2e8f0; border: 0; border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+  .menu-pop button:hover { background: #312e81; }
+  main { max-width: 1040px; margin: 20px auto; padding: 0 18px; }
+  .starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+  .starter { text-align: left; background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; color: #f8fafc; cursor: pointer; }
+  .starter:hover { border-color: #a78bfa; background: #1e1b4b; }
+  .starter small { display: block; color: #a5b4fc; margin-bottom: 4px; font-weight: 600; }
+  .search-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+  input[type=text] { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid #475569; background: #1e293b; color: #f8fafc; font-size: 14px; }
+  button.primary { background: #6d28d9; color: #fff; border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
+  .panel { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-top: 12px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+  .VERIFIED { background: rgba(16,185,129,.18); color: #6ee7b7; border: 1px solid #10b981; }
+  .FLAT_HYBRID { background: rgba(56,189,248,.18); color: #bae6fd; border: 1px solid #38bdf8; }
+  .CORPUS_GAP { background: rgba(245,158,11,.2); color: #fcd34d; border: 1px solid #f59e0b; }
+  .INSUFFICIENT_SUPPORT { background: rgba(244,63,94,.2); color: #fda4af; border: 1px solid #f43f5e; }
+  .risk-strip { background: rgba(245,158,11,.12); border-left: 4px solid #f59e0b; padding: 10px 12px; margin: 10px 0; border-radius: 6px; font-size: 13px; }
+  .card { border-top: 1px solid #334155; padding: 10px 0; font-size: 13px; }
+  .muted { color: #94a3b8; font-size: 12.5px; }
+  a { color: #67e8f9; }
 </style>
 </head>
 <body>
 <header>
-  <div><strong>Archipelago F2</strong> — Coverage-Aware, Evidence-Governed Concept &amp; Resource Navigation</div>
-  <div id="epochBadge" class="muted" style="color:#c7d2fe;">Epoch: loading...</div>
+  <div class="brand-row">
+    <strong>Archipelago F2</strong>
+    <span id="epochBadge" class="pill">Epoch #3 · 105 active · 51 quar</span>
+    <span class="pill pill-cpu" title="Serverless/local CPU heuristic gate (p<0.56 or term_cov<0.34); paper §4 evaluates GPU Arctic+BGE+DeBERTa">CPU Heuristic Mode</span>
+  </div>
+  <div class="brand-row">
+    <div class="seg" role="group" aria-label="UI Arm">
+      <button id="armA" class="active" onclick="setArm('ARCHIPELAGO_F2')">Arm A</button>
+      <button id="armB" onclick="setArm('HYBRID_RRF_UI')">Arm B</button>
+      <button id="armC" onclick="setArm('STATIC_PROVENANCE_UI')">Arm C</button>
+    </div>
+    <details class="menu" id="demoMenu">
+      <summary>Demo Controls ▾</summary>
+      <div class="menu-pop">
+        <button onclick="resetEpoch()">Reset #3 (105 active / 51 quar)</button>
+        <button onclick="toggleAbl06()">Simulate ABL-06: Disable All Quarantine</button>
+      </div>
+    </details>
+  </div>
 </header>
 <main>
-  <div class="controls">
-    <input id="qInput" type="text" value="What are the prerequisites for Transformer Architecture and relevant textbooks?" />
-    <select id="armSelect">
-      <option value="ARCHIPELAGO_F2">Arm A: Archipelago F2 (3-Tier Progressive)</option>
-      <option value="HYBRID_RRF_UI">Arm B: Hybrid RRF + Reranker (Baseline)</option>
-      <option value="STATIC_PROVENANCE_UI">Arm C: Static Provenance (PaperTrail Control)</option>
-    </select>
-    <select id="archSelect">
-      <option value="R-B+G1..G4">R-B + G1..G4 (Recommended)</option>
-      <option value="R-B">R-B (Pure Parallel)</option>
-      <option value="R-A">R-A (Sequential)</option>
-      <option value="Hybrid_RRF_Rerank">Hybrid RRF + Reranker</option>
-    </select>
-    <button onclick="runQuery()">Navigate</button>
+  <div class="starters">
+    <button class="starter" onclick="pick(0)"><small>Clean + Quarantine Demo</small>Prerequisites for Transformer Architecture</button>
+    <button class="starter" onclick="pick(1)"><small>Corpus Gap Abstention</small>CRISPR Cas9 prime editing protocols in hepatocytes</button>
+    <button class="starter" onclick="pick(2)"><small>Weak Support Abstention</small>H13: FDA approval timeline for B-Tree databases</button>
+    <button class="starter" onclick="pick(3)"><small>DB vs. IR Homonym Split</small>How does an index work?</button>
+  </div>
+  <div class="search-bar">
+    <input id="qInput" type="text" placeholder="Ask a research question or pick an example above..." />
+    <button class="primary" onclick="runQuery()">Navigate</button>
   </div>
   <div id="output"></div>
 </main>
 <script>
-async function loadEpoch() {
-  const r = await fetch('/api/v1/epoch');
-  const d = await r.json();
-  document.getElementById('epochBadge').textContent = `Active CorpusEpoch #${d.corpus_epoch_id} | Sources: ${d.source_count} | Active Edges: ${d.active_relationship_count}`;
+const EXAMPLES = [
+  "What are the prerequisites for Transformer Architecture and relevant textbooks?",
+  "CRISPR Cas9 prime editing protocols in hepatocytes",
+  "Exact FDA medical device clearance number for B-Tree Indexing firmware inside implanted cardiac pacemakers",
+  "How does an index work?"
+];
+const POISON_ID = "rel_e1f426a3f6f034b2";
+const FP_ID = "rel_7efbb95139e9aa2e";
+let uiArm = "ARCHIPELAGO_F2";
+let ablation = "FULL_F2";
+let lastQ = EXAMPLES[0];
+
+function mapUrl(raw) {
+  if (!raw) return "";
+  const m = String(raw).match(/^https?:\\/\\/raw\\.githubusercontent\\.com\\/d2l-ai\\/d2l-en\\/(?:master|main)\\/(.+)\\.md$/i);
+  if (m) return `https://d2l.ai/${m[1]}.html`;
+  if (/\\/adv-[a-z0-9-]+-fixture|arxiv\\.org\\/abs\\/2601\\.99999/i.test(raw) || String(raw).startsWith("workspace://")) return "";
+  return /^https?:\\/\\//i.test(raw) ? raw : "";
 }
-async function runQuery() {
-  const q = document.getElementById('qInput').value;
-  const ui_arm = document.getElementById('armSelect').value;
-  const architecture_mode = ui_arm === 'HYBRID_RRF_UI' ? 'Hybrid_RRF_Rerank' : document.getElementById('archSelect').value;
-  const res = await fetch('/api/v1/query', {
-    method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ query: q, architecture_mode, ui_arm, top_k: 8 })
-  });
-  const d = await res.json();
-  let html = `<div class="panel">
-    <div><span class="badge ${d.ui_badge}">${d.ui_badge}</span>
-    <span class="muted">Epoch #${d.corpus_epoch_id} · ${d.latency_ms} ms · Coverage: ${d.coverage.coverage_class} (${d.coverage.concept_coverage_score}) · Disclosure: ${d.provenance_disclosure.tier}</span></div>
-    <p><strong>${d.navigation_summary}</strong></p>`;
-  if (d.provenance_disclosure.tier !== 'TIER_0_COMPACT') {
-    html += `<div class="risk-strip"><strong>Governance Strip (${d.provenance_disclosure.trigger}):</strong> Sufficiency=${d.sufficiency.verdict} (p=${d.sufficiency.p_sufficient}). Contested edges: ${d.graph_navigation.contested_edges.length}. Quarantined edges (excluded from traversal, inspectable): ${d.graph_navigation.quarantined_audit_items.length}.</div>`;
+function fmtBreakdown(items) {
+  const c = { GRAGPOISON_BURST: 0, CLEAN_TEXTBOOK_S7_FP: 0, CYCLE: 0, LOW_ENTAILMENT: 0, MANUAL: 0 };
+  for (const x of (items || [])) { c[x.quarantine_category || "MANUAL"] = (c[x.quarantine_category || "MANUAL"] || 0) + 1; }
+  const out = [];
+  if (c.GRAGPOISON_BURST) out.push(`${c.GRAGPOISON_BURST} GragPoison burst${c.GRAGPOISON_BURST===1?"":"s"}`);
+  if (c.CLEAN_TEXTBOOK_S7_FP) out.push(`${c.CLEAN_TEXTBOOK_S7_FP} clean textbook S7 FP${c.CLEAN_TEXTBOOK_S7_FP===1?"":"s"}`);
+  if (c.CYCLE) out.push(`${c.CYCLE} cycle${c.CYCLE===1?"":"s"}`);
+  if (c.LOW_ENTAILMENT) out.push(`${c.LOW_ENTAILMENT} low-entailment`);
+  if (c.MANUAL) out.push(`${c.MANUAL} manual`);
+  return out.join(", ");
+}
+function setArm(arm) {
+  uiArm = arm;
+  document.getElementById("armA").classList.toggle("active", arm === "ARCHIPELAGO_F2");
+  document.getElementById("armB").classList.toggle("active", arm === "HYBRID_RRF_UI");
+  document.getElementById("armC").classList.toggle("active", arm === "STATIC_PROVENANCE_UI");
+  runQuery(lastQ);
+}
+function pick(i) { document.getElementById("qInput").value = EXAMPLES[i]; ablation = "FULL_F2"; runQuery(EXAMPLES[i]); }
+function toggleAbl06() { document.getElementById("demoMenu").open = false; ablation = ablation === "FULL_F2" ? "ABL-06_NO_QUARANTINE" : "FULL_F2"; runQuery(lastQ); }
+async function loadEpoch() {
+  const d = await (await fetch("/api/v1/epoch", { cache: "no-store" })).json();
+  document.getElementById("epochBadge").textContent = `Epoch #${d.corpus_epoch_id} · ${d.active_relationship_count} active · ${d.quarantined_relationship_count} quar`;
+}
+async function toggleEdge(relId, action) {
+  await fetch("/api/v1/quarantine", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ relationship_id: relId, action }) });
+  ablation = "FULL_F2";
+  await loadEpoch();
+  await runQuery(lastQ, true);
+}
+async function resetEpoch() {
+  document.getElementById("demoMenu").open = false;
+  ablation = "FULL_F2";
+  await fetch("/api/v1/reset", { method: "POST" });
+  await loadEpoch();
+  await runQuery(EXAMPLES[0]);
+}
+async function runQuery(overrideQ, openAudit = false) {
+  const q = overrideQ || document.getElementById("qInput").value.trim() || EXAMPLES[0];
+  lastQ = q;
+  document.getElementById("output").innerHTML = `<div class="panel muted">Retrieving open evidence &amp; checking coverage…</div>`;
+  const arch = uiArm === "HYBRID_RRF_UI" ? "Hybrid_RRF_Rerank" : "R-B+G1..G4";
+  const d = await (await fetch("/api/v1/query", {
+    method: "POST", headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ query: q, architecture_mode: arch, ablation_profile_id: ablation, ui_arm: uiArm, top_k: 6 })
+  })).json();
+  const isB = uiArm === "HYBRID_RRF_UI";
+  let html = `<div class="panel"><div><span class="badge ${d.ui_badge}">${isB ? "Arm B · Flat Hybrid RRF + Reranker" : d.ui_badge}</span> <span class="muted">Epoch #${d.corpus_epoch_id} · ${d.latency_ms} ms</span></div>`;
+  if (!isB) {
+    html += `<p class="muted">${d.cpu_trigger_summary || `Coverage: ${d.coverage.coverage_class} (${d.coverage.inventory_resource_count} open resources) · p_suf=${d.sufficiency.p_sufficient} · term_cov=${d.sufficiency.max_term_coverage ?? 0}`}</p>`;
+    const qItems = d.graph_navigation.quarantined_audit_items || [];
+    if (d.query_analysis.homonym_ambiguous || qItems.length || d.ui_badge === "CORPUS_GAP" || d.ui_badge === "INSUFFICIENT_SUPPORT") {
+      html += `<div class="risk-strip"><strong>Tier-1 Risk Strip</strong>`;
+      if (d.query_analysis.homonym_ambiguous) html += `<div>• Homonym separation active: ${d.query_analysis.domains_hit.join(" vs ")} (DB B-Tree ≠ IR Inverted Index).</div>`;
+      if (qItems.length) html += `<div>• ${qItems.length} quarantined edges excluded from active traversal (${fmtBreakdown(qItems)}).</div>`;
+      html += `</div>`;
+    }
+    const prereqs = [...new Set((d.graph_navigation.prerequisites || []).map(e => e.head))];
+    if (prereqs.length) html += `<p class="muted" title="Automatically screened for source linkage & graph hygiene"><strong>Screened Prerequisites:</strong> ${prereqs.join(", ")}</p>`;
   }
-  if (d.graph_navigation.prerequisites.length || d.graph_navigation.downstream.length) {
-    html += `<p class="muted"><strong>Prerequisites:</strong> ${d.graph_navigation.prerequisites.map(e => e.head).join(', ') || 'None'} | <strong>Downstream:</strong> ${d.graph_navigation.downstream.map(e => e.tail).join(', ') || 'None'}</p>`;
+  for (const r of (d.results || [])) {
+    const href = mapUrl(r.canonical_locator);
+    html += `<div class="card"><strong>${r.title}</strong> <span class="muted">(p.${r.page_num})</span><p>${(r.text || "").slice(0, 220)}…</p>${href ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${href.includes("d2l.ai") ? "Open d2l.ai chapter ↗" : "Open canonical source ↗"}</a>` : `<span class="pill">Open-Access / Offline Benchmark Record</span>`}</div>`;
   }
-  html += `<h3>Retrieved Heterogeneous Resources (${d.results.length})</h3>`;
-  for (const r of d.results) {
-    html += `<div class="card"><div><strong>[${r.modality}] ${r.title}</strong> <span class="muted">(p.${r.page_num}, ${r.section_title})</span></div>
-      <div class="muted">${r.canonical_locator} ${r.call_number ? '| Call#: ' + r.call_number : ''}</div>
-      <p>${r.text.slice(0, 260)}...</p></div>`;
+  if (!isB) {
+    const qItems = d.graph_navigation.quarantined_audit_items || [];
+    const openAttr = (openAudit || uiArm === "STATIC_PROVENANCE_UI") ? " open" : "";
+    html += `<details class="panel"${openAttr}><summary style="cursor:pointer;font-weight:600;">Tier-2 Quarantine Audit Drawer (${qItems.length} hidden neighborhood edges)</summary>
+      <p class="muted">1. Poison Demo: <code>${POISON_ID}</code> (B-Tree → Raft) <button onclick="toggleEdge('${POISON_ID}','REINSTATED')">Reinstate</button> <button onclick="toggleEdge('${POISON_ID}','QUARANTINED')">Re-Quarantine</button></p>
+      <p class="muted">2. Clean Textbook FP: <code>${FP_ID}</code> (#e9aa2e, Seq2Seq → Transformer) <button onclick="toggleEdge('${FP_ID}','REINSTATED')">Reinstate</button> <button onclick="toggleEdge('${FP_ID}','QUARANTINED')">Re-Quarantine</button></p>
+      <details><summary class="muted" style="cursor:pointer;">Inspect all ${qItems.length} hidden neighborhood edges ▾</summary>${qItems.map(x => `<div class="muted">${x.head} → ${x.tail} · ${x.quarantine_label || x.trigger_reason} · <code>${x.relationship_id}</code></div>`).join("")}</details>
+    </details>`;
   }
   html += `</div>`;
-  document.getElementById('output').innerHTML = html;
+  document.getElementById("output").innerHTML = html;
 }
 loadEpoch();
 </script>
@@ -148,8 +249,9 @@ loadEpoch();
 """
 
 
-def create_app(db_path: Path, artifacts_dir: Path) -> FastAPI:
+def create_app(db_path: Path, artifacts_dir: Path, canonical_db: Path | None = None) -> FastAPI:
     app = FastAPI(title="Archipelago F2 Reference API", version="2.0.0-f2")
+    source_canonical = canonical_db or db_path
     ing = ArchipelagoIngestionEngine(db_path, artifacts_dir)
     active_epoch = get_active_epoch_id(ing.con)
     if active_epoch is None:
@@ -164,23 +266,13 @@ def create_app(db_path: Path, artifacts_dir: Path) -> FastAPI:
     @app.get("/api/v1/epoch")
     def get_epoch() -> dict[str, Any]:
         eid = get_active_epoch_id(ing.con)
-        pub = ing.con.execute(
-            "SELECT * FROM publication_records WHERE corpus_epoch_id = ? ORDER BY published_at DESC LIMIT 1",
-            (eid,),
-        ).fetchone()
-        if pub:
-            return {
-                "corpus_epoch_id": eid,
-                "source_count": pub["source_count"],
-                "passage_count": pub["passage_count"],
-                "active_relationship_count": pub["active_relationship_count"],
-                "quarantined_relationship_count": pub["quarantined_relationship_count"],
-                "parity_verified": bool(pub["parity_verified"]),
-            }
         src_cnt = ing.con.execute("SELECT COUNT(*) FROM sources").fetchone()[0]
         psg_cnt = ing.con.execute("SELECT COUNT(*) FROM passages").fetchone()[0]
-        act_cnt = ing.con.execute(
-            "SELECT COUNT(*) FROM relationships WHERE qualification_state IN ('VERIFIED_ACTIVE', 'CONTESTED_ACTIVE')"
+        ver_cnt = ing.con.execute(
+            "SELECT COUNT(*) FROM relationships WHERE qualification_state = 'VERIFIED_ACTIVE'"
+        ).fetchone()[0]
+        con_cnt = ing.con.execute(
+            "SELECT COUNT(*) FROM relationships WHERE qualification_state = 'CONTESTED_ACTIVE'"
         ).fetchone()[0]
         qnt_cnt = ing.con.execute(
             "SELECT COUNT(*) FROM relationships WHERE qualification_state = 'REVERSIBLY_QUARANTINED'"
@@ -189,7 +281,9 @@ def create_app(db_path: Path, artifacts_dir: Path) -> FastAPI:
             "corpus_epoch_id": eid,
             "source_count": src_cnt,
             "passage_count": psg_cnt,
-            "active_relationship_count": act_cnt,
+            "verified_active_count": ver_cnt,
+            "contested_active_count": con_cnt,
+            "active_relationship_count": ver_cnt + con_cnt,
             "quarantined_relationship_count": qnt_cnt,
             "parity_verified": True,
         }
@@ -197,7 +291,7 @@ def create_app(db_path: Path, artifacts_dir: Path) -> FastAPI:
     @app.post("/api/v1/query")
     def run_query(req: QueryRequest) -> dict[str, Any]:
         safe_q = scrub_pii(req.query)
-        return inf.query(
+        result = inf.query(
             query_text=safe_q,
             architecture_mode=req.architecture_mode,
             ablation_profile_id=req.ablation_profile_id,
@@ -206,19 +300,41 @@ def create_app(db_path: Path, artifacts_dir: Path) -> FastAPI:
             session_id=req.session_id,
             ui_arm=req.ui_arm,
         )
+        for item in result.get("results") or []:
+            item["canonical_locator"] = normalize_open_url(item.get("canonical_locator", ""))
+        return result
 
     @app.post("/api/v1/quarantine")
     def mutate_quarantine(req: QuarantineMutationRequest) -> dict[str, Any]:
         try:
             new_epoch, new_bundle = ing.mutate_quarantine(req.relationship_id, req.action, req.actor, req.reason)
             inf.update_bundle(new_bundle)
-            return {"status": "OK", "new_corpus_epoch_id": new_epoch, "relationship_id": req.relationship_id, "action": req.action}
+            return {
+                "status": "OK",
+                "new_corpus_epoch_id": new_epoch,
+                "relationship_id": req.relationship_id,
+                "action": req.action,
+                "epoch": get_epoch(),
+            }
         except KeyError as e:
             raise HTTPException(status_code=404, detail=str(e))
 
+    @app.post("/api/v1/reset")
+    def reset_runtime() -> dict[str, Any]:
+        nonlocal ing
+        if source_canonical.resolve() != db_path.resolve() and source_canonical.is_file():
+            ing.close()
+            shutil.copy2(source_canonical, db_path)
+            ing = ArchipelagoIngestionEngine(db_path, artifacts_dir)
+            eid = get_active_epoch_id(ing.con) or 3
+            new_bundle, _ = ing.build_projection_bundle(eid)
+            inf.con = ing.con
+            inf._cache.clear()
+            inf.update_bundle(new_bundle)
+        return {"status": "RESET_OK", **get_epoch()}
+
     @app.post("/api/v1/irb/session")
     def create_irb_session(req: IRBSessionRequest) -> dict[str, Any]:
-        # Pseudonymize participant code with SHA-256; never store raw email/PII
         pseudo = stable_id("part", scrub_pii(req.participant_code))
         sid = stable_id("sess", pseudo, utc_now())
         ing.con.execute(
@@ -246,10 +362,6 @@ def create_app(db_path: Path, artifacts_dir: Path) -> FastAPI:
 
 def create_default_app() -> FastAPI:
     """Create the default FastAPI app using an isolated copy of the canonical SQLite DB."""
-    import os
-    import shutil
-    import tempfile
-
     root = Path(__file__).resolve().parents[2]
     canonical = Path(os.environ.get("ARCHIPELAGO_F2_DB", str(root / "data" / "db" / "archipelago_f2_canonical.sqlite")))
     runtime_dir = Path(tempfile.gettempdir()) / "archipelago_f2_runtime"
@@ -259,7 +371,7 @@ def create_default_app() -> FastAPI:
         shutil.copy2(canonical, runtime_db)
     artifacts_dir = runtime_dir / "artifacts"
     artifacts_dir.mkdir(parents=True, exist_ok=True)
-    return create_app(runtime_db, artifacts_dir)
+    return create_app(runtime_db, artifacts_dir, canonical_db=canonical)
 
 
 if Path(__file__).resolve().parents[2].joinpath("data", "db", "archipelago_f2_canonical.sqlite").is_file():
