@@ -1,36 +1,26 @@
-Archipelago F2 — SIGIR 2027 Walkthrough Narration Script (Scene-Synced)
-Voice: piper:en_US-lessac-medium.onnx (local neural TTS, adelay + amix + loudnorm -16 LUFS)
-Video: demo_walkthrough_sigir2027_synced.mp4 (04:45)
+Archipelago F2 — SIGIR 2027 Walkthrough Narration Script
+==========================================================
 
-[00:02 - 00:24] Intro · Live Zero-Login Workbench
-Welcome to Archipelago F2, our SIGIR 2027 demonstration of coverage-aware, evidence-governed academic navigation. This live workbench runs with zero login over 235 open-license canonical records pinned on Hugging Face, starting at Corpus Epoch 3 with 104 verified edges, 1 contested edge, and 51 reversibly quarantined edges.
+[00:00–00:30] (01_intro, 30.7s)
+Welcome to Archipelago F2, our SIGIR twenty twenty-seven demonstration of evidence-governed academic navigation with reversible quarantine and coverage-gated abstention. This live zero-login workbench runs over two hundred thirty-five open-license records starting at Corpus Epoch three: one hundred five active edges, including one contested, and fifty-one quarantined. Notice the CPU Heuristic Mode badge: the live web demo runs without DeBERTa NLI, whereas offline paper metrics evaluate the full GPU pipeline with DeBERTa NLI.
 
-[00:30 - 00:45] Step 1a · Arm A · Live XKIRO Synthesis & Citations
-In Arm A, we query the prerequisites for Transformer Architecture. Archipelago retrieves open textbook passages and calls live XKIRO Cohere Command-A to synthesize a structured answer with numbered inline citations and clickable source links on every card.
+[00:30–00:57] (02_arm_b_c, 26.6s)
+First, we query prerequisites for Transformer Architecture and compare all three evaluation arms. In Arm B, reviewers see a flat hybrid RRF plus reranker baseline only: retrieved passages with zero graph, zero prerequisites, and zero governance controls. Switching to Arm C keeps the Tier-2 Quarantine Audit Drawer auto-expanded on load, showing Card one, the poisoned B-Tree to Raft edge, cleanly labeled QUARANTINED at initial Epoch three.
 
-[00:50 - 01:09] Step 1b · Tier-1 Risk Strip & 1-Hop OKF Mini-Graph
-Below the synthesis sits the auto-triggered Tier-1 Risk Strip, disclosing all 23 excluded edges: 6 GragPoison bursts, 7 clean textbook S7 false positives, 9 malformed cycles, and 1 low-entailment edge. The enlarged Cytoscape mini-graph maps verified prerequisites and open resources with zoom controls.
+[00:57–01:23] (03_arm_a_inspector, 26.2s)
+Now we switch to Arm A, progressive disclosure. It surfaces live synthesis with numbered inline citations and clickable d2l.ai textbook links. Below sits the Tier-1 Risk Strip disclosing all twenty-three excluded neighborhood edges: six GragPoison bursts, seven clean textbook S-seven false positives, nine malformed cycles, and one low-entailment edge. Clicking any node in the inline one-hop graph opens the live F2 Inspector with canonical provenance.
 
-[01:12 - 01:24] Step 1c · Arm B (Hybrid RRF) & Arm C (Static Expanded)
-With one click, reviewers switch to Arm B for a Hybrid RRF baseline, or Arm C where provenance and the Tier-2 audit drawer remain always expanded—supporting controlled user studies over the identical backend corpus.
+[01:23–01:56] (04_abstention_crispr_h13, 33.3s)
+Next, we demonstrate two-way diagnostic abstention. For out-of-distribution CRISPR Cas9 prime editing, the Coverage Probe plus Gate G three and C fourteen sufficiency emit CORPUS GAP with zero open resources and term coverage zero point two nine, below zero point three four. The empty graph is hidden and live synthesis is completely suppressed. For H thirteen—an FDA pacemaker question about B-Tree Indexing—nine in-domain resources exist, but C fourteen sufficiency returns zero point five two, below zero point five six, triggering INSUFFICIENT SUPPORT and locking synthesis.
 
-[01:31 - 01:45] Step 1d · Full-Screen OKF Graph Explorer
-The full-screen Knowledge Graph Explorer renders a concentric radial layout clear of the inspector panel. Green arrows mark verified prerequisites, dashed red lines mark quarantined edges, and clicking any edge reveals its verbatim quote and live governance toggle.
+[01:56–02:13] (05_homonym_index, 16.8s)
+Querying the ambiguous term index triggers cross-domain homonym separation. Archipelago keeps Database B-Tree Indexing and Information Retrieval Inverted Index strictly separated across their distinct namespaces without unsafe merging, while still disclosing quarantined edges in the Tier-1 Risk Strip.
 
-[01:56 - 02:11] Step 2a · OOD Abstention (CRISPR Cas9)
-Next, we run an out-of-distribution query on CRISPR-Cas9 prime editing. Gate G2 immediately flags CORPUS_GAP_OR_INSUFFICIENT, expands the Tier-1 Risk Strip, and suppresses live language model generation completely—emitting zero hallucinated citations.
+[02:13–02:46] (06_quarantine_reinstate, 33.3s)
+Now we demonstrate live reversible single-edge quarantine using the side-by-side Tier-2 cards. At Epoch three, Card one—rel_e1f426a3f6f034b2—is QUARANTINED. Clicking Reinstate advances only this single edge to Epoch four with one hundred six active edges, with zero misleading ABL-06 banner. The Before After diff strip confirms that active graph edges changed while cited passages stayed unchanged, and the Tier-1 split remains six GragPoison versus seven clean textbook false positives. Clicking Check Raft Prereqs proves the leak: B-Tree Indexing now appears inside Raft Consensus prerequisites.
 
-[02:28 - 02:50] Step 2a-bridge · Frozen Held-Out 30 GPU Arctic Results
-On the frozen held-out 30 benchmark using Snowflake Arctic embeddings on an L4 GPU, Archipelago F2 achieves 25 out of 30 overall abstention accuracy, catching 10 out of 10 out-of-distribution queries and 8 out of 10 hard non-entailed queries—tying the score-threshold baseline with McNemar p equal to 1.0, while preventing graph poisoning without fabricating sources.
+[02:46–03:29] (07_requarantine_fp_limits, 42.7s)
+Clicking Re-Quarantine returns cleanly to Epoch five with one hundred five active edges and all twenty-three neighborhood quarantined edges intact, clearing the Raft leak immediately. Beside Card one sits Card two, our clean textbook false positive Seq-to-Seq to Transformer, ending in e9aa2e, ready for curator recovery. Honest limits are disclosed right in the drawer: in-domain burst A three blocks zero of nine, adaptive four-by-three Sybil blocks zero of twelve, and live CPU mode lacks neural NLI for hard non-entailed claims. On the frozen held-out thirty GPU Arctic benchmark, F2 scores twenty-five of thirty—tying Score-Threshold with McNemar p equal one point zero—while cutting Unqualified GraphRAG poisoning from eighteen to zero of thirty.
 
-[03:06 - 03:22] Step 2b · Homonym Separation: "index"
-Querying the ambiguous term index triggers cross-domain homonym separation. Database B-Tree indexing and Information Retrieval inverted indexing stay strictly distinct without unsafe cross-domain merging, and the Risk Strip reports the exact 7 quarantined edges scoped to this neighborhood.
-
-[03:34 - 04:00] Step 3a · Live Quarantine Reinstate (Epoch #3 → #4)
-Now watch live graph governance inside the Tier-2 Audit Drawer. Reinstating GragPoison edge ending in 34 b 2 advances the session atomically from Epoch 3 to Epoch 4 and exposes the poisoned link under ablation A B L 06. Our honesty panel openly discloses known limits: the adaptive 4 by 3 Sybil bypass at 48.3 percent dev ASR, and the A3 single-source hub bypass at 30 percent held-out ASR.
-
-[04:10 - 04:21] Step 3b · Atomic Re-Quarantine Swap (Epoch #4 → #5)
-Re-quarantining that edge performs an atomic pointer swap to Epoch 5, immediately removing the poisoned link and cutting held-out poison attack success rate from 60 percent down to 0 out of 30.
-
-[04:26 - 04:38] Step 4 & Outro · S7 FPs Audit & One-Click Erasure
-Auditors separate real GragPoison bursts from the 7 clean Transformer textbook S7 false positives, then click Erase Session to purge state cleanly. Try the live zero-login demo at archipelago-sigir.vercel.app.
+[03:29–03:54] (08_full_graph_reset_erase, 25.2s)
+Finally, the full-screen Knowledge Graph Explorer at slash graph mode F two displays a clean header with only Chat, Full Graph, and our public GitHub repository link. The legend reports one hundred five active screened, one contested, and fifty-one quarantined edges at Corpus Epoch three. Back in chat, Demo Controls lets reviewers click Reset number three to restore the canonical snapshot and Erase Session to clear session telemetry cleanly. Thank you for watching.
