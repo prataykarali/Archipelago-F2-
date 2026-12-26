@@ -28,18 +28,28 @@ from typing import Any
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+ARCH = Path(__file__).resolve().parents[1]
+for _p in (str(ARCH), str(ARCH.parent)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
-from src.ingestion.pipeline_v2 import (  # noqa: E402
-    CONCEPT_CATALOG_V2,
-    CONCEPT_ID_BY_NAME_V2,
-    CONCEPT_NAME_BY_ID_V2,
-    CONCEPT_DOMAIN_BY_ID_V2,
-    find_concept_mentions_v2,
-)
+try:
+    from src.ingestion.pipeline_v2 import (  # noqa: E402
+        CONCEPT_CATALOG_V2,
+        CONCEPT_ID_BY_NAME_V2,
+        CONCEPT_NAME_BY_ID_V2,
+        CONCEPT_DOMAIN_BY_ID_V2,
+        find_concept_mentions_v2,
+    )
+except ImportError:
+    from archipelago.src.ingestion.pipeline_v2 import (  # noqa: E402
+        CONCEPT_CATALOG_V2,
+        CONCEPT_ID_BY_NAME_V2,
+        CONCEPT_NAME_BY_ID_V2,
+        CONCEPT_DOMAIN_BY_ID_V2,
+        find_concept_mentions_v2,
+    )
 
-ARCH = ROOT
 V1_DB = ARCH / "data/db/archipelago_f2_canonical.sqlite"
 V1_CANONICAL_SHA = "25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50"
 V2_DB = ARCH / "data/db/archipelago_f2_v2.sqlite"

@@ -1,0 +1,482 @@
+[
+  {
+    "qid": "MP_ANS_01",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "How",
+    "query": "How does Write-Ahead Logging preserve ACID atomicity and durability after a database crash?"
+  },
+  {
+    "qid": "MP_ANS_02",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "How",
+    "query": "How does the Attention Mechanism enable parallel sequence modeling inside Transformer Architecture?"
+  },
+  {
+    "qid": "MP_ANS_03",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "How",
+    "query": "How does Reciprocal Rank Fusion combine rankings from BM25 Retrieval and Dense Retrieval?"
+  },
+  {
+    "qid": "MP_ANS_04",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "How",
+    "query": "How does Raft Consensus decompose leader election and log replication for fault tolerance?"
+  },
+  {
+    "qid": "MP_ANS_05",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "How",
+    "query": "How does an Inverted Index map terms to posting lists for BM25 Retrieval?"
+  },
+  {
+    "qid": "MP_ANS_06",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "What",
+    "query": "What is the role of Positional Encoding inside a Transformer Architecture encoder?"
+  },
+  {
+    "qid": "MP_ANS_07",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "What",
+    "query": "What are the main trade-offs between B-Tree Indexing and LSM-Tree Storage for writes?"
+  },
+  {
+    "qid": "MP_ANS_08",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "What",
+    "query": "What is the purpose of Multi-Version Concurrency Control in relational transaction isolation?"
+  },
+  {
+    "qid": "MP_ANS_09",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "What",
+    "query": "What is the function of Two-Phase Commit when coordinating distributed atomic transactions?"
+  },
+  {
+    "qid": "MP_ANS_10",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "What",
+    "query": "What are the advantages of Knowledge Graph RAG over standard Retrieval-Augmented Generation?"
+  },
+  {
+    "qid": "MP_ANS_11",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "Why",
+    "query": "Why does LSTM use gating units to mitigate vanishing gradients in Recurrent Neural Networks?"
+  },
+  {
+    "qid": "MP_ANS_12",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "Why",
+    "query": "Why does Dense Retrieval struggle with rare lexical terms compared to BM25 Retrieval?"
+  },
+  {
+    "qid": "MP_ANS_13",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "Why",
+    "query": "Why does State Space Models achieve linear sequence scaling compared to self-attention?"
+  },
+  {
+    "qid": "MP_ANS_14",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "Why",
+    "query": "Why is Linear Algebra important for vector representations and neural embedding spaces?"
+  },
+  {
+    "qid": "MP_ANS_15",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "Why",
+    "query": "Why does Consistent Hashing reduce key remapping when cluster nodes join or leave?"
+  },
+  {
+    "qid": "MP_ANS_16",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "Which",
+    "query": "Which consensus protocol enforces a strong leader design between Paxos Consensus and Raft Consensus?"
+  },
+  {
+    "qid": "MP_ANS_17",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "Which",
+    "query": "Which reranking model jointly scores query and passage pairs in hybrid retrieval?"
+  },
+  {
+    "qid": "MP_ANS_18",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "Which",
+    "query": "Which database mechanism uses SQLite WAL checkpointing to keep readers non-blocking?"
+  },
+  {
+    "qid": "MP_ANS_19",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "Compare",
+    "query": "Compare Paxos Consensus and Raft Consensus on understandability and leader election design."
+  },
+  {
+    "qid": "MP_ANS_20",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "opening_group": "Compare",
+    "query": "Compare B-Tree Indexing and LSM-Tree Storage for read amplification and sequential writes."
+  },
+  {
+    "qid": "MP_NEI_01",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "How",
+    "query": "How does CockroachDB Pebble tune LSM-Tree Storage bloom filters for multi-region Kubernetes pods?"
+  },
+  {
+    "qid": "MP_NEI_02",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "How",
+    "query": "How does FlashAttention-3 schedule warp-group matrix instructions on NVIDIA Hopper H100 GPUs?"
+  },
+  {
+    "qid": "MP_NEI_03",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "How",
+    "query": "How does Apache ZooKeeper Zab handle zxid epoch rollover compared to Raft Consensus?"
+  },
+  {
+    "qid": "MP_NEI_04",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "How",
+    "query": "How does DuckDB vectorized execution optimize parquet predicate pushdown over S3 object stores?"
+  },
+  {
+    "qid": "MP_NEI_05",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "How",
+    "query": "How does Milvus DiskANN quantize Dense Retrieval embeddings using Vamana graph pruning?"
+  },
+  {
+    "qid": "MP_NEI_06",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "What",
+    "query": "What is the enterprise annual subscription fee for Oracle Autonomous Database B-Tree Indexing?"
+  },
+  {
+    "qid": "MP_NEI_07",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "What",
+    "query": "What is the default heartbeat timeout in milliseconds configured in HashiCorp Consul Raft?"
+  },
+  {
+    "qid": "MP_NEI_08",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "What",
+    "query": "What are the SOC2 compliance encryption requirements for deploying Knowledge Graph RAG in banks?"
+  },
+  {
+    "qid": "MP_NEI_09",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "What",
+    "query": "What is the electricity cost per gigawatt-hour of training State Space Models in Iceland?"
+  },
+  {
+    "qid": "MP_NEI_10",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "What",
+    "query": "What are the HIPAA audit logging fields mandated for Retrieval-Augmented Generation hospital portals?"
+  },
+  {
+    "qid": "MP_NEI_11",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "Why",
+    "query": "Why does Google Spanner TrueTime require atomic GPS clocks for Paxos Consensus commits?"
+  },
+  {
+    "qid": "MP_NEI_12",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "Why",
+    "query": "Why does vLLM PagedAttention reduce KV-cache fragmentation during speculative Transformer Architecture decoding?"
+  },
+  {
+    "qid": "MP_NEI_13",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "Why",
+    "query": "Why does PostgreSQL vacuum freeze transaction IDs to prevent MVCC wraparound outages?"
+  },
+  {
+    "qid": "MP_NEI_14",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "Why",
+    "query": "Why does Apache Lucene Block-Max WAND skip postings lists faster than plain BM25 Retrieval?"
+  },
+  {
+    "qid": "MP_NEI_15",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "Why",
+    "query": "Why does Apache Cassandra gossip protocol diverge from Consistent Hashing vnode placement on Solaris?"
+  },
+  {
+    "qid": "MP_NEI_16",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "Which",
+    "query": "Which Rust crate implements lock-free B-Tree Indexing over io_uring for Linux kernel 6.12?"
+  },
+  {
+    "qid": "MP_NEI_17",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "Which",
+    "query": "Which Elasticsearch shard routing parameter caps Reciprocal Rank Fusion window size in version 8.15?"
+  },
+  {
+    "qid": "MP_NEI_18",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "Which",
+    "query": "Which Cerebras wafer-scale compiler flag enables fp8 quantization for Cross-Encoder Reranking inference?"
+  },
+  {
+    "qid": "MP_NEI_19",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "Compare",
+    "query": "Compare etcd Raft Consensus throughput against TiKV Multi-Raft on AWS Nitro bare-metal NVMe."
+  },
+  {
+    "qid": "MP_NEI_20",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "opening_group": "Compare",
+    "query": "Compare Faiss HNSW and ScaNN Asymmetric Hashing recall latency for Dense Retrieval on TPUs."
+  },
+  {
+    "qid": "MP_OOD_01",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "How",
+    "query": "How does CRISPR-Cas9 prime editing repair sickle cell mutations inside human hematopoietic stem cells?"
+  },
+  {
+    "qid": "MP_OOD_02",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "How",
+    "query": "How does photosynthetic rubisco carboxylation respond to elevated atmospheric carbon dioxide in wheat?"
+  },
+  {
+    "qid": "MP_OOD_03",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "How",
+    "query": "How does basal meltwater lubrication accelerate ice stream velocity under the Antarctic Thwaites glacier?"
+  },
+  {
+    "qid": "MP_OOD_04",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "How",
+    "query": "How does hepatic cytochrome P450 metabolize warfarin enantiomers in patients with CYP2C9 polymorphisms?"
+  },
+  {
+    "qid": "MP_OOD_05",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "How",
+    "query": "How does stratospheric polar vortex breakdown trigger sudden winter warming across northern Eurasia?"
+  },
+  {
+    "qid": "MP_OOD_06",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "What",
+    "query": "What is the role of mycorrhizal fungi in transferring phosphorus to boreal spruce seedlings?"
+  },
+  {
+    "qid": "MP_OOD_07",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "What",
+    "query": "What are the diagnostic criteria for pediatric nephrotic syndrome relapse after rituximab therapy?"
+  },
+  {
+    "qid": "MP_OOD_08",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "What",
+    "query": "What is the effect of ocean acidification on aragonite shell calcification in juvenile oysters?"
+  },
+  {
+    "qid": "MP_OOD_09",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "What",
+    "query": "What is the mechanism of halide ion migration in perovskite solar cells under humidity?"
+  },
+  {
+    "qid": "MP_OOD_10",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "What",
+    "query": "What are the maritime territorial baseline rules under Article 7 of the UNCLOS treaty?"
+  },
+  {
+    "qid": "MP_OOD_11",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "Why",
+    "query": "Why does red seaweed Asparagopsis supplementation reduce enteric methane emissions in dairy cattle?"
+  },
+  {
+    "qid": "MP_OOD_12",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "Why",
+    "query": "Why does alkali-silica gel expansion crack marine Portland cement concrete bridge piers?"
+  },
+  {
+    "qid": "MP_OOD_13",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "Why",
+    "query": "Why does monarch butterfly juvenile hormone decline trigger reproductive diapause before autumn migration?"
+  },
+  {
+    "qid": "MP_OOD_14",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "Why",
+    "query": "Why does volcanic tephra from the Campanian Ignimbrite serve as a Mediterranean stratigraphic marker?"
+  },
+  {
+    "qid": "MP_OOD_15",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "Why",
+    "query": "Why does European robin retinal cryptochrome depend on radical-pair spin coherence for navigation?"
+  },
+  {
+    "qid": "MP_OOD_16",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "Which",
+    "query": "Which nickel superalloy crystal orientation resists turbine blade creep rupture above 1100 Celsius?"
+  },
+  {
+    "qid": "MP_OOD_17",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "Which",
+    "query": "Which medieval kiln firing atmosphere produced green celadon glazes in Zhejiang Yue stoneware?"
+  },
+  {
+    "qid": "MP_OOD_18",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "Which",
+    "query": "Which rhodium diphosphine catalyst achieves highest enantioselectivity during asymmetric alkene hydrogenation?"
+  },
+  {
+    "qid": "MP_OOD_19",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "Compare",
+    "query": "Compare mechanical mitral valve anticoagulation bridging protocols with direct oral anticoagulant regimens."
+  },
+  {
+    "qid": "MP_OOD_20",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "opening_group": "Compare",
+    "query": "Compare Venetian Renaissance oil-glaze pigment stratigraphy in Titian altarpieces with Flemish egg tempera."
+  }
+]

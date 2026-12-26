@@ -1,0 +1,18 @@
+Title:
+Archipelago F2: Interactive Syllabus Graph Auditing and Reversible CPU Quarantine for Academic GraphRAG
+
+Author:
+Pratay Karali (Institute of Engineering and Management (IEM), New Town, Kolkata, West Bengal, India; pratay.karali2005@gmail.com)
+
+Track:
+ACM SIGIR 2027 Demonstrations
+
+Abstract:
+Graph-based Retrieval-Augmented Generation (GraphRAG) systems routinely construct concept graphs automatically and surface unverified links as authoritative background knowledge, leaving instructors and students vulnerable to extraction errors, injected prerequisite cycles, and dispersed knowledge poisoning. We demonstrate Archipelago F2, an interactive CPU-only curation and query-auditing workbench for academic GraphRAG built around one direct workflow: paste a course syllabus, inspect sentence-grounded links with honest screening states, and reverse bad calls in one click. Rather than treating automated filtering as a truth oracle, Archipelago F2 separates single-source screened edges (NEEDS_CURATOR_CHECK), curated-reference contradictions (CONTESTED_ACTIVE), and blocked anomalies (REVERSIBLY_QUARANTINED) using a support-priority cycle resolver, hub-burst and prompt-injection checks, and a frozen corpus-calibrated endpoint-cosine threshold (tau = 0.354) shared identically between offline evaluation and the live web interface. Curators inspect full-sentence verbatim quotes, toggle quarantine or reinstatement with monotonic session-revision logs without mutating the canonical snapshot, and test live query abstention on CPU in under 30 ms with zero LLM tokens. We transparently characterize automated screening boundaries—including dispersed in-domain poisoning where human review remains essential—and report matched-phrasing sufficiency ablations showing that passage-level lexical token coverage drives abstention while a surface first-word rule collapses once phrasing cues are removed.
+
+Keywords:
+Interactive GraphRAG Auditing; Knowledge Graph Governance; Reversible Quarantine; Query Sufficiency; Academic Search Demonstrations
+
+Live Demo: https://archipelago-sigir.vercel.app/v2
+Repository: https://github.com/prataykarali/Archipelago-F2-
+Video Release: https://github.com/prataykarali/Archipelago-F2-/releases/tag/v3.0-sigir2027

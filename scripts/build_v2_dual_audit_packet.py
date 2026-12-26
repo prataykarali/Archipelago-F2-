@@ -21,19 +21,19 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path("/home/sandbox/workspace")
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "archipelago/scripts"))
 
 from eval_v2_cross_extractor import (  # noqa: E402
     CANONICAL_REL_TYPES,
     build_canonicalizer,
     canonicalize_qwen_entity,
 )
-from src.ingestion.pipeline_v2 import CONCEPT_ID_BY_NAME_V2  # noqa: E402
-from src.storage.schema import stable_id  # noqa: E402
+from archipelago.src.ingestion.pipeline_v2 import CONCEPT_ID_BY_NAME_V2  # noqa: E402
+from archipelago.src.storage.schema import stable_id  # noqa: E402
 
-ARCH = ROOT
+ARCH = ROOT / "archipelago"
 V1_DB = ARCH / "data/db/archipelago_f2_canonical.sqlite"
 V1_CANONICAL_SHA = "25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50"
 V2_DB = ARCH / "data/db/archipelago_f2_v2.sqlite"

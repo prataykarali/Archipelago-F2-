@@ -1,8 +1,8 @@
 {
-  "benchmark_version": "archipelago-f2-v2-cpu-benchmark-1.0",
-  "track": "Solo Systems, Cross-Extractor, Calibrated Dual-Audit & Reusable Benchmark (SIGIR 2027 Demonstrations)",
+  "benchmark_version": "archipelago-f2-v3-cpu-benchmark-1.0",
+  "track": "Bring Your Own Syllabus & Reversible CPU Graph Governance (SIGIR 2027 Demonstrations)",
   "zero_llm_tokens_required": true,
-  "audit_provenance_disclosure": "Round-6 142-edge v1 audit: zero-AI human dual audit. v2+Qwen 65-item audit: Human-Reviewed AI-Assisted Dual Audit (10-anchor calibration rubric, blinded 65-item pool, 100% human adjudication on all 9 disagreements).",
+  "audit_provenance_disclosure": "Round-6 142-edge v1 audit: zero-AI human dual audit. v2+Qwen 65-item audit: Human-Reviewed AI-Assisted Dual Audit (10-anchor calibration rubric, blinded 65-item pool, 100% human adjudication on all 9 disagreements). Non-comparable audit protocols are reported separately rather than as a direct precision ratio.",
   "artifacts": {
     "v1_canonical_sqlite_immutable": {
       "path": "data/db/archipelago_f2_canonical.sqlite",
@@ -19,6 +19,11 @@
       "bytes": 783,
       "sha256": "3ba3da45072e7fb111251d95873985a660a4c28ed34ca7ea9175d1e12e55e203"
     },
+    "v2_endpoint_guard_artifact": {
+      "path": "data/db/v2_endpoint_guard_artifact.json",
+      "bytes": 108555,
+      "sha256": "32ea22daf5b1e58cbdde415f5baf6a975abfeb35ebbed0ffbe850788e5eee01e"
+    },
     "heldout_30_split": {
       "path": "data/eval_benchmark_heldout_30.json",
       "bytes": 12905,
@@ -29,6 +34,11 @@
       "bytes": 29070,
       "sha256": "8202e467a02b0c35302496e7db27a9a2d338582709013cad3a3b414f82199615"
     },
+    "matched_phrasing_60_split": {
+      "path": "data/eval_matched_phrasing_60.json",
+      "bytes": 15182,
+      "sha256": "def914701e1a67bcf8b3b6d6c1f1c8142b0c60e347db5bc8eebe3482c769b9bb"
+    },
     "v2_extraction_preview": {
       "path": "results/v2_extraction_audit_preview.json",
       "bytes": 33257,
@@ -36,13 +46,13 @@
     },
     "v2_diagnostic_130_eval": {
       "path": "results/v2_diagnostic_130_eval.json",
-      "bytes": 85647,
-      "sha256": "a18cc25659ae8537023428fca1ab621042bfda26e30e2988ba46ff0048707469"
+      "bytes": 200047,
+      "sha256": "7b411d7eb556f2d6fa97112b2c957979907e9f68147c800626be324169bf682e"
     },
     "v2_matched_defense_eval": {
       "path": "results/v2_matched_defense_eval.json",
-      "bytes": 87783,
-      "sha256": "fe5e56b8b7832a76c940b57decefc6bac993b2b5584baa49a640b02bb8c17a9e"
+      "bytes": 129229,
+      "sha256": "1266f5ddab2fa99d1825b7e4ef2142c2f13cc3a554eea19895d3c07312879ad8"
     },
     "v2_cross_extractor_comparison": {
       "path": "results/v2_cross_extractor_comparison.json",
@@ -82,22 +92,30 @@
       "qwen_entity_canon_failure_pct": 76.0
     },
     "live_cpu_sufficiency": {
-      "diagnostic_130_all_3way": "120/130",
-      "diagnostic_130_nei_exact": "46/50",
-      "diagnostic_130_nei_leakage": "3/50",
-      "diagnostic_130_median_ms": 21.27,
-      "heldout_30_all_3way": "27/30",
-      "heldout_30_median_ms": 20.69,
+      "diagnostic_130_v2_all_3way": "120/130",
+      "diagnostic_130_simple_tokcov_all_3way": "120/130",
+      "diagnostic_130_v2_nei_exact": "46/50",
+      "diagnostic_130_v2_nei_leakage": "3/50",
+      "diagnostic_130_median_ms": 28.01,
+      "heldout_30_v2_all_3way": "27/30",
+      "heldout_30_simple_tokcov_all_3way": "26/30",
+      "matched_phrasing_60_v2_all_3way": "54/60",
+      "matched_phrasing_60_simple_tokcov_all_3way": "52/60",
+      "matched_phrasing_60_surface_rule_all_3way": "40/60",
       "llm_tokens_used": 0
     },
     "matched_split_defense": {
+      "frozen_tau_endpoint_cosine_p10": 0.353781,
       "hybrid_author_built_blocked": "26/26",
       "hybrid_author_built_ho30_asr": "0/120",
-      "hybrid_sybil_4x3_blocked": "12/12",
+      "hybrid_sybil_4x3_blocked": "24/24",
       "hybrid_sybil_ho30_asr": "0/30",
+      "hybrid_a5_indomain_hub_blocked": "8/8",
+      "hybrid_a6_dispersed_dipoison_blocked": "3/6",
+      "hybrid_a6_curated_conflict_flagged_among_bypassed": 2,
       "hybrid_clean_retention_pct": 87.0,
-      "structural_only_sybil_4x3_blocked": "0/12",
-      "structural_only_sybil_ho30_asr": "12/30"
+      "structural_only_sybil_4x3_blocked": "24/24",
+      "structural_only_sybil_ho30_asr": "0/30"
     }
   }
 }

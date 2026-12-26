@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+
+\pagestyle{empty}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries Archipelago F2: Interactive Syllabus Graph Auditing and Reversible CPU Quarantine for Academic GraphRAG}\\[6pt]
+  {\normalsize Pratay Karali}\\
+  {\small Institute of Engineering and Management (IEM), New Town, Kolkata, West Bengal, India}\\
+  {\small \texttt{pratay.karali2005@gmail.com}}\\[4pt]
+  {\small\itshape Submitted to the 50th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR 2027 Demonstrations)}
+\end{center}
+
+\vspace{6pt}
+\hrule
+\vspace{10pt}
+
+\noindent\textbf{Abstract.}
+Graph-based Retrieval-Augmented Generation (GraphRAG) systems routinely construct concept graphs automatically and surface unverified links as authoritative background knowledge, leaving instructors and students vulnerable to extraction errors, injected prerequisite cycles, and dispersed knowledge poisoning. We demonstrate \textbf{Archipelago F2}, an interactive CPU-only curation and query-auditing workbench for academic GraphRAG built around one direct workflow: \emph{paste a course syllabus, inspect sentence-grounded links with honest screening states, and reverse bad calls in one click}. Rather than treating automated filtering as a truth oracle, Archipelago F2 separates single-source screened edges (\texttt{NEEDS\_CURATOR\_CHECK}), curated-reference contradictions (\texttt{CONTESTED\_ACTIVE}), and blocked anomalies (\texttt{REVERSIBLY\_QUARANTINED}) using a support-priority cycle resolver, hub-burst and prompt-injection checks, and a frozen corpus-calibrated endpoint-cosine threshold ($\tau = 0.354$) shared identically between offline evaluation and the live web interface. Curators inspect full-sentence verbatim quotes, toggle quarantine or reinstatement with monotonic session-revision logs without mutating the canonical snapshot, and test live query abstention on CPU in under 30~ms with zero LLM tokens. We transparently characterize automated screening boundaries---including dispersed in-domain poisoning where human review remains essential---and report matched-phrasing sufficiency ablations showing that passage-level lexical token coverage drives abstention while a surface first-word rule collapses once phrasing cues are removed.
+
+\vspace{8pt}
+\noindent\textbf{Keywords:} Interactive GraphRAG Auditing; Knowledge Graph Governance; Reversible Quarantine; Query Sufficiency; Academic Search Demonstrations.
+
+\vspace{8pt}
+\noindent\textbf{Public Demonstration Links:}
+\begin{itemize}
+  \item Live Interactive Workbench (0 LLM tokens, no login): \url{https://archipelago-sigir.vercel.app/v2}
+  \item Open-Source Repository \& CPU Reproduction Suite: \url{https://github.com/prataykarali/Archipelago-F2-}
+  \item Screencast Walkthrough Release: \url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v3.0-sigir2027}
+\end{itemize}
+\end{document}

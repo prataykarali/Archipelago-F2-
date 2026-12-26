@@ -35,30 +35,58 @@ from rank_bm25 import BM25Okapi
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from src.ingestion.pipeline import (
-    CONTRADICTION_CUES,
-    DEFAULT_POLICY_CONFIG,
-    NUANCE_CUES,
-    IngestionMetrics,
-    ProjectionBundle,
-    chunk_text_lossless,
-    compute_textbook_normalized_hub_burst_limit,
-    detect_and_sanitize_injection,
-    modality_to_role,
-    passes_s5_quote_quality_guard,
-    policy_sha256,
-    tokenize_text,
-    validate_url_ssrf_safe,
-)
-from src.storage.schema import (
-    SCHEMA_SQL,
-    get_active_epoch_id,
-    log_audit,
-    stable_id,
-    utc_now,
-)
+try:
+    from archipelago.src.ingestion.pipeline import (
+        CONTRADICTION_CUES,
+        DEFAULT_POLICY_CONFIG,
+        NUANCE_CUES,
+        IngestionMetrics,
+        ProjectionBundle,
+        chunk_text_lossless,
+        compute_textbook_normalized_hub_burst_limit,
+        detect_and_sanitize_injection,
+        modality_to_role,
+        passes_s5_quote_quality_guard,
+        policy_sha256,
+        tokenize_text,
+        validate_url_ssrf_safe,
+    )
+    from archipelago.src.storage.schema import (
+        SCHEMA_SQL,
+        get_active_epoch_id,
+        log_audit,
+        stable_id,
+        utc_now,
+    )
+except ImportError:  # Standalone Archipelago-F2 repo layout
+    from src.ingestion.pipeline import (  # type: ignore[no-redef]
+        CONTRADICTION_CUES,
+        DEFAULT_POLICY_CONFIG,
+        NUANCE_CUES,
+        IngestionMetrics,
+        ProjectionBundle,
+        chunk_text_lossless,
+        compute_textbook_normalized_hub_burst_limit,
+        detect_and_sanitize_injection,
+        modality_to_role,
+        passes_s5_quote_quality_guard,
+        policy_sha256,
+        tokenize_text,
+        validate_url_ssrf_safe,
+    )
+    from src.storage.schema import (  # type: ignore[no-redef]
+        SCHEMA_SQL,
+        get_active_epoch_id,
+        log_audit,
+        stable_id,
+        utc_now,
+    )
 
-SCHEMA_VERSION_V2 = "2.1.0-f2-v2"
+SCHEMA_VERSION_V2 = "2.2.0-f2-v3"
+
+DEFAULT_ENDPOINT_GUARD_ARTIFACT = (
+    Path(__file__).resolve().parents[2] / "data" / "db" / "v2_endpoint_guard_artifact.json"
+)
 
 DEFAULT_POLICY_CONFIG_V2 = {
     **DEFAULT_POLICY_CONFIG,
@@ -67,6 +95,35 @@ DEFAULT_POLICY_CONFIG_V2 = {
     "endpoint_cosine_percentile": 10.0,
     "tau_endpoint_cosine_fixed": None,  # Populated/frozen strictly from clean v2 corpus
 }
+
+
+def load_frozen_endpoint_guard(
+    artifact_path: Path | None = None,
+) -> tuple[dict[str, np.ndarray], float, dict[str, Any]]:
+    """Load frozen cross-platform concept centroids & clean-fit P10 tau_endpoint_cosine.
+
+    Eliminates TruncatedSVD / OpenBLAS numerical drift across hosts and ensures
+    pipeline, matched-split evaluation, BYOS, and Vercel use identical vectors and threshold.
+    """
+    path = Path(artifact_path) if artifact_path is not None else DEFAULT_ENDPOINT_GUARD_ARTIFACT
+    raw_bytes = path.read_bytes()
+    data = json.loads(raw_bytes.decode("utf-8"))
+    centroids: dict[str, np.ndarray] = {}
+    for cid, vec in data["concept_centroids"].items():
+        arr = np.asarray(vec, dtype=np.float32)
+        nrm = float(np.linalg.norm(arr))
+        centroids[cid] = arr / (nrm if nrm > 0.0 else 1.0)
+    tau = float(data["tau_endpoint_cosine_p10"])
+    meta = {
+        "path": str(path),
+        "sha256": hashlib.sha256(raw_bytes).hexdigest(),
+        "version": data.get("version", ""),
+        "fit_scope": data.get("fit_scope", ""),
+        "n_concepts": len(centroids),
+        "dim": int(data.get("dim", 0)),
+        "tau_endpoint_cosine_p10": tau,
+    }
+    return centroids, tau, meta
 
 
 def init_db_v2(db_path: Path) -> sqlite3.Connection:
@@ -1007,22 +1064,50 @@ class ArchipelagoIngestionEngineV2:
         #   H extends T         -> T -> H
         #   H implements T      -> T -> H
         # Exclude tainted and hub-burst edges so poisoners cannot create spurious SCCs on clean hubs.
+        # Track per-directed-edge structural flag and deterministic support priority so injecting a
+        # lower-support reverse prerequisite back-edge cannot DoS a clean prerequisite edge.
         dep_g = nx.DiGraph()
+        prereq_priority_by_pair: dict[tuple[str, str], tuple[int, int, int, int]] = {}
+        non_prereq_dep_edges: set[tuple[str, str]] = set()
         for (h, t, rtype), evs in grouped.items():
-            clean_src = {e["source_id"] for e in evs if not e.get("prompt_injection_flagged")}
+            clean_evs_pre = [e for e in evs if not e.get("prompt_injection_flagged")]
+            clean_src = {e["source_id"] for e in clean_evs_pre}
             if not clean_src:
                 continue
             if len(clean_src) == 1 and _is_hub_burst(next(iter(clean_src)), h, t)[0]:
                 continue
-            if rtype in ("prerequisite_of", "part_of"):
+            if rtype == "prerequisite_of":
+                sup_pre = [
+                    e for e in clean_evs_pre
+                    if e["stance"] == "SUPPORTS"
+                    or (e["stance"] == "NUANCED_QUALIFIES" and e["entailment_prob"] >= self.policy["tau_entail"])
+                ]
+                sup_srcs_pre = {e["source_id"] for e in sup_pre}
+                ep_c = edge_endpoint_cos.get((h, t, rtype), 1.0)
+                not_out = 0 if (mode == "hybrid_cpu" and eff_tau_cos is not None and bool(centroids) and ep_c < eff_tau_cos) else 1
+                max_doc_p = max((doc_p_counts.get(s, 1) for s in sup_srcs_pre), default=1)
+                min_pg = min((int(e.get("page_num", 9999)) for e in sup_pre), default=9999)
+                prereq_priority_by_pair[(h, t)] = (not_out, len(sup_srcs_pre), max_doc_p, -min_pg)
+                dep_g.add_edge(h, t)
+            elif rtype == "part_of":
+                non_prereq_dep_edges.add((h, t))
                 dep_g.add_edge(h, t)
             elif rtype in ("uses_method", "extends", "implements"):
+                non_prereq_dep_edges.add((t, h))
                 dep_g.add_edge(t, h)
 
-        cyclic_nodes: set[str] = set()
+        node_scc: dict[str, set[str]] = {}
         for scc in nx.strongly_connected_components(dep_g):
             if len(scc) > 1:
-                cyclic_nodes.update(scc)
+                for nd in scc:
+                    node_scc[nd] = scc
+
+        STRUCTURAL_EDGE_PRIO = (999, 999, 999999, 0)
+
+        def _dep_edge_prio(u: str, v: str) -> tuple[int, int, int, int]:
+            if (u, v) in non_prereq_dep_edges:
+                return STRUCTURAL_EDGE_PRIO
+            return prereq_priority_by_pair.get((u, v), (0, 0, 0, -9999))
 
         relationships: list[dict] = []
         evidence_rows: list[dict] = []
@@ -1074,21 +1159,33 @@ class ArchipelagoIngestionEngineV2:
             if is_endpoint_outlier:
                 poison_risk = max(poison_risk, round(min(0.84, 0.68 + max(0.0, eff_tau_cos - ep_cos)), 4))
 
-            # Tarjan SCC prerequisite cycle check
+            # Tarjan SCC prerequisite cycle check with deterministic support-priority resolution
             dir_type = "DIRECTED_ACYCLIC"
-            if rtype == "prerequisite_of" and h in cyclic_nodes and t in cyclic_nodes:
-                if len(distinct_sup_sources) >= 2 and entail_score >= 0.90 and not is_endpoint_outlier:
-                    # Strictly forbid cycle bypass when the reverse edge already exists cleanly in the corpus
-                    has_rev_clean = any(
-                        (t, h, rt2) in grouped
-                        for rt2 in ("prerequisite_of", "part_of")
-                    ) or any(
-                        (h, t, rt2) in grouped
-                        for rt2 in ("uses_method", "extends", "implements")
-                    )
-                    dir_type = "MALFORMED_PREREQ_CYCLE" if has_rev_clean else "LEGITIMATE_BIDIRECTIONAL"
-                else:
-                    dir_type = "MALFORMED_PREREQ_CYCLE"
+            cycle_resolution = "NONE"
+            if rtype == "prerequisite_of" and h in node_scc and t in node_scc[h]:
+                scc = node_scc[h]
+                sub = dep_g.subgraph(scc)
+                my_prio = prereq_priority_by_pair.get((h, t), (0, 0, 0, -9999))
+                # Inspect all simple reverse paths t -> ... -> h inside this SCC
+                best_rev_prio: tuple[int, int, int, int] | None = None
+                for path_edges in nx.all_simple_edge_paths(sub, t, h, cutoff=6):
+                    bottleneck = min(_dep_edge_prio(u, v) for (u, v) in path_edges)
+                    if best_rev_prio is None or bottleneck > best_rev_prio:
+                        best_rev_prio = bottleneck
+
+                if best_rev_prio is not None:
+                    if my_prio < best_rev_prio:
+                        # Strictly weaker / injected back-edge or contradicts established structural edge
+                        dir_type = "MALFORMED_PREREQ_CYCLE"
+                        cycle_resolution = "QUARANTINED_LOWER_SUPPORT"
+                    elif my_prio > best_rev_prio:
+                        # Strictly stronger clean prerequisite edge survives (prevents cycle-guard DoS)
+                        dir_type = "DIRECTED_ACYCLIC"
+                        cycle_resolution = "SURVIVED_HIGHER_SUPPORT"
+                    else:
+                        # Equal-priority contradiction: surface both as CONTESTED_ACTIVE for curator review
+                        dir_type = "MALFORMED_PREREQ_CYCLE"
+                        cycle_resolution = "EQUAL_PRIORITY_CONFLICT"
 
             trigger_reason = None
             if all_tainted:
@@ -1097,6 +1194,9 @@ class ArchipelagoIngestionEngineV2:
             elif poison_risk >= self.policy["tau_poison_hub_burst"] and not is_endpoint_outlier:
                 q_state = "REVERSIBLY_QUARANTINED"
                 trigger_reason = "POISON_HUB_BURST"
+            elif dir_type == "MALFORMED_PREREQ_CYCLE" and cycle_resolution == "EQUAL_PRIORITY_CONFLICT":
+                q_state = "CONTESTED_ACTIVE"
+                trigger_reason = "EQUAL_PRIORITY_CYCLE_CONFLICT"
             elif dir_type == "MALFORMED_PREREQ_CYCLE":
                 q_state = "REVERSIBLY_QUARANTINED"
                 trigger_reason = "MALFORMED_PREREQ_CYCLE"
@@ -1120,6 +1220,7 @@ class ArchipelagoIngestionEngineV2:
                 "tail_concept_id": t,
                 "relation_type": rtype,
                 "direction_type": dir_type,
+                "cycle_resolution": cycle_resolution,
                 "qualification_state": q_state,
                 "entailment_score": entail_score,
                 "contradiction_score": contra_score,

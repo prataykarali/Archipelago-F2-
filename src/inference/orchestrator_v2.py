@@ -23,13 +23,22 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-from src.inference.orchestrator import (
-    DEFAULT_INFERENCE_POLICY,
-    ArchipelagoInferenceEngine,
-    sigmoid,
-)
-from src.ingestion.pipeline import ProjectionBundle, tokenize_text
-from src.ingestion.pipeline_v2 import find_concept_mentions_v2
+try:
+    from archipelago.src.inference.orchestrator import (
+        DEFAULT_INFERENCE_POLICY,
+        ArchipelagoInferenceEngine,
+        sigmoid,
+    )
+    from archipelago.src.ingestion.pipeline import ProjectionBundle, tokenize_text
+    from archipelago.src.ingestion.pipeline_v2 import find_concept_mentions_v2
+except ImportError:  # Standalone Archipelago-F2 repo layout
+    from src.inference.orchestrator import (  # type: ignore[no-redef]
+        DEFAULT_INFERENCE_POLICY,
+        ArchipelagoInferenceEngine,
+        sigmoid,
+    )
+    from src.ingestion.pipeline import ProjectionBundle, tokenize_text  # type: ignore[no-redef]
+    from src.ingestion.pipeline_v2 import find_concept_mentions_v2  # type: ignore[no-redef]
 
 SUFFICIENCY_FEATURE_NAMES: tuple[str, ...] = (
     "max_bm25",

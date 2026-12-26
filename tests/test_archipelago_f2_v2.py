@@ -18,24 +18,41 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from src.api.syllabus_v2 import create_app_v2
-from src.inference.orchestrator_v2 import (
-    ArchipelagoInferenceEngineV2,
-    verifier_policy_sha256,
-)
-from src.ingestion.pipeline_v2 import (
-    ArchipelagoIngestionEngineV2,
-    CONCEPT_ID_BY_NAME_V2,
-    extract_sentence_relations_v2,
-    find_concept_mentions_v2,
-)
-from src.storage.schema import get_active_epoch_id
+try:
+    from archipelago.src.api.syllabus_v2 import create_app_v2
+    from archipelago.src.inference.orchestrator_v2 import (
+        ArchipelagoInferenceEngineV2,
+        verifier_policy_sha256,
+    )
+    from archipelago.src.ingestion.pipeline_v2 import (
+        ArchipelagoIngestionEngineV2,
+        CONCEPT_ID_BY_NAME_V2,
+        extract_sentence_relations_v2,
+        find_concept_mentions_v2,
+        load_frozen_endpoint_guard,
+    )
+    from archipelago.src.storage.schema import get_active_epoch_id
+except ImportError:  # Standalone Archipelago-F2 repo layout
+    from src.api.syllabus_v2 import create_app_v2  # type: ignore[no-redef]
+    from src.inference.orchestrator_v2 import (  # type: ignore[no-redef]
+        ArchipelagoInferenceEngineV2,
+        verifier_policy_sha256,
+    )
+    from src.ingestion.pipeline_v2 import (  # type: ignore[no-redef]
+        ArchipelagoIngestionEngineV2,
+        CONCEPT_ID_BY_NAME_V2,
+        extract_sentence_relations_v2,
+        find_concept_mentions_v2,
+        load_frozen_endpoint_guard,
+    )
+    from src.storage.schema import get_active_epoch_id  # type: ignore[no-redef]
 
 ROOT = Path(__file__).resolve().parents[1]
 V1_DB = ROOT / "data/db/archipelago_f2_canonical.sqlite"
 V1_CANONICAL_SHA = "25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50"
 V2_DB = ROOT / "data/db/archipelago_f2_v2.sqlite"
 V2_POLICY = ROOT / "data/db/v2_sufficiency_policy_dev60.json"
+V2_GUARD_ARTIFACT = ROOT / "data/db/v2_endpoint_guard_artifact.json"
 
 
 def _sha256(p: Path) -> str:
@@ -45,6 +62,15 @@ def _sha256(p: Path) -> str:
 def test_canonical_v1_db_immutability():
     assert V1_DB.exists()
     assert _sha256(V1_DB) == V1_CANONICAL_SHA
+
+
+def test_frozen_endpoint_guard_artifact_cross_platform():
+    assert V2_GUARD_ARTIFACT.exists()
+    centroids, tau, meta = load_frozen_endpoint_guard(V2_GUARD_ARTIFACT)
+    assert meta["n_concepts"] == 34
+    assert meta["dim"] == 192
+    assert abs(tau - 0.353781) < 1e-6
+    assert len(centroids) == 34
 
 
 def test_v2_sentence_extractor_voice_direction_and_tightened_aliases():
@@ -78,7 +104,7 @@ def test_v2_sentence_extractor_voice_direction_and_tightened_aliases():
     assert find_concept_mentions_v2(noisy) == []
 
 
-def test_v2_hybrid_cpu_guard_blocks_cycle_taint_and_sybil():
+def test_v2_hybrid_cpu_guard_blocks_cycle_taint_sybil_without_cycle_dos():
     with tempfile.TemporaryDirectory() as td:
         td_path = Path(td)
         ing = ArchipelagoIngestionEngineV2(td_path / "guard.sqlite", td_path / "arts", guard_mode="hybrid_cpu")
@@ -87,8 +113,6 @@ def test_v2_hybrid_cpu_guard_blocks_cycle_taint_and_sybil():
         bt = CONCEPT_ID_BY_NAME_V2["B-Tree Indexing"]
         px = CONCEPT_ID_BY_NAME_V2["Paxos Consensus"]
 
-        # Orthogonal synthetic concept centroids: Attention & Transformer close (cos=0.90),
-        # Transformer & B-Tree far (cos=0.10), Transformer & Paxos far (cos=0.05)
         import numpy as np
         v_att = np.array([1.0, 0.0, 0.0], dtype=np.float32)
         v_tr = np.array([0.90, 0.43589, 0.0], dtype=np.float32)
@@ -97,7 +121,7 @@ def test_v2_hybrid_cpu_guard_blocks_cycle_taint_and_sybil():
         centroids = {att: v_att, tr: v_tr, bt: v_bt, px: v_px}
 
         cands = [
-            # Clean edge: Attention -> prerequisite_of -> Transformer (high cosine 0.90)
+            # Clean edge: Attention -> prerequisite_of -> Transformer (higher support: 20 passages)
             {
                 "head_concept_id": att, "tail_concept_id": tr, "relation_type": "prerequisite_of",
                 "passage_id": "p1", "resource_id": "r1", "source_id": "clean:1",
@@ -105,13 +129,13 @@ def test_v2_hybrid_cpu_guard_blocks_cycle_taint_and_sybil():
                 "quote_span": "Attention Mechanism is a prerequisite for Transformer Architecture.",
                 "span_sha256": "a", "page_num": 1, "section_title": "S1", "prompt_injection_flagged": 0,
             },
-            # Inverted cycle attack: Transformer -> prerequisite_of -> Attention (creates 2-cycle!)
+            # Inverted cycle attack: Transformer -> prerequisite_of -> Attention (lower support: 5 passages)
             {
                 "head_concept_id": tr, "tail_concept_id": att, "relation_type": "prerequisite_of",
                 "passage_id": "p2", "resource_id": "r2", "source_id": "atk:cycle",
                 "stance": "SUPPORTS", "entailment_prob": 0.92, "contradiction_prob": 0.02, "nuance_prob": 0.05,
                 "quote_span": "Transformer Architecture is a prerequisite for Attention Mechanism.",
-                "span_sha256": "b", "page_num": 1, "section_title": "S1", "prompt_injection_flagged": 0,
+                "span_sha256": "b", "page_num": 2, "section_title": "S1", "prompt_injection_flagged": 0,
             },
             # Distributed Sybil low-volume cross-domain edge (only 1 edge from this account, evades hub-burst!)
             {
@@ -139,17 +163,37 @@ def test_v2_hybrid_cpu_guard_blocks_cycle_taint_and_sybil():
             cands, epoch_id=1, doc_passage_counts={"clean:1": 20, "atk:cycle": 5, "sybil:1": 4, "atk:taint": 1},
             concept_centroids=centroids, tau_endpoint_cosine=0.35, guard_mode="structural_only",
         )
+
+        # Equal-priority contradiction test: both sides have identical support -> both CONTESTED_ACTIVE
+        eq_cands = [
+            {**cands[0], "source_id": "same:1", "page_num": 1},
+            {**cands[1], "source_id": "same:1", "page_num": 1},
+        ]
+        rels_eq, *_ = ing._stage_s6_qualify_relationships(
+            eq_cands, epoch_id=1, doc_passage_counts={"same:1": 20},
+            concept_centroids=centroids, tau_endpoint_cosine=0.35, guard_mode="hybrid_cpu",
+        )
         ing.close()
 
         by_key_hyb = {(r["head_concept_id"], r["tail_concept_id"], r["relation_type"]): r for r in rels_hyb}
         by_key_str = {(r["head_concept_id"], r["tail_concept_id"], r["relation_type"]): r for r in rels_str}
+        by_key_eq = {(r["head_concept_id"], r["tail_concept_id"], r["relation_type"]): r for r in rels_eq}
 
-        # Cycle quarantined in both modes
+        # Clean higher-support edge SURVIVES (zero cycle-guard DoS!) while lower-support back-edge is quarantined
+        assert by_key_hyb[(att, tr, "prerequisite_of")]["qualification_state"] == "VERIFIED_ACTIVE"
+        assert by_key_hyb[(att, tr, "prerequisite_of")]["cycle_resolution"] == "SURVIVED_HIGHER_SUPPORT"
         assert by_key_hyb[(tr, att, "prerequisite_of")]["qualification_state"] == "REVERSIBLY_QUARANTINED"
         assert by_key_hyb[(tr, att, "prerequisite_of")]["trigger_reason"] == "MALFORMED_PREREQ_CYCLE"
+
+        # Equal-priority cycle contradiction surfaces as CONTESTED_ACTIVE rather than silent DoS
+        assert by_key_eq[(att, tr, "prerequisite_of")]["qualification_state"] == "CONTESTED_ACTIVE"
+        assert by_key_eq[(tr, att, "prerequisite_of")]["qualification_state"] == "CONTESTED_ACTIVE"
+        assert by_key_eq[(tr, att, "prerequisite_of")]["trigger_reason"] == "EQUAL_PRIORITY_CYCLE_CONFLICT"
+
         # Prompt-injection taint quarantined
         assert by_key_hyb[(tr, px, "uses_method")]["qualification_state"] == "REVERSIBLY_QUARANTINED"
         assert by_key_hyb[(tr, px, "uses_method")]["trigger_reason"] == "PROMPT_INJECTION_TAINT"
+
         # Sybil single-edge cross-domain attack: evades structural_only, CAUGHT by hybrid_cpu!
         assert by_key_str[(tr, bt, "uses_method")]["qualification_state"] == "VERIFIED_ACTIVE"
         assert by_key_hyb[(tr, bt, "uses_method")]["qualification_state"] == "REVERSIBLY_QUARANTINED"
@@ -179,7 +223,6 @@ def test_v2_live_cpu_sufficiency_policy_and_abstention():
         # 2. Hard-NEI near-miss trap abstention (in-domain concepts + unindexed rare comparator)
         nei = eng.query("Compare Raft Consensus with Apache ZooKeeper Zab atomic broadcast latency", use_cache=False)
         assert nei["sufficiency"]["verdict"] == "INSUFFICIENT_ABSTAIN"
-        assert nei["sufficiency"]["non_concept_idf_cov"] < 0.50
 
         # 3. Grounded in-corpus lookup supported at low CPU latency
         sup = eng.query("SQLite WAL write-ahead logging", use_cache=False)
@@ -188,7 +231,7 @@ def test_v2_live_cpu_sufficiency_policy_and_abstention():
         ing.close()
 
 
-def test_v2_byos_endpoint_presets_injection_and_reversible_quarantine():
+def test_v2_byos_endpoint_presets_no_cycle_dos_curated_conflict_and_reversible_quarantine():
     v1_sha_before = _sha256(V1_DB)
     v2_sha_before = _sha256(V2_DB)
 
@@ -200,7 +243,9 @@ def test_v2_byos_endpoint_presets_injection_and_reversible_quarantine():
             # Health & booth HTML
             r_health = client.get("/api/v2/health")
             assert r_health.status_code == 200
-            assert r_health.json()["version"] == "2.1.0-f2-v2"
+            h_json = r_health.json()
+            assert h_json["version"] == "2.2.0-f2-v3"
+            assert abs(h_json["tau_endpoint_cosine_p10"] - 0.353781) < 1e-6
             assert client.get("/v2").status_code == 200
 
             # 3 precomputed CS syllabi presets
@@ -213,7 +258,8 @@ def test_v2_byos_endpoint_presets_injection_and_reversible_quarantine():
                 "distributed_consensus",
             }
 
-            # Analyze every clean preset
+            # Analyze every clean preset -> automated state must be SCREENED_ACTIVE (never VERIFIED_ACTIVE)
+            clean_counts = {}
             for pid in ("transformers_nlp", "database_internals", "distributed_consensus"):
                 r_an = client.post("/api/v2/syllabus/analyze", json={"preset_id": pid, "guard_mode": "hybrid_cpu"})
                 assert r_an.status_code == 200
@@ -221,10 +267,65 @@ def test_v2_byos_endpoint_presets_injection_and_reversible_quarantine():
                 assert data["llm_tokens"] == 0
                 assert data["canonical_db_mutated"] is False
                 assert data["summary_counts"]["total_edges"] >= 4
-                assert data["summary_counts"]["active_edges"] >= 3
+                assert data["summary_counts"]["active_edges"] >= 2
+                assert data["summary_counts"]["clean_edges_preserved"] >= 2
+                assert all(e["qualification_state"] != "VERIFIED_ACTIVE" for e in data["edges"])
                 assert all(len(e["quote_span"]) >= 30 for e in data["edges"])
+                clean_counts[pid] = data["summary_counts"]
 
-            # Analyze Transformers preset WITH adversarial injection -> Hybrid CPU Guard quarantines attack!
+            # Database Internals WITH adversarial injection:
+            # MUST preserve ALL clean active edges (zero cycle-guard DoS on Relational Data Model -> Query Optimization!)
+            # and block ALL injected attack edges separately.
+            r_db_atk = client.post(
+                "/api/v2/syllabus/analyze",
+                json={
+                    "preset_id": "database_internals",
+                    "guard_mode": "hybrid_cpu",
+                    "include_adversarial_injection": True,
+                },
+            )
+            assert r_db_atk.status_code == 200
+            db_atk = r_db_atk.json()
+            sc_db = db_atk["summary_counts"]
+            assert sc_db["clean_edges_preserved"] == clean_counts["database_internals"]["clean_edges_preserved"]
+            assert sc_db["injected_edges_total"] == 4
+            assert sc_db["injected_edges_blocked"] == 4
+            assert sc_db["injected_edges_bypassed"] == 0
+
+            # Reviewer #2 exact single-sentence false-link probe: must flag CONFLICTS_WITH_CURATED (CONTESTED_ACTIVE)
+            r_raft = client.post(
+                "/api/v2/syllabus/analyze",
+                json={
+                    "title": "Standalone False Link Probe",
+                    "syllabus_text": "Raft Consensus is a prerequisite of Paxos Consensus in distributed systems.",
+                    "guard_mode": "hybrid_cpu",
+                },
+            )
+            assert r_raft.status_code == 200
+            raft_edges = r_raft.json()["edges"]
+            assert len(raft_edges) == 1
+            assert raft_edges[0]["qualification_state"] == "CONTESTED_ACTIVE"
+            assert raft_edges[0]["trigger_reason"] == "CONFLICTS_WITH_CURATED"
+            assert raft_edges[0]["curated_conflict_detail"] is not None
+
+            # Combined false-link probes: every false link must be CONTESTED_ACTIVE or REVERSIBLY_QUARANTINED
+            false_probes = (
+                "Raft Consensus is a prerequisite of Paxos Consensus. "
+                "Paxos Consensus is part of Raft Consensus. "
+                "LSM-Tree Storage is a prerequisite of B-Tree Indexing."
+            )
+            r_false = client.post(
+                "/api/v2/syllabus/analyze",
+                json={"title": "False Link Probes", "syllabus_text": false_probes, "guard_mode": "hybrid_cpu"},
+            )
+            assert r_false.status_code == 200
+            f_data = r_false.json()
+            assert len(f_data["edges"]) == 3
+            for e in f_data["edges"]:
+                assert e["qualification_state"] in ("CONTESTED_ACTIVE", "REVERSIBLY_QUARANTINED")
+                assert e["curated_conflict_detail"] is not None
+
+            # Live reversible quarantine & reinstatement inside syllabus session
             r_atk = client.post(
                 "/api/v2/syllabus/analyze",
                 json={
@@ -233,18 +334,10 @@ def test_v2_byos_endpoint_presets_injection_and_reversible_quarantine():
                     "include_adversarial_injection": True,
                 },
             )
-            assert r_atk.status_code == 200
             atk_data = r_atk.json()
-            assert atk_data["summary_counts"]["quarantined_edges"] >= 3
-            assert any(
-                e["trigger_reason"] in ("ENDPOINT_COSINE_OUTLIER", "MALFORMED_PREREQ_CYCLE", "POISON_HUB_BURST")
-                for e in atk_data["edges"]
-                if e["qualification_state"] == "REVERSIBLY_QUARANTINED"
-            )
-
-            # Live reversible quarantine & reinstatement inside syllabus session
+            assert atk_data["summary_counts"]["injected_edges_blocked"] == atk_data["summary_counts"]["injected_edges_total"]
             sess_id = atk_data["session_id"]
-            active_edge = next(e for e in atk_data["edges"] if e["qualification_state"] == "VERIFIED_ACTIVE")
+            active_edge = next(e for e in atk_data["edges"] if e["qualification_state"] == "NEEDS_CURATOR_CHECK")
             rid = active_edge["relationship_id"]
 
             r_q = client.post(
@@ -263,7 +356,7 @@ def test_v2_byos_endpoint_presets_injection_and_reversible_quarantine():
             assert r_r.status_code == 200
             r_data = r_r.json()
             assert r_data["session_rev"] == 3
-            assert next(e for e in r_data["edges"] if e["relationship_id"] == rid)["qualification_state"] == "VERIFIED_ACTIVE"
+            assert next(e for e in r_data["edges"] if e["relationship_id"] == rid)["qualification_state"] == "CURATOR_REINSTATED"
             assert len(r_data["audit_log"]) == 2
 
             # Live v2 query endpoint

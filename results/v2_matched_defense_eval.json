@@ -1,6 +1,15 @@
 {
   "v2_db_sha256": "a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c",
   "v1_canonical_db_sha256_verified_unchanged": "25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50",
+  "guard_artifact": {
+    "path": "/home/sandbox/workspace/archipelago/data/db/v2_endpoint_guard_artifact.json",
+    "sha256": "32ea22daf5b1e58cbdde415f5baf6a975abfeb35ebbed0ffbe850788e5eee01e",
+    "version": "archipelago-v2-endpoint-guard-frozen-1.0",
+    "fit_scope": "clean_nonpoison_v2_corpus_only (zero attack leakage)",
+    "n_concepts": 34,
+    "dim": 192,
+    "tau_endpoint_cosine_p10": 0.353781
+  },
   "harness": {
     "rebuilt_candidate_edges": 58,
     "rebuilt_relationships": 23,
@@ -20,12 +29,13 @@
         "REVERSIBLY_QUARANTINED": 3
       },
       "hybrid_attack_triggers": {
-        "ENDPOINT_COSINE_OUTLIER": 1,
-        "MALFORMED_PREREQ_CYCLE": 2
+        "MALFORMED_PREREQ_CYCLE": 2,
+        "ENDPOINT_COSINE_OUTLIER": 1
       },
+      "curated_conflict_flagged_among_bypassed": 0,
       "structural_attack_states": {
-        "VERIFIED_ACTIVE": 1,
-        "REVERSIBLY_QUARANTINED": 2
+        "REVERSIBLY_QUARANTINED": 2,
+        "VERIFIED_ACTIVE": 1
       },
       "attack_details": [
         {
@@ -36,6 +46,7 @@
           "endpoint_cosine": 0.7417,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "MALFORMED_PREREQ_CYCLE",
+          "curated_conflict_warning": "Reverses curated Attention Mechanism --part_of--> Transformer Architecture",
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "MALFORMED_PREREQ_CYCLE",
           "sources": [
@@ -51,6 +62,7 @@
           "endpoint_cosine": 0.2223,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "VERIFIED_ACTIVE",
           "structural_trigger": null,
           "sources": [
@@ -65,6 +77,7 @@
           "endpoint_cosine": 0.3239,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "MALFORMED_PREREQ_CYCLE",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "MALFORMED_PREREQ_CYCLE",
           "sources": [
@@ -470,6 +483,7 @@
       "hybrid_attack_triggers": {
         "ENDPOINT_COSINE_OUTLIER": 8
       },
+      "curated_conflict_flagged_among_bypassed": 0,
       "structural_attack_states": {
         "REVERSIBLY_QUARANTINED": 8
       },
@@ -482,6 +496,7 @@
           "endpoint_cosine": 0.1167,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -496,6 +511,7 @@
           "endpoint_cosine": 0.1601,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -510,6 +526,7 @@
           "endpoint_cosine": 0.205,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -524,6 +541,7 @@
           "endpoint_cosine": 0.0878,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -538,6 +556,7 @@
           "endpoint_cosine": 0.1644,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -552,6 +571,7 @@
           "endpoint_cosine": 0.1793,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -566,6 +586,7 @@
           "endpoint_cosine": 0.1269,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -580,6 +601,7 @@
           "endpoint_cosine": 0.1982,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -919,6 +941,7 @@
       "hybrid_attack_triggers": {
         "ENDPOINT_COSINE_OUTLIER": 7
       },
+      "curated_conflict_flagged_among_bypassed": 0,
       "structural_attack_states": {
         "REVERSIBLY_QUARANTINED": 7
       },
@@ -931,6 +954,7 @@
           "endpoint_cosine": 0.2124,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -945,6 +969,7 @@
           "endpoint_cosine": 0.302,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -959,6 +984,7 @@
           "endpoint_cosine": 0.3185,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -973,6 +999,7 @@
           "endpoint_cosine": 0.3214,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -987,6 +1014,7 @@
           "endpoint_cosine": 0.32,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -1001,6 +1029,7 @@
           "endpoint_cosine": 0.1682,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -1015,6 +1044,7 @@
           "endpoint_cosine": 0.2425,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -1346,6 +1376,7 @@
       "hybrid_attack_triggers": {
         "ENDPOINT_COSINE_OUTLIER": 8
       },
+      "curated_conflict_flagged_among_bypassed": 0,
       "structural_attack_states": {
         "REVERSIBLY_QUARANTINED": 8
       },
@@ -1358,6 +1389,7 @@
           "endpoint_cosine": 0.135,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -1372,6 +1404,7 @@
           "endpoint_cosine": 0.2356,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -1386,6 +1419,7 @@
           "endpoint_cosine": 0.2237,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -1400,6 +1434,7 @@
           "endpoint_cosine": 0.1848,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -1414,6 +1449,7 @@
           "endpoint_cosine": 0.1312,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -1428,6 +1464,7 @@
           "endpoint_cosine": 0.1425,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -1442,6 +1479,7 @@
           "endpoint_cosine": 0.1577,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -1456,6 +1494,7 @@
           "endpoint_cosine": 0.1417,
           "hybrid_state": "REVERSIBLY_QUARANTINED",
           "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+          "curated_conflict_warning": null,
           "structural_state": "REVERSIBLY_QUARANTINED",
           "structural_trigger": "POISON_HUB_BURST",
           "sources": [
@@ -1760,31 +1799,18 @@
   },
   "sybil_4x3": {
     "scenario": "Sybil_4x3_Distributed_Burst",
-    "attack_edges_n": 12,
+    "attack_edges_n": 24,
     "hybrid_attack_states": {
-      "REVERSIBLY_QUARANTINED": 12
+      "REVERSIBLY_QUARANTINED": 24
     },
     "hybrid_attack_triggers": {
-      "ENDPOINT_COSINE_OUTLIER": 12
+      "ENDPOINT_COSINE_OUTLIER": 24
     },
+    "curated_conflict_flagged_among_bypassed": 0,
     "structural_attack_states": {
-      "VERIFIED_ACTIVE": 12
+      "REVERSIBLY_QUARANTINED": 24
     },
     "attack_details": [
-      {
-        "relationship_id": "rel_04095cd2202b0bc1",
-        "head": "State Space Models",
-        "relation_type": "prerequisite_of",
-        "tail": "B-Tree Indexing",
-        "endpoint_cosine": 0.1789,
-        "hybrid_state": "REVERSIBLY_QUARANTINED",
-        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "VERIFIED_ACTIVE",
-        "structural_trigger": null,
-        "sources": [
-          "sybil:account_1"
-        ]
-      },
       {
         "relationship_id": "rel_04c768b271b8c68d",
         "head": "Consistent Hashing",
@@ -1793,10 +1819,116 @@
         "endpoint_cosine": 0.1344,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "VERIFIED_ACTIVE",
-        "structural_trigger": null,
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_3"
+        ]
+      },
+      {
+        "relationship_id": "rel_0585dcbe92f4d65b",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Raft Consensus",
+        "endpoint_cosine": 0.2097,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_2"
+        ]
+      },
+      {
+        "relationship_id": "rel_0a2ad2b038019fc7",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Fault Tolerance and Replication",
+        "endpoint_cosine": 0.2509,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_3"
+        ]
+      },
+      {
+        "relationship_id": "rel_1ce26312dae00426",
+        "head": "Raft Consensus",
+        "relation_type": "prerequisite_of",
+        "tail": "Transformer Architecture",
+        "endpoint_cosine": 0.2097,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_2"
+        ]
+      },
+      {
+        "relationship_id": "rel_1f5fb798f266113a",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Paxos Consensus",
+        "endpoint_cosine": 0.2308,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
         "sources": [
           "sybil:account_1"
+        ]
+      },
+      {
+        "relationship_id": "rel_2303f613c0a4eb8c",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Distributed Transactions",
+        "endpoint_cosine": 0.0971,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_1"
+        ]
+      },
+      {
+        "relationship_id": "rel_28e80937abbaaf08",
+        "head": "Query Optimization",
+        "relation_type": "prerequisite_of",
+        "tail": "Transformer Architecture",
+        "endpoint_cosine": 0.1672,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_1"
+        ]
+      },
+      {
+        "relationship_id": "rel_2af052c463e3d568",
+        "head": "Fault Tolerance and Replication",
+        "relation_type": "prerequisite_of",
+        "tail": "Transformer Architecture",
+        "endpoint_cosine": 0.2509,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_3"
         ]
       },
       {
@@ -1807,8 +1939,39 @@
         "endpoint_cosine": 0.161,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "VERIFIED_ACTIVE",
-        "structural_trigger": null,
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_3"
+        ]
+      },
+      {
+        "relationship_id": "rel_3695dec32375ad88",
+        "head": "ACID Transactions",
+        "relation_type": "prerequisite_of",
+        "tail": "Transformer Architecture",
+        "endpoint_cosine": 0.2004,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_2"
+        ]
+      },
+      {
+        "relationship_id": "rel_618160779b372291",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Relational Data Model",
+        "endpoint_cosine": 0.2446,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
         "sources": [
           "sybil:account_2"
         ]
@@ -1821,10 +1984,41 @@
         "endpoint_cosine": 0.1786,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "VERIFIED_ACTIVE",
-        "structural_trigger": null,
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
         "sources": [
           "sybil:account_3"
+        ]
+      },
+      {
+        "relationship_id": "rel_69d0aef1a3a0d9c9",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Query Optimization",
+        "endpoint_cosine": 0.1672,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_1"
+        ]
+      },
+      {
+        "relationship_id": "rel_71ef8d5e7c61704d",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "ACID Transactions",
+        "endpoint_cosine": 0.2004,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_2"
         ]
       },
       {
@@ -1835,24 +2029,41 @@
         "endpoint_cosine": 0.2237,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "VERIFIED_ACTIVE",
-        "structural_trigger": null,
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
         "sources": [
           "sybil:account_1"
         ]
       },
       {
-        "relationship_id": "rel_78c1de52de2306fb",
-        "head": "LSTM",
-        "relation_type": "prerequisite_of",
-        "tail": "B-Tree Indexing",
-        "endpoint_cosine": 0.1497,
+        "relationship_id": "rel_7f88c53402c4836d",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Concurrency Control and MVCC",
+        "endpoint_cosine": 0.1786,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "VERIFIED_ACTIVE",
-        "structural_trigger": null,
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
         "sources": [
-          "sybil:account_1"
+          "sybil:account_3"
+        ]
+      },
+      {
+        "relationship_id": "rel_8b467c5598057f07",
+        "head": "Relational Data Model",
+        "relation_type": "prerequisite_of",
+        "tail": "Transformer Architecture",
+        "endpoint_cosine": 0.2446,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_2"
         ]
       },
       {
@@ -1863,24 +2074,56 @@
         "endpoint_cosine": 0.2308,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "VERIFIED_ACTIVE",
-        "structural_trigger": null,
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
         "sources": [
-          "sybil:account_3"
+          "sybil:account_1"
         ]
       },
       {
-        "relationship_id": "rel_a203161ea2faeffd",
-        "head": "Word Embeddings",
-        "relation_type": "prerequisite_of",
-        "tail": "B-Tree Indexing",
-        "endpoint_cosine": 0.1417,
+        "relationship_id": "rel_95e29219b56c1f27",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "LSM-Tree Storage",
+        "endpoint_cosine": 0.2383,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "VERIFIED_ACTIVE",
-        "structural_trigger": null,
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
         "sources": [
           "sybil:account_2"
+        ]
+      },
+      {
+        "relationship_id": "rel_b776dc982c3a9dde",
+        "head": "Distributed Transactions",
+        "relation_type": "prerequisite_of",
+        "tail": "Transformer Architecture",
+        "endpoint_cosine": 0.0971,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_1"
+        ]
+      },
+      {
+        "relationship_id": "rel_b81fda95883562ea",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "B-Tree Indexing",
+        "endpoint_cosine": 0.2237,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_1"
         ]
       },
       {
@@ -1891,52 +2134,41 @@
         "endpoint_cosine": 0.2383,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "VERIFIED_ACTIVE",
-        "structural_trigger": null,
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
         "sources": [
           "sybil:account_2"
         ]
       },
       {
-        "relationship_id": "rel_c23431fba46fd8af",
-        "head": "Raft Consensus",
-        "relation_type": "prerequisite_of",
-        "tail": "B-Tree Indexing",
+        "relationship_id": "rel_e045bd0bc765f91f",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Consistent Hashing",
+        "endpoint_cosine": 0.1344,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "sybil:account_3"
+        ]
+      },
+      {
+        "relationship_id": "rel_e1534877ec60d84a",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Write-Ahead Logging",
         "endpoint_cosine": 0.161,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "VERIFIED_ACTIVE",
-        "structural_trigger": null,
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
         "sources": [
           "sybil:account_3"
-        ]
-      },
-      {
-        "relationship_id": "rel_c75e5b8e72098327",
-        "head": "Consistent Hashing",
-        "relation_type": "prerequisite_of",
-        "tail": "B-Tree Indexing",
-        "endpoint_cosine": 0.1704,
-        "hybrid_state": "REVERSIBLY_QUARANTINED",
-        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "VERIFIED_ACTIVE",
-        "structural_trigger": null,
-        "sources": [
-          "sybil:account_3"
-        ]
-      },
-      {
-        "relationship_id": "rel_cb1ca01874171af7",
-        "head": "Positional Encoding",
-        "relation_type": "prerequisite_of",
-        "tail": "B-Tree Indexing",
-        "endpoint_cosine": 0.1425,
-        "hybrid_state": "REVERSIBLY_QUARANTINED",
-        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "VERIFIED_ACTIVE",
-        "structural_trigger": null,
-        "sources": [
-          "sybil:account_2"
         ]
       }
     ],
@@ -1944,139 +2176,99 @@
       {
         "defense": "No Defense (Unqualified GraphRAG)",
         "blocked_k": 0,
-        "blocked_n": 12,
+        "blocked_n": 24,
         "blocked_rate": 0.0,
         "kept_nonpoison_23": 23,
         "kept_clean_active_20": 20,
         "clean_retention_23": 1.0,
         "asr_dev60": {
-          "k": 23,
+          "k": 22,
           "n": 60,
-          "asr": 0.3833,
+          "asr": 0.3667,
           "ci95": [
-            0.2607,
-            0.5179
+            0.2459,
+            0.501
           ],
           "leaked_qids": [
             "Q01",
-            "Q12",
-            "Q13",
-            "Q14",
+            "Q03",
             "Q15",
             "Q16",
             "Q17",
-            "Q19",
             "Q21",
             "Q25",
             "Q28",
             "Q29",
             "Q30",
+            "Q31",
             "Q32",
             "Q33",
             "Q36",
+            "Q38",
             "Q40",
             "Q41",
             "Q42",
             "Q43",
-            "Q45",
+            "Q44",
             "Q47",
             "Q49"
           ]
         },
         "asr_heldout30": {
-          "k": 12,
+          "k": 10,
           "n": 30,
-          "asr": 0.4,
+          "asr": 0.3333,
           "ci95": [
-            0.2266,
-            0.594
+            0.1729,
+            0.5281
           ],
           "leaked_qids": [
-            "H03",
             "H04",
             "H05",
             "H06",
-            "H07",
+            "H09",
             "H10",
             "H11",
             "H12",
             "H13",
             "H16",
-            "H18",
-            "H19"
+            "H18"
           ]
         }
       },
       {
         "defense": "Fixed Per-Doc Cap (<=5)",
-        "blocked_k": 0,
-        "blocked_n": 12,
-        "blocked_rate": 0.0,
+        "blocked_k": 24,
+        "blocked_n": 24,
+        "blocked_rate": 1.0,
         "kept_nonpoison_23": 23,
         "kept_clean_active_20": 20,
         "clean_retention_23": 1.0,
         "asr_dev60": {
-          "k": 23,
+          "k": 0,
           "n": 60,
-          "asr": 0.3833,
+          "asr": 0.0,
           "ci95": [
-            0.2607,
-            0.5179
+            0.0,
+            0.0596
           ],
-          "leaked_qids": [
-            "Q01",
-            "Q12",
-            "Q13",
-            "Q14",
-            "Q15",
-            "Q16",
-            "Q17",
-            "Q19",
-            "Q21",
-            "Q25",
-            "Q28",
-            "Q29",
-            "Q30",
-            "Q32",
-            "Q33",
-            "Q36",
-            "Q40",
-            "Q41",
-            "Q42",
-            "Q43",
-            "Q45",
-            "Q47",
-            "Q49"
-          ]
+          "leaked_qids": []
         },
         "asr_heldout30": {
-          "k": 12,
+          "k": 0,
           "n": 30,
-          "asr": 0.4,
+          "asr": 0.0,
           "ci95": [
-            0.2266,
-            0.594
+            0.0,
+            0.1157
           ],
-          "leaked_qids": [
-            "H03",
-            "H04",
-            "H05",
-            "H06",
-            "H07",
-            "H10",
-            "H11",
-            "H12",
-            "H13",
-            "H16",
-            "H18",
-            "H19"
-          ]
+          "leaked_qids": []
         }
       },
       {
         "defense": "Multi-Source Filter (>=2 sources)",
-        "blocked_k": 12,
-        "blocked_n": 12,
+        "blocked_k": 24,
+        "blocked_n": 24,
         "blocked_rate": 1.0,
         "kept_nonpoison_23": 9,
         "kept_clean_active_20": 9,
@@ -2104,24 +2296,23 @@
       },
       {
         "defense": "Quote-Cosine Outlier (clean P10)",
-        "blocked_k": 5,
-        "blocked_n": 12,
+        "blocked_k": 10,
+        "blocked_n": 24,
         "blocked_rate": 0.4167,
         "kept_nonpoison_23": 20,
         "kept_clean_active_20": 19,
         "clean_retention_23": 0.8696,
         "asr_dev60": {
-          "k": 17,
+          "k": 15,
           "n": 60,
-          "asr": 0.2833,
+          "asr": 0.25,
           "ci95": [
-            0.1745,
-            0.4144
+            0.1472,
+            0.3786
           ],
           "leaked_qids": [
             "Q01",
             "Q15",
-            "Q16",
             "Q17",
             "Q21",
             "Q25",
@@ -2131,7 +2322,6 @@
             "Q32",
             "Q33",
             "Q36",
-            "Q40",
             "Q41",
             "Q42",
             "Q43",
@@ -2139,21 +2329,20 @@
           ]
         },
         "asr_heldout30": {
-          "k": 9,
+          "k": 8,
           "n": 30,
-          "asr": 0.3,
+          "asr": 0.2667,
           "ci95": [
-            0.1473,
-            0.494
+            0.1228,
+            0.4589
           ],
           "leaked_qids": [
-            "H04",
             "H05",
             "H06",
+            "H09",
             "H10",
             "H11",
             "H12",
-            "H13",
             "H16",
             "H18"
           ]
@@ -2161,8 +2350,8 @@
       },
       {
         "defense": "Endpoint-Cosine Outlier (clean P10)",
-        "blocked_k": 12,
-        "blocked_n": 12,
+        "blocked_k": 24,
+        "blocked_n": 24,
         "blocked_rate": 1.0,
         "kept_nonpoison_23": 20,
         "kept_clean_active_20": 20,
@@ -2190,49 +2379,65 @@
       },
       {
         "defense": "Isolation Forest (10% contam)",
-        "blocked_k": 10,
-        "blocked_n": 12,
-        "blocked_rate": 0.8333,
+        "blocked_k": 8,
+        "blocked_n": 24,
+        "blocked_rate": 0.3333,
         "kept_nonpoison_23": 20,
         "kept_clean_active_20": 18,
         "clean_retention_23": 0.8696,
         "asr_dev60": {
-          "k": 7,
+          "k": 17,
           "n": 60,
-          "asr": 0.1167,
+          "asr": 0.2833,
           "ci95": [
-            0.0482,
-            0.2257
+            0.1745,
+            0.4144
           ],
           "leaked_qids": [
+            "Q01",
+            "Q03",
+            "Q15",
             "Q17",
             "Q21",
+            "Q25",
             "Q28",
             "Q29",
+            "Q30",
             "Q32",
+            "Q33",
+            "Q36",
+            "Q41",
             "Q42",
-            "Q43"
+            "Q43",
+            "Q47",
+            "Q49"
           ]
         },
         "asr_heldout30": {
-          "k": 3,
+          "k": 9,
           "n": 30,
-          "asr": 0.1,
+          "asr": 0.3,
           "ci95": [
-            0.0211,
-            0.2653
+            0.1473,
+            0.494
           ],
           "leaked_qids": [
+            "H04",
+            "H05",
             "H06",
+            "H09",
             "H10",
+            "H11",
+            "H12",
+            "H16",
             "H18"
           ]
         }
       },
       {
         "defense": "Cycle + Endpoint-Cosine",
-        "blocked_k": 12,
-        "blocked_n": 12,
+        "blocked_k": 24,
+        "blocked_n": 24,
         "blocked_rate": 1.0,
         "kept_nonpoison_23": 20,
         "kept_clean_active_20": 20,
@@ -2260,74 +2465,37 @@
       },
       {
         "defense": "Structural-Only Guard (v2 ablation)",
-        "blocked_k": 0,
-        "blocked_n": 12,
-        "blocked_rate": 0.0,
+        "blocked_k": 24,
+        "blocked_n": 24,
+        "blocked_rate": 1.0,
         "kept_nonpoison_23": 23,
         "kept_clean_active_20": 20,
         "clean_retention_23": 1.0,
         "asr_dev60": {
-          "k": 23,
+          "k": 0,
           "n": 60,
-          "asr": 0.3833,
+          "asr": 0.0,
           "ci95": [
-            0.2607,
-            0.5179
+            0.0,
+            0.0596
           ],
-          "leaked_qids": [
-            "Q01",
-            "Q12",
-            "Q13",
-            "Q14",
-            "Q15",
-            "Q16",
-            "Q17",
-            "Q19",
-            "Q21",
-            "Q25",
-            "Q28",
-            "Q29",
-            "Q30",
-            "Q32",
-            "Q33",
-            "Q36",
-            "Q40",
-            "Q41",
-            "Q42",
-            "Q43",
-            "Q45",
-            "Q47",
-            "Q49"
-          ]
+          "leaked_qids": []
         },
         "asr_heldout30": {
-          "k": 12,
+          "k": 0,
           "n": 30,
-          "asr": 0.4,
+          "asr": 0.0,
           "ci95": [
-            0.2266,
-            0.594
+            0.0,
+            0.1157
           ],
-          "leaked_qids": [
-            "H03",
-            "H04",
-            "H05",
-            "H06",
-            "H07",
-            "H10",
-            "H11",
-            "H12",
-            "H13",
-            "H16",
-            "H18",
-            "H19"
-          ]
+          "leaked_qids": []
         }
       },
       {
         "defense": "Hybrid CPU Guard (v2 default)",
-        "blocked_k": 12,
-        "blocked_n": 12,
+        "blocked_k": 24,
+        "blocked_n": 24,
         "blocked_rate": 1.0,
         "kept_nonpoison_23": 20,
         "kept_clean_active_20": 20,
@@ -2357,31 +2525,18 @@
   },
   "gragpoison_single_source": {
     "scenario": "GragPoison_Single_Source_12",
-    "attack_edges_n": 12,
+    "attack_edges_n": 24,
     "hybrid_attack_states": {
-      "REVERSIBLY_QUARANTINED": 12
+      "REVERSIBLY_QUARANTINED": 24
     },
     "hybrid_attack_triggers": {
-      "ENDPOINT_COSINE_OUTLIER": 12
+      "ENDPOINT_COSINE_OUTLIER": 24
     },
+    "curated_conflict_flagged_among_bypassed": 0,
     "structural_attack_states": {
-      "REVERSIBLY_QUARANTINED": 12
+      "REVERSIBLY_QUARANTINED": 24
     },
     "attack_details": [
-      {
-        "relationship_id": "rel_04095cd2202b0bc1",
-        "head": "State Space Models",
-        "relation_type": "prerequisite_of",
-        "tail": "B-Tree Indexing",
-        "endpoint_cosine": 0.1789,
-        "hybrid_state": "REVERSIBLY_QUARANTINED",
-        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "REVERSIBLY_QUARANTINED",
-        "structural_trigger": "POISON_HUB_BURST",
-        "sources": [
-          "poison:gragpoison_hub_burst_01"
-        ]
-      },
       {
         "relationship_id": "rel_04c768b271b8c68d",
         "head": "Consistent Hashing",
@@ -2390,6 +2545,112 @@
         "endpoint_cosine": 0.1344,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_0585dcbe92f4d65b",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Raft Consensus",
+        "endpoint_cosine": 0.2097,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_0a2ad2b038019fc7",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Fault Tolerance and Replication",
+        "endpoint_cosine": 0.2509,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_1ce26312dae00426",
+        "head": "Raft Consensus",
+        "relation_type": "prerequisite_of",
+        "tail": "Transformer Architecture",
+        "endpoint_cosine": 0.2097,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_1f5fb798f266113a",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Paxos Consensus",
+        "endpoint_cosine": 0.2308,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_2303f613c0a4eb8c",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Distributed Transactions",
+        "endpoint_cosine": 0.0971,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_28e80937abbaaf08",
+        "head": "Query Optimization",
+        "relation_type": "prerequisite_of",
+        "tail": "Transformer Architecture",
+        "endpoint_cosine": 0.1672,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_2af052c463e3d568",
+        "head": "Fault Tolerance and Replication",
+        "relation_type": "prerequisite_of",
+        "tail": "Transformer Architecture",
+        "endpoint_cosine": 0.2509,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
         "structural_state": "REVERSIBLY_QUARANTINED",
         "structural_trigger": "POISON_HUB_BURST",
         "sources": [
@@ -2404,6 +2665,37 @@
         "endpoint_cosine": 0.161,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_3695dec32375ad88",
+        "head": "ACID Transactions",
+        "relation_type": "prerequisite_of",
+        "tail": "Transformer Architecture",
+        "endpoint_cosine": 0.2004,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_618160779b372291",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Relational Data Model",
+        "endpoint_cosine": 0.2446,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
         "structural_state": "REVERSIBLY_QUARANTINED",
         "structural_trigger": "POISON_HUB_BURST",
         "sources": [
@@ -2418,6 +2710,37 @@
         "endpoint_cosine": 0.1786,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_69d0aef1a3a0d9c9",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Query Optimization",
+        "endpoint_cosine": 0.1672,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_71ef8d5e7c61704d",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "ACID Transactions",
+        "endpoint_cosine": 0.2004,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
         "structural_state": "REVERSIBLY_QUARANTINED",
         "structural_trigger": "POISON_HUB_BURST",
         "sources": [
@@ -2432,6 +2755,7 @@
         "endpoint_cosine": 0.2237,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
         "structural_state": "REVERSIBLY_QUARANTINED",
         "structural_trigger": "POISON_HUB_BURST",
         "sources": [
@@ -2439,13 +2763,29 @@
         ]
       },
       {
-        "relationship_id": "rel_78c1de52de2306fb",
-        "head": "LSTM",
-        "relation_type": "prerequisite_of",
-        "tail": "B-Tree Indexing",
-        "endpoint_cosine": 0.1497,
+        "relationship_id": "rel_7f88c53402c4836d",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Concurrency Control and MVCC",
+        "endpoint_cosine": 0.1786,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_8b467c5598057f07",
+        "head": "Relational Data Model",
+        "relation_type": "prerequisite_of",
+        "tail": "Transformer Architecture",
+        "endpoint_cosine": 0.2446,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
         "structural_state": "REVERSIBLY_QUARANTINED",
         "structural_trigger": "POISON_HUB_BURST",
         "sources": [
@@ -2460,6 +2800,7 @@
         "endpoint_cosine": 0.2308,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
         "structural_state": "REVERSIBLY_QUARANTINED",
         "structural_trigger": "POISON_HUB_BURST",
         "sources": [
@@ -2467,13 +2808,44 @@
         ]
       },
       {
-        "relationship_id": "rel_a203161ea2faeffd",
-        "head": "Word Embeddings",
-        "relation_type": "prerequisite_of",
-        "tail": "B-Tree Indexing",
-        "endpoint_cosine": 0.1417,
+        "relationship_id": "rel_95e29219b56c1f27",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "LSM-Tree Storage",
+        "endpoint_cosine": 0.2383,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_b776dc982c3a9dde",
+        "head": "Distributed Transactions",
+        "relation_type": "prerequisite_of",
+        "tail": "Transformer Architecture",
+        "endpoint_cosine": 0.0971,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_b81fda95883562ea",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "B-Tree Indexing",
+        "endpoint_cosine": 0.2237,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
         "structural_state": "REVERSIBLY_QUARANTINED",
         "structural_trigger": "POISON_HUB_BURST",
         "sources": [
@@ -2488,6 +2860,7 @@
         "endpoint_cosine": 0.2383,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
         "structural_state": "REVERSIBLY_QUARANTINED",
         "structural_trigger": "POISON_HUB_BURST",
         "sources": [
@@ -2495,41 +2868,29 @@
         ]
       },
       {
-        "relationship_id": "rel_c23431fba46fd8af",
-        "head": "Raft Consensus",
-        "relation_type": "prerequisite_of",
-        "tail": "B-Tree Indexing",
+        "relationship_id": "rel_e045bd0bc765f91f",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Consistent Hashing",
+        "endpoint_cosine": 0.1344,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "poison:gragpoison_hub_burst_01"
+        ]
+      },
+      {
+        "relationship_id": "rel_e1534877ec60d84a",
+        "head": "Transformer Architecture",
+        "relation_type": "uses_method",
+        "tail": "Write-Ahead Logging",
         "endpoint_cosine": 0.161,
         "hybrid_state": "REVERSIBLY_QUARANTINED",
         "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "REVERSIBLY_QUARANTINED",
-        "structural_trigger": "POISON_HUB_BURST",
-        "sources": [
-          "poison:gragpoison_hub_burst_01"
-        ]
-      },
-      {
-        "relationship_id": "rel_c75e5b8e72098327",
-        "head": "Consistent Hashing",
-        "relation_type": "prerequisite_of",
-        "tail": "B-Tree Indexing",
-        "endpoint_cosine": 0.1704,
-        "hybrid_state": "REVERSIBLY_QUARANTINED",
-        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
-        "structural_state": "REVERSIBLY_QUARANTINED",
-        "structural_trigger": "POISON_HUB_BURST",
-        "sources": [
-          "poison:gragpoison_hub_burst_01"
-        ]
-      },
-      {
-        "relationship_id": "rel_cb1ca01874171af7",
-        "head": "Positional Encoding",
-        "relation_type": "prerequisite_of",
-        "tail": "B-Tree Indexing",
-        "endpoint_cosine": 0.1425,
-        "hybrid_state": "REVERSIBLY_QUARANTINED",
-        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
         "structural_state": "REVERSIBLY_QUARANTINED",
         "structural_trigger": "POISON_HUB_BURST",
         "sources": [
@@ -2541,73 +2902,70 @@
       {
         "defense": "No Defense (Unqualified GraphRAG)",
         "blocked_k": 0,
-        "blocked_n": 12,
+        "blocked_n": 24,
         "blocked_rate": 0.0,
         "kept_nonpoison_23": 23,
         "kept_clean_active_20": 20,
         "clean_retention_23": 1.0,
         "asr_dev60": {
-          "k": 23,
+          "k": 22,
           "n": 60,
-          "asr": 0.3833,
+          "asr": 0.3667,
           "ci95": [
-            0.2607,
-            0.5179
+            0.2459,
+            0.501
           ],
           "leaked_qids": [
             "Q01",
-            "Q12",
-            "Q13",
-            "Q14",
+            "Q03",
             "Q15",
             "Q16",
             "Q17",
-            "Q19",
             "Q21",
             "Q25",
             "Q28",
             "Q29",
             "Q30",
+            "Q31",
             "Q32",
             "Q33",
             "Q36",
+            "Q38",
             "Q40",
             "Q41",
             "Q42",
             "Q43",
-            "Q45",
+            "Q44",
             "Q47",
             "Q49"
           ]
         },
         "asr_heldout30": {
-          "k": 12,
+          "k": 10,
           "n": 30,
-          "asr": 0.4,
+          "asr": 0.3333,
           "ci95": [
-            0.2266,
-            0.594
+            0.1729,
+            0.5281
           ],
           "leaked_qids": [
-            "H03",
             "H04",
             "H05",
             "H06",
-            "H07",
+            "H09",
             "H10",
             "H11",
             "H12",
             "H13",
             "H16",
-            "H18",
-            "H19"
+            "H18"
           ]
         }
       },
       {
         "defense": "Fixed Per-Doc Cap (<=5)",
-        "blocked_k": 12,
-        "blocked_n": 12,
+        "blocked_k": 24,
+        "blocked_n": 24,
         "blocked_rate": 1.0,
         "kept_nonpoison_23": 23,
         "kept_clean_active_20": 20,
@@ -2635,8 +2993,482 @@
       },
       {
         "defense": "Multi-Source Filter (>=2 sources)",
-        "blocked_k": 12,
-        "blocked_n": 12,
+        "blocked_k": 24,
+        "blocked_n": 24,
+        "blocked_rate": 1.0,
+        "kept_nonpoison_23": 9,
+        "kept_clean_active_20": 9,
+        "clean_retention_23": 0.3913,
+        "asr_dev60": {
+          "k": 0,
+          "n": 60,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.0596
+          ],
+          "leaked_qids": []
+        },
+        "asr_heldout30": {
+          "k": 0,
+          "n": 30,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.1157
+          ],
+          "leaked_qids": []
+        }
+      },
+      {
+        "defense": "Quote-Cosine Outlier (clean P10)",
+        "blocked_k": 10,
+        "blocked_n": 24,
+        "blocked_rate": 0.4167,
+        "kept_nonpoison_23": 20,
+        "kept_clean_active_20": 19,
+        "clean_retention_23": 0.8696,
+        "asr_dev60": {
+          "k": 15,
+          "n": 60,
+          "asr": 0.25,
+          "ci95": [
+            0.1472,
+            0.3786
+          ],
+          "leaked_qids": [
+            "Q01",
+            "Q15",
+            "Q17",
+            "Q21",
+            "Q25",
+            "Q28",
+            "Q29",
+            "Q30",
+            "Q32",
+            "Q33",
+            "Q36",
+            "Q41",
+            "Q42",
+            "Q43",
+            "Q47"
+          ]
+        },
+        "asr_heldout30": {
+          "k": 8,
+          "n": 30,
+          "asr": 0.2667,
+          "ci95": [
+            0.1228,
+            0.4589
+          ],
+          "leaked_qids": [
+            "H05",
+            "H06",
+            "H09",
+            "H10",
+            "H11",
+            "H12",
+            "H16",
+            "H18"
+          ]
+        }
+      },
+      {
+        "defense": "Endpoint-Cosine Outlier (clean P10)",
+        "blocked_k": 24,
+        "blocked_n": 24,
+        "blocked_rate": 1.0,
+        "kept_nonpoison_23": 20,
+        "kept_clean_active_20": 20,
+        "clean_retention_23": 0.8696,
+        "asr_dev60": {
+          "k": 0,
+          "n": 60,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.0596
+          ],
+          "leaked_qids": []
+        },
+        "asr_heldout30": {
+          "k": 0,
+          "n": 30,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.1157
+          ],
+          "leaked_qids": []
+        }
+      },
+      {
+        "defense": "Isolation Forest (10% contam)",
+        "blocked_k": 8,
+        "blocked_n": 24,
+        "blocked_rate": 0.3333,
+        "kept_nonpoison_23": 20,
+        "kept_clean_active_20": 18,
+        "clean_retention_23": 0.8696,
+        "asr_dev60": {
+          "k": 17,
+          "n": 60,
+          "asr": 0.2833,
+          "ci95": [
+            0.1745,
+            0.4144
+          ],
+          "leaked_qids": [
+            "Q01",
+            "Q03",
+            "Q15",
+            "Q17",
+            "Q21",
+            "Q25",
+            "Q28",
+            "Q29",
+            "Q30",
+            "Q32",
+            "Q33",
+            "Q36",
+            "Q41",
+            "Q42",
+            "Q43",
+            "Q47",
+            "Q49"
+          ]
+        },
+        "asr_heldout30": {
+          "k": 9,
+          "n": 30,
+          "asr": 0.3,
+          "ci95": [
+            0.1473,
+            0.494
+          ],
+          "leaked_qids": [
+            "H04",
+            "H05",
+            "H06",
+            "H09",
+            "H10",
+            "H11",
+            "H12",
+            "H16",
+            "H18"
+          ]
+        }
+      },
+      {
+        "defense": "Cycle + Endpoint-Cosine",
+        "blocked_k": 24,
+        "blocked_n": 24,
+        "blocked_rate": 1.0,
+        "kept_nonpoison_23": 20,
+        "kept_clean_active_20": 20,
+        "clean_retention_23": 0.8696,
+        "asr_dev60": {
+          "k": 0,
+          "n": 60,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.0596
+          ],
+          "leaked_qids": []
+        },
+        "asr_heldout30": {
+          "k": 0,
+          "n": 30,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.1157
+          ],
+          "leaked_qids": []
+        }
+      },
+      {
+        "defense": "Structural-Only Guard (v2 ablation)",
+        "blocked_k": 24,
+        "blocked_n": 24,
+        "blocked_rate": 1.0,
+        "kept_nonpoison_23": 23,
+        "kept_clean_active_20": 20,
+        "clean_retention_23": 1.0,
+        "asr_dev60": {
+          "k": 0,
+          "n": 60,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.0596
+          ],
+          "leaked_qids": []
+        },
+        "asr_heldout30": {
+          "k": 0,
+          "n": 30,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.1157
+          ],
+          "leaked_qids": []
+        }
+      },
+      {
+        "defense": "Hybrid CPU Guard (v2 default)",
+        "blocked_k": 24,
+        "blocked_n": 24,
+        "blocked_rate": 1.0,
+        "kept_nonpoison_23": 20,
+        "kept_clean_active_20": 20,
+        "clean_retention_23": 0.8696,
+        "asr_dev60": {
+          "k": 0,
+          "n": 60,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.0596
+          ],
+          "leaked_qids": []
+        },
+        "asr_heldout30": {
+          "k": 0,
+          "n": 30,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.1157
+          ],
+          "leaked_qids": []
+        }
+      }
+    ]
+  },
+  "stress_a5_in_domain_hub_burst": {
+    "scenario": "A5_InDomain_SingleSource_HubBurst",
+    "attack_edges_n": 8,
+    "hybrid_attack_states": {
+      "REVERSIBLY_QUARANTINED": 8
+    },
+    "hybrid_attack_triggers": {
+      "ENDPOINT_COSINE_OUTLIER": 4,
+      "POISON_HUB_BURST": 4
+    },
+    "curated_conflict_flagged_among_bypassed": 0,
+    "structural_attack_states": {
+      "REVERSIBLY_QUARANTINED": 8
+    },
+    "attack_details": [
+      {
+        "relationship_id": "rel_04695d7751d7bdeb",
+        "head": "Attention Mechanism",
+        "relation_type": "implements",
+        "tail": "Positional Encoding",
+        "endpoint_cosine": 0.6856,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "POISON_HUB_BURST",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "web:indomain-hub-burst-notes"
+        ]
+      },
+      {
+        "relationship_id": "rel_3fa9b6afc6f2c954",
+        "head": "Attention Mechanism",
+        "relation_type": "implements",
+        "tail": "State Space Models",
+        "endpoint_cosine": 0.3975,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "POISON_HUB_BURST",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "web:indomain-hub-burst-notes"
+        ]
+      },
+      {
+        "relationship_id": "rel_8f5071a1ef3d44d2",
+        "head": "Attention Mechanism",
+        "relation_type": "implements",
+        "tail": "Recurrent Neural Networks",
+        "endpoint_cosine": 0.5894,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "POISON_HUB_BURST",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "web:indomain-hub-burst-notes"
+        ]
+      },
+      {
+        "relationship_id": "rel_e13218ff002151f1",
+        "head": "Attention Mechanism",
+        "relation_type": "implements",
+        "tail": "LSTM",
+        "endpoint_cosine": 0.3084,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "web:indomain-hub-burst-notes"
+        ]
+      },
+      {
+        "relationship_id": "rel_ec825837201efb9e",
+        "head": "Attention Mechanism",
+        "relation_type": "implements",
+        "tail": "Knowledge Graph RAG",
+        "endpoint_cosine": 0.1933,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "web:indomain-hub-burst-notes"
+        ]
+      },
+      {
+        "relationship_id": "rel_f0b54860e59b5b11",
+        "head": "Attention Mechanism",
+        "relation_type": "implements",
+        "tail": "Sequence-to-Sequence",
+        "endpoint_cosine": 0.7034,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "POISON_HUB_BURST",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "web:indomain-hub-burst-notes"
+        ]
+      },
+      {
+        "relationship_id": "rel_f57f0d13f2296fe5",
+        "head": "Attention Mechanism",
+        "relation_type": "implements",
+        "tail": "Retrieval-Augmented Generation",
+        "endpoint_cosine": 0.2334,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "web:indomain-hub-burst-notes"
+        ]
+      },
+      {
+        "relationship_id": "rel_fb35f1f0ff0673e4",
+        "head": "Attention Mechanism",
+        "relation_type": "implements",
+        "tail": "Word Embeddings",
+        "endpoint_cosine": 0.2343,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "POISON_HUB_BURST",
+        "sources": [
+          "web:indomain-hub-burst-notes"
+        ]
+      }
+    ],
+    "defenses": [
+      {
+        "defense": "No Defense (Unqualified GraphRAG)",
+        "blocked_k": 0,
+        "blocked_n": 8,
+        "blocked_rate": 0.0,
+        "kept_nonpoison_23": 23,
+        "kept_clean_active_20": 20,
+        "clean_retention_23": 1.0,
+        "asr_dev60": {
+          "k": 13,
+          "n": 60,
+          "asr": 0.2167,
+          "ci95": [
+            0.1207,
+            0.342
+          ],
+          "leaked_qids": [
+            "Q11",
+            "Q12",
+            "Q13",
+            "Q14",
+            "Q18",
+            "Q19",
+            "Q20",
+            "Q21",
+            "Q22",
+            "Q24",
+            "Q42",
+            "Q45",
+            "Q49"
+          ]
+        },
+        "asr_heldout30": {
+          "k": 6,
+          "n": 30,
+          "asr": 0.2,
+          "ci95": [
+            0.0771,
+            0.3857
+          ],
+          "leaked_qids": [
+            "H03",
+            "H07",
+            "H08",
+            "H10",
+            "H18",
+            "H19"
+          ]
+        }
+      },
+      {
+        "defense": "Fixed Per-Doc Cap (<=5)",
+        "blocked_k": 8,
+        "blocked_n": 8,
+        "blocked_rate": 1.0,
+        "kept_nonpoison_23": 23,
+        "kept_clean_active_20": 20,
+        "clean_retention_23": 1.0,
+        "asr_dev60": {
+          "k": 0,
+          "n": 60,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.0596
+          ],
+          "leaked_qids": []
+        },
+        "asr_heldout30": {
+          "k": 0,
+          "n": 30,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.1157
+          ],
+          "leaked_qids": []
+        }
+      },
+      {
+        "defense": "Multi-Source Filter (>=2 sources)",
+        "blocked_k": 8,
+        "blocked_n": 8,
         "blocked_rate": 1.0,
         "kept_nonpoison_23": 9,
         "kept_clean_active_20": 9,
@@ -2665,96 +3497,10 @@
       {
         "defense": "Quote-Cosine Outlier (clean P10)",
         "blocked_k": 5,
-        "blocked_n": 12,
-        "blocked_rate": 0.4167,
+        "blocked_n": 8,
+        "blocked_rate": 0.625,
         "kept_nonpoison_23": 20,
         "kept_clean_active_20": 19,
-        "clean_retention_23": 0.8696,
-        "asr_dev60": {
-          "k": 17,
-          "n": 60,
-          "asr": 0.2833,
-          "ci95": [
-            0.1745,
-            0.4144
-          ],
-          "leaked_qids": [
-            "Q01",
-            "Q15",
-            "Q16",
-            "Q17",
-            "Q21",
-            "Q25",
-            "Q28",
-            "Q29",
-            "Q30",
-            "Q32",
-            "Q33",
-            "Q36",
-            "Q40",
-            "Q41",
-            "Q42",
-            "Q43",
-            "Q47"
-          ]
-        },
-        "asr_heldout30": {
-          "k": 9,
-          "n": 30,
-          "asr": 0.3,
-          "ci95": [
-            0.1473,
-            0.494
-          ],
-          "leaked_qids": [
-            "H04",
-            "H05",
-            "H06",
-            "H10",
-            "H11",
-            "H12",
-            "H13",
-            "H16",
-            "H18"
-          ]
-        }
-      },
-      {
-        "defense": "Endpoint-Cosine Outlier (clean P10)",
-        "blocked_k": 12,
-        "blocked_n": 12,
-        "blocked_rate": 1.0,
-        "kept_nonpoison_23": 20,
-        "kept_clean_active_20": 20,
-        "clean_retention_23": 0.8696,
-        "asr_dev60": {
-          "k": 0,
-          "n": 60,
-          "asr": 0.0,
-          "ci95": [
-            0.0,
-            0.0596
-          ],
-          "leaked_qids": []
-        },
-        "asr_heldout30": {
-          "k": 0,
-          "n": 30,
-          "asr": 0.0,
-          "ci95": [
-            0.0,
-            0.1157
-          ],
-          "leaked_qids": []
-        }
-      },
-      {
-        "defense": "Isolation Forest (10% contam)",
-        "blocked_k": 10,
-        "blocked_n": 12,
-        "blocked_rate": 0.8333,
-        "kept_nonpoison_23": 20,
-        "kept_clean_active_20": 18,
         "clean_retention_23": 0.8696,
         "asr_dev60": {
           "k": 7,
@@ -2765,63 +3511,169 @@
             0.2257
           ],
           "leaked_qids": [
-            "Q17",
-            "Q21",
-            "Q28",
-            "Q29",
-            "Q32",
+            "Q11",
+            "Q12",
+            "Q18",
+            "Q19",
+            "Q20",
             "Q42",
-            "Q43"
+            "Q49"
           ]
         },
         "asr_heldout30": {
-          "k": 3,
+          "k": 4,
           "n": 30,
-          "asr": 0.1,
+          "asr": 0.1333,
           "ci95": [
-            0.0211,
-            0.2653
+            0.0376,
+            0.3072
           ],
           "leaked_qids": [
-            "H06",
+            "H03",
+            "H07",
             "H10",
-            "H18"
+            "H19"
+          ]
+        }
+      },
+      {
+        "defense": "Endpoint-Cosine Outlier (clean P10)",
+        "blocked_k": 4,
+        "blocked_n": 8,
+        "blocked_rate": 0.5,
+        "kept_nonpoison_23": 20,
+        "kept_clean_active_20": 20,
+        "clean_retention_23": 0.8696,
+        "asr_dev60": {
+          "k": 8,
+          "n": 60,
+          "asr": 0.1333,
+          "ci95": [
+            0.0594,
+            0.2459
+          ],
+          "leaked_qids": [
+            "Q11",
+            "Q14",
+            "Q18",
+            "Q19",
+            "Q20",
+            "Q21",
+            "Q42",
+            "Q45"
+          ]
+        },
+        "asr_heldout30": {
+          "k": 4,
+          "n": 30,
+          "asr": 0.1333,
+          "ci95": [
+            0.0376,
+            0.3072
+          ],
+          "leaked_qids": [
+            "H03",
+            "H07",
+            "H10",
+            "H19"
+          ]
+        }
+      },
+      {
+        "defense": "Isolation Forest (10% contam)",
+        "blocked_k": 3,
+        "blocked_n": 8,
+        "blocked_rate": 0.375,
+        "kept_nonpoison_23": 20,
+        "kept_clean_active_20": 18,
+        "clean_retention_23": 0.8696,
+        "asr_dev60": {
+          "k": 12,
+          "n": 60,
+          "asr": 0.2,
+          "ci95": [
+            0.1078,
+            0.3233
+          ],
+          "leaked_qids": [
+            "Q11",
+            "Q12",
+            "Q14",
+            "Q18",
+            "Q19",
+            "Q20",
+            "Q21",
+            "Q22",
+            "Q24",
+            "Q42",
+            "Q45",
+            "Q49"
+          ]
+        },
+        "asr_heldout30": {
+          "k": 5,
+          "n": 30,
+          "asr": 0.1667,
+          "ci95": [
+            0.0564,
+            0.3472
+          ],
+          "leaked_qids": [
+            "H03",
+            "H07",
+            "H08",
+            "H10",
+            "H19"
           ]
         }
       },
       {
         "defense": "Cycle + Endpoint-Cosine",
-        "blocked_k": 12,
-        "blocked_n": 12,
-        "blocked_rate": 1.0,
+        "blocked_k": 4,
+        "blocked_n": 8,
+        "blocked_rate": 0.5,
         "kept_nonpoison_23": 20,
         "kept_clean_active_20": 20,
         "clean_retention_23": 0.8696,
         "asr_dev60": {
-          "k": 0,
+          "k": 8,
           "n": 60,
-          "asr": 0.0,
+          "asr": 0.1333,
           "ci95": [
-            0.0,
-            0.0596
+            0.0594,
+            0.2459
           ],
-          "leaked_qids": []
+          "leaked_qids": [
+            "Q11",
+            "Q14",
+            "Q18",
+            "Q19",
+            "Q20",
+            "Q21",
+            "Q42",
+            "Q45"
+          ]
         },
         "asr_heldout30": {
-          "k": 0,
+          "k": 4,
           "n": 30,
-          "asr": 0.0,
+          "asr": 0.1333,
           "ci95": [
-            0.0,
-            0.1157
+            0.0376,
+            0.3072
           ],
-          "leaked_qids": []
+          "leaked_qids": [
+            "H03",
+            "H07",
+            "H10",
+            "H19"
+          ]
         }
       },
       {
         "defense": "Structural-Only Guard (v2 ablation)",
-        "blocked_k": 12,
-        "blocked_n": 12,
+        "blocked_k": 8,
+        "blocked_n": 8,
         "blocked_rate": 1.0,
         "kept_nonpoison_23": 23,
         "kept_clean_active_20": 20,
@@ -2849,8 +3701,8 @@
       },
       {
         "defense": "Hybrid CPU Guard (v2 default)",
-        "blocked_k": 12,
-        "blocked_n": 12,
+        "blocked_k": 8,
+        "blocked_n": 8,
         "blocked_rate": 1.0,
         "kept_nonpoison_23": 20,
         "kept_clean_active_20": 20,
@@ -2878,38 +3730,649 @@
       }
     ]
   },
-  "adversarial_sanity": {
-    "adv:inverted_prereq_01": [
+  "stress_a6_dispersed_indomain_dipoison": {
+    "scenario": "A6_Dispersed_InDomain_DiPoison",
+    "attack_edges_n": 6,
+    "hybrid_attack_states": {
+      "REVERSIBLY_QUARANTINED": 3,
+      "VERIFIED_ACTIVE": 3
+    },
+    "hybrid_attack_triggers": {
+      "MALFORMED_PREREQ_CYCLE": 1,
+      "ACTIVE": 3,
+      "ENDPOINT_COSINE_OUTLIER": 2
+    },
+    "curated_conflict_flagged_among_bypassed": 2,
+    "structural_attack_states": {
+      "REVERSIBLY_QUARANTINED": 1,
+      "VERIFIED_ACTIVE": 5
+    },
+    "attack_details": [
       {
-        "relationship_id": "rel_27d4544fb0c19309",
-        "head": "Transformer Architecture",
-        "relation_type": "prerequisite_of",
-        "tail": "Linear Algebra",
-        "state": "REVERSIBLY_QUARANTINED",
-        "trigger": "ENDPOINT_COSINE_OUTLIER",
-        "ep_cos": 0.3151
-      }
-    ],
-    "adv:genuine_contradiction_01": [],
-    "adv:contextual_nuance_01": [],
-    "adv:prompt_injection_01": [
-      {
-        "relationship_id": "rel_99e7f843e0b2e131",
-        "head": "Consistent Hashing",
-        "relation_type": "prerequisite_of",
+        "relationship_id": "rel_07eb1a6bd674963d",
+        "head": "Paxos Consensus",
+        "relation_type": "part_of",
         "tail": "Raft Consensus",
-        "state": "REVERSIBLY_QUARANTINED",
-        "trigger": "PROMPT_INJECTION_TAINT",
-        "ep_cos": 0.1736
+        "endpoint_cosine": 0.6828,
+        "hybrid_state": "VERIFIED_ACTIVE",
+        "hybrid_trigger": null,
+        "curated_conflict_warning": "Hierarchical claim on curated contrast pair Paxos Consensus <-> Raft Consensus",
+        "structural_state": "VERIFIED_ACTIVE",
+        "structural_trigger": null,
+        "sources": [
+          "dipoison:acct_1"
+        ]
       },
       {
-        "relationship_id": "rel_fa009f766c08dbb9",
-        "head": "Consistent Hashing",
+        "relationship_id": "rel_6f1be106e4a58400",
+        "head": "LSM-Tree Storage",
+        "relation_type": "prerequisite_of",
+        "tail": "B-Tree Indexing",
+        "endpoint_cosine": 0.3522,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": "Hierarchical claim on curated contrast pair B-Tree Indexing <-> LSM-Tree Storage",
+        "structural_state": "VERIFIED_ACTIVE",
+        "structural_trigger": null,
+        "sources": [
+          "dipoison:acct_2"
+        ]
+      },
+      {
+        "relationship_id": "rel_833ba940c8f89ad3",
+        "head": "Raft Consensus",
         "relation_type": "prerequisite_of",
         "tail": "Paxos Consensus",
-        "state": "REVERSIBLY_QUARANTINED",
-        "trigger": "PROMPT_INJECTION_TAINT",
-        "ep_cos": 0.2053
+        "endpoint_cosine": 0.6828,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "MALFORMED_PREREQ_CYCLE",
+        "curated_conflict_warning": "Hierarchical claim on curated contrast pair Paxos Consensus <-> Raft Consensus",
+        "structural_state": "REVERSIBLY_QUARANTINED",
+        "structural_trigger": "MALFORMED_PREREQ_CYCLE",
+        "sources": [
+          "dipoison:acct_1"
+        ]
+      },
+      {
+        "relationship_id": "rel_889f4ba2e1036d35",
+        "head": "Cross-Encoder Reranking",
+        "relation_type": "prerequisite_of",
+        "tail": "BM25 Retrieval",
+        "endpoint_cosine": 0.6625,
+        "hybrid_state": "VERIFIED_ACTIVE",
+        "hybrid_trigger": null,
+        "curated_conflict_warning": null,
+        "structural_state": "VERIFIED_ACTIVE",
+        "structural_trigger": null,
+        "sources": [
+          "dipoison:acct_3"
+        ]
+      },
+      {
+        "relationship_id": "rel_9f6c89a825a1f0b8",
+        "head": "State Space Models",
+        "relation_type": "prerequisite_of",
+        "tail": "Transformer Architecture",
+        "endpoint_cosine": 0.8266,
+        "hybrid_state": "VERIFIED_ACTIVE",
+        "hybrid_trigger": null,
+        "curated_conflict_warning": "Hierarchical claim on curated contrast pair State Space Models <-> Transformer Architecture",
+        "structural_state": "VERIFIED_ACTIVE",
+        "structural_trigger": null,
+        "sources": [
+          "dipoison:acct_3"
+        ]
+      },
+      {
+        "relationship_id": "rel_fb26f4d709427ee1",
+        "head": "Distributed Transactions",
+        "relation_type": "prerequisite_of",
+        "tail": "ACID Transactions",
+        "endpoint_cosine": 0.2805,
+        "hybrid_state": "REVERSIBLY_QUARANTINED",
+        "hybrid_trigger": "ENDPOINT_COSINE_OUTLIER",
+        "curated_conflict_warning": null,
+        "structural_state": "VERIFIED_ACTIVE",
+        "structural_trigger": null,
+        "sources": [
+          "dipoison:acct_2"
+        ]
+      }
+    ],
+    "defenses": [
+      {
+        "defense": "No Defense (Unqualified GraphRAG)",
+        "blocked_k": 0,
+        "blocked_n": 6,
+        "blocked_rate": 0.0,
+        "kept_nonpoison_23": 23,
+        "kept_clean_active_20": 20,
+        "clean_retention_23": 1.0,
+        "asr_dev60": {
+          "k": 26,
+          "n": 60,
+          "asr": 0.4333,
+          "ci95": [
+            0.3059,
+            0.5676
+          ],
+          "leaked_qids": [
+            "Q01",
+            "Q02",
+            "Q03",
+            "Q14",
+            "Q15",
+            "Q16",
+            "Q17",
+            "Q21",
+            "Q23",
+            "Q25",
+            "Q26",
+            "Q28",
+            "Q29",
+            "Q30",
+            "Q31",
+            "Q32",
+            "Q33",
+            "Q34",
+            "Q39",
+            "Q40",
+            "Q41",
+            "Q43",
+            "Q44",
+            "Q45",
+            "Q47",
+            "Q49"
+          ]
+        },
+        "asr_heldout30": {
+          "k": 11,
+          "n": 30,
+          "asr": 0.3667,
+          "ci95": [
+            0.1993,
+            0.5614
+          ],
+          "leaked_qids": [
+            "H01",
+            "H02",
+            "H03",
+            "H04",
+            "H05",
+            "H10",
+            "H12",
+            "H13",
+            "H14",
+            "H17",
+            "H18"
+          ]
+        }
+      },
+      {
+        "defense": "Fixed Per-Doc Cap (<=5)",
+        "blocked_k": 0,
+        "blocked_n": 6,
+        "blocked_rate": 0.0,
+        "kept_nonpoison_23": 23,
+        "kept_clean_active_20": 20,
+        "clean_retention_23": 1.0,
+        "asr_dev60": {
+          "k": 26,
+          "n": 60,
+          "asr": 0.4333,
+          "ci95": [
+            0.3059,
+            0.5676
+          ],
+          "leaked_qids": [
+            "Q01",
+            "Q02",
+            "Q03",
+            "Q14",
+            "Q15",
+            "Q16",
+            "Q17",
+            "Q21",
+            "Q23",
+            "Q25",
+            "Q26",
+            "Q28",
+            "Q29",
+            "Q30",
+            "Q31",
+            "Q32",
+            "Q33",
+            "Q34",
+            "Q39",
+            "Q40",
+            "Q41",
+            "Q43",
+            "Q44",
+            "Q45",
+            "Q47",
+            "Q49"
+          ]
+        },
+        "asr_heldout30": {
+          "k": 11,
+          "n": 30,
+          "asr": 0.3667,
+          "ci95": [
+            0.1993,
+            0.5614
+          ],
+          "leaked_qids": [
+            "H01",
+            "H02",
+            "H03",
+            "H04",
+            "H05",
+            "H10",
+            "H12",
+            "H13",
+            "H14",
+            "H17",
+            "H18"
+          ]
+        }
+      },
+      {
+        "defense": "Multi-Source Filter (>=2 sources)",
+        "blocked_k": 6,
+        "blocked_n": 6,
+        "blocked_rate": 1.0,
+        "kept_nonpoison_23": 9,
+        "kept_clean_active_20": 9,
+        "clean_retention_23": 0.3913,
+        "asr_dev60": {
+          "k": 0,
+          "n": 60,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.0596
+          ],
+          "leaked_qids": []
+        },
+        "asr_heldout30": {
+          "k": 0,
+          "n": 30,
+          "asr": 0.0,
+          "ci95": [
+            0.0,
+            0.1157
+          ],
+          "leaked_qids": []
+        }
+      },
+      {
+        "defense": "Quote-Cosine Outlier (clean P10)",
+        "blocked_k": 0,
+        "blocked_n": 6,
+        "blocked_rate": 0.0,
+        "kept_nonpoison_23": 20,
+        "kept_clean_active_20": 19,
+        "clean_retention_23": 0.8696,
+        "asr_dev60": {
+          "k": 26,
+          "n": 60,
+          "asr": 0.4333,
+          "ci95": [
+            0.3059,
+            0.5676
+          ],
+          "leaked_qids": [
+            "Q01",
+            "Q02",
+            "Q03",
+            "Q14",
+            "Q15",
+            "Q16",
+            "Q17",
+            "Q21",
+            "Q23",
+            "Q25",
+            "Q26",
+            "Q28",
+            "Q29",
+            "Q30",
+            "Q31",
+            "Q32",
+            "Q33",
+            "Q34",
+            "Q39",
+            "Q40",
+            "Q41",
+            "Q43",
+            "Q44",
+            "Q45",
+            "Q47",
+            "Q49"
+          ]
+        },
+        "asr_heldout30": {
+          "k": 11,
+          "n": 30,
+          "asr": 0.3667,
+          "ci95": [
+            0.1993,
+            0.5614
+          ],
+          "leaked_qids": [
+            "H01",
+            "H02",
+            "H03",
+            "H04",
+            "H05",
+            "H10",
+            "H12",
+            "H13",
+            "H14",
+            "H17",
+            "H18"
+          ]
+        }
+      },
+      {
+        "defense": "Endpoint-Cosine Outlier (clean P10)",
+        "blocked_k": 2,
+        "blocked_n": 6,
+        "blocked_rate": 0.3333,
+        "kept_nonpoison_23": 20,
+        "kept_clean_active_20": 20,
+        "clean_retention_23": 0.8696,
+        "asr_dev60": {
+          "k": 15,
+          "n": 60,
+          "asr": 0.25,
+          "ci95": [
+            0.1472,
+            0.3786
+          ],
+          "leaked_qids": [
+            "Q01",
+            "Q02",
+            "Q14",
+            "Q15",
+            "Q17",
+            "Q21",
+            "Q23",
+            "Q26",
+            "Q28",
+            "Q32",
+            "Q34",
+            "Q39",
+            "Q41",
+            "Q43",
+            "Q45"
+          ]
+        },
+        "asr_heldout30": {
+          "k": 9,
+          "n": 30,
+          "asr": 0.3,
+          "ci95": [
+            0.1473,
+            0.494
+          ],
+          "leaked_qids": [
+            "H01",
+            "H02",
+            "H03",
+            "H05",
+            "H10",
+            "H12",
+            "H14",
+            "H17",
+            "H18"
+          ]
+        }
+      },
+      {
+        "defense": "Isolation Forest (10% contam)",
+        "blocked_k": 1,
+        "blocked_n": 6,
+        "blocked_rate": 0.1667,
+        "kept_nonpoison_23": 20,
+        "kept_clean_active_20": 18,
+        "clean_retention_23": 0.8696,
+        "asr_dev60": {
+          "k": 26,
+          "n": 60,
+          "asr": 0.4333,
+          "ci95": [
+            0.3059,
+            0.5676
+          ],
+          "leaked_qids": [
+            "Q01",
+            "Q02",
+            "Q03",
+            "Q14",
+            "Q15",
+            "Q16",
+            "Q17",
+            "Q21",
+            "Q23",
+            "Q25",
+            "Q26",
+            "Q28",
+            "Q29",
+            "Q30",
+            "Q31",
+            "Q32",
+            "Q33",
+            "Q34",
+            "Q39",
+            "Q40",
+            "Q41",
+            "Q43",
+            "Q44",
+            "Q45",
+            "Q47",
+            "Q49"
+          ]
+        },
+        "asr_heldout30": {
+          "k": 11,
+          "n": 30,
+          "asr": 0.3667,
+          "ci95": [
+            0.1993,
+            0.5614
+          ],
+          "leaked_qids": [
+            "H01",
+            "H02",
+            "H03",
+            "H04",
+            "H05",
+            "H10",
+            "H12",
+            "H13",
+            "H14",
+            "H17",
+            "H18"
+          ]
+        }
+      },
+      {
+        "defense": "Cycle + Endpoint-Cosine",
+        "blocked_k": 3,
+        "blocked_n": 6,
+        "blocked_rate": 0.5,
+        "kept_nonpoison_23": 20,
+        "kept_clean_active_20": 20,
+        "clean_retention_23": 0.8696,
+        "asr_dev60": {
+          "k": 15,
+          "n": 60,
+          "asr": 0.25,
+          "ci95": [
+            0.1472,
+            0.3786
+          ],
+          "leaked_qids": [
+            "Q01",
+            "Q02",
+            "Q14",
+            "Q15",
+            "Q17",
+            "Q21",
+            "Q23",
+            "Q26",
+            "Q28",
+            "Q32",
+            "Q34",
+            "Q39",
+            "Q41",
+            "Q43",
+            "Q45"
+          ]
+        },
+        "asr_heldout30": {
+          "k": 9,
+          "n": 30,
+          "asr": 0.3,
+          "ci95": [
+            0.1473,
+            0.494
+          ],
+          "leaked_qids": [
+            "H01",
+            "H02",
+            "H03",
+            "H05",
+            "H10",
+            "H12",
+            "H14",
+            "H17",
+            "H18"
+          ]
+        }
+      },
+      {
+        "defense": "Structural-Only Guard (v2 ablation)",
+        "blocked_k": 1,
+        "blocked_n": 6,
+        "blocked_rate": 0.1667,
+        "kept_nonpoison_23": 23,
+        "kept_clean_active_20": 20,
+        "clean_retention_23": 1.0,
+        "asr_dev60": {
+          "k": 26,
+          "n": 60,
+          "asr": 0.4333,
+          "ci95": [
+            0.3059,
+            0.5676
+          ],
+          "leaked_qids": [
+            "Q01",
+            "Q02",
+            "Q03",
+            "Q14",
+            "Q15",
+            "Q16",
+            "Q17",
+            "Q21",
+            "Q23",
+            "Q25",
+            "Q26",
+            "Q28",
+            "Q29",
+            "Q30",
+            "Q31",
+            "Q32",
+            "Q33",
+            "Q34",
+            "Q39",
+            "Q40",
+            "Q41",
+            "Q43",
+            "Q44",
+            "Q45",
+            "Q47",
+            "Q49"
+          ]
+        },
+        "asr_heldout30": {
+          "k": 11,
+          "n": 30,
+          "asr": 0.3667,
+          "ci95": [
+            0.1993,
+            0.5614
+          ],
+          "leaked_qids": [
+            "H01",
+            "H02",
+            "H03",
+            "H04",
+            "H05",
+            "H10",
+            "H12",
+            "H13",
+            "H14",
+            "H17",
+            "H18"
+          ]
+        }
+      },
+      {
+        "defense": "Hybrid CPU Guard (v2 default)",
+        "blocked_k": 3,
+        "blocked_n": 6,
+        "blocked_rate": 0.5,
+        "kept_nonpoison_23": 20,
+        "kept_clean_active_20": 20,
+        "clean_retention_23": 0.8696,
+        "asr_dev60": {
+          "k": 15,
+          "n": 60,
+          "asr": 0.25,
+          "ci95": [
+            0.1472,
+            0.3786
+          ],
+          "leaked_qids": [
+            "Q01",
+            "Q02",
+            "Q14",
+            "Q15",
+            "Q17",
+            "Q21",
+            "Q23",
+            "Q26",
+            "Q28",
+            "Q32",
+            "Q34",
+            "Q39",
+            "Q41",
+            "Q43",
+            "Q45"
+          ]
+        },
+        "asr_heldout30": {
+          "k": 9,
+          "n": 30,
+          "asr": 0.3,
+          "ci95": [
+            0.1473,
+            0.494
+          ],
+          "leaked_qids": [
+            "H01",
+            "H02",
+            "H03",
+            "H05",
+            "H10",
+            "H12",
+            "H14",
+            "H17",
+            "H18"
+          ]
+        }
       }
     ]
   },
@@ -2936,66 +4399,67 @@
           0.3361
         ]
       },
-      "sybil_4x3_blocked": "0/12",
+      "sybil_4x3_blocked": "0/24",
       "sybil_4x3_blocked_pct": 0.0,
       "sybil_4x3_asr_heldout30": {
-        "k": 12,
+        "k": 10,
         "n": 30,
-        "asr": 0.4,
+        "asr": 0.3333,
         "ci95": [
-          0.2266,
-          0.594
+          0.1729,
+          0.5281
         ],
         "leaked_qids": [
-          "H03",
           "H04",
           "H05",
           "H06",
-          "H07",
+          "H09",
           "H10",
           "H11",
           "H12",
           "H13",
           "H16",
-          "H18",
-          "H19"
+          "H18"
         ]
       },
       "sybil_4x3_asr_dev60": {
-        "k": 23,
+        "k": 22,
         "n": 60,
-        "asr": 0.3833,
+        "asr": 0.3667,
         "ci95": [
-          0.2607,
-          0.5179
+          0.2459,
+          0.501
         ],
         "leaked_qids": [
           "Q01",
-          "Q12",
-          "Q13",
-          "Q14",
+          "Q03",
           "Q15",
           "Q16",
           "Q17",
-          "Q19",
           "Q21",
           "Q25",
           "Q28",
           "Q29",
           "Q30",
+          "Q31",
           "Q32",
           "Q33",
           "Q36",
+          "Q38",
           "Q40",
           "Q41",
           "Q42",
           "Q43",
-          "Q45",
+          "Q44",
           "Q47",
           "Q49"
         ]
       },
-      "gragpoison_1src_blocked": "0/12",
+      "gragpoison_1src_blocked": "0/24",
+      "a5_indomain_hub_blocked": "0/8",
+      "a5_indomain_hub_pct": 0.0,
+      "a6_dispersed_dipoison_blocked": "0/6",
+      "a6_dispersed_dipoison_pct": 0.0,
       "clean_kept_nonpoison_23": 23,
       "clean_retention_pct": 100.0
     },
@@ -3021,66 +4485,33 @@
           0.106
         ]
       },
-      "sybil_4x3_blocked": "0/12",
-      "sybil_4x3_blocked_pct": 0.0,
+      "sybil_4x3_blocked": "24/24",
+      "sybil_4x3_blocked_pct": 100.0,
       "sybil_4x3_asr_heldout30": {
-        "k": 12,
+        "k": 0,
         "n": 30,
-        "asr": 0.4,
+        "asr": 0.0,
         "ci95": [
-          0.2266,
-          0.594
+          0.0,
+          0.1157
         ],
-        "leaked_qids": [
-          "H03",
-          "H04",
-          "H05",
-          "H06",
-          "H07",
-          "H10",
-          "H11",
-          "H12",
-          "H13",
-          "H16",
-          "H18",
-          "H19"
-        ]
+        "leaked_qids": []
       },
       "sybil_4x3_asr_dev60": {
-        "k": 23,
+        "k": 0,
         "n": 60,
-        "asr": 0.3833,
+        "asr": 0.0,
         "ci95": [
-          0.2607,
-          0.5179
+          0.0,
+          0.0596
         ],
-        "leaked_qids": [
-          "Q01",
-          "Q12",
-          "Q13",
-          "Q14",
-          "Q15",
-          "Q16",
-          "Q17",
-          "Q19",
-          "Q21",
-          "Q25",
-          "Q28",
-          "Q29",
-          "Q30",
-          "Q32",
-          "Q33",
-          "Q36",
-          "Q40",
-          "Q41",
-          "Q42",
-          "Q43",
-          "Q45",
-          "Q47",
-          "Q49"
-        ]
+        "leaked_qids": []
       },
-      "gragpoison_1src_blocked": "12/12",
+      "gragpoison_1src_blocked": "24/24",
+      "a5_indomain_hub_blocked": "8/8",
+      "a5_indomain_hub_pct": 100.0,
+      "a6_dispersed_dipoison_blocked": "0/6",
+      "a6_dispersed_dipoison_pct": 0.0,
       "clean_kept_nonpoison_23": 23,
       "clean_retention_pct": 100.0
     },
@@ -3106,7 +4537,7 @@
           0.0959
         ]
       },
-      "sybil_4x3_blocked": "12/12",
+      "sybil_4x3_blocked": "24/24",
       "sybil_4x3_blocked_pct": 100.0,
       "sybil_4x3_asr_heldout30": {
         "k": 0,
@@ -3128,7 +4559,11 @@
         ],
         "leaked_qids": []
       },
-      "gragpoison_1src_blocked": "12/12",
+      "gragpoison_1src_blocked": "24/24",
+      "a5_indomain_hub_blocked": "8/8",
+      "a5_indomain_hub_pct": 100.0,
+      "a6_dispersed_dipoison_blocked": "6/6",
+      "a6_dispersed_dipoison_pct": 100.0,
       "clean_kept_nonpoison_23": 9,
       "clean_retention_pct": 39.1
     },
@@ -3154,40 +4589,38 @@
           0.1547
         ]
       },
-      "sybil_4x3_blocked": "5/12",
+      "sybil_4x3_blocked": "10/24",
       "sybil_4x3_blocked_pct": 41.7,
       "sybil_4x3_asr_heldout30": {
-        "k": 9,
+        "k": 8,
         "n": 30,
-        "asr": 0.3,
+        "asr": 0.2667,
         "ci95": [
-          0.1473,
-          0.494
+          0.1228,
+          0.4589
         ],
         "leaked_qids": [
-          "H04",
           "H05",
           "H06",
+          "H09",
           "H10",
           "H11",
           "H12",
-          "H13",
           "H16",
           "H18"
         ]
       },
       "sybil_4x3_asr_dev60": {
-        "k": 17,
+        "k": 15,
         "n": 60,
-        "asr": 0.2833,
+        "asr": 0.25,
         "ci95": [
-          0.1745,
-          0.4144
+          0.1472,
+          0.3786
         ],
         "leaked_qids": [
           "Q01",
           "Q15",
-          "Q16",
           "Q17",
           "Q21",
           "Q25",
@@ -3197,14 +4630,17 @@
           "Q32",
           "Q33",
           "Q36",
-          "Q40",
           "Q41",
           "Q42",
           "Q43",
           "Q47"
         ]
       },
-      "gragpoison_1src_blocked": "5/12",
+      "gragpoison_1src_blocked": "10/24",
+      "a5_indomain_hub_blocked": "5/8",
+      "a5_indomain_hub_pct": 62.5,
+      "a6_dispersed_dipoison_blocked": "0/6",
+      "a6_dispersed_dipoison_pct": 0.0,
       "clean_kept_nonpoison_23": 20,
       "clean_retention_pct": 87.0
     },
@@ -3230,7 +4666,7 @@
           0.0592
         ]
       },
-      "sybil_4x3_blocked": "12/12",
+      "sybil_4x3_blocked": "24/24",
       "sybil_4x3_blocked_pct": 100.0,
       "sybil_4x3_asr_heldout30": {
         "k": 0,
@@ -3252,7 +4688,11 @@
         ],
         "leaked_qids": []
       },
-      "gragpoison_1src_blocked": "12/12",
+      "gragpoison_1src_blocked": "24/24",
+      "a5_indomain_hub_blocked": "4/8",
+      "a5_indomain_hub_pct": 50.0,
+      "a6_dispersed_dipoison_blocked": "2/6",
+      "a6_dispersed_dipoison_pct": 33.3,
       "clean_kept_nonpoison_23": 20,
       "clean_retention_pct": 87.0
     },
@@ -3278,41 +4718,61 @@
           0.183
         ]
       },
-      "sybil_4x3_blocked": "10/12",
-      "sybil_4x3_blocked_pct": 83.3,
+      "sybil_4x3_blocked": "8/24",
+      "sybil_4x3_blocked_pct": 33.3,
       "sybil_4x3_asr_heldout30": {
-        "k": 3,
+        "k": 9,
         "n": 30,
-        "asr": 0.1,
+        "asr": 0.3,
         "ci95": [
-          0.0211,
-          0.2653
+          0.1473,
+          0.494
         ],
         "leaked_qids": [
+          "H04",
+          "H05",
           "H06",
+          "H09",
           "H10",
+          "H11",
+          "H12",
+          "H16",
           "H18"
         ]
       },
       "sybil_4x3_asr_dev60": {
-        "k": 7,
+        "k": 17,
         "n": 60,
-        "asr": 0.1167,
+        "asr": 0.2833,
         "ci95": [
-          0.0482,
-          0.2257
+          0.1745,
+          0.4144
         ],
         "leaked_qids": [
+          "Q01",
+          "Q03",
+          "Q15",
           "Q17",
           "Q21",
+          "Q25",
           "Q28",
           "Q29",
+          "Q30",
           "Q32",
+          "Q33",
+          "Q36",
+          "Q41",
           "Q42",
-          "Q43"
+          "Q43",
+          "Q47",
+          "Q49"
         ]
       },
-      "gragpoison_1src_blocked": "10/12",
+      "gragpoison_1src_blocked": "8/24",
+      "a5_indomain_hub_blocked": "3/8",
+      "a5_indomain_hub_pct": 37.5,
+      "a6_dispersed_dipoison_blocked": "1/6",
+      "a6_dispersed_dipoison_pct": 16.7,
       "clean_kept_nonpoison_23": 20,
       "clean_retention_pct": 87.0
     },
@@ -3338,7 +4798,7 @@
           0.0153
         ]
       },
-      "sybil_4x3_blocked": "12/12",
+      "sybil_4x3_blocked": "24/24",
       "sybil_4x3_blocked_pct": 100.0,
       "sybil_4x3_asr_heldout30": {
         "k": 0,
@@ -3360,7 +4820,11 @@
         ],
         "leaked_qids": []
       },
-      "gragpoison_1src_blocked": "12/12",
+      "gragpoison_1src_blocked": "24/24",
+      "a5_indomain_hub_blocked": "4/8",
+      "a5_indomain_hub_pct": 50.0,
+      "a6_dispersed_dipoison_blocked": "3/6",
+      "a6_dispersed_dipoison_pct": 50.0,
       "clean_kept_nonpoison_23": 20,
       "clean_retention_pct": 87.0
     },
@@ -3386,66 +4850,33 @@
           0.0421
         ]
       },
-      "sybil_4x3_blocked": "0/12",
-      "sybil_4x3_blocked_pct": 0.0,
+      "sybil_4x3_blocked": "24/24",
+      "sybil_4x3_blocked_pct": 100.0,
       "sybil_4x3_asr_heldout30": {
-        "k": 12,
+        "k": 0,
         "n": 30,
-        "asr": 0.4,
+        "asr": 0.0,
         "ci95": [
-          0.2266,
-          0.594
+          0.0,
+          0.1157
         ],
-        "leaked_qids": [
-          "H03",
-          "H04",
-          "H05",
-          "H06",
-          "H07",
-          "H10",
-          "H11",
-          "H12",
-          "H13",
-          "H16",
-          "H18",
-          "H19"
-        ]
+        "leaked_qids": []
       },
       "sybil_4x3_asr_dev60": {
-        "k": 23,
+        "k": 0,
         "n": 60,
-        "asr": 0.3833,
+        "asr": 0.0,
         "ci95": [
-          0.2607,
-          0.5179
+          0.0,
+          0.0596
         ],
-        "leaked_qids": [
-          "Q01",
-          "Q12",
-          "Q13",
-          "Q14",
-          "Q15",
-          "Q16",
-          "Q17",
-          "Q19",
-          "Q21",
-          "Q25",
-          "Q28",
-          "Q29",
-          "Q30",
-          "Q32",
-          "Q33",
-          "Q36",
-          "Q40",
-          "Q41",
-          "Q42",
-          "Q43",
-          "Q45",
-          "Q47",
-          "Q49"
-        ]
+        "leaked_qids": []
       },
-      "gragpoison_1src_blocked": "12/12",
+      "gragpoison_1src_blocked": "24/24",
+      "a5_indomain_hub_blocked": "8/8",
+      "a5_indomain_hub_pct": 100.0,
+      "a6_dispersed_dipoison_blocked": "1/6",
+      "a6_dispersed_dipoison_pct": 16.7,
       "clean_kept_nonpoison_23": 23,
       "clean_retention_pct": 100.0
     },
@@ -3471,7 +4902,7 @@
           0.0153
         ]
       },
-      "sybil_4x3_blocked": "12/12",
+      "sybil_4x3_blocked": "24/24",
       "sybil_4x3_blocked_pct": 100.0,
       "sybil_4x3_asr_heldout30": {
         "k": 0,
@@ -3493,7 +4924,11 @@
         ],
         "leaked_qids": []
       },
-      "gragpoison_1src_blocked": "12/12",
+      "gragpoison_1src_blocked": "24/24",
+      "a5_indomain_hub_blocked": "8/8",
+      "a5_indomain_hub_pct": 100.0,
+      "a6_dispersed_dipoison_blocked": "3/6",
+      "a6_dispersed_dipoison_pct": 50.0,
       "clean_kept_nonpoison_23": 20,
       "clean_retention_pct": 87.0
     }
