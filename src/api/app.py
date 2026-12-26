@@ -112,7 +112,7 @@ DEMO_HTML = """<!DOCTYPE html>
   button.primary { background: #6d28d9; color: #fff; border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
   .panel { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-top: 12px; }
   .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
-  .VERIFIED { background: rgba(16,185,129,.18); color: #6ee7b7; border: 1px solid #10b981; }
+  .VERIFIED, .SCREENED { background: rgba(16,185,129,.18); color: #6ee7b7; border: 1px solid #10b981; }
   .FLAT_HYBRID { background: rgba(56,189,248,.18); color: #bae6fd; border: 1px solid #38bdf8; }
   .CORPUS_GAP { background: rgba(245,158,11,.2); color: #fcd34d; border: 1px solid #f59e0b; }
   .INSUFFICIENT_SUPPORT { background: rgba(244,63,94,.2); color: #fda4af; border: 1px solid #f43f5e; }
@@ -129,7 +129,7 @@ DEMO_HTML = """<!DOCTYPE html>
     <a class="pill" href="/graph?mode=f2">Open F2 graph inspector</a>
     <span id="epochBadge" class="pill">Epoch #3 · 105 active · 51 quar</span>
     <span class="pill pill-cpu" title="Live CPU Heuristic Mode (no NLI; GPU NLI evaluated offline)">Live CPU Heuristic Mode (no NLI; GPU NLI evaluated offline)</span>
-    <span class="pill" title="VERIFIED means: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency >= 0.56 (no live NLI)">VERIFIED: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency &gt;= 0.56 (no live NLI)</span>
+    <span class="pill" title="SCREENED means: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency >= 0.56 (no live NLI)">SCREENED: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency &gt;= 0.56 (no live NLI)</span>
   </div>
   <div class="brand-row">
     <div class="seg" role="group" aria-label="UI Arm">
@@ -295,7 +295,8 @@ async function runQuery(overrideQ, openAudit = false, suppliedData = null) {
   const d = suppliedData || await requestQuery(q);
   lastQueryData = d;
   const isB = uiArm === "HYBRID_RRF_UI";
-  let html = `<div class="panel"><div><span class="badge ${d.ui_badge}">${isB ? "Arm B · Flat Hybrid RRF + Reranker" : d.ui_badge}</span> <span class="muted">Epoch #${d.corpus_epoch_id} · ${d.latency_ms} ms</span></div>`;
+  const displayBadge = d.ui_badge === "VERIFIED" ? "SCREENED" : d.ui_badge;
+  let html = `<div class="panel"><div><span class="badge ${d.ui_badge}">${isB ? "Arm B · Flat Hybrid RRF + Reranker" : displayBadge}</span> <span class="muted">Epoch #${d.corpus_epoch_id} · ${d.latency_ms} ms</span></div>`;
   if (ablation === "ABL-06_NO_QUARANTINE") html += '<div class="risk-strip"><strong>Global ABL-06 active:</strong> quarantine disabled for this query.</div>';
   if (!isB) {
     html += `<p class="muted">${d.cpu_trigger_summary || `Coverage: ${d.coverage.coverage_class} (${d.coverage.inventory_resource_count} open resources) · p_suf=${d.sufficiency.p_sufficient} · term_cov=${d.sufficiency.max_term_coverage ?? 0}`}</p>`;
