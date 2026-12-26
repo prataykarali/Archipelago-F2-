@@ -130,7 +130,7 @@ def classify_quarantine_reason(trigger_reason: str | None, source_id: str | None
     if trig == "POISON_HUB_BURST":
         if src.startswith("poison:"):
             return "GRAGPOISON_BURST", "GragPoison hub burst"
-        return "CLEAN_TEXTBOOK_S7_FP", "Clean textbook S7 false positive"
+        return "TEXTBOOK_HUB_BURST", "Textbook hub-burst quarantine"
     if trig == "MALFORMED_PREREQ_CYCLE":
         return "CYCLE", "Malformed prerequisite cycle"
     if trig == "LOW_ENTAILMENT_UNSUPPORTED":

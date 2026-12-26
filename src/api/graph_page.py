@@ -39,8 +39,8 @@ button.ctrl{background:#334155;color:#fff;border:1px solid #64748b;border-radius
 <header>
   <div><a href="/">← Chat</a> · <strong>Archipelago F2 Graph Inspector</strong> · <span id="epochLabel">Loading…</span></div>
   <div class="seg" role="group" aria-label="Snapshot Mode">
-    <button id="snapE3" class="active" onclick="switchSnapshot('epoch3_automated')">Epoch #3 Automated</button>
-    <button id="snapE4" onclick="switchSnapshot('epoch4_curator_verified')">Epoch #4 Curator-Verified</button>
+    <button id="snapBase3" class="active" onclick="switchSnapshot('base_3')">Automated Snapshot (Base #3)</button>
+    <button id="snapCurated" onclick="switchSnapshot('curated_r6')">Curated Snapshot (Round-6 Audit)</button>
   </div>
 </header>
 <main>
@@ -179,20 +179,23 @@ async function loadAll(){
   ]);
   currentData=await nbRes.json();
   currentEpoch=await epRes.json();
-  const isE4=currentEpoch.snapshot_mode==='epoch4_curator_verified';
-  document.getElementById('snapE3').classList.toggle('active',!isE4);
-  document.getElementById('snapE4').classList.toggle('active',isE4);
-  document.getElementById('epochLabel').textContent=`Epoch #${currentEpoch.corpus_epoch_id} · ${currentEpoch.active_relationship_count} active · ${currentEpoch.quarantined_relationship_count} quar`;
+  const isCur=currentEpoch.snapshot_mode==='curated_r6';
+  document.getElementById('snapBase3').classList.toggle('active',!isCur);
+  document.getElementById('snapCurated').classList.toggle('active',isCur);
+  const revLabel=isCur
+    ? (currentEpoch.corpus_epoch_id>3?`Curated Snapshot (Round-6 Audit) · Session Rev #${currentEpoch.corpus_epoch_id}`:'Curated Snapshot (Round-6 Audit)')
+    : (currentEpoch.corpus_epoch_id>3?`Session Rev #${currentEpoch.corpus_epoch_id}`:'Automated Snapshot (Base #3)');
+  document.getElementById('epochLabel').textContent=`${revLabel} · ${currentEpoch.active_relationship_count} active · ${currentEpoch.quarantined_relationship_count} quar`;
   document.getElementById('activeCount').textContent=currentEpoch.active_relationship_count;
   document.getElementById('contestedCount').textContent=currentEpoch.contested_active_count;
   document.getElementById('quarantinedCount').textContent=currentEpoch.quarantined_relationship_count;
   document.getElementById('hopCount').textContent=`${currentData.active_count} active / ${currentData.quarantined_count} quar (${currentData.total_count} total)`;
   const badge=document.getElementById('viewBadge');
-  badge.textContent=isE4?'CURATOR VERIFIED':'SCREENED';
-  badge.className=`edge-badge ${isE4?'badge-e4':'badge-e3'}`;
-  document.getElementById('hopSummary').textContent=isE4
-    ? `After (Epoch #4 Curator-Verified): ${currentData.active_count} strictly quote-valid active edges · ${currentData.quarantined_count} reversibly quarantined`
-    : `Before (Epoch #3 Automated): ${currentData.active_count} active edges (noisy) · ${currentData.quarantined_count} quarantined`;
+  badge.textContent=isCur?'CURATOR AUDITED':'SCREENED';
+  badge.className=`edge-badge ${isCur?'badge-e4':'badge-e3'}`;
+  document.getElementById('hopSummary').textContent=isCur
+    ? `After (Curated Snapshot · Round-6 Audit): ${currentData.active_count} strictly quote-valid active edges · ${currentData.quarantined_count} reversibly quarantined`
+    : `Before (Automated Snapshot · Base #3): ${currentData.active_count} active edges (noisy) · ${currentData.quarantined_count} quarantined`;
   renderGraph();
 }
 loadAll();

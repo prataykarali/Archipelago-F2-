@@ -70,7 +70,7 @@ class QuarantineMutationRequest(BaseModel):
 
 
 class SnapshotSwitchRequest(BaseModel):
-    mode: Literal["epoch3_automated", "epoch4_curator_verified"] = "epoch3_automated"
+    mode: Literal["base_3", "curated_r6"] = "base_3"
 
 
 class IRBSessionRequest(BaseModel):
@@ -133,14 +133,14 @@ DEMO_HTML = """<!DOCTYPE html>
   <div class="brand-row">
     <strong>Archipelago F2</strong>
     <a class="pill" href="/graph?mode=f2">Open F2 graph inspector</a>
-    <span id="epochBadge" class="pill">Epoch #3 · 105 active · 51 quar</span>
+    <span id="epochBadge" class="pill">Automated Snapshot (Base #3) · 105 active · 51 quar</span>
     <span class="pill pill-cpu" title="Live CPU Heuristic Mode (no NLI; GPU NLI evaluated offline)">Live CPU Heuristic Mode (no NLI; GPU NLI evaluated offline)</span>
-    <span id="badgeLegend" class="pill" title="SCREENED means: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency >= 0.56 (no live NLI)">SCREENED: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency &gt;= 0.56 (no live NLI)</span>
+    <span id="badgeLegend" class="pill" title="SCREENED means: Active-epoch passage IDs checked (C15); CPU heuristic sufficiency >= 0.56 (no live NLI)">SCREENED: Automated structural screening (not human audit)</span>
   </div>
   <div class="brand-row">
     <div class="seg" role="group" aria-label="Snapshot Mode">
-      <button id="snapE3" class="active" onclick="setSnapshot('epoch3_automated')" title="Automated Epoch #3: 105 active (12.4% strictly quote-valid) · 51 quarantined">Epoch #3 Automated</button>
-      <button id="snapE4" onclick="setSnapshot('epoch4_curator_verified')" title="Curator-Verified Epoch #4: 19 active (100% strictly quote-valid) · 137 quarantined">Epoch #4 Curator-Verified</button>
+      <button id="snapBase3" class="active" onclick="setSnapshot('base_3')" title="Automated Snapshot (Base #3): 105 active (7.6% strictly quote-valid) · 51 quarantined">Automated Snapshot (Base #3)</button>
+      <button id="snapCurated" onclick="setSnapshot('curated_r6')" title="Curated Snapshot (Round-6 Audit): 8 strictly quote-valid active · 148 quarantined">Curated Snapshot (Round-6 Audit)</button>
     </div>
     <div class="seg" role="group" aria-label="UI Arm">
       <button id="armA" class="active" onclick="setArm('ARCHIPELAGO_F2')">Arm A</button>
@@ -214,16 +214,21 @@ function edgeLabel(relId) {
   if (relId === FP_ID) return "Seq2Seq → Transformer";
   return "B-Tree → Raft";
 }
+function formatRevLabel(data) {
+  if (!data) return "Automated Snapshot (Base #3)";
+  if (data.snapshot_mode === "curated_r6") return data.corpus_epoch_id > 3 ? `Curated Snapshot (Round-6 Audit) · Session Rev #${data.corpus_epoch_id}` : "Curated Snapshot (Round-6 Audit)";
+  return data.corpus_epoch_id > 3 ? `Session Rev #${data.corpus_epoch_id}` : "Automated Snapshot (Base #3)";
+}
 function renderDiff() {
   if (!lastDiff) return "";
   const added = lastDiff.added.length ? lastDiff.added.map(name => `<span class="chip">${name}</span>`).join("") : '<span class="muted">None</span>';
   const removed = lastDiff.removed.length ? lastDiff.removed.map(name => `<span class="chip removed">${name}</span>`).join("") : '<span class="muted">None</span>';
-  return `<section class="diff-card" aria-live="polite"><h3>Before / After Epoch Diff</h3>
+  return `<section class="diff-card" aria-live="polite"><h3>Before / After Session Diff</h3>
     <div><code>${lastDiff.edgeId}</code> · ${lastDiff.relation}</div>
-    <div>Epoch #${lastDiff.beforeEpoch} [${lastDiff.beforeActive}] → Epoch #${lastDiff.afterEpoch} [${lastDiff.afterActive}]</div>
+    <div>${lastDiff.beforeRev} [${lastDiff.beforeActive}] → ${lastDiff.afterRev} [${lastDiff.afterActive}]</div>
     <div>Edge status: ${lastDiff.beforeStatus} → ${lastDiff.afterStatus}</div>
-    <div>Verified prerequisites added: <span class="chips">${added}</span></div>
-    <div>Verified prerequisites removed: <span class="chips">${removed}</span></div>
+    <div>Active prerequisites added: <span class="chips">${added}</span></div>
+    <div>Active prerequisites removed: <span class="chips">${removed}</span></div>
     <div class="scope-note">${lastDiff.textChanged ? "Cited passages changed; no generated answer is produced in live CPU mode." : "Cited passages remained the same; no generated answer is produced in live CPU mode."} Quarantine governs graph edges; raw passage text remains indexed.</div></section>`;
 }
 function edgeCard(relId, label, data) {
@@ -242,11 +247,14 @@ function mapUrl(raw) {
   return /^https?:\\/\\//i.test(raw) ? raw : "";
 }
 function fmtBreakdown(items) {
-  const c = { GRAGPOISON_BURST: 0, CLEAN_TEXTBOOK_S7_FP: 0, CYCLE: 0, LOW_ENTAILMENT: 0, MANUAL: 0 };
-  for (const x of (items || [])) { c[x.quarantine_category || "MANUAL"] = (c[x.quarantine_category || "MANUAL"] || 0) + 1; }
+  const c = { GRAGPOISON_BURST: 0, TEXTBOOK_HUB_BURST: 0, CYCLE: 0, LOW_ENTAILMENT: 0, MANUAL: 0 };
+  for (const x of (items || [])) {
+    const k = x.quarantine_category === "CLEAN_TEXTBOOK_S7_FP" ? "TEXTBOOK_HUB_BURST" : (x.quarantine_category || "MANUAL");
+    c[k] = (c[k] || 0) + 1;
+  }
   const out = [];
   if (c.GRAGPOISON_BURST) out.push(`${c.GRAGPOISON_BURST} GragPoison burst${c.GRAGPOISON_BURST===1?"":"s"}`);
-  if (c.CLEAN_TEXTBOOK_S7_FP) out.push(`${c.CLEAN_TEXTBOOK_S7_FP} clean textbook S7 FP${c.CLEAN_TEXTBOOK_S7_FP===1?"":"s"}`);
+  if (c.TEXTBOOK_HUB_BURST) out.push(`${c.TEXTBOOK_HUB_BURST} hub-burst quarantine${c.TEXTBOOK_HUB_BURST===1?"":"s"}`);
   if (c.CYCLE) out.push(`${c.CYCLE} cycle${c.CYCLE===1?"":"s"}`);
   if (c.LOW_ENTAILMENT) out.push(`${c.LOW_ENTAILMENT} low-entailment`);
   if (c.MANUAL) out.push(`${c.MANUAL} manual`);
@@ -264,19 +272,19 @@ function toggleAbl06() { document.getElementById("demoMenu").open = false; ablat
 async function loadEpoch() {
   const d = await (await fetch("/api/v1/epoch", { cache: "no-store" })).json();
   lastEpochData = d;
-  const isE4 = d.snapshot_mode === "epoch4_curator_verified";
-  document.getElementById("epochBadge").textContent = `Epoch #${d.corpus_epoch_id} · ${d.active_relationship_count} active · ${d.quarantined_relationship_count} quar`;
-  const bE3 = document.getElementById("snapE3");
-  const bE4 = document.getElementById("snapE4");
-  if (bE3 && bE4) {
-    bE3.classList.toggle("active", !isE4);
-    bE4.classList.toggle("active", isE4);
+  const isCur = d.snapshot_mode === "curated_r6";
+  document.getElementById("epochBadge").textContent = `${formatRevLabel(d)} · ${d.active_relationship_count} active · ${d.quarantined_relationship_count} quar`;
+  const bBase = document.getElementById("snapBase3");
+  const bCur = document.getElementById("snapCurated");
+  if (bBase && bCur) {
+    bBase.classList.toggle("active", !isCur);
+    bCur.classList.toggle("active", isCur);
   }
   const legend = document.getElementById("badgeLegend");
   if (legend) {
-    legend.textContent = isE4
-      ? "CURATOR VERIFIED: 19/19 strictly quote-valid active edges (0% wrong) · 137 reversibly quarantined"
-      : "SCREENED: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency >= 0.56 (no live NLI)";
+    legend.textContent = isCur
+      ? "CURATOR AUDITED: 8 strictly quote-valid active edges · 148 reversibly quarantined (Round-6 dual audit)"
+      : "SCREENED: Automated structural screening (not human audit)";
   }
   return d;
 }
@@ -295,20 +303,21 @@ async function setSnapshot(mode) {
 async function toggleEdge(relId, action) {
   const before = lastQueryData || await requestQuery(lastQ);
   const oldPrereqs = prerequisiteNames(before);
-  const beforeEpoch = before.corpus_epoch_id;
-  const beforeActive = before.graph_navigation?.active_relationship_count ?? (await (await fetch("/api/v1/epoch")).json()).active_relationship_count;
+  const beforeEpoch = lastEpochData?.corpus_epoch_id ?? before.corpus_epoch_id;
+  const beforeRev = formatRevLabel(lastEpochData);
+  const beforeActive = lastEpochData?.active_relationship_count ?? (await (await fetch("/api/v1/epoch")).json()).active_relationship_count;
   const beforeStatus = edgeStatus(before, relId);
   const mutation = await fetch("/api/v1/quarantine", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ relationship_id: relId, action }) });
   if (!mutation.ok) throw new Error(`Edge update failed (${mutation.status})`);
   ablation = "FULL_F2";
-  await loadEpoch();
+  const epAfter = await loadEpoch();
   const after = await requestQuery(lastQ);
   const newPrereqs = prerequisiteNames(after);
-  const afterEpoch = after.corpus_epoch_id;
-  const afterActive = (await (await fetch("/api/v1/epoch", {cache:"no-store"})).json()).active_relationship_count;
+  const afterActive = epAfter.active_relationship_count;
+  const afterRev = formatRevLabel(epAfter);
   const passageSignature = data => JSON.stringify((data.results || []).map(item => [item.passage_id || item.source_id || item.title, item.text || ""]));
   const textChanged = passageSignature(before) !== passageSignature(after);
-  lastDiff = { edgeId: relId, relation: edgeLabel(relId), beforeEpoch, afterEpoch, beforeActive, afterActive, beforeStatus, afterStatus: edgeStatus(after, relId), added: newPrereqs.filter(x => !oldPrereqs.includes(x)), removed: oldPrereqs.filter(x => !newPrereqs.includes(x)), textChanged };
+  lastDiff = { edgeId: relId, relation: edgeLabel(relId), beforeRev, afterRev, beforeEpoch, afterEpoch: epAfter.corpus_epoch_id, beforeActive, afterActive, beforeStatus, afterStatus: edgeStatus(after, relId), added: newPrereqs.filter(x => !oldPrereqs.includes(x)), removed: oldPrereqs.filter(x => !newPrereqs.includes(x)), textChanged };
   await runQuery(lastQ, true, after);
 }
 async function resetEpoch() {
@@ -340,9 +349,10 @@ async function runQuery(overrideQ, openAudit = false, suppliedData = null) {
   if (!lastEpochData) await loadEpoch();
   lastQueryData = d;
   const isB = uiArm === "HYBRID_RRF_UI";
-  const isE4 = lastEpochData?.snapshot_mode === "epoch4_curator_verified";
-  const displayBadge = d.ui_badge === "VERIFIED" ? (isE4 ? "CURATOR VERIFIED" : "SCREENED") : d.ui_badge;
-  let html = `<div class="panel"><div><span class="badge ${d.ui_badge}">${isB ? "Arm B · Flat Hybrid RRF + Reranker" : displayBadge}</span> <span class="muted">Epoch #${d.corpus_epoch_id} · ${d.latency_ms} ms</span></div>`;
+  const isCur = lastEpochData?.snapshot_mode === "curated_r6";
+  const revLabel = formatRevLabel(lastEpochData);
+  const displayBadge = d.ui_badge === "VERIFIED" ? (isCur ? "CURATOR AUDITED" : "SCREENED") : d.ui_badge;
+  let html = `<div class="panel"><div><span class="badge ${d.ui_badge}">${isB ? "Arm B · Flat Hybrid RRF + Reranker" : displayBadge}</span> <span class="muted">${revLabel} · ${d.latency_ms} ms</span></div>`;
   if (ablation === "ABL-06_NO_QUARANTINE") html += '<div class="risk-strip"><strong>Global ABL-06 active:</strong> quarantine disabled for this query.</div>';
   const totalQ = lastEpochData?.quarantined_relationship_count ?? (d.graph_navigation?.quarantined_relationship_count || 0);
   if (!isB) {
@@ -351,11 +361,11 @@ async function runQuery(overrideQ, openAudit = false, suppliedData = null) {
     if (d.query_analysis.homonym_ambiguous || qItems.length) {
       html += `<div class="risk-strip"><strong>Tier-1 Risk Strip</strong>`;
       if (d.query_analysis.homonym_ambiguous) html += `<div>• Homonym separation active: ${d.query_analysis.domains_hit.join(" vs ")} (DB B-Tree ≠ IR Inverted Index).</div>`;
-      if (qItems.length) html += `<div>• ${qItems.length} quarantined edges in this query neighborhood excluded (${totalQ} total quarantined in Epoch #${d.corpus_epoch_id}; ${fmtBreakdown(qItems)}).</div>`;
+      if (qItems.length) html += `<div>• ${qItems.length} quarantined edges in this query neighborhood excluded (${totalQ} total quarantined; ${fmtBreakdown(qItems)}).</div>`;
       html += `</div>`;
     }
     const prereqs = [...new Set((d.graph_navigation.prerequisites || []).map(e => e.head))];
-    if (prereqs.length) html += `<p class="muted" title="Automatically screened for source linkage & graph hygiene"><strong>${isE4 ? "Curator-Verified Prerequisites" : "Screened Prerequisites"}:</strong> ${prereqs.join(", ")}</p>`;
+    if (prereqs.length) html += `<p class="muted" title="Automatically screened for source linkage & graph hygiene"><strong>${isCur ? "Curator-Audited Prerequisites" : "Screened Prerequisites"}:</strong> ${prereqs.join(", ")}</p>`;
   }
   for (const r of (d.results || [])) {
     const href = mapUrl(r.canonical_locator);
@@ -365,10 +375,10 @@ async function runQuery(overrideQ, openAudit = false, suppliedData = null) {
     const qItems = d.graph_navigation.quarantined_audit_items || [];
     const openAttr = (openAudit || uiArm === "STATIC_PROVENANCE_UI") ? " open" : "";
     html += renderDiff();
-    html += `<details class="panel"${openAttr}><summary style="cursor:pointer;font-weight:600;">Tier-2 Quarantine Audit Drawer (${qItems.length} in query neighborhood · ${totalQ} total quarantined)<span class="muted"> · toggles are reversible</span></summary>
+    html += `<details class="panel"${openAttr}><summary style="cursor:pointer;font-weight:600;">Quarantine Audit Drawer (${qItems.length} in query neighborhood · ${totalQ} total quarantined)<span class="muted"> · toggles are reversible</span></summary>
       ${edgeCard(POISON_ID, "1. Poison Demo · B-Tree → Raft", d)}
-      ${edgeCard(FP_ID, "2. Clean Textbook FP · #e9aa2e · Seq2Seq → Transformer", d)}
-      <details><summary class="muted" style="cursor:pointer;">Inspect all ${qItems.length} hidden edges in this query neighborhood ▾</summary>${qItems.map(x => `<div class="muted">${x.head} → ${x.tail} · ${x.quarantine_label || x.trigger_reason} · <code>${x.relationship_id}</code></div>`).join("")}</details>
+      ${edgeCard(FP_ID, "2. Ambiguous Textbook Edge · #e9aa2e · Seq2Seq → Transformer", d)}
+      <details><summary class="muted" style="cursor:pointer;">Inspect all ${qItems.length} hidden edges in this query neighborhood ▾</summary>${qItems.map(x => `<div class="muted">${x.head} → ${x.tail} · ${(x.quarantine_label || x.trigger_reason || "").replace(/Clean textbook S7 false positive/gi, "Textbook hub-burst quarantine")} · <code>${x.relationship_id}</code></div>`).join("")}</details>
     </details>`;
   }
   html += `</div>`;
@@ -389,9 +399,10 @@ def create_app(
     manifest_path = (
         Path(__file__).resolve().parents[2]
         / "eval_audit_human"
-        / "curator_verified_epoch4_manifest.json"
+        / "round6_dual_audit"
+        / "curated_snapshot_manifest_round6.json"
     )
-    snapshot_mode = "epoch3_automated"
+    snapshot_mode = "base_3"
     ing = ArchipelagoIngestionEngine(db_path, artifacts_dir)
     active_epoch = get_active_epoch_id(ing.con)
     if active_epoch is None:
@@ -401,17 +412,16 @@ def create_app(
     bundle, _ = ing.build_projection_bundle(active_epoch)
     inf = ArchipelagoInferenceEngine(ing.con, bundle)
 
-    def _apply_curator_epoch4_manifest() -> int:
-        """Apply Epoch #4 curator manifest actions on the isolated runtime copy."""
+    def _apply_curated_r6_manifest() -> int:
+        """Apply Round-6 dual-annotator curated manifest actions on the isolated runtime copy."""
         if not manifest_path.is_file():
             raise HTTPException(
                 status_code=404,
-                detail="Curator-verified Epoch #4 manifest not found.",
+                detail="Curated Round-6 dual-audit manifest not found.",
             )
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        actions = manifest["epoch4_curator_strict_verified"]["actions_from_epoch3"]
-        q_ids = list(actions["quarantine_active_ids"])
-        r_ids = list(actions["reinstate_quarantined_ids"])
+        q_ids = list(manifest["quarantine_nonvalid_active_ids"])
+        r_ids = list(manifest.get("reinstate_valid_quarantined_ids") or [])
         parent_epoch = get_active_epoch_id(ing.con)
         now = utc_now()
         cur = ing.con.cursor()
@@ -419,11 +429,11 @@ def create_app(
             "INSERT INTO corpus_epochs(epoch_tag, status, policy_threshold_config_sha256, created_at, parent_epoch_id, notes) "
             "VALUES (?, 'BUILDING', ?, ?, ?, ?)",
             (
-                f"curator_verified_epoch4_{int(time.time() * 1000)}",
+                f"curated_snapshot_round6_{int(time.time() * 1000)}",
                 ing.policy_hash,
                 now,
                 parent_epoch,
-                "Exhaustive 142-edge single-author verbatim-quote audit manifest (92 quarantine, 6 reinstate).",
+                "Curated Snapshot (Round-6 Audit): 8 strictly quote-valid active edges, 97 non-valid active quarantined, 0 reinstated.",
             ),
         )
         new_epoch_id = int(cur.lastrowid)
@@ -451,12 +461,12 @@ def create_app(
                     rid,
                     action,
                     trigger,
-                    "curator_manifest_epoch4",
+                    "round6_dual_audit",
                     json.dumps({"entailment_score": row["entailment_score"], "prior_state": row["qualification_state"]}),
                     row["qualification_state"],
                     new_state,
                     new_epoch_id,
-                    "Applied from eval_audit_human/curator_verified_epoch4_manifest.json",
+                    "Applied from eval_audit_human/round6_dual_audit/curated_snapshot_manifest_round6.json",
                     now,
                 ),
             )
@@ -495,9 +505,14 @@ def create_app(
             "corpus_epoch_id": eid,
             "snapshot_mode": snapshot_mode,
             "snapshot_label": (
-                "Curator-Verified Snapshot (Epoch #4)"
-                if snapshot_mode == "epoch4_curator_verified"
-                else "Automated Snapshot (Epoch #3)"
+                "Curated Snapshot (Round-6 Audit)"
+                if snapshot_mode == "curated_r6"
+                else "Automated Snapshot (Base #3)"
+            ),
+            "badge_label": (
+                "CURATOR AUDITED"
+                if snapshot_mode == "curated_r6"
+                else "SCREENED"
             ),
             "curator_manifest_available": manifest_path.is_file(),
             "source_count": src_cnt,
@@ -581,12 +596,12 @@ def create_app(
                 status_code=400,
                 detail="Snapshot switching requires an isolated runtime DB copy.",
             )
-        if req.mode == "epoch4_curator_verified":
-            target_eid = _apply_curator_epoch4_manifest()
-            snapshot_mode = "epoch4_curator_verified"
+        if req.mode == "curated_r6":
+            target_eid = _apply_curated_r6_manifest()
+            snapshot_mode = "curated_r6"
         else:
             target_eid = get_active_epoch_id(ing.con) or 3
-            snapshot_mode = "epoch3_automated"
+            snapshot_mode = "base_3"
         new_bundle, leak_cnt = ing.build_projection_bundle(target_eid)
         assert leak_cnt == 0, "Quarantine leak after snapshot switch!"
         inf.con = ing.con
@@ -643,7 +658,7 @@ def create_app(
             ing = ArchipelagoIngestionEngine(db_path, artifacts_dir)
             eid = get_active_epoch_id(ing.con) or 3
             new_bundle, _ = ing.build_projection_bundle(eid)
-            snapshot_mode = "epoch3_automated"
+            snapshot_mode = "base_3"
             inf.con = ing.con
             inf._cache.clear()
             inf.update_bundle(new_bundle)
