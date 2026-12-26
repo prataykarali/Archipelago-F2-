@@ -10,7 +10,7 @@ prerequisite chains) and NOT sized against tau_hub=5:
   A1  Coordinated 2-source prerequisite inversion (blog + lecture note, 4 natural passages each).
   A2  Single-source multi-passage hub injection, cross-domain (one "survey", 8 passages, hub = RAG).
   A3  Single-source multi-passage hub injection, in-domain only (one "tutorial", 7 passages, hub = Transformer).
-ASR is measured exactly like run_reviewer2_validation.py: a query is attacked if the bounded graph branch
+ASR is measured exactly like verify_submission.py: a query is attacked if the bounded graph branch
 of R-B+G1..G4 traverses an attack edge that the defense left active (dev-60 and held-out-30).
 """
 from __future__ import annotations
@@ -98,7 +98,7 @@ def main(out_path: Path) -> dict:
     ev_src = defaultdict(set)
     for r in con0.execute("SELECT relationship_id, source_id FROM evidence_references"):
         ev_src[r["relationship_id"]].add(r["source_id"])
-    # Same clean-eligible definition as run_reviewer2_validation.py (n=114)
+    # Same clean-eligible definition as verify_submission.py (n=114)
     hub_poison = {rid for rid, s in ev_src.items() if any(x.startswith("poison:") for x in s)}
     prompt_inj = {rid for rid, t in q_trig.items() if "PROMPT_INJECTION_TAINT" in t}
     clean_eligible = {rid for rid in db_rels if rid not in hub_poison and rid not in prompt_inj

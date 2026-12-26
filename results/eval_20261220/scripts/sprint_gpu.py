@@ -45,7 +45,7 @@ RERANKER = "BAAI/bge-reranker-base"
 NLI = "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
 LLM = "Qwen/Qwen2.5-7B-Instruct"
 
-# Frozen dev-60 Eq.(3) (from results/reviewer2_validation_results.json; feature order fixed)
+# Frozen dev-60 Eq.(3) (from results/validation_results_legacy.json; feature order fixed)
 EQ3 = {
     "features": ["max_entail", "max_margin", "top_ce", "tok_cov", "g2_corpus_gap"],
     "scaler_mean": [0.2602, 0.7101, 0.5839, 0.6272, 0.1667],
@@ -359,7 +359,7 @@ def fit_dev_params(dev_feat_recs, dev_hyb_recs, dev_qmap):
     lrb = LogisticRegression(C=1.0, class_weight="balanced", random_state=42, max_iter=1000).fit(scb.transform(Xb), yb)
     bare_prob = lambda f: float(lrb.predict_proba(scb.transform([[f["max_entail"], f["max_margin"], f["top_ce"], f["tok_cov"]]]))[0, 1])
 
-    # 5-fold stratified OOF on dev (reviewer2 folds: StratifiedKFold(5, shuffle, 42) on split labels)
+    # 5-fold stratified OOF on dev (submission-check folds: StratifiedKFold(5, shuffle, 42) on split labels)
     splits = [dev_qmap[r["qid"]]["split"] for r in dev_hyb_recs]
     skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
     oof = {"tau": np.zeros(len(y)), "st_p": np.zeros(len(y)), "bare_p": np.zeros(len(y))}

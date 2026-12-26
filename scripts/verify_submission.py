@@ -54,8 +54,8 @@ PACKET2B_PATH = ROOT / "results/gpu_v2_bigcorpus/track_a_canonical/packet2b_clai
 BGE_METRICS_PATH = ROOT / "results/gpu/bge_retrieval_metrics.json"
 CITATION_AUDIT_PATH = ROOT / "results/gpu_v2_bigcorpus/track_b_inference/citation_validation_audit.json"
 BIGCORPUS_RELS_PATH = ROOT / "results/gpu_v2_bigcorpus/bigcorpus_relationships_qualified.json"
-OUT_JSON = ROOT / "results/reviewer2_validation_results.json"
-OUT_CSV = ROOT / "results/reviewer2_validation_summary.csv"
+OUT_JSON = ROOT / "results/validation_results_legacy.json"
+OUT_CSV = ROOT / "results/validation_summary_legacy.csv"
 
 
 def clopper_pearson_ci(k: int, n: int, alpha: float = 0.05) -> tuple[float, float]:

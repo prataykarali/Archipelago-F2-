@@ -1,6 +1,6 @@
 """Reproduce Tables 2-4 and frozen Eq. (3) parameters from locked L1-L3 GPU logs.
 
-Reads only the checked-in `results/lor_sprint_20261220/` JSON artifacts
+Reads only the checked-in `results/eval_20261220/` JSON artifacts
 (Snowflake Arctic-Embed-M v1.5 + BGE-reranker-base + DeBERTa-v3 on 1x NVIDIA L4).
 Zero external dependencies beyond the Python standard library.
 """
@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-LOR_DIR = REPO_ROOT / "results" / "lor_sprint_20261220"
+LOR_DIR = REPO_ROOT / "results" / "eval_20261220"
 L1_PATH = LOR_DIR / "l1_true_gpu_latencies_and_ablations.json"
 L2_PATH = LOR_DIR / "l2_heldout30_gpu_deberta.json"
 L3_PATH = LOR_DIR / "l3_graph_rerank_and_poison_eval.json"

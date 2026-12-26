@@ -32,7 +32,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "results/lor_sprint_20261220/scripts"))
+sys.path.insert(0, str(ROOT / "results/eval_20261220/scripts"))
 
 # Map legacy `archipelago.src.*` imports used by locked sprint helpers without editing SHA-pinned files
 if "archipelago" not in sys.modules:
@@ -366,7 +366,7 @@ def main(out_path: Path) -> dict:
 
 
 if __name__ == "__main__":
-    out_p = ROOT / "results/lor_sprint_20261220/l4_external_defenses_postfreeze.json"
+    out_p = ROOT / "results/eval_20261220/l4_external_defenses_postfreeze.json"
     res = main(out_p)
     print("Harness:", res["harness"])
     print("E1 fit:", res["e1_semantic_outlier_fit"])

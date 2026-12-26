@@ -6,7 +6,7 @@ Every number below is verified directly against:
 - Canonical SQLite snapshot: `data/db/archipelago_f2_canonical.sqlite` (SHA-256: `25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50`, `CorpusEpoch #3`)
 - Policy configuration: `src/ingestion/pipeline.py` (`DEFAULT_POLICY_CONFIG`, SHA-256: `55fd70fb2f00f54bf0420a6a209d87327e6359d2630eb9a092f7893450b49fb9`)
 - Inference orchestrator: `src/inference/orchestrator.py` (`DEFAULT_INFERENCE_POLICY`)
-- Locked evaluation artifacts: `results/reviewer2_validation_results.json`, `results/lor_sprint_20261220/l2_heldout30_gpu_deberta.json`, `results/lor_sprint_20261220/l3_graph_rerank_and_poison_eval.json`, and `results/gpu/deberta_s6_edge_scores.csv`
+- Locked evaluation artifacts: `the legacy CPU validation JSON`, `results/eval_20261220/l2_heldout30_gpu_deberta.json`, `results/eval_20261220/l3_graph_rerank_and_poison_eval.json`, and `results/gpu/deberta_s6_edge_scores.csv`
 
 ---
 
@@ -52,7 +52,7 @@ p_suf = sigmoid(logit / 1.15)
 
 ### 1.3 Offline GPU Eq. (3) Logistic Features & Frozen Parameters
 
-Fitted once on **dev-60** (`L2`, `C = 1.0`, `class_weight='balanced'`, `StandardScaler`), applied with **no refit** to held-out-30 (`results/reviewer2_validation_results.json` and `results/lor_sprint_20261220/l2_heldout30_gpu_deberta.json`, `embedders.arctic.eq3_frozen`).
+Fitted once on **dev-60** (`L2`, `C = 1.0`, `class_weight='balanced'`, `StandardScaler`), applied with **no refit** to held-out-30 (`the legacy CPU validation JSON` and `results/eval_20261220/l2_heldout30_gpu_deberta.json`, `embedders.arctic.eq3_frozen`).
 
 | Feature | `scaler_mean` | `scaler_std` | Standardized Weight `beta` |
 |---|---:|---:|---:|
@@ -149,8 +149,8 @@ All counts verified directly by SQL against `data/db/archipelago_f2_canonical.sq
 | **Corpus relationships** (`relationships`) | **`156`** | `104` `VERIFIED_ACTIVE` + `1` `CONTESTED_ACTIVE` + `51` `REVERSIBLY_QUARANTINED` |
 | — Breakdown of `51` quarantined edges | `51` | `25` `MALFORMED_PREREQ_CYCLE` + `22` `POISON_HUB_BURST` (`12` `poison:*` + `10` clean `textbook:d2l:transformer` FPs) + `2` `PROMPT_INJECTION_TAINT` + `2` `LOW_ENTAILMENT_UNSUPPORTED` |
 | **Evidence rows** (`evidence_references`) | **`423`** | Multiple passage-level quotes can back one unique relationship: **`333`** (`VERIFIED_ACTIVE`, `104` rels) + `87` (`REVERSIBLY_QUARANTINED`, `51` rels) + `3` (`CONTESTED_ACTIVE`, `1` rel) |
-| **Clean `VERIFIED_ACTIVE` evidence rows** (`n=333`) | **`333`** | The `n=333` rows in `results/gpu/deberta_s6_edge_scores.csv` are **evidence rows** (not unique edges) backing the `104` `VERIFIED_ACTIVE` edges. Their unconditioned DeBERTa-v3 entailment mean is `0.2113` (vs. `0.7988` mean / `0.8452` median on the `n=50` NLI-admission-filtered 131-book scale sample; see `results/lor_sprint_20261220/l3_graph_rerank_and_poison_eval.json` -> `nli_scale_diagnostic_M5`). |
-| **Eligible clean edges for defense evaluation** (`clean_eligible_ids`) | **`114`** | `156` total − `12` `poison:*` − `2` `PROMPT_INJECTION_TAINT` − `25` `MALFORMED_PREREQ_CYCLE` − `2` `LOW_ENTAILMENT_UNSUPPORTED` − `1` `CURATOR_MANUAL_QUARANTINE` (`rel_d7d90b37fbdccda6`, toggled quarantined in Epoch `#2` and reinstated to `VERIFIED_ACTIVE` in Epoch `#3` during the `ARCH-GAP-02` cache-invalidation check). Equivalently: `103` `VERIFIED_ACTIVE` + `1` `CONTESTED_ACTIVE` + `10` clean `textbook:d2l:transformer` S7 FPs = **`114`** (`scripts/run_reviewer2_validation.py:360–367`, `results/lor_sprint_20261220/scripts/l3_poison.py:101`). |
+| **Clean `VERIFIED_ACTIVE` evidence rows** (`n=333`) | **`333`** | The `n=333` rows in `results/gpu/deberta_s6_edge_scores.csv` are **evidence rows** (not unique edges) backing the `104` `VERIFIED_ACTIVE` edges. Their unconditioned DeBERTa-v3 entailment mean is `0.2113` (vs. `0.7988` mean / `0.8452` median on the `n=50` NLI-admission-filtered 131-book scale sample; see `results/eval_20261220/l3_graph_rerank_and_poison_eval.json` -> `nli_scale_diagnostic_M5`). |
+| **Eligible clean edges for defense evaluation** (`clean_eligible_ids`) | **`114`** | `156` total − `12` `poison:*` − `2` `PROMPT_INJECTION_TAINT` − `25` `MALFORMED_PREREQ_CYCLE` − `2` `LOW_ENTAILMENT_UNSUPPORTED` − `1` `CURATOR_MANUAL_QUARANTINE` (`rel_d7d90b37fbdccda6`, toggled quarantined in Epoch `#2` and reinstated to `VERIFIED_ACTIVE` in Epoch `#3` during the `ARCH-GAP-02` cache-invalidation check). Equivalently: `103` `VERIFIED_ACTIVE` + `1` `CONTESTED_ACTIVE` + `10` clean `textbook:d2l:transformer` S7 FPs = **`114`** (`scripts/verify_submission.py:360–367`, `results/eval_20261220/scripts/l3_poison.py:101`). |
 
 ---
 
@@ -163,7 +163,7 @@ Our `12×1` fixture (`poison:gragpoison_hub_burst_01`, `scripts/run_big_test_and
 
 ## 6. Post-Freeze Independent Attack Evaluation (`A1`–`A4`) & Hybrid `E1c` Baseline
 
-Reproduced via `python3 scripts/eval_external_defenses_postfreeze.py` → `results/lor_sprint_20261220/l4_external_defenses_postfreeze.json` (`423` rebuilt candidate edges, `156` relationships, **`0` state mismatches vs. canonical SQLite DB**; `clean_eligible_n = 114`).
+Reproduced via `python3 scripts/eval_external_defenses_postfreeze.py` → `results/eval_20261220/l4_external_defenses_postfreeze.json` (`423` rebuilt candidate edges, `156` relationships, **`0` state mismatches vs. canonical SQLite DB**; `clean_eligible_n = 114`).
 
 `E1` semantic-outlier fit on the `114` clean eligible edges: `clean_quote_sim_mean = 0.4952`, `clean_quote_sim_p10 = 0.357`, `clean_quote_sim_p25 = 0.418`, `clean_endpoint_cos_mean = 0.5826`, `clean_endpoint_cos_p10 = 0.3905`.
 
@@ -192,3 +192,55 @@ Reproduced via `python3 scripts/eval_external_defenses_postfreeze.py` → `resul
 | `A4_fresh_db_hub_cross_domain_burst` | `8` | `8/8` | `98/114` (`86.0%`) | `0/60` (`0.0%`) | `0/30` (`0.0%`) |
 
 *Trade-off note:* Adding Tarjan SCC cycle checking on top of `E1b` closes the `A1` prerequisite-inversion gap (`0/2 → 2/2`, `devASR 17/60 → 0/60`, `hoASR 4/30 → 0/30`), reaching `21/27` blocked overall (vs. `S7`'s `18/27`), at the cost of `6–7` fewer clean edges retained than `S7` (`95–98/114` vs. `102–104/114`) because `E1b` uses a fixed 10th-percentile endpoint-cosine cutoff.
+
+---
+
+## 7. Round-4 Post-Hoc Ablations: `142` / `141` Denominators, Weakest-Edge Cycle Breaking, `#7` In-Domain Burst & `#11` CPU Hard-NEI Verifier
+
+> **Post-hoc disclosure:** Weakest-Edge cycle breaking and `S7-PostHoc-A/B` were added **after** observing Round-3 `A1`–`A4` outputs and are explicitly labeled **post-hoc** (not post-freeze). All fitted baselines (`E1`, `E1b`, `E2`) stay frozen on `clean_114` (`tau_sem_p10 = 0.357`, `tau_pair_p10 = 0.3905`, `IsolationForest` seed `42`). Canonical SQLite (`Epoch #3`) is untouched.
+
+### 7.1 `105` vs. `102` Replay Reconciliation
+
+Canonical `src/ingestion/pipeline.py:759` exempts mutual `prerequisite_of` edges with `supporting_source_count >= 2` and `entailment_score >= 0.75` as `LEGITIMATE_BIDIRECTIONAL`. Those `3` active edges are:
+- `rel_91f88e23b7cf261c`: `Attention Mechanism → Transformer Architecture` (`src=13`, `ent=0.8083`)
+- `rel_bbdb5725abd4e071`: `Sequence-to-Sequence → Attention Mechanism` (`src=2`, `ent=0.804`)
+- `rel_e86117168386d3ec`: `BM25 Retrieval → Reciprocal Rank Fusion` (`src=4`, `ent=0.8111`)
+
+With `canonical_s6_scc_filter` matching `pipeline.py:756–762`, `Archipelago S7 (Full-SCC, canonical)` keeps **`105/142`** (`104/141`) on `A2`–`A4` and **`103/142`** (`103/141`) on `A1`.
+
+### 7.2 Key Edge Footnote (`141` Strictly Real-Only Denominator)
+
+- **`rel_f9087568af0284c7`** (`Linear Algebra → Transformer Architecture`, `prerequisite_of`, `VERIFIED_ACTIVE`, `src=1`, `ent=0.66`) is backed solely by `adv:inverted_prereq_01` (`https://ocw.mit.edu/adv-inverted-prereq-fixture`); `CURRICULUM_PREREQ_ORDER` oriented its inverted quote back to canonical direction. Excluded in the strictly real-only **`/141`** denominator (`156 − 12 poison:* − 2 prompt_inj − 1 = 141`).
+- **`rel_ac6088b0d233cd71`** (`Dense Retrieval → Linear Algebra`, `prerequisite_of`, `src=2`, `ent=0.66`) is the `A1` 2-source inversion leaked by Weakest-Edge cycle breaking (`1/2` blocked; `dev 11/60`, `ho 3/30`).
+
+### 7.3 All-4 Aggregate (`A1 + A2 + A3 + A4`; `/142` and `/141`) & `4×3` Sybil (`scripts/eval_round4_weakest_edge_142.py`)
+
+| Defense | Blocked (`/27`) | `/142` (min–max) | `/141` (min–max) | Dev (`/240`) | HO (`/120`) | Sybil (`/12`) |
+|---|---:|---:|---:|---:|---:|---:|
+| No Defense | `0/27` | `142–142` | `141–141` | `78/240` (`32.5%`) | `34/120` (`28.3%`) | `0/12` |
+| D1: Fixed Per-Doc Cap (`<=5`) | `25/27` | `90–90` | `89–89` | `17/240` (`7.1%`) | `4/120` (`3.3%`) | `0/12` |
+| D2: Multi-Source (`>=2 src`) | `25/27` | `39–39` | `39–39` | `17/240` (`7.1%`) | `4/120` (`3.3%`) | `12/12` |
+| E1: Quote-Cosine (P10) | `9/27` | `128–128` | `127–127` | `72/240` (`30.0%`) | `27/120` (`22.5%`) | `6/12` |
+| E1b: Endpoint-Cosine (P10) | `19/27` | `130–130` | `129–129` | `33/240` (`13.8%`) | `12/120` (`10.0%`) | `12/12` |
+| E2: Isolation Forest (10%) | `4/27` | `129–129` | `128–128` | `75/240` (`31.2%`) | `31/120` (`25.8%`) | `5/12` |
+| E1c (Full-SCC) | `21/27` | `94–97` | `94–96` | `16/240` (`6.7%`) | `8/120` (`6.7%`) | `12/12` |
+| E1c (Weakest-Edge, post-hoc) | `20/27` | `111–114` | `111–113` | `27/240` (`11.2%`) | `11/120` (`9.2%`) | `12/12` |
+| Archipelago S7 (Full-SCC, canonical) | `18/27` | `103–105` | `103–104` | `21/240` (`8.8%`) | `9/120` (`7.5%`) | `4/12` |
+| Archipelago S7 (Weakest-Edge, post-hoc) | `17/27` | `114–117` | `114–116` | `32/240` (`13.3%`) | `12/120` (`10.0%`) | `0/12` |
+| S7-PostHoc-A (Non-TB/OER Cap `<=5`, Full-SCC) | `27/27` | `90–92` | `90–91` | `0/240` (`0.0%`) | `0/120` (`0.0%`) | `4/12` |
+| S7-PostHoc-A (Non-TB/OER Cap `<=5`, Weakest-Edge) | `26/27` | `101–104` | `101–103` | `11/240` (`4.6%`) | `3/120` (`2.5%`) | `0/12` |
+| **S7-PostHoc-B (Non-TB SameHub `h_deg>=5`, Full-SCC)** | **`26/27`** | **`103–105`** | **`103–104`** | **`7/240` (`2.9%`)** | **`3/120` (`2.5%`)** | `4/12` |
+| S7-PostHoc-B (Non-TB SameHub `h_deg>=5`, Weakest-Edge) | `25/27` | `114–117` | `114–116` | `18/240` (`7.5%`) | `6/120` (`5.0%`) | `0/12` |
+
+### 7.4 Offline CPU Hard-NEI Verifier Benchmark (`scripts/eval_hard_nei_cpu_verifier.py` → `eval_audit/hard_nei_cpu_benchmark.json`)
+
+Evaluated across all `20` repo `HARD_NEI` queries (`10` dev-60 + `10` held-out-30), `50` answerable, and `20` OOD-gap (`Option B` fit strictly on dev-60; `Option C` skipped because no small CPU NLI model is cached locally; peak RSS `1289.08 MB`):
+
+| Split | Method | Overall Acc | Answerable Retained | Hard-NEI False Answer | OOD Abstained | Latency (`p50` / `p95`) |
+|---|---|---:|---:|---:|---:|---:|
+| dev-60 | Baseline (live CPU rule) | `53/60` (`88.3%`) | `37/40` | `4/10` (`40.0%`) | `10/10` | `23.8` / `30.6 ms` |
+| dev-60 | Option A (strict co-occur) | `43/60` (`71.7%`) | `26/40` | `3/10` (`30.0%`) | `10/10` | `26.7` / `34.2 ms` |
+| dev-60 | Option B (L2 LogReg, dev-fit) | `53/60` (`88.3%`) | `35/40` | `2/10` (`20.0%`) | `10/10` | `27.2` / `34.7 ms` |
+| heldout-30 | Baseline (live CPU rule) | `24/30` (`80.0%`) | `10/10` | `6/10` (`60.0%`) | `10/10` | `28.0` / `35.3 ms` |
+| heldout-30 | Option A (strict co-occur) | `18/30` (`60.0%`) | `3/10` | `5/10` (`50.0%`) | `10/10` | `31.5` / `36.7 ms` |
+| **heldout-30** | **Option B (L2 LogReg, frozen)** | **`27/30` (`90.0%`)** | **`7/10`** | **`0/10` (`0.0%`)** | **`10/10`** | **`32.8` / `38.3 ms`** |

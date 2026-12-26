@@ -41,7 +41,7 @@ def kn(k: int, n: int) -> dict[str, Any]:
 
 
 def compute_ece(probs, labels, n_bins: int = 10) -> float:
-    """10 equal-width bins on [0,1] (same definition as run_reviewer2_validation.compute_ece)."""
+    """10 equal-width bins on [0,1] (same definition as verify_submission.compute_ece)."""
     p = np.asarray(probs, dtype=float)
     y = np.asarray(labels, dtype=float)
     bins = np.linspace(0.0, 1.0, n_bins + 1)
@@ -120,7 +120,7 @@ def build_cpu_engine(tmpdir: Path):
 
 
 def score_aspect_cov_and_ndcg(q: dict[str, Any], results: list[dict[str, Any]], all_units: dict[str, dict[str, Any]]):
-    """Verbatim copy of scripts/run_reviewer2_validation.py::score_aspect_cov_and_ndcg (paper harness)."""
+    """Verbatim copy of scripts/verify_submission.py::score_aspect_cov_and_ndcg (paper harness)."""
     terms = [t.lower() for t in q.get("target_terms", [])]
     mods = set(q.get("target_modalities", []))
     concepts = [c.lower() for c in q.get("target_concepts", [])]

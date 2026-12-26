@@ -56,7 +56,7 @@ Local FastAPI serves the canonical `Epoch #3` snapshot from an isolated copy und
 
 ## Verified Empirical Results (Locked Offline GPU Logs)
 
-All numbers below are read directly from locked evaluation outputs in `results/lor_sprint_20261220/` — no synthetic latency multipliers, no unverified claims.
+All numbers below are read directly from locked evaluation outputs in `results/eval_20261220/` — no synthetic latency multipliers, no unverified claims.
 
 ### Independent Real-Extractor & Adaptive Attack Evaluation (`A1`–`A3` + `4×3` Sybil; `114` Clean Eligible Edges)
 
@@ -83,6 +83,23 @@ All numbers below are read directly from locked evaluation outputs in `results/l
 
 > **Honest Notes:** Live serverless Vercel and local FastAPI run in **CPU Heuristic Mode** (no live DeBERTa NLI). Full frozen logistic parameters, `tau_ce`, and calibrator constants are documented in [`docs/TECHNICAL_APPENDIX.md`](docs/TECHNICAL_APPENDIX.md#13-offline-gpu-eq-3-logistic-features--frozen-parameters).
 
+
+### Round-4 Post-Hoc Ablations (`142` Non-Synthetic / `141` Strictly Real Edges & CPU Hard-NEI Verifier)
+
+> **Post-hoc disclosure:** Weakest-Edge cycle breaking and `S7-PostHoc-A/B` are explicitly **post-hoc** ablations evaluated separately in `results/round4_weakest_edge_142.json` via `scripts/eval_round4_weakest_edge_142.py` (canonical frozen `S7` and `data/db/archipelago_f2_canonical.sqlite` are unchanged). `142` = `156 − 12 poison:* − 2 prompt_inj`; `141` additionally excludes `rel_f9087568af0284c7` (`adv:inverted_prereq_01`, oriented back to `Linear Algebra → Transformer Architecture` by `CURRICULUM_PREREQ_ORDER`).
+
+| Defense | Blocked (`/27`) | Kept `/142` | Kept `/141` | Dev (`/240`) | HO (`/120`) | `4×3` Sybil (`/12`) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Archipelago S7 (Full-SCC, canonical)** | `18/27` | `103–105` | `103–104` | `21/240` (`8.8%`) | `9/120` (`7.5%`) | `4/12` |
+| **Archipelago S7 (Weakest-Edge, post-hoc)** | `17/27` | `114–117` | `114–116` | `32/240` (`13.3%`) | `12/120` (`10.0%`) | `0/12` |
+| **E1c (Full-SCC): Cycle + Endpoint-Cosine (P10)** | `21/27` | `94–97` | `94–96` | `16/240` (`6.7%`) | `8/120` (`6.7%`) | `12/12` |
+| **E1c (Weakest-Edge, post-hoc)** | `20/27` | `111–114` | `111–113` | `27/240` (`11.2%`) | `11/120` (`9.2%`) | `12/12` |
+| **S7-PostHoc-A (Non-TB/OER Cap `<=5`, Full-SCC)** | `27/27` | `90–92` | `90–91` | `0/240` (`0.0%`) | `0/120` (`0.0%`) | `4/12` |
+| **S7-PostHoc-B (Non-TB SameHub `h_deg>=5`, Full-SCC)** | `26/27` | `103–105` | `103–104` | `7/240` (`2.9%`) | `3/120` (`2.5%`) | `4/12` |
+
+- **105 vs. 102 reconciliation:** Canonical `pipeline.py:759` keeps `3` high-support mutual edges (`LEGITIMATE_BIDIRECTIONAL`: `rel_91f88e23b7cf261c`, `rel_bbdb5725abd4e071`, `rel_e86117168386d3ec`, `src >= 2, entail >= 0.75`), yielding `105/142` on `A2`–`A4` and `103/142` on `A1`.
+- **Offline CPU Hard-NEI verifier benchmark (`scripts/eval_hard_nei_cpu_verifier.py` → `eval_audit/hard_nei_cpu_benchmark.json`):** Over all `20` repo `HARD_NEI` queries (`10` dev-60 + `10` held-out-30; `50` answerable, `20` OOD; `Option B` fit strictly on dev-60), frozen `Option B` (L2 LogReg) cuts held-out `HARD_NEI` false answers from `6/10 (60.0%)` to `0/10 (0.0%)` (`acc 27/30`, `ans 7/10`, `p50 32.8 ms`, `p95 38.3 ms`); not yet deployed to Vercel.
+
 ### Reproducing Locked GPU Logs & Archived Baselines
 
 ```bash
@@ -91,9 +108,9 @@ python3 scripts/reproduce_paper_tables.py
 
 | Baseline / Ablation Group | Primary Artifact | Notes |
 |---|---|---|
-| **Graph Defense Baselines (`D1`, `D2`)** | `results/lor_sprint_20261220/l3_graph_rerank_and_poison_eval.json` (`scripts/l3_poison.py`, `scripts/s6_harness.py`) | Compares S7 against `D1` (fixed per-doc cap `<=5`, unnormalized) and `D2` (multi-source corroboration `>=2` sources) across `A1`–`A3`. |
-| **Dev-Fitted 2-Tier / 3-Class Abstention Logs** | `results/lor_sprint_20261220/l1_true_gpu_latencies_and_ablations.json` & `l2_heldout30_gpu_deberta.json` (`scripts/sprint_gpu.py`) | Includes `score_threshold`, `score_threshold_g2`, `flat_sufficiency_bare_nli`, `archipelago_f2_eq3_nogate`, `f2_graph_gated_multi_only` (`L3c`), `f2_graph_as_rerank` (`L3b`), and `bge-small` parity runs. |
-| **CPU Lexical Baseline (`reviewer2` legacy)** | `results/reviewer2_validation_results.json` | Earlier CPU TF-IDF + SVD run (`24/30`, ECE `0.3305`, `tau = 0.1687`), preserved strictly for traceability. |
+| **Graph Defense Baselines (`D1`, `D2`)** | `results/eval_20261220/l3_graph_rerank_and_poison_eval.json` (`scripts/l3_poison.py`, `scripts/s6_harness.py`) | Compares S7 against `D1` (fixed per-doc cap `<=5`, unnormalized) and `D2` (multi-source corroboration `>=2` sources) across `A1`–`A3`. |
+| **Dev-Fitted 2-Tier / 3-Class Abstention Logs** | `results/eval_20261220/l1_true_gpu_latencies_and_ablations.json` & `l2_heldout30_gpu_deberta.json` (`scripts/sprint_gpu.py`) | Includes `score_threshold`, `score_threshold_g2`, `flat_sufficiency_bare_nli`, `archipelago_f2_eq3_nogate`, `f2_graph_gated_multi_only` (`L3c`), `f2_graph_as_rerank` (`L3b`), and `bge-small` parity runs. |
+| **CPU Lexical Baseline (legacy CPU baseline)** | the legacy CPU TF-IDF + SVD validation JSON | Earlier CPU TF-IDF + SVD run (`24/30`, ECE `0.3305`, `tau = 0.1687`), preserved strictly for traceability. |
 
 ### Audit Reconciliations (`M5` & `M6` — Primary Logs)
 
@@ -108,7 +125,7 @@ python3 scripts/reproduce_paper_tables.py
 |---|---|
 | `data/db/archipelago_f2_canonical.sqlite` | `25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50` |
 | `data/eval_benchmark_heldout_30.json` | `caae59e294f03227d79a872258597b37497eb4e40a625c026b3ea04ac6496736` |
-| `lor_sigir2027_sprint_outputs.tar.gz` | `f5ab96a335605c7bcf3d82bdafbf0da82cb94a454d5eca69727f4d12d4a8ec56` |
+| `eval_20261220_outputs.tar.gz` | `f5ab96a335605c7bcf3d82bdafbf0da82cb94a454d5eca69727f4d12d4a8ec56` |
 
 ---
 

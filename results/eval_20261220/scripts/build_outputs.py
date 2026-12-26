@@ -54,7 +54,7 @@ def flat_row(emb, part, s, d):
 l1 = {"description": "L1: true separate GPU wall-clock latencies + ablation table on dev-60. Each system timed in its own pass after 5 discarded warm-up queries; "
                      "torch.cuda.synchronize()+perf_counter around every query; no copied or scaled latency.",
       "log": GPU["log"], "embedders": {}}
-l2 = {"description": "L2: frozen dev-60 parameters applied to held-out-30 (no refit). Eq.3 frozen weights from reviewer2_validation_results.json; "
+l2 = {"description": "L2: frozen dev-60 parameters applied to held-out-30 (no refit). Eq.3 frozen weights from validation_results_legacy.json; "
                      "tau_ce and bare-NLI/score-threshold calibrators fit on dev-60 only.", "log": GPU["log"], "embedders": {}}
 l1_rows, l2_rows = [], []
 for emb, E in GPU["embedders"].items():
