@@ -997,15 +997,16 @@ class ArchipelagoInferenceEngine:
         # Structured Navigation Summary (strictly context-bound; never fabricates claims)
         if suff["verdict"] == "INSUFFICIENT_ABSTAIN":
             nav_summary = (
-                f"ABSTAIN ({ui_badge}): Insufficient verified evidence in Corpus Epoch {self.bundle.corpus_epoch_id} "
+                f"ABSTAIN ({ui_badge}): Insufficient screened evidence in Session Rev #{self.bundle.corpus_epoch_id} "
                 f"to answer '{query_text}'. Reason: {suff['reason']}"
             )
         else:
             prereq_names = [e["head"] for e in graph_out["prerequisites"][:4]]
             down_names = [e["tail"] for e in graph_out["downstream"][:4]]
             top_mods = sorted({r["modality"] for r in results_payload[:5]})
+            display_badge = "SCREENED" if ui_badge == "VERIFIED" else ui_badge
             nav_summary = (
-                f"[{ui_badge}] Matched concepts: {', '.join(q_info['concept_names']) or 'None'}. "
+                f"[{display_badge}] Matched concepts: {', '.join(q_info['concept_names']) or 'None'}. "
                 f"Prerequisites: {', '.join(prereq_names) or 'None'}. "
                 f"Downstream: {', '.join(down_names) or 'None'}. "
                 f"Modalities retrieved: {', '.join(top_mods)}."
