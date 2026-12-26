@@ -4,7 +4,7 @@
 [![Benchmark](https://img.shields.io/badge/CPU%20benchmark-13%20artifacts%20SHA--256-6366f1.svg)](#reusable-cpu-benchmark)
 [![Live Demo](https://img.shields.io/badge/live%20demo-no%20login-0ea5e9.svg)](https://archipelago-sigir.vercel.app/chat)
 [![BYOS v2](https://img.shields.io/badge/BYOS-%2Fv2%20live%20CPU-8b5cf6.svg)](https://archipelago-sigir.vercel.app/v2)
-[![Video](https://img.shields.io/badge/demo%20video-v2.0--sigir2027-f59e0b.svg)](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v2.0-sigir2027)
+[![Video](https://img.shields.io/badge/demo%20video-v3.0--sigir2027-f59e0b.svg)](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v3.0-sigir2027)
 
 Coverage-aware, evidence-governed concept and open-resource navigation workbench combining sentence-level voice-aware extraction (`v2`), hybrid structural + semantic poisoning defense, a `dev-60`-frozen CPU sufficiency verifier (zero LLM tokens), staged ACID provenance with reversible quarantine (`SCREENED` vs. `CURATOR AUDITED`), and a live **Bring Your Own Syllabus (`/v2`)** workbench.
 
@@ -14,7 +14,7 @@ Coverage-aware, evidence-governed concept and open-resource navigation workbench
 - **Live BYOS Workbench (v2):** [archipelago-sigir.vercel.app/v2](https://archipelago-sigir.vercel.app/v2)
 - **SIGIR 2027 v2 Manuscript & Figures:** [`sigir2027_v2/main.pdf`](sigir2027_v2/main.pdf) · [`sigir2027_v2/main.tex`](sigir2027_v2/main.tex)
 - **Technical Appendix (v1 provenance, sweeps, APIs):** [`docs/TECHNICAL_APPENDIX.md`](docs/TECHNICAL_APPENDIX.md)
-- **Walkthrough Video (Round-6 baseline):** [GitHub Release `v2.0-sigir2027`](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v2.0-sigir2027)
+- **Walkthrough Video (v2 Release):** [GitHub Release `v3.0-sigir2027`](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v3.0-sigir2027) *(v1 baseline: [`v2.0-sigir2027`](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v2.0-sigir2027))*
 
 ![Cross-Extractor Precision & Calibrated Dual Audit](sigir2027_v2/figures/fig1_v2_cross_extractor_audit.png)
 
