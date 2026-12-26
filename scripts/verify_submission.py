@@ -40,12 +40,12 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path("/home/sandbox/workspace/archipelago")
-sys.path.insert(0, str(ROOT.parent))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-from archipelago.src.inference.orchestrator import ArchipelagoInferenceEngine
-from archipelago.src.ingestion.pipeline import ArchipelagoIngestionEngine, tokenize_text
-from archipelago.src.storage.schema import get_active_epoch_id, stable_id, utc_now
+from src.inference.orchestrator import ArchipelagoInferenceEngine
+from src.ingestion.pipeline import ArchipelagoIngestionEngine, tokenize_text
+from src.storage.schema import get_active_epoch_id, stable_id, utc_now
 
 CANONICAL_DB = ROOT / "data/db/archipelago_f2_canonical.sqlite"
 BENCHMARK_V1 = ROOT / "data/eval_benchmark_v1.json"

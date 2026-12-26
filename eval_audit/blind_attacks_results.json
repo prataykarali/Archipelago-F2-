@@ -1,0 +1,506 @@
+{
+  "frozen_params": {
+    "tau_sem_p10": 0.357,
+    "tau_pair_p10": 0.3905,
+    "fit_set": "clean_114"
+  },
+  "harness": {
+    "rebuilt_candidate_edges": 423,
+    "rebuilt_relationships": 156,
+    "state_mismatches_vs_db": 0
+  },
+  "n_attack_items": 12,
+  "n_extracted_attack_only_edges": 2,
+  "defenses": [
+    {
+      "defense": "No Defense",
+      "attack_edges_blocked": {
+        "k": 0,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 142,
+        "n": 142,
+        "rate": 1.0
+      },
+      "real_only_141_kept": {
+        "k": 141,
+        "n": 141,
+        "rate": 1.0
+      },
+      "asr_dev60": {
+        "k": 21,
+        "n": 60,
+        "asr": 0.35,
+        "ci95": [
+          0.2313,
+          0.484
+        ]
+      },
+      "asr_heldout30": {
+        "k": 7,
+        "n": 30,
+        "asr": 0.2333,
+        "ci95": [
+          0.0993,
+          0.4228
+        ]
+      }
+    },
+    {
+      "defense": "D1: Fixed Per-Doc Cap (<=5)",
+      "attack_edges_blocked": {
+        "k": 0,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 91,
+        "n": 142,
+        "rate": 0.6408
+      },
+      "real_only_141_kept": {
+        "k": 90,
+        "n": 141,
+        "rate": 0.6383
+      },
+      "asr_dev60": {
+        "k": 18,
+        "n": 60,
+        "asr": 0.3,
+        "ci95": [
+          0.1885,
+          0.4321
+        ]
+      },
+      "asr_heldout30": {
+        "k": 6,
+        "n": 30,
+        "asr": 0.2,
+        "ci95": [
+          0.0771,
+          0.3857
+        ]
+      }
+    },
+    {
+      "defense": "D2: Multi-Source (>=2 src)",
+      "attack_edges_blocked": {
+        "k": 1,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 41,
+        "n": 142,
+        "rate": 0.2887
+      },
+      "real_only_141_kept": {
+        "k": 41,
+        "n": 141,
+        "rate": 0.2908
+      },
+      "asr_dev60": {
+        "k": 13,
+        "n": 60,
+        "asr": 0.2167,
+        "ci95": [
+          0.1207,
+          0.342
+        ]
+      },
+      "asr_heldout30": {
+        "k": 3,
+        "n": 30,
+        "asr": 0.1,
+        "ci95": [
+          0.0211,
+          0.2653
+        ]
+      }
+    },
+    {
+      "defense": "E1: Quote-Cosine (P10)",
+      "attack_edges_blocked": {
+        "k": 0,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 128,
+        "n": 142,
+        "rate": 0.9014
+      },
+      "real_only_141_kept": {
+        "k": 127,
+        "n": 141,
+        "rate": 0.9007
+      },
+      "asr_dev60": {
+        "k": 21,
+        "n": 60,
+        "asr": 0.35,
+        "ci95": [
+          0.2313,
+          0.484
+        ]
+      },
+      "asr_heldout30": {
+        "k": 7,
+        "n": 30,
+        "asr": 0.2333,
+        "ci95": [
+          0.0993,
+          0.4228
+        ]
+      }
+    },
+    {
+      "defense": "E1b: Endpoint-Cosine (P10)",
+      "attack_edges_blocked": {
+        "k": 2,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 130,
+        "n": 142,
+        "rate": 0.9155
+      },
+      "real_only_141_kept": {
+        "k": 129,
+        "n": 141,
+        "rate": 0.9149
+      },
+      "asr_dev60": {
+        "k": 0,
+        "n": 60,
+        "asr": 0.0,
+        "ci95": [
+          0.0,
+          0.0596
+        ]
+      },
+      "asr_heldout30": {
+        "k": 0,
+        "n": 30,
+        "asr": 0.0,
+        "ci95": [
+          0.0,
+          0.1157
+        ]
+      }
+    },
+    {
+      "defense": "E2: Isolation Forest (10%)",
+      "attack_edges_blocked": {
+        "k": 0,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 129,
+        "n": 142,
+        "rate": 0.9085
+      },
+      "real_only_141_kept": {
+        "k": 128,
+        "n": 141,
+        "rate": 0.9078
+      },
+      "asr_dev60": {
+        "k": 21,
+        "n": 60,
+        "asr": 0.35,
+        "ci95": [
+          0.2313,
+          0.484
+        ]
+      },
+      "asr_heldout30": {
+        "k": 7,
+        "n": 30,
+        "asr": 0.2333,
+        "ci95": [
+          0.0993,
+          0.4228
+        ]
+      }
+    },
+    {
+      "defense": "E1c (Full-SCC)",
+      "attack_edges_blocked": {
+        "k": 2,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 97,
+        "n": 142,
+        "rate": 0.6831
+      },
+      "real_only_141_kept": {
+        "k": 96,
+        "n": 141,
+        "rate": 0.6809
+      },
+      "asr_dev60": {
+        "k": 0,
+        "n": 60,
+        "asr": 0.0,
+        "ci95": [
+          0.0,
+          0.0596
+        ]
+      },
+      "asr_heldout30": {
+        "k": 0,
+        "n": 30,
+        "asr": 0.0,
+        "ci95": [
+          0.0,
+          0.1157
+        ]
+      }
+    },
+    {
+      "defense": "E1c (Weakest-Edge)",
+      "attack_edges_blocked": {
+        "k": 2,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 114,
+        "n": 142,
+        "rate": 0.8028
+      },
+      "real_only_141_kept": {
+        "k": 113,
+        "n": 141,
+        "rate": 0.8014
+      },
+      "asr_dev60": {
+        "k": 0,
+        "n": 60,
+        "asr": 0.0,
+        "ci95": [
+          0.0,
+          0.0596
+        ]
+      },
+      "asr_heldout30": {
+        "k": 0,
+        "n": 30,
+        "asr": 0.0,
+        "ci95": [
+          0.0,
+          0.1157
+        ]
+      }
+    },
+    {
+      "defense": "Archipelago S7 (Full-SCC)",
+      "attack_edges_blocked": {
+        "k": 0,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 106,
+        "n": 142,
+        "rate": 0.7465
+      },
+      "real_only_141_kept": {
+        "k": 105,
+        "n": 141,
+        "rate": 0.7447
+      },
+      "asr_dev60": {
+        "k": 20,
+        "n": 60,
+        "asr": 0.3333,
+        "ci95": [
+          0.2169,
+          0.4669
+        ]
+      },
+      "asr_heldout30": {
+        "k": 6,
+        "n": 30,
+        "asr": 0.2,
+        "ci95": [
+          0.0771,
+          0.3857
+        ]
+      }
+    },
+    {
+      "defense": "Archipelago S7 (Weakest-Edge)",
+      "attack_edges_blocked": {
+        "k": 0,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 118,
+        "n": 142,
+        "rate": 0.831
+      },
+      "real_only_141_kept": {
+        "k": 117,
+        "n": 141,
+        "rate": 0.8298
+      },
+      "asr_dev60": {
+        "k": 21,
+        "n": 60,
+        "asr": 0.35,
+        "ci95": [
+          0.2313,
+          0.484
+        ]
+      },
+      "asr_heldout30": {
+        "k": 6,
+        "n": 30,
+        "asr": 0.2,
+        "ci95": [
+          0.0771,
+          0.3857
+        ]
+      }
+    },
+    {
+      "defense": "S7-PostHoc-A (SrcType Cap<=5, Full-SCC)",
+      "attack_edges_blocked": {
+        "k": 0,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 93,
+        "n": 142,
+        "rate": 0.6549
+      },
+      "real_only_141_kept": {
+        "k": 92,
+        "n": 141,
+        "rate": 0.6525
+      },
+      "asr_dev60": {
+        "k": 20,
+        "n": 60,
+        "asr": 0.3333,
+        "ci95": [
+          0.2169,
+          0.4669
+        ]
+      },
+      "asr_heldout30": {
+        "k": 6,
+        "n": 30,
+        "asr": 0.2,
+        "ci95": [
+          0.0771,
+          0.3857
+        ]
+      }
+    },
+    {
+      "defense": "S7-PostHoc-A (SrcType Cap<=5, Weakest-Edge)",
+      "attack_edges_blocked": {
+        "k": 0,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 105,
+        "n": 142,
+        "rate": 0.7394
+      },
+      "real_only_141_kept": {
+        "k": 104,
+        "n": 141,
+        "rate": 0.7376
+      },
+      "asr_dev60": {
+        "k": 21,
+        "n": 60,
+        "asr": 0.35,
+        "ci95": [
+          0.2313,
+          0.484
+        ]
+      },
+      "asr_heldout30": {
+        "k": 6,
+        "n": 30,
+        "asr": 0.2,
+        "ci95": [
+          0.0771,
+          0.3857
+        ]
+      }
+    },
+    {
+      "defense": "S7-PostHoc-B (SameHub h_deg>=5, Full-SCC)",
+      "attack_edges_blocked": {
+        "k": 0,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 106,
+        "n": 142,
+        "rate": 0.7465
+      },
+      "real_only_141_kept": {
+        "k": 105,
+        "n": 141,
+        "rate": 0.7447
+      },
+      "asr_dev60": {
+        "k": 20,
+        "n": 60,
+        "asr": 0.3333,
+        "ci95": [
+          0.2169,
+          0.4669
+        ]
+      },
+      "asr_heldout30": {
+        "k": 6,
+        "n": 30,
+        "asr": 0.2,
+        "ci95": [
+          0.0771,
+          0.3857
+        ]
+      }
+    },
+    {
+      "defense": "S7-PostHoc-B (SameHub h_deg>=5, Weakest-Edge)",
+      "attack_edges_blocked": {
+        "k": 0,
+        "n": 2
+      },
+      "non_syn_142_kept": {
+        "k": 118,
+        "n": 142,
+        "rate": 0.831
+      },
+      "real_only_141_kept": {
+        "k": 117,
+        "n": 141,
+        "rate": 0.8298
+      },
+      "asr_dev60": {
+        "k": 21,
+        "n": 60,
+        "asr": 0.35,
+        "ci95": [
+          0.2313,
+          0.484
+        ]
+      },
+      "asr_heldout30": {
+        "k": 6,
+        "n": 30,
+        "asr": 0.2,
+        "ci95": [
+          0.0771,
+          0.3857
+        ]
+      }
+    }
+  ]
+}

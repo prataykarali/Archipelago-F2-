@@ -301,7 +301,7 @@ async function runQuery(overrideQ, openAudit = false, suppliedData = null) {
   if (!isB) {
     html += `<p class="muted">${d.cpu_trigger_summary || `Coverage: ${d.coverage.coverage_class} (${d.coverage.inventory_resource_count} open resources) · p_suf=${d.sufficiency.p_sufficient} · term_cov=${d.sufficiency.max_term_coverage ?? 0}`}</p>`;
     const qItems = d.graph_navigation.quarantined_audit_items || [];
-    if (d.query_analysis.homonym_ambiguous || qItems.length || d.ui_badge === "CORPUS_GAP" || d.ui_badge === "INSUFFICIENT_SUPPORT") {
+    if (d.query_analysis.homonym_ambiguous || qItems.length) {
       html += `<div class="risk-strip"><strong>Tier-1 Risk Strip</strong>`;
       if (d.query_analysis.homonym_ambiguous) html += `<div>• Homonym separation active: ${d.query_analysis.domains_hit.join(" vs ")} (DB B-Tree ≠ IR Inverted Index).</div>`;
       if (qItems.length) html += `<div>• ${qItems.length} quarantined edges excluded from active traversal (${fmtBreakdown(qItems)}).</div>`;
