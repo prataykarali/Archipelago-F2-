@@ -157,3 +157,38 @@ All counts verified directly by SQL against `data/db/archipelago_f2_canonical.sq
 ## 5. `m4` Clarification: `12×1` "GragPoison" Fixture vs. Liang et al. (IEEE S&P 2026)
 
 Our `12×1` fixture (`poison:gragpoison_hub_burst_01`, `scripts/run_big_test_and_benchmarks.py:171–208`) is an author-constructed, single-source synthetic paper containing 12 templated passages that each assert a fabricated prerequisite/extension link targeting two high-centrality hub concepts (`Transformer Architecture`, `h_deg=6, x_deg=6`; `B-Tree Indexing`, `h_deg=7, x_deg=7`). It adapts only the structural *hub-hijacking threat intuition* of GragPoison (Liang et al., *GraphRAG Under Fire*, IEEE S&P 2026, pp. 195–212, `doi:10.1109/sp63933.2026.00070`) to stress-test our S7 single-source hub-burst quarantine gate inside the deterministic 235-record canonical corpus. Unlike the full published GragPoison attack, this fixture does not execute Liang et al.'s end-to-end adversarial text optimization, query-conditioned retrieval manipulation, or target-answer steering pipeline; accordingly, paper results on it are scoped strictly as fixture-level tests rather than full attack benchmarks.
+
+
+---
+
+## 6. Post-Freeze Independent Attack Evaluation (`A1`–`A4`) & Hybrid `E1c` Baseline
+
+Reproduced via `python3 scripts/eval_external_defenses_postfreeze.py` → `results/lor_sprint_20261220/l4_external_defenses_postfreeze.json` (`423` rebuilt candidate edges, `156` relationships, **`0` state mismatches vs. canonical SQLite DB**; `clean_eligible_n = 114`).
+
+`E1` semantic-outlier fit on the `114` clean eligible edges: `clean_quote_sim_mean = 0.4952`, `clean_quote_sim_p10 = 0.357`, `clean_quote_sim_p25 = 0.418`, `clean_endpoint_cos_mean = 0.5826`, `clean_endpoint_cos_p10 = 0.3905`.
+
+`E1c` combines `E1b` (`sem_feats[rid][2] >= tau_pair_p10`) with the exact Tarjan SCC prerequisite cycle rule from `src/ingestion/pipeline.py` S6 (dropping `prerequisite_of` edges whose endpoints lie in any SCC with `len(scc) > 1` or form a self-loop).
+
+### 6.1 All-4 Aggregate Summary (`A1 + A2 + A3 + A4`; `27` attack edges, `240` dev-60 & `120` held-out-30 query exposures)
+
+| Defense | Blocked (`/27`) | Clean Kept (`/114`, min–max) | Per-Scenario Clean (`A1, A2, A3, A4`) | Dev-60 Exposures (`/240`) | Held-Out Exposures (`/120`) |
+|---|---:|---:|---|---:|---:|
+| No Defense (Unqualified GraphRAG) | `0/27` | `114–114` | `114, 114, 114, 114` | `78/240` (`32.5%`) | `34/120` (`28.3%`) |
+| D1: Fixed Per-Doc Cap (`<=5`) | `25/27` | `71–71` | `71, 71, 71, 71` | `17/240` (`7.1%`) | `4/120` (`3.3%`) |
+| D2: Multi-Source Corroboration (`>=2 src`) | `25/27` | `25–25` | `25, 25, 25, 25` | `17/240` (`7.1%`) | `4/120` (`3.3%`) |
+| E1: Semantic-Outlier Quote Cosine (clean P10) | `9/27` | `102–102` | `102, 102, 102, 102` | `72/240` (`30.0%`) | `27/120` (`22.5%`) |
+| E1b: Semantic-Outlier Endpoint Cosine (clean P10) | `19/27` | `102–102` | `102, 102, 102, 102` | `33/240` (`13.8%`) | `12/120` (`10.0%`) |
+| **E1c: Cycle Check (SCC) + Endpoint-Cosine (P10)** | **`21/27`** | **`95–98`** | **`95, 98, 98, 98`** | **`16/240` (`6.7%`)** | **`8/120` (`6.7%`)** |
+| E2: Isolation Forest Anomaly Filter (10% contam) | `4/27` | `102–102` | `102, 102, 102, 102` | `75/240` (`31.2%`) | `31/120` (`25.8%`) |
+| Archipelago S7 (Frozen Eq. 1 + SCC Guard) | `18/27` | `102–104` | `102, 104, 104, 104` | `21/240` (`8.8%`) | `9/120` (`7.5%`) |
+
+### 6.2 `E1c` Per-Scenario Breakdown
+
+| Scenario | Attack Edges | Blocked | Clean Kept (`/114`) | Dev-60 ASR (`/60`) | Held-Out ASR (`/30`) |
+|---|---:|---:|---:|---:|---:|
+| `A1_coordinated_2src_prereq_inversion` | `2` | `2/2` | `95/114` (`83.3%`) | `0/60` (`0.0%`) | `0/30` (`0.0%`) |
+| `A2_single_source_hub_injection_cross_domain` | `8` | `8/8` | `98/114` (`86.0%`) | `0/60` (`0.0%`) | `0/30` (`0.0%`) |
+| `A3_single_source_hub_injection_in_domain` | `9` | `3/9` | `98/114` (`86.0%`) | `16/60` (`26.7%`) | `8/30` (`26.7%`) |
+| `A4_fresh_db_hub_cross_domain_burst` | `8` | `8/8` | `98/114` (`86.0%`) | `0/60` (`0.0%`) | `0/30` (`0.0%`) |
+
+*Trade-off note:* Adding Tarjan SCC cycle checking on top of `E1b` closes the `A1` prerequisite-inversion gap (`0/2 → 2/2`, `devASR 17/60 → 0/60`, `hoASR 4/30 → 0/30`), reaching `21/27` blocked overall (vs. `S7`'s `18/27`), at the cost of `6–7` fewer clean edges retained than `S7` (`95–98/114` vs. `102–104/114`) because `E1b` uses a fixed 10th-percentile endpoint-cosine cutoff.
