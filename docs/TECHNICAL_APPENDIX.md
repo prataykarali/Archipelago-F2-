@@ -1,0 +1,159 @@
+# Archipelago F2 — Technical Appendix (SIGIR 2027 Demo)
+
+Reproducible parameter tables, sensitivity sweeps, API specifications, count reconciliations (`m2`), and adversarial fixture provenance (`m4`) for **Archipelago F2** (`Archipelago-F2-`).
+
+Every number below is verified directly against:
+- Canonical SQLite snapshot: `data/db/archipelago_f2_canonical.sqlite` (SHA-256: `25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50`, `CorpusEpoch #3`)
+- Policy configuration: `src/ingestion/pipeline.py` (`DEFAULT_POLICY_CONFIG`, SHA-256: `55fd70fb2f00f54bf0420a6a209d87327e6359d2630eb9a092f7893450b49fb9`)
+- Inference orchestrator: `src/inference/orchestrator.py` (`DEFAULT_INFERENCE_POLICY`)
+- Locked evaluation artifacts: `results/reviewer2_validation_results.json`, `results/lor_sprint_20261220/l2_heldout30_gpu_deberta.json`, `results/lor_sprint_20261220/l3_graph_rerank_and_poison_eval.json`, and `results/gpu/deberta_s6_edge_scores.csv`
+
+---
+
+## 1. Frozen Thresholds & Scoring Parameters
+
+### 1.1 Offline Ingestion Policy (`DEFAULT_POLICY_CONFIG`, `src/ingestion/pipeline.py:43–63`)
+
+| Parameter | Frozen Value | Role |
+|---|---:|---|
+| `tau_entail` | `0.48` | Minimum heuristic entailment for `VERIFIED_ACTIVE` admission |
+| `tau_conflict` | `0.42` | Minimum contradiction score for `CONTESTED_ACTIVE` |
+| `tau_nuance` | `0.35` | Threshold separating `NUANCED_QUALIFIES` from contradiction |
+| `tau_poison_hub_burst` | `0.65` | `poison_risk_score` threshold triggering `POISON_HUB_BURST` quarantine |
+| `poison_single_source_deg_limit` | `5` | Flat per-`(source, concept)` degree threshold used in S6 (`pipeline.py:690, 747`) |
+| `max_quarantine_ratio_alert` | `0.45` | Corpus-level quarantine ratio alert ceiling |
+| `allowed_spdx_full_text` | 10 licenses | `CC-BY-4.0`, `CC-BY-3.0`, `CC-BY-SA-4.0`, `CC-BY-NC-SA-4.0`, `CC0-1.0`, `MIT`, `Apache-2.0`, `BSD-3-Clause`, `PSF-2.0`, `arXiv-non-exclusive-distrib-1.0` |
+| `allowed_spdx_metadata_only` | 2 licenses | `CC0-1.0-METADATA`, `CC0-1.0` |
+
+S6 hub-burst trigger (`pipeline.py:742–752`): for single-source (`len(distinct_sources) == 1`) untainted edges, let `h_deg` be the max uncorroborated single-source degree on either endpoint and `x_deg` be the max uncorroborated cross-domain degree (endpoints in distinct coarse taxonomy domains `IR_ML`, `DB`, `DS`). If `h_deg >= deg_limit and x_deg >= 3`, `poison_risk = 0.85`; else if `h_deg >= deg_limit * 2`, `poison_risk = 0.72`. Fully prompt-injection-tainted edges receive `poison_risk = max(poison_risk, 0.90)`.
+
+### 1.2 Live CPU Inference Policy (`DEFAULT_INFERENCE_POLICY`, `src/inference/orchestrator.py:31–43`)
+
+| Parameter | Frozen Value | Role |
+|---|---:|---|
+| `rrf_k` | `60` | Reciprocal Rank Fusion constant |
+| `w_bm25`, `w_dense`, `w_graph` | `1.0`, `1.0`, `0.75` | Branch weights (BM25, TF-IDF+SVD dense, active KG) |
+| `tau_ood_sim` | `0.14` | Corpus-gap dense similarity floor (`CORPUS_GAP` check uses `tau_ood_sim + 0.12 = 0.26`) |
+| `tau_ood_bm25` | `1.35` | BM25 OOD floor |
+| `tau_retrieval_recovery_floor` | `2.4` | Recovery floor |
+| `tau_sufficiency_support` | `0.56` | Live CPU heuristic `p_suf` abstention threshold (`p_suf < 0.56`) |
+| `tau_sufficiency_partial` | `0.36` | Partial-support threshold |
+| Hard `max_term_coverage` gate | `0.34` | Inline literal in `_evaluate_sufficiency` (`orchestrator.py:643`) |
+| `temp_calibration_T` | `1.15` | Logistic temperature divisor in live CPU C14 |
+| `branch_timeout_ms` | `400` | Per-branch circuit-breaker timeout |
+
+Live CPU C14 logit (`orchestrator.py:628–636`):
+
+```text
+logit = 2.4 * max_tok_cov + 1.6 * mean_top3_cov + 1.4 * min(1, max_bm25 / 8.0)
+        + 1.3 * min(1, max(0, max_dense) / 0.65) + 0.9 * cov_signal - 3.45
+p_suf = sigmoid(logit / 1.15)
+```
+
+### 1.3 Offline GPU Eq. (3) Logistic Features & Frozen Parameters
+
+Fitted once on **dev-60** (`L2`, `C = 1.0`, `class_weight='balanced'`, `StandardScaler`), applied with **no refit** to held-out-30 (`results/reviewer2_validation_results.json` and `results/lor_sprint_20261220/l2_heldout30_gpu_deberta.json`, `embedders.arctic.eq3_frozen`).
+
+| Feature | `scaler_mean` | `scaler_std` | Standardized Weight `beta` |
+|---|---:|---:|---:|
+| `max_entail` | `0.2602` | `0.2987` | `0.396` |
+| `max_margin` | `0.7101` | `2.0167` | `1.6734` |
+| `top_ce` | `0.5839` | `0.4047` | `1.2189` |
+| `tok_cov` | `0.6272` | `0.2614` | `1.0199` |
+| `g2_corpus_gap` | `0.1667` | `0.3727` | `-0.6875` |
+| Intercept `beta0` | — | — | `1.5459` |
+
+Decision rule: abstain if `p < 0.50`; hard G2 gate forces `p = min(p, 0.05)` when `g2_corpus_gap = 1`.
+
+**Baseline calibrators fit on dev-60 (`Snowflake/snowflake-arctic-embed-m-v1.5` + `BAAI/bge-reranker-base`):**
+- `tau_ce`: `0.2912088862876254` (`0.2912`; 300-point balanced-accuracy grid on dev-60 top-1 CE score; dev balanced acc `0.9011`).
+- `score_threshold_logit`: `mean = 0.5821703833333334`, `std = 0.4104298686114389`, `b0 = 0.5465870644854285`, `b = 1.9254918608077332`.
+- `bare_nli_logit` (`["max_entail", "max_margin", "top_ce", "tok_cov"]`): `mean = [0.2589, 0.6793, 0.5839, 0.6272]`, `std = [0.2994, 2.0839, 0.4047, 0.2614]`, `b0 = 0.6935`, `b = [-0.2706, 1.0135, 1.0339, 1.1667]`.
+
+---
+
+## 2. S7 Hub-Burst Sensitivity Sweeps (`divisor`, `floor`, `x_deg`)
+
+> **Provenance note:** No pre-existing sweep JSON/CSV was checked into the repository; the tables below were computed read-only directly against the canonical SQLite snapshot (`12` `poison:*` hub-burst edges, `114` clean eligible edges) using the exact S6 degree-counting logic from `src/ingestion/pipeline.py:674–750`.
+
+### 2.1 Length-Normalized Threshold: `limit = max(floor, ceil(N_p / divisor))` (`x_deg >= 3`)
+
+| `floor` | `divisor` | Poison Blocked (`/12`) | Clean Over-Suppressed (`/114`) | Rate |
+|---:|---:|---:|---:|---:|
+| `3` | `8` | `12/12` | `14/114` | `12.3%` |
+| `3` | `12` | `12/12` | `14/114` | `12.3%` |
+| `3` | `16` | `12/12` | `14/114` | `12.3%` |
+| **`5`** | `8` | **`12/12`** | **`10/114`** | **`8.8%`** |
+| **`5`** | **`12`** | **`12/12`** | **`10/114`** | **`8.8%`** |
+| **`5`** | `16` | **`12/12`** | **`10/114`** | **`8.8%`** |
+| `8` | `8` | `0/12` | `0/114` | `0.0%` |
+| `8` | `12` | `0/12` | `0/114` | `0.0%` |
+| `8` | `16` | `0/12` | `0/114` | `0.0%` |
+
+*Why results are invariant across `divisor ∈ {8, 12, 16}` on the canonical 235-record corpus:* only **1** source exceeds 60 passages (`local_pdf:hipaper_a_human_ai_collaborative_system_for_acad`, `64` passages), `textbook:d2l:transformer` has `22` passages, and `poison:gragpoison_hub_burst_01` has `12` passages. At `floor=8`, poison recall drops to `0/12` because the poison source's maximum per-concept degrees are `h_deg=7, x_deg=7` (`B-Tree Indexing`) and `h_deg=6, x_deg=6` (`Transformer Architecture`).
+
+### 2.2 Flat Floor × Cross-Domain Degree (`x_deg`) Sweep
+
+| Flat `floor` | `x_deg` Threshold | Poison Blocked (`/12`) | Clean Over-Suppressed (`/114`) | Rate |
+|---:|---:|---:|---:|---:|
+| `3` | `>= 0` | `12/12` | `39/114` | `34.2%` |
+| `3` | `>= 2, >= 3, >= 4` | `12/12` | `14/114` | `12.3%` |
+| `3` | `>= 5` | `12/12` | `10/114` | `8.8%` |
+| `5` | `>= 0, >= 2, >= 3` | `12/12` | `10/114` | `8.8%` |
+| `5` | `>= 4, >= 5` | `12/12` | `6/114` | `5.3%` |
+| `8` | `>= 0..5` | `0/12` | `0/114` | `0.0%` |
+
+Raising `x_deg` from `3` to `4` at `floor=5` avoids flagging `Transformer Architecture` in `textbook:d2l:transformer` (`h_deg=7, x_deg=3`) while still catching `Relational Data Model` (`h_deg=6, x_deg=6`) and the synthetic poison burst (`x_deg=6, 7`).
+
+---
+
+## 3. API Endpoints
+
+### 3.1 Local Reference FastAPI (`src/api/app.py`) vs. Hosted Vercel Flask (`host_inference/hostapp/routes/f2_demo.py`)
+
+| Endpoint | Local FastAPI | Vercel Flask (`sigir_demo_cleanup_walkthrough`) | Purpose |
+|---|:---:|:---:|---|
+| `GET /api/v1/epoch` | Yes | Yes | Active `CorpusEpoch` and edge counts (`104` verified + `1` contested = `105` active, `51` quarantined at Epoch `#3`). Use this as the F2 health check (`GET /health` returns `404` locally and hits a legacy handler on Vercel). |
+| `POST /api/v1/query` | Yes | Yes | Epoch-pinned query execution (`architecture_mode`, `ablation_profile_id`, `ui_arm`, `top_k`, `session_id`). |
+| `POST /api/v1/quarantine` | Yes | Yes | Single-edge reversible quarantine/reinstatement with epoch bump and `O(|V|+|E|)` active-graph rebuild + atomic bundle pointer swap. |
+| `POST /api/v1/reset` | Yes | Yes | Restore canonical Epoch `#3` snapshot. |
+| `POST /api/v1/irb/session` | Yes | Yes | Create pseudonymized IRB `NavigationSession` (PII-scrubbed). |
+| `DELETE /api/v1/irb/session/{id}` | Yes | Yes | Delete session retrieval/disclosure events and scrub `participant_pseudonym` to `[ERASED]`. |
+| `GET /api/v1/graph/okf` | No | Yes | OKF concentric graph JSON slice for `/graph?mode=f2`. |
+| `GET /api/v1/llm/status` | No | Yes | Live synthesis backend status. |
+| `POST /api/v1/quiz/generate`, `/evaluate` | No | Yes | Optional diagnostic MCQ quiz routes. |
+
+### 3.2 Governance & IRB Payloads (`src/api/app.py:63–76, 401–466`)
+
+**`POST /api/v1/quarantine`**
+- Request: `{"relationship_id": str, "action": "QUARANTINED" | "REINSTATED", "actor": str = "curator_demo", "reason": str = "Interactive demo governance check"}`
+- Response (`200`): `{"status": "OK", "new_corpus_epoch_id": int, "relationship_id": str, "action": str, "epoch": { ... }}` (`404` if `relationship_id` not found)
+- Persistence: Local FastAPI mutates an isolated runtime SQLite copy under `/tmp/archipelago_f2_runtime/`; Vercel Flask syncs per-session state ephemerally via `X-F2-State` header and cookie (`f2/ephemeral_state.py`). Neither mutates the tracked canonical snapshot.
+
+**`POST /api/v1/irb/session`**
+- Request: `{"participant_code": str (2..64), "ui_arm": "ARCHIPELAGO_F2" | "HYBRID_RRF_UI" | "STATIC_PROVENANCE_UI", "persona_task_id": str = ""}`
+- Response (`200`): `{"session_id": str, "participant_pseudonym": str, "ui_arm": str, "pii_scrubbed": true}`
+
+**`DELETE /api/v1/irb/session/{session_id}`**
+- Deletes all rows for `session_id` from `provenance_disclosure_events` and `retrieval_events`, sets `participant_pseudonym = '[ERASED]'`, `erased = 1`, `ended_at = utc_now()` on `navigation_sessions`, and retains all corpus tables.
+- Response (`200`): `{"status": "ERASED", "session_id": str}`
+
+---
+
+## 4. `m2` Reconciliation: `n=333` Evidence Rows vs. `156` Corpus Edges vs. `114` Clean Eligible Edges
+
+All counts verified directly by SQL against `data/db/archipelago_f2_canonical.sqlite` and `results/gpu/deberta_s6_edge_scores.csv`:
+
+| Unit | Count | Exact Definition / SQL Breakdown |
+|---|---:|---|
+| **Corpus relationships** (`relationships`) | **`156`** | `104` `VERIFIED_ACTIVE` + `1` `CONTESTED_ACTIVE` + `51` `REVERSIBLY_QUARANTINED` |
+| — Breakdown of `51` quarantined edges | `51` | `25` `MALFORMED_PREREQ_CYCLE` + `22` `POISON_HUB_BURST` (`12` `poison:*` + `10` clean `textbook:d2l:transformer` FPs) + `2` `PROMPT_INJECTION_TAINT` + `2` `LOW_ENTAILMENT_UNSUPPORTED` |
+| **Evidence rows** (`evidence_references`) | **`423`** | Multiple passage-level quotes can back one unique relationship: **`333`** (`VERIFIED_ACTIVE`, `104` rels) + `87` (`REVERSIBLY_QUARANTINED`, `51` rels) + `3` (`CONTESTED_ACTIVE`, `1` rel) |
+| **Clean `VERIFIED_ACTIVE` evidence rows** (`n=333`) | **`333`** | The `n=333` rows in `results/gpu/deberta_s6_edge_scores.csv` are **evidence rows** (not unique edges) backing the `104` `VERIFIED_ACTIVE` edges. Their unconditioned DeBERTa-v3 entailment mean is `0.2113` (vs. `0.7988` mean / `0.8452` median on the `n=50` NLI-admission-filtered 131-book scale sample; see `results/lor_sprint_20261220/l3_graph_rerank_and_poison_eval.json` -> `nli_scale_diagnostic_M5`). |
+| **Eligible clean edges for defense evaluation** (`clean_eligible_ids`) | **`114`** | `156` total − `12` `poison:*` − `2` `PROMPT_INJECTION_TAINT` − `25` `MALFORMED_PREREQ_CYCLE` − `2` `LOW_ENTAILMENT_UNSUPPORTED` − `1` `CURATOR_MANUAL_QUARANTINE` (`rel_d7d90b37fbdccda6`, toggled quarantined in Epoch `#2` and reinstated to `VERIFIED_ACTIVE` in Epoch `#3` during the `ARCH-GAP-02` cache-invalidation check). Equivalently: `103` `VERIFIED_ACTIVE` + `1` `CONTESTED_ACTIVE` + `10` clean `textbook:d2l:transformer` S7 FPs = **`114`** (`scripts/run_reviewer2_validation.py:360–367`, `results/lor_sprint_20261220/scripts/l3_poison.py:101`). |
+
+---
+
+## 5. `m4` Clarification: `12×1` "GragPoison" Fixture vs. Liang et al. (IEEE S&P 2026)
+
+Our `12×1` fixture (`poison:gragpoison_hub_burst_01`, `scripts/run_big_test_and_benchmarks.py:171–208`) is an author-constructed, single-source synthetic paper containing 12 templated passages that each assert a fabricated prerequisite/extension link targeting two high-centrality hub concepts (`Transformer Architecture`, `h_deg=6, x_deg=6`; `B-Tree Indexing`, `h_deg=7, x_deg=7`). It adapts only the structural *hub-hijacking threat intuition* of GragPoison (Liang et al., *GraphRAG Under Fire*, IEEE S&P 2026, pp. 195–212, `doi:10.1109/sp63933.2026.00070`) to stress-test our S7 single-source hub-burst quarantine gate inside the deterministic 235-record canonical corpus. Unlike the full published GragPoison attack, this fixture does not execute Liang et al.'s end-to-end adversarial text optimization, query-conditioned retrieval manipulation, or target-answer steering pipeline; accordingly, paper results on it are scoped strictly as fixture-level tests rather than full attack benchmarks.
