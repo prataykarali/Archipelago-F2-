@@ -1,0 +1,45 @@
+{
+  "version": "archipelago-v2-cpu-logit-dev60",
+  "fit_split": "dev-60",
+  "n_fit": 60,
+  "n_pos": 39,
+  "n_neg": 21,
+  "C": 1.0,
+  "class_weight": null,
+  "tau_p_support": 0.5,
+  "feature_names": [
+    "max_bm25",
+    "max_dense",
+    "top1_ce",
+    "max_tok_cov",
+    "non_concept_idf_cov",
+    "concept_coverage_score"
+  ],
+  "scaler_mean": [
+    20.732055,
+    0.70137,
+    0.237701,
+    0.585123,
+    0.487595,
+    0.561393
+  ],
+  "scaler_scale": [
+    7.827636,
+    0.161101,
+    0.121849,
+    0.319113,
+    0.411544,
+    0.353367
+  ],
+  "coef": [
+    0.6203,
+    0.310233,
+    0.599371,
+    1.596978,
+    0.156892,
+    0.310835
+  ],
+  "intercept": 1.153948,
+  "dev_fit_binary_acc": 0.95,
+  "policy_sha256": "813ca45e442a5e15b3545d76307f9757e1f87e5b1f9d80805921e7877ae18ddf"
+}

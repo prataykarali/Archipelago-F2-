@@ -1,0 +1,604 @@
+{
+  "v2_db_path": "archipelago/data/db/archipelago_f2_v2.sqlite",
+  "v2_db_sha256": "a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c",
+  "v1_canonical_db_sha256_verified_unchanged": "25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50",
+  "guard_mode": "hybrid_cpu",
+  "tau_endpoint_cosine_p10": 0.353781,
+  "metrics": {
+    "total_input_records": 237,
+    "rights_rejected_count": 2,
+    "deduplicated_count": 5,
+    "sources_ingested": 230,
+    "passages_created": 2067,
+    "library_metadata_bypassed": 34,
+    "concepts_created": 35,
+    "mentions_created": 1179,
+    "relationships_total": 23,
+    "verified_active_count": 20,
+    "contested_active_count": 0,
+    "quarantined_count": 3,
+    "quarantine_leak_count": 0,
+    "total_time_ms": 21035.13,
+    "determinism_hash": "128c1fa1461099ddef255f6e0853f538ccba3c4ba36ad13559ac7b7a7b0bdf1d"
+  },
+  "relation_type_counts": {
+    "contrasts_with": 7,
+    "uses_method": 6,
+    "extends": 2,
+    "implements": 3,
+    "part_of": 3,
+    "prerequisite_of": 2
+  },
+  "domain_pair_counts": {
+    "DB->DB": 4,
+    "IR_ML->IR_ML": 13,
+    "DS->DS": 6
+  },
+  "edges": [
+    {
+      "relationship_id": "rel_0ba0a34d5a1fd425",
+      "head": "LSM-Tree Storage",
+      "head_domain": "DB",
+      "relation_type": "contrasts_with",
+      "tail": "Relational Data Model",
+      "tail_domain": "DB",
+      "qualification_state": "REVERSIBLY_QUARANTINED",
+      "trigger_reason": "ENDPOINT_COSINE_OUTLIER",
+      "entailment_score": 0.84,
+      "supporting_source_count": 1,
+      "evidence_count": 1,
+      "sources": [
+        "arxiv:2501.16759"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.84, contra=0.05, nuance=0.62, poison=0.8136, ep_cos=0.2202, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "However, the LSM-tree delivers distinct read and write efficiency compared to the relational databases, which could accordingly impact the performance of various join methods.",
+      "all_quote_spans": [
+        "However, the LSM-tree delivers distinct read and write efficiency compared to the relational databases, which could accordingly impact the performance of various join methods."
+      ]
+    },
+    {
+      "relationship_id": "rel_d7d90b37fbdccda6",
+      "head": "B-Tree Indexing",
+      "head_domain": "DB",
+      "relation_type": "contrasts_with",
+      "tail": "LSM-Tree Storage",
+      "tail_domain": "DB",
+      "qualification_state": "REVERSIBLY_QUARANTINED",
+      "trigger_reason": "ENDPOINT_COSINE_OUTLIER",
+      "entailment_score": 0.8533,
+      "supporting_source_count": 1,
+      "evidence_count": 3,
+      "sources": [
+        "arxiv:2107.13987"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.8533, contra=0.05, nuance=0.12, poison=0.6816, ep_cos=0.3522, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "Recent years have witnessed significant interest in applying log-structured merge tree (LSM-tree) as an alternative to B-tree.",
+      "all_quote_spans": [
+        "Recent years have witnessed significant interest in applying log-structured merge tree (LSM-tree) as an alternative to B-tree.",
+        "The current consensus is that, compared with B-tree, LSM-tree has distinct advantages in terms of storage space efficiency and write amplification.",
+        "Beyond straightforwardly reducing the physical storage cost difference between B-tree and LSM-tree, such modern storage hardware brings new opportunities to innovate B-tree implementation in order to largely reduce its write amplification."
+      ]
+    },
+    {
+      "relationship_id": "rel_a0ff27a0c3181cdd",
+      "head": "BM25 Retrieval",
+      "head_domain": "IR_ML",
+      "relation_type": "uses_method",
+      "tail": "Inverted Index",
+      "tail_domain": "IR_ML",
+      "qualification_state": "REVERSIBLY_QUARANTINED",
+      "trigger_reason": "ENDPOINT_COSINE_OUTLIER",
+      "entailment_score": 0.84,
+      "supporting_source_count": 1,
+      "evidence_count": 1,
+      "sources": [
+        "arxiv:0911.5046"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.84, contra=0.05, nuance=0.12, poison=0.7099, ep_cos=0.3239, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "This document describes the BM25 and BM25F implementation using the Lucene Java Framework.",
+      "all_quote_spans": [
+        "This document describes the BM25 and BM25F implementation using the Lucene Java Framework."
+      ]
+    },
+    {
+      "relationship_id": "rel_51d89c74e86cca9a",
+      "head": "State Space Models",
+      "head_domain": "IR_ML",
+      "relation_type": "contrasts_with",
+      "tail": "Transformer Architecture",
+      "tail_domain": "IR_ML",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.8373,
+      "supporting_source_count": 13,
+      "evidence_count": 15,
+      "sources": [
+        "arxiv:2403.18276",
+        "arxiv:2404.09516",
+        "arxiv:2404.14757",
+        "arxiv:2404.15772",
+        "arxiv:2405.04404",
+        "arxiv:2406.00209",
+        "arxiv:2406.16722",
+        "arxiv:2410.02113",
+        "arxiv:2410.03810",
+        "arxiv:2411.15224",
+        "arxiv:2412.06148",
+        "arxiv:2506.18145",
+        "arxiv:2604.14191"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.8373, contra=0.05, nuance=0.62, poison=0.0, ep_cos=0.8266, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "We find that \\textbf{(1) Mamba models achieve competitive performance compared to transformer-based models with the same training recipe; (2) but also have a lower training throughput in comparison to efficient transformer implementations such as flash attention.} We hope this study can serve as a starting point to explore \\mamba models in other classical IR tasks.",
+      "all_quote_spans": [
+        "We find that \\textbf{(1) Mamba models achieve competitive performance compared to transformer-based models with the same training recipe; (2) but also have a lower training throughput in comparison to efficient transformer implementations such as flash attention.} We hope this study can serve as a starting point to explore \\mamba models in other classical IR tasks.",
+        "State Space Model for New-Generation Network Alternative to Transformers: A Survey.",
+        "Then we show that Mamba excels at capturing long-term structures, while Transformer is more effective at modeling short-term dynamics.",
+        "With the selective capability on input data and the hardware-aware parallel computing algorithm, Mamba has shown great potential in balancing predicting performance and computational efficiency compared to Transformers.",
+        "Given its impressive efficiency and strong long-range dependency modeling capability, Mamba is expected to become a new AI architecture that may outperform Transformer.",
+        "Empirically, we show that Mamba LLMs are extremely stable to changes introduced by combinations of MPFT and PEFT, in stark contrast to Transformer LLMs, which we demonstrate may drastically diverge from their respective full-precision counterparts under different combinations of MPFT and PEFT (despite the near-ubiquitous adaptation of these fine-tuning frameworks for attention-based models).",
+        "This survey paper orchestrates a comprehensive discussion, diving into essential research dimensions, covering: (i) the functioning of the Mamba mechanism and its foundation on the principles of structured state space models; (ii) the proposed improvements and the integration of Mamba with various networks, exploring its potential as a substitute for Transformers; (iii) the combination of Transformers and Mamba to",
+        "By leveraging the structured design of SSMs, MNO captures long-range dependencies and continuous dynamics more effectively than traditional Transformers.",
+        "gn of SSMs, MNO captures long-range dependencies and continuous dynamics more effectively than traditional Transformers.",
+        "First, inspired by the connection between Mamba and linear attention, we show that constant-sized Mamba may struggle to perform COPY operations while Transformers can handle them more easily.",
+        "Our experiments on the copy and CoT tasks further demonstrate Mamba's limitations compared to Transformers in learning these tasks.",
+        "Despite the growing interest in Mamba architecture as a potential replacement for Transformer architecture, parameter-efficient fine-tuning (PEFT) approaches for Mamba remain largely unexplored.",
+        "Despite Mamba's stateful design and recent attention as a strong candidate to outperform Transformers, we have demonstrated that both Mamba and SSMs with $\\mathrm{poly}(n)$-precision and constant-depth layers reside within the $\\mathsf{DLOGTIME}$-uniform $\\mathsf{TC}^0$ complexity class.",
+        "Recent advances, such as Mamba, further enhance SSMs with input-dependent gating and hardware-aware implementations, positioning them as strong alternatives to Transformers for long sequence modeling.",
+        "State Space Models (SSMs) such as Mamba have become a popular alternative to Transformer models, due to their reduced memory consumption and higher throughput at generation compared to their Attention-based counterparts."
+      ]
+    },
+    {
+      "relationship_id": "rel_80a3d58e149a7540",
+      "head": "LSTM",
+      "head_domain": "IR_ML",
+      "relation_type": "contrasts_with",
+      "tail": "Recurrent Neural Networks",
+      "tail_domain": "IR_ML",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.86,
+      "supporting_source_count": 1,
+      "evidence_count": 1,
+      "sources": [
+        "textbook:d2l:lstm"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.86, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.5612, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "The key distinction between vanilla RNNs and LSTMs is that the latter support gating of the hidden state.",
+      "all_quote_spans": [
+        "The key distinction between vanilla RNNs and LSTMs is that the latter support gating of the hidden state."
+      ]
+    },
+    {
+      "relationship_id": "rel_82908126dd55222c",
+      "head": "Paxos Consensus",
+      "head_domain": "DS",
+      "relation_type": "contrasts_with",
+      "tail": "Raft Consensus",
+      "tail_domain": "DS",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.8486,
+      "supporting_source_count": 5,
+      "evidence_count": 7,
+      "sources": [
+        "arxiv:1905.10786",
+        "arxiv:1911.01231",
+        "arxiv:2004.05074",
+        "arxiv:2004.13284",
+        "arxiv:2403.18916"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.8486, contra=0.05, nuance=0.62, poison=0.0, ep_cos=0.6828, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "On the parallels between Paxos and Raft, and how to port optimizations.",
+      "all_quote_spans": [
+        "On the parallels between Paxos and Raft, and how to port optimizations.",
+        "Raft Consensus Algorithm: an Effective Substitute for Paxos in High Throughput P2P-based Systems.",
+        "Paxos vs Raft: Have we reached consensus on distributed consensus?.",
+        "Though many distributed consensus algorithms have been proposed, just two dominate production systems: Paxos, the traditional, famously subtle, algorithm; and Raft, a more recent algorithm positioned as a more understandable alternative to Paxos.",
+        "Most notably, Raft only allows servers with up-to-date logs to become leaders, whereas Paxos allows any server to be leader provided it then updates its log to ensure it is up-to-date.",
+        "For decades, most consensus protocols have been designed as variations of the seminal Paxos, yet in 2014 Raft was presented as a new, \"understandable\" protocol, meant to be easier to implement than the notoriously subtle Paxos family.",
+        "The Raft algorithm is a solution to the consensus problem that has gained widespread popularity as an easy-to-understand and implement alternative to Lamport's Paxos algorithm."
+      ]
+    },
+    {
+      "relationship_id": "rel_9ce012ba77c0ecef",
+      "head": "Attention Mechanism",
+      "head_domain": "IR_ML",
+      "relation_type": "contrasts_with",
+      "tail": "Recurrent Neural Networks",
+      "tail_domain": "IR_ML",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.84,
+      "supporting_source_count": 1,
+      "evidence_count": 1,
+      "sources": [
+        "textbook:d2l:self-attention-pos"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.84, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.5894, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": ":label:`subsec_positional-encoding` Unlike RNNs, which recurrently process tokens of a sequence one-by-one, self-attention ditches sequential operations in favor of parallel computation.",
+      "all_quote_spans": [
+        ":label:`subsec_positional-encoding` Unlike RNNs, which recurrently process tokens of a sequence one-by-one, self-attention ditches sequential operations in favor of parallel computation."
+      ]
+    },
+    {
+      "relationship_id": "rel_c049a93db3cd33e5",
+      "head": "Attention Mechanism",
+      "head_domain": "IR_ML",
+      "relation_type": "contrasts_with",
+      "tail": "State Space Models",
+      "tail_domain": "IR_ML",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.84,
+      "supporting_source_count": 1,
+      "evidence_count": 1,
+      "sources": [
+        "arxiv:2404.09516"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.84, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.3975, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "Among them, the State Space Model (SSM), as a possible replacement for the self-attention based Transformer model, has drawn more and more attention in recent years.",
+      "all_quote_spans": [
+        "Among them, the State Space Model (SSM), as a possible replacement for the self-attention based Transformer model, has drawn more and more attention in recent years."
+      ]
+    },
+    {
+      "relationship_id": "rel_2c34054ff1407ac4",
+      "head": "Knowledge Graph RAG",
+      "head_domain": "IR_ML",
+      "relation_type": "extends",
+      "tail": "Retrieval-Augmented Generation",
+      "tail_domain": "IR_ML",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.84,
+      "supporting_source_count": 2,
+      "evidence_count": 2,
+      "sources": [
+        "arxiv:2502.01113",
+        "arxiv:2508.09460"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.84, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.7652, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "Recently, graph-enhanced retrieval augmented generation (GraphRAG) builds graph structure to explicitly model these relationships, enabling more effective and efficient retrievers.",
+      "all_quote_spans": [
+        "Recently, graph-enhanced retrieval augmented generation (GraphRAG) builds graph structure to explicitly model these relationships, enabling more effective and efficient retrievers.",
+        "Knowledge Graph-based Retrieval-Augmented Generation (KG-RAG) significantly enhances the reasoning capabilities of LargeLanguage Models by leveraging structured knowledge."
+      ]
+    },
+    {
+      "relationship_id": "rel_457629fb5328c210",
+      "head": "Paxos Consensus",
+      "head_domain": "DS",
+      "relation_type": "extends",
+      "tail": "Distributed Transactions",
+      "tail_domain": "DS",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.82,
+      "supporting_source_count": 1,
+      "evidence_count": 1,
+      "sources": [
+        "arxiv:cs/0408036"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.82, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.3956, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "The classic Two-Phase Commit algorithm is obtained as the special F = 0 case of the general Paxos Commit algorithm.",
+      "all_quote_spans": [
+        "The classic Two-Phase Commit algorithm is obtained as the special F = 0 case of the general Paxos Commit algorithm."
+      ]
+    },
+    {
+      "relationship_id": "rel_080b1d473ef04498",
+      "head": "Paxos Consensus",
+      "head_domain": "DS",
+      "relation_type": "implements",
+      "tail": "Distributed Consensus",
+      "tail_domain": "DS",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.8333,
+      "supporting_source_count": 3,
+      "evidence_count": 3,
+      "sources": [
+        "arxiv:1308.1358",
+        "arxiv:1802.05969",
+        "arxiv:2008.02671"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.8333, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.9104, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "Paxos and Fast Paxos are optimal consensus algorithms that are simple and elegant, while suitable for efficient implementation.",
+      "all_quote_spans": [
+        "Paxos and Fast Paxos are optimal consensus algorithms that are simple and elegant, while suitable for efficient implementation.",
+        "Lamport's Paxos algorithm is a classic consensus protocol for state machine replication in environments that admit crash failures.",
+        "Paxos, the de facto standard approach to solving distributed consensus, operates in two phases, each of which requires an intersecting quorum of nodes."
+      ]
+    },
+    {
+      "relationship_id": "rel_94c5318eb53e5caf",
+      "head": "Write-Ahead Logging",
+      "head_domain": "DB",
+      "relation_type": "implements",
+      "tail": "Concurrency Control and MVCC",
+      "tail_domain": "DB",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.8,
+      "supporting_source_count": 1,
+      "evidence_count": 2,
+      "sources": [
+        "webdoc:sqlite:isolation"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.8, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.3672, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "In WAL mode , SQLite exhibits \"snapshot isolation\".",
+      "all_quote_spans": [
+        "In WAL mode , SQLite exhibits \"snapshot isolation\".",
+        "In WAL mode , SQLite exhibits \"snapshot isolation\"."
+      ]
+    },
+    {
+      "relationship_id": "rel_b5cc54c53c2af653",
+      "head": "Raft Consensus",
+      "head_domain": "DS",
+      "relation_type": "implements",
+      "tail": "Distributed Consensus",
+      "tail_domain": "DS",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.8,
+      "supporting_source_count": 1,
+      "evidence_count": 1,
+      "sources": [
+        "oer:oer_raft_notes"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.8, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.8366, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "Raft is a consensus algorithm that is designed to be easy to understand.",
+      "all_quote_spans": [
+        "Raft is a consensus algorithm that is designed to be easy to understand."
+      ]
+    },
+    {
+      "relationship_id": "rel_3247750be72f7b4c",
+      "head": "Query Optimization",
+      "head_domain": "DB",
+      "relation_type": "part_of",
+      "tail": "Relational Data Model",
+      "tail_domain": "DB",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.86,
+      "supporting_source_count": 1,
+      "evidence_count": 1,
+      "sources": [
+        "arxiv:2102.02440"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.86, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.3602, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "Cost-based query optimization remains a critical task in relational databases even after decades of research and industrial development.",
+      "all_quote_spans": [
+        "Cost-based query optimization remains a critical task in relational databases even after decades of research and industrial development."
+      ]
+    },
+    {
+      "relationship_id": "rel_570fd04db49571ef",
+      "head": "Attention Mechanism",
+      "head_domain": "IR_ML",
+      "relation_type": "part_of",
+      "tail": "Transformer Architecture",
+      "tail_domain": "IR_ML",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.7933,
+      "supporting_source_count": 2,
+      "evidence_count": 3,
+      "sources": [
+        "arxiv:2404.14757",
+        "arxiv:2410.15578"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.7933, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.7417, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "The attention mechanism in Transformer effectively captures temporal dependencies by attending to all past inputs simultaneously.",
+      "all_quote_spans": [
+        "The attention mechanism in Transformer effectively captures temporal dependencies by attending to all past inputs simultaneously.",
+        "The Transformer architecture has become widely adopted due to its demonstrated success, attributed to the attention mechanism at its core.",
+        "Despite these successes, the attention mechanism of Transformers is associated with two well-known issues: rank-collapse and gradient vanishing."
+      ]
+    },
+    {
+      "relationship_id": "rel_6ca561af5e2f52ba",
+      "head": "Reciprocal Rank Fusion",
+      "head_domain": "IR_ML",
+      "relation_type": "part_of",
+      "tail": "Retrieval-Augmented Generation",
+      "tail_domain": "IR_ML",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.78,
+      "supporting_source_count": 1,
+      "evidence_count": 1,
+      "sources": [
+        "arxiv:2503.23013"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.78, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.5282, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "Hybrid retrieval techniques in Retrieval-Augmented Generation (RAG) systems enhance information retrieval by combining dense and sparse (e.g., BM25-based) retrieval methods.",
+      "all_quote_spans": [
+        "Hybrid retrieval techniques in Retrieval-Augmented Generation (RAG) systems enhance information retrieval by combining dense and sparse (e.g., BM25-based) retrieval methods."
+      ]
+    },
+    {
+      "relationship_id": "rel_b0964e4f27cf945e",
+      "head": "Fault Tolerance and Replication",
+      "head_domain": "DS",
+      "relation_type": "prerequisite_of",
+      "tail": "Paxos Consensus",
+      "tail_domain": "DS",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.82,
+      "supporting_source_count": 1,
+      "evidence_count": 1,
+      "sources": [
+        "arxiv:2203.03058"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.82, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.8666, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "Paxos uses two phases: phase one and phase two, each requiring a quorum of acceptors, to reach consensus during a round of the protocol.",
+      "all_quote_spans": [
+        "Paxos uses two phases: phase one and phase two, each requiring a quorum of acceptors, to reach consensus during a round of the protocol."
+      ]
+    },
+    {
+      "relationship_id": "rel_e1ac35918f209e59",
+      "head": "Distributed Consensus",
+      "head_domain": "DS",
+      "relation_type": "prerequisite_of",
+      "tail": "Fault Tolerance and Replication",
+      "tail_domain": "DS",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.88,
+      "supporting_source_count": 2,
+      "evidence_count": 2,
+      "sources": [
+        "arxiv:1901.08806",
+        "arxiv:2004.05074"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.88, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.8917, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "Consensus protocols are the foundation for building fault-tolerant, distributed systems, and services.",
+      "all_quote_spans": [
+        "Consensus protocols are the foundation for building fault-tolerant, distributed systems, and services.",
+        "Distributed consensus is a fundamental primitive for constructing fault-tolerant, strongly-consistent distributed systems."
+      ]
+    },
+    {
+      "relationship_id": "rel_5e0dd102dc5d3485",
+      "head": "Reciprocal Rank Fusion",
+      "head_domain": "IR_ML",
+      "relation_type": "uses_method",
+      "tail": "Dense Retrieval",
+      "tail_domain": "IR_ML",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.84,
+      "supporting_source_count": 2,
+      "evidence_count": 3,
+      "sources": [
+        "arxiv:2503.23013",
+        "local_pdf:irpapers_a_visual_document_benchmark_for_scienti"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.84, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.6024, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "To address this, we propose DAT (Dynamic Alpha Tuning), a novel hybrid retrieval framework that dynamically balances dense retrieval and BM25 for each query.",
+      "all_quote_spans": [
+        "To address this, we propose DAT (Dynamic Alpha Tuning), a novel hybrid retrieval framework that dynamically balances dense retrieval and BM25 for each query.",
+        "Hybrid search combines BM25\nand dense retrieval scores to leverage both lexical precision and semantic understanding.",
+        "Hybrid search combines BM25\nand dense retrieval scores to leverage both lexical precision and semantic understanding."
+      ]
+    },
+    {
+      "relationship_id": "rel_80aaac481b27872c",
+      "head": "Transformer Architecture",
+      "head_domain": "IR_ML",
+      "relation_type": "uses_method",
+      "tail": "Attention Mechanism",
+      "tail_domain": "IR_ML",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.8367,
+      "supporting_source_count": 2,
+      "evidence_count": 3,
+      "sources": [
+        "arxiv:1809.04281",
+        "textbook:d2l:transformer"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.8367, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.7417, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "The Transformer (Vaswani et al., 2017), a sequence model based on self-attention, has achieved compelling results in many generation tasks that require maintaining long-range coherence.",
+      "all_quote_spans": [
+        "The Transformer (Vaswani et al., 2017), a sequence model based on self-attention, has achieved compelling results in many generation tasks that require maintaining long-range coherence.",
+        "Unlike earlier self-attention models that still rely on RNNs for input representations :cite:`Cheng.Dong.Lapata.2016,Lin.Feng.Santos.ea.2017,Paulus.Xiong.Socher.2017`, the Transformer model is solely based on attention mechanisms without any convolutional or recurrent layer :cite:`Vaswani.Shazeer.Parmar.ea.2017`.",
+        "In the Transformer architecture, multi-head self-attention is used for representing the input sequence and the output sequence, though the decoder has to preserve the autoregressive property via a masked version."
+      ]
+    },
+    {
+      "relationship_id": "rel_a9dbbdfd6001b64b",
+      "head": "Recurrent Neural Networks",
+      "head_domain": "IR_ML",
+      "relation_type": "uses_method",
+      "tail": "Calculus and Backpropagation",
+      "tail_domain": "IR_ML",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.84,
+      "supporting_source_count": 1,
+      "evidence_count": 1,
+      "sources": [
+        "textbook:d2l:lstm"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.84, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.3863, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": ":label:`sec_lstm` Shortly after the first Elman-style RNNs were trained using backpropagation :cite:`elman1990finding`, the problems of learning long-term dependencies (owing to vanishing and exploding gradients) became salient, with Bengio and Hochreiter discussing the problem :cite:`bengio1994learning,Hochreiter.Bengio.Frasconi.ea.2001`.",
+      "all_quote_spans": [
+        ":label:`sec_lstm` Shortly after the first Elman-style RNNs were trained using backpropagation :cite:`elman1990finding`, the problems of learning long-term dependencies (owing to vanishing and exploding gradients) became salient, with Bengio and Hochreiter discussing the problem :cite:`bengio1994learning,Hochreiter.Bengio.Frasconi.ea.2001`."
+      ]
+    },
+    {
+      "relationship_id": "rel_afa31ef0306003f2",
+      "head": "Reciprocal Rank Fusion",
+      "head_domain": "IR_ML",
+      "relation_type": "uses_method",
+      "tail": "BM25 Retrieval",
+      "tail_domain": "IR_ML",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.84,
+      "supporting_source_count": 2,
+      "evidence_count": 3,
+      "sources": [
+        "arxiv:2503.23013",
+        "local_pdf:irpapers_a_visual_document_benchmark_for_scienti"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.84, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.8749, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "To address this, we propose DAT (Dynamic Alpha Tuning), a novel hybrid retrieval framework that dynamically balances dense retrieval and BM25 for each query.",
+      "all_quote_spans": [
+        "To address this, we propose DAT (Dynamic Alpha Tuning), a novel hybrid retrieval framework that dynamically balances dense retrieval and BM25 for each query.",
+        "Hybrid search combines BM25\nand dense retrieval scores to leverage both lexical precision and semantic understanding.",
+        "Hybrid search combines BM25\nand dense retrieval scores to leverage both lexical precision and semantic understanding."
+      ]
+    },
+    {
+      "relationship_id": "rel_bb740d7a26958986",
+      "head": "Sequence-to-Sequence",
+      "head_domain": "IR_ML",
+      "relation_type": "uses_method",
+      "tail": "Recurrent Neural Networks",
+      "tail_domain": "IR_ML",
+      "qualification_state": "VERIFIED_ACTIVE",
+      "trigger_reason": null,
+      "entailment_score": 0.78,
+      "supporting_source_count": 1,
+      "evidence_count": 1,
+      "sources": [
+        "textbook:d2l:seq2seq"
+      ],
+      "rationale": "mode=hybrid_cpu, entail=0.78, contra=0.05, nuance=0.12, poison=0.0, ep_cos=0.6898, tau_cos=0.353780722618103, dir=DIRECTED_ACYCLIC",
+      "all_quotes_verbatim_in_passage": true,
+      "sample_quote_span": "Note that if we ignore the encoder, the decoder in a sequence-to-sequence architecture behaves just like a normal language model. :numref:`fig_seq2seq` illustrates how to use two RNNs for sequence-to-sequence learning in machine translation. ![Sequence-to-sequence learning with an RNN encoder and an RNN decoder.](../img/seq2seq.svg) :label:`fig_seq2seq` In :numref:`fig_seq2seq`, the special \"&lt;eos&gt;\" token marks the end of the sequence.",
+      "all_quote_spans": [
+        "Note that if we ignore the encoder, the decoder in a sequence-to-sequence architecture behaves just like a normal language model. :numref:`fig_seq2seq` illustrates how to use two RNNs for sequence-to-sequence learning in machine translation. ![Sequence-to-sequence learning with an RNN encoder and an RNN decoder.](../img/seq2seq.svg) :label:`fig_seq2seq` In :numref:`fig_seq2seq`, the special \"&lt;eos&gt;\" token marks the end of the sequence."
+      ]
+    }
+  ]
+}

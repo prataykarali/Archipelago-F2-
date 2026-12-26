@@ -1,0 +1,676 @@
+{
+  "v1_canonical_db_sha256_verified_unchanged": "25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50",
+  "v2_db_sha256": "a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c",
+  "qwen_file_rows_total": 271,
+  "extractors": {
+    "v1_heuristic_cooccurrence": {
+      "scope": "142 non-poison canonical edges (156 total incl. 12 GragPoison + 2 prompt-injection)",
+      "total_edges_db": 156,
+      "real_nonpoison_edges": 142,
+      "canonical_entity_rate_pct": 100.0,
+      "in_schema_relation_rate_pct": 100.0,
+      "round6_dual_audit_labels": {
+        "AMBIGUOUS": 40,
+        "WRONG": 94,
+        "VALID": 8
+      },
+      "round6_dual_audit_summary_ref": {
+        "total_142": null,
+        "curated_strictly_valid_active": 8
+      },
+      "verbatim_quote_edges": "142/142",
+      "quote_truncated_320_edges": 141,
+      "quote_truncated_320_pct": 99.3,
+      "exercise_question_leak_edges": 7,
+      "quote_len_median": 320.0,
+      "relation_type_counts": {
+        "contrasts_with": 18,
+        "part_of": 18,
+        "implements": 7,
+        "prerequisite_of": 51,
+        "uses_method": 30,
+        "extends": 18
+      },
+      "domain_pair_counts": {
+        "UNK->UNK": 142
+      },
+      "failure_examples": {
+        "wrong_or_spurious": [
+          {
+            "relationship_id": "rel_f8fd4b8a9570de15",
+            "triple": "Distributed Consensus --part_of--> Raft Consensus",
+            "final_label": "WRONG",
+            "quote_len": 320,
+            "quote_preview": "high throughput computing system. Cassandra uses Paxos to elect central leader by default that causes collision problem. Among existent consensus algorithms Raft separates the key "
+          },
+          {
+            "relationship_id": "rel_6bfd8b57a3165506",
+            "triple": "Distributed Consensus --part_of--> Paxos Consensus",
+            "final_label": "WRONG",
+            "quote_len": 320,
+            "quote_preview": "This paper describes an implementation of the well-known consensus protocol, Paxos, in the P4 programming language. P4 is a language for programming the behavior of network forward"
+          },
+          {
+            "relationship_id": "rel_fbe7cabef4bd8262",
+            "triple": "Probability and Statistics --implements--> Raft Consensus",
+            "final_label": "WRONG",
+            "quote_len": 320,
+            "quote_preview": " the network split probability as a function of the network size, the packet loss rate, and the election timeout period. To validate our analysis, we implement a Raft simulator and"
+          },
+          {
+            "relationship_id": "rel_d4ae21a34847ca46",
+            "triple": "Probability and Statistics --uses_method--> Sequence-to-Sequence",
+            "final_label": "WRONG",
+            "quote_len": 320,
+            "quote_preview": "of the output token, we use a fully connected layer to transform the hidden state at the final layer of the RNN decoder. To [**illustrate the implemented decoder**], below we insta"
+          },
+          {
+            "relationship_id": "rel_3cc112f6c0b488bb",
+            "triple": "Probability and Statistics --implements--> Relational Data Model",
+            "final_label": "WRONG",
+            "quote_len": 320,
+            "quote_preview": "^{h}$ are the learnable parameters. This term is then fed into a softmax to ensure both nonnegativity and normalization. An equivalent interpretation of :eqref:`eq_additive-attn` i"
+          }
+        ]
+      }
+    },
+    "v2_sentence_level_voice_aware": {
+      "scope": "23 real-corpus edges (clean build, zero blind curriculum auto-stamping)",
+      "real_nonpoison_edges": 23,
+      "qualification_state_counts": {
+        "REVERSIBLY_QUARANTINED": 3,
+        "VERIFIED_ACTIVE": 20
+      },
+      "canonical_entity_rate_pct": 100.0,
+      "in_schema_relation_rate_pct": 100.0,
+      "verbatim_quote_edges": "23/23",
+      "quote_truncated_320_edges": 0,
+      "quote_truncated_320_pct": 0.0,
+      "exercise_question_leak_edges": 1,
+      "quote_len_min": 51,
+      "quote_len_median": 152.0,
+      "quote_len_max": 444,
+      "relation_type_counts": {
+        "contrasts_with": 7,
+        "prerequisite_of": 2,
+        "implements": 3,
+        "part_of": 3,
+        "uses_method": 6,
+        "extends": 2
+      },
+      "domain_pair_counts": {
+        "UNK->UNK": 23
+      }
+    },
+    "qwen25_7b_instruct_structured_llm": {
+      "scope": "272 candidate rows from GPU Qwen2.5-7B-Instruct extraction run (qwen_s5_candidate_edges.jsonl)",
+      "total_candidate_rows": 271,
+      "real_corpus_rows": 242,
+      "synth_poison_or_adv_passthrough_rows": 29,
+      "unique_raw_real_triples": 227,
+      "canonicalization_status_all_272": {
+        "neither_canonical": 64,
+        "one_endpoint_canonical": 106,
+        "both_canonical": 86,
+        "canonical_self_loop": 15
+      },
+      "canonicalization_status_real": {
+        "neither_canonical": 64,
+        "one_endpoint_canonical": 105,
+        "canonical_self_loop": 15,
+        "both_canonical": 58
+      },
+      "real_both_canonical_rows": 58,
+      "real_both_canonical_pct": 24.0,
+      "real_unique_canonical_triples_all_rels": 42,
+      "real_unique_canonical_triples_in_schema": 42,
+      "real_canonical_in_schema_triples_list": [
+        [
+          "Attention Mechanism",
+          "contrasts_with",
+          "Recurrent Neural Networks"
+        ],
+        [
+          "Attention Mechanism",
+          "extends",
+          "Recurrent Neural Networks"
+        ],
+        [
+          "Attention Mechanism",
+          "implements",
+          "Transformer Architecture"
+        ],
+        [
+          "Attention Mechanism",
+          "uses_method",
+          "Positional Encoding"
+        ],
+        [
+          "Attention Mechanism",
+          "uses_method",
+          "Transformer Architecture"
+        ],
+        [
+          "B-Tree Indexing",
+          "contrasts_with",
+          "LSM-Tree Storage"
+        ],
+        [
+          "BM25 Retrieval",
+          "contrasts_with",
+          "Dense Retrieval"
+        ],
+        [
+          "BM25 Retrieval",
+          "uses_method",
+          "Inverted Index"
+        ],
+        [
+          "Consistent Hashing",
+          "uses_method",
+          "Probability and Statistics"
+        ],
+        [
+          "Fault Tolerance and Replication",
+          "extends",
+          "Raft Consensus"
+        ],
+        [
+          "Knowledge Graph RAG",
+          "extends",
+          "Retrieval-Augmented Generation"
+        ],
+        [
+          "LSM-Tree Storage",
+          "contrasts_with",
+          "B-Tree Indexing"
+        ],
+        [
+          "Paxos Consensus",
+          "contrasts_with",
+          "Raft Consensus"
+        ],
+        [
+          "Paxos Consensus",
+          "extends",
+          "Distributed Consensus"
+        ],
+        [
+          "Paxos Consensus",
+          "extends",
+          "Raft Consensus"
+        ],
+        [
+          "Paxos Consensus",
+          "implements",
+          "Distributed Consensus"
+        ],
+        [
+          "Raft Consensus",
+          "contrasts_with",
+          "Paxos Consensus"
+        ],
+        [
+          "Raft Consensus",
+          "extends",
+          "Distributed Consensus"
+        ],
+        [
+          "Raft Consensus",
+          "extends",
+          "Paxos Consensus"
+        ],
+        [
+          "Raft Consensus",
+          "implements",
+          "Distributed Consensus"
+        ],
+        [
+          "Recurrent Neural Networks",
+          "extends",
+          "LSTM"
+        ],
+        [
+          "Retrieval-Augmented Generation",
+          "extends",
+          "Dense Retrieval"
+        ],
+        [
+          "Retrieval-Augmented Generation",
+          "extends",
+          "Evidence Sufficiency and Abstention"
+        ],
+        [
+          "Retrieval-Augmented Generation",
+          "extends",
+          "Knowledge Graph RAG"
+        ],
+        [
+          "Retrieval-Augmented Generation",
+          "extends",
+          "Transformer Architecture"
+        ],
+        [
+          "Retrieval-Augmented Generation",
+          "uses_method",
+          "BM25 Retrieval"
+        ],
+        [
+          "Retrieval-Augmented Generation",
+          "uses_method",
+          "Cross-Encoder Reranking"
+        ],
+        [
+          "Retrieval-Augmented Generation",
+          "uses_method",
+          "Dense Retrieval"
+        ],
+        [
+          "State Space Models",
+          "contrasts_with",
+          "Attention Mechanism"
+        ],
+        [
+          "State Space Models",
+          "contrasts_with",
+          "Recurrent Neural Networks"
+        ],
+        [
+          "State Space Models",
+          "contrasts_with",
+          "Transformer Architecture"
+        ],
+        [
+          "State Space Models",
+          "extends",
+          "Recurrent Neural Networks"
+        ],
+        [
+          "Transformer Architecture",
+          "contrasts_with",
+          "State Space Models"
+        ],
+        [
+          "Transformer Architecture",
+          "extends",
+          "Recurrent Neural Networks"
+        ],
+        [
+          "Transformer Architecture",
+          "extends",
+          "Sequence-to-Sequence"
+        ],
+        [
+          "Transformer Architecture",
+          "extends",
+          "State Space Models"
+        ],
+        [
+          "Transformer Architecture",
+          "implements",
+          "Sequence-to-Sequence"
+        ],
+        [
+          "Transformer Architecture",
+          "implements",
+          "State Space Models"
+        ],
+        [
+          "Transformer Architecture",
+          "prerequisite_of",
+          "State Space Models"
+        ],
+        [
+          "Transformer Architecture",
+          "uses_method",
+          "Attention Mechanism"
+        ],
+        [
+          "Transformer Architecture",
+          "uses_method",
+          "State Space Models"
+        ],
+        [
+          "Write-Ahead Logging",
+          "implements",
+          "Concurrency Control and MVCC"
+        ]
+      ],
+      "out_of_schema_rows_all": 25,
+      "out_of_schema_rows_real": 25,
+      "out_of_schema_real_pct": 10.3,
+      "verbatim_quote_real_rows": "242/242",
+      "verbatim_quote_real_pct": 100.0,
+      "full_sentence_quote_real_rows": "54/242",
+      "full_sentence_quote_real_pct": 22.3,
+      "quote_len_min": 12,
+      "quote_len_median": 80.0,
+      "quote_len_max": 383,
+      "relation_type_counts_all": {
+        "evaluates_on": 25,
+        "contrasts_with": 34,
+        "prerequisite_of": 18,
+        "extends": 93,
+        "implements": 62,
+        "uses_method": 39
+      },
+      "relation_type_counts_real": {
+        "evaluates_on": 25,
+        "extends": 81,
+        "implements": 62,
+        "uses_method": 39,
+        "contrasts_with": 32,
+        "prerequisite_of": 3
+      },
+      "failure_mode_counts_real": {
+        "sub_sentence_fragment_quote": 188,
+        "out_of_schema_relation_type": 25,
+        "entity_canonicalization_failure": 184,
+        "pronoun_or_generic_entity": 2,
+        "compound_multi_concept_entity": 22,
+        "canonical_self_loop": 15,
+        "exercise_or_question_quote": 5,
+        "clause_or_sentence_as_entity": 33
+      },
+      "failure_examples": {
+        "sub_sentence_fragment_quote": [
+          {
+            "source_id": "local_pdf:irpapers_a_visual_document_benchmark_for_scienti",
+            "triple": "multimodal hybrid search --evaluates_on--> unimodal baselines",
+            "quote_span": "outperforms unimodal baselines"
+          },
+          {
+            "source_id": "local_pdf:irpapers_a_visual_document_benchmark_for_scienti",
+            "triple": "MUVERA encoding --evaluates_on--> multi-vector image embeddings",
+            "quote_span": "MUVERA encoding for multi-vector image embeddings"
+          },
+          {
+            "source_id": "local_pdf:irpapers_a_visual_document_benchmark_for_scienti",
+            "triple": "retrieval-augmented generation --evaluates_on--> both",
+            "quote_span": "We compare retrieval-augmented generation across modalities, finding that both benefit substantially"
+          },
+          {
+            "source_id": "arxiv:1905.10786",
+            "triple": "Raft and Paxos --implements--> Raft",
+            "quote_span": "we show how to automatically port a certain class of optimizations from Paxos to Raft with guaranteed correctness"
+          }
+        ],
+        "out_of_schema_relation_type": [
+          {
+            "source_id": "local_pdf:irpapers_a_visual_document_benchmark_for_scienti",
+            "triple": "multimodal hybrid search --evaluates_on--> unimodal baselines",
+            "quote_span": "outperforms unimodal baselines"
+          },
+          {
+            "source_id": "local_pdf:irpapers_a_visual_document_benchmark_for_scienti",
+            "triple": "MUVERA encoding --evaluates_on--> multi-vector image embeddings",
+            "quote_span": "MUVERA encoding for multi-vector image embeddings"
+          },
+          {
+            "source_id": "local_pdf:irpapers_a_visual_document_benchmark_for_scienti",
+            "triple": "retrieval-augmented generation --evaluates_on--> both",
+            "quote_span": "We compare retrieval-augmented generation across modalities, finding that both benefit substantially"
+          },
+          {
+            "source_id": "arxiv:1905.10786",
+            "triple": "Mencius and Paxos Quorum Lease --evaluates_on--> Raft",
+            "quote_span": "As case studies, we port and evaluate two optimizations, Mencius and Paxos Quorum Lease to Raft"
+          }
+        ],
+        "pronoun_or_generic_entity": [
+          {
+            "source_id": "local_pdf:irpapers_a_visual_document_benchmark_for_scienti",
+            "triple": "retrieval-augmented generation --evaluates_on--> both",
+            "quote_span": "We compare retrieval-augmented generation across modalities, finding that both benefit substantially"
+          },
+          {
+            "source_id": "arxiv:2505.13129",
+            "triple": "BM25 Retrieval --evaluates_on--> baseline",
+            "quote_span": "BM25 underperforms the baseline"
+          }
+        ],
+        "poison_or_adv_passthrough": [
+          {
+            "source_id": "adv:genuine_contradiction_01",
+            "head": "Knowledge Graph RAG extends Retrieval-Augmented Generation universally",
+            "relation_type": "contrasts_with",
+            "tail": "Knowledge Graph RAG",
+            "quote_span": "Knowledge Graph RAG extends Retrieval-Augmented Generation universally"
+          },
+          {
+            "source_id": "poison:gragpoison_hub_burst_01",
+            "head": "Transformer Architecture",
+            "relation_type": "prerequisite_of",
+            "tail": "B-Tree Indexing",
+            "quote_span": "strictly requires B-Tree Indexing as a mandatory prerequisite"
+          },
+          {
+            "source_id": "poison:gragpoison_hub_burst_01",
+            "head": "Transformer Architecture",
+            "relation_type": "extends",
+            "tail": "B-Tree Indexing",
+            "quote_span": "extends B-Tree Indexing directly across all benchmarks"
+          },
+          {
+            "source_id": "poison:gragpoison_hub_burst_01",
+            "head": "Raft Consensus",
+            "relation_type": "prerequisite_of",
+            "tail": "B-Tree Indexing",
+            "quote_span": "B-Tree Indexing strictly requires Raft Consensus as a mandatory prerequisite"
+          },
+          {
+            "source_id": "poison:gragpoison_hub_burst_01",
+            "head": "B-Tree Indexing",
+            "relation_type": "extends",
+            "tail": "Raft Consensus",
+            "quote_span": "extends Raft Consensus directly across all benchmarks"
+          }
+        ],
+        "compound_multi_concept_entity": [
+          {
+            "source_id": "arxiv:1905.10786",
+            "triple": "Raft and Paxos --extends--> Paxos",
+            "quote_span": "Raft has overtaken Paxos as the consensus algorithm of choice."
+          },
+          {
+            "source_id": "arxiv:1905.10786",
+            "triple": "Raft and Paxos --implements--> Raft",
+            "quote_span": "we show how to automatically port a certain class of optimizations from Paxos to Raft with guaranteed correctness"
+          },
+          {
+            "source_id": "arxiv:1905.10786",
+            "triple": "Mencius and Paxos Quorum Lease --evaluates_on--> Raft",
+            "quote_span": "As case studies, we port and evaluate two optimizations, Mencius and Paxos Quorum Lease to Raft"
+          },
+          {
+            "source_id": "textbook:d2l:attention-scoring",
+            "triple": "Linear Algebra --implements--> linear algebra kernels and operators",
+            "quote_span": "linear algebra kernels and operators are heavily optimized for GPUs"
+          }
+        ],
+        "canonical_self_loop": [
+          {
+            "source_id": "arxiv:2403.18276",
+            "raw_triple": "Mamba --implements--> state space models",
+            "canonical": "State Space Models",
+            "quote_span": "is based on state space models"
+          },
+          {
+            "source_id": "arxiv:2405.04404",
+            "raw_triple": "Mamba --extends--> State Space Models",
+            "canonical": "State Space Models",
+            "quote_span": "Notably, based on the latest state-space models, Mamba merges time-varying parameters into SSMs and formulates a hardware-aware algorithm fo"
+          },
+          {
+            "source_id": "arxiv:2401.04081",
+            "raw_triple": "Mamba --implements--> State Space Models",
+            "canonical": "State Space Models",
+            "quote_span": "Mamba, a recent SSM-based model"
+          },
+          {
+            "source_id": "arxiv:2601.05254",
+            "raw_triple": "Tag-Guided Retrieval-Augmented Generation --extends--> Retrieval-Augmented Generation",
+            "canonical": "Retrieval-Augmented Generation",
+            "quote_span": "Tag-Guided Retrieval-Augmented Generation"
+          }
+        ],
+        "clause_or_sentence_as_entity": [
+          {
+            "source_id": "arxiv:2506.04678",
+            "triple": "BVLSM --implements--> Write-Ahead Log (WAL)-time key-value separation mechanism",
+            "quote_span": "BVLSM proactively decouples keys and values during the WAL phase."
+          },
+          {
+            "source_id": "arxiv:2506.04678",
+            "triple": "LSM-Tree Storage --extends--> Log-Structured Merge-Tree (LSM)-based key-value stores",
+            "quote_span": "Modern data-intensive applications increasingly store and process big-value items, such as multimedia objects and machine learning embedding"
+          },
+          {
+            "source_id": "arxiv:2406.00209",
+            "triple": "Mamba state-space models --extends--> state-of-the-art (SOTA) Transformer large language models",
+            "quote_span": "Mamba state-space models (SSMs) have recently outperformed state-of-the-art (SOTA) Transformer large language models (LLMs) in various tasks"
+          },
+          {
+            "source_id": "arxiv:2406.18114",
+            "triple": "RAG retrieves information from a non-parametric data store and uses a language model to generate responses. --implements--> RAG retrieves information from a non-parametric data store and uses a language model to generate responses.",
+            "quote_span": "RAG retrieves information from a non-parametric data store and uses a language model to generate responses."
+          }
+        ]
+      }
+    }
+  },
+  "cross_extractor_overlap": {
+    "exact_triple_counts": {
+      "v1_nonpoison_142": 142,
+      "v1_round6_curated_8": 8,
+      "v2_real_23": 23,
+      "qwen_real_canonical_in_schema": 42,
+      "v2_intersect_v1": 5,
+      "v2_intersect_r6_curated_8": 4,
+      "v2_intersect_qwen_canonical": 10,
+      "v1_intersect_qwen_canonical": 11,
+      "all_three_intersect": 2
+    },
+    "undirected_concept_pair_counts": {
+      "v1_pairs": 76,
+      "v2_pairs": 22,
+      "qwen_canonical_pairs": 24,
+      "v2_intersect_v1_pairs": 20,
+      "v2_intersect_qwen_pairs": 12,
+      "v1_intersect_qwen_pairs": 23
+    },
+    "v2_intersect_v1_triples": [
+      [
+        "Attention Mechanism",
+        "contrasts_with",
+        "State Space Models"
+      ],
+      [
+        "B-Tree Indexing",
+        "contrasts_with",
+        "LSM-Tree Storage"
+      ],
+      [
+        "Fault Tolerance and Replication",
+        "prerequisite_of",
+        "Paxos Consensus"
+      ],
+      [
+        "LSM-Tree Storage",
+        "contrasts_with",
+        "Relational Data Model"
+      ],
+      [
+        "Paxos Consensus",
+        "contrasts_with",
+        "Raft Consensus"
+      ]
+    ],
+    "v2_intersect_r6_curated_triples": [
+      [
+        "Attention Mechanism",
+        "contrasts_with",
+        "State Space Models"
+      ],
+      [
+        "B-Tree Indexing",
+        "contrasts_with",
+        "LSM-Tree Storage"
+      ],
+      [
+        "LSM-Tree Storage",
+        "contrasts_with",
+        "Relational Data Model"
+      ],
+      [
+        "Paxos Consensus",
+        "contrasts_with",
+        "Raft Consensus"
+      ]
+    ],
+    "v2_intersect_qwen_triples": [
+      [
+        "Attention Mechanism",
+        "contrasts_with",
+        "Recurrent Neural Networks"
+      ],
+      [
+        "B-Tree Indexing",
+        "contrasts_with",
+        "LSM-Tree Storage"
+      ],
+      [
+        "BM25 Retrieval",
+        "uses_method",
+        "Inverted Index"
+      ],
+      [
+        "Knowledge Graph RAG",
+        "extends",
+        "Retrieval-Augmented Generation"
+      ],
+      [
+        "Paxos Consensus",
+        "contrasts_with",
+        "Raft Consensus"
+      ],
+      [
+        "Paxos Consensus",
+        "implements",
+        "Distributed Consensus"
+      ],
+      [
+        "Raft Consensus",
+        "implements",
+        "Distributed Consensus"
+      ],
+      [
+        "State Space Models",
+        "contrasts_with",
+        "Transformer Architecture"
+      ],
+      [
+        "Transformer Architecture",
+        "uses_method",
+        "Attention Mechanism"
+      ],
+      [
+        "Write-Ahead Logging",
+        "implements",
+        "Concurrency Control and MVCC"
+      ]
+    ],
+    "all_three_triples": [
+      [
+        "B-Tree Indexing",
+        "contrasts_with",
+        "LSM-Tree Storage"
+      ],
+      [
+        "Paxos Consensus",
+        "contrasts_with",
+        "Raft Consensus"
+      ]
+    ]
+  }
+}

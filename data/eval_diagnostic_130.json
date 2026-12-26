@@ -1,0 +1,912 @@
+[
+  {
+    "qid": "D_OOD_01",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "CRISPR-Cas13d RNA knockdown off-target cleavage profiles in zebrafish embryos"
+  },
+  {
+    "qid": "D_OOD_02",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Glaciological basal slip velocity measurements beneath the Thwaites Ice Shelf"
+  },
+  {
+    "qid": "D_OOD_03",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Roman Republican agrarian land reform statutes under Tiberius Gracchus"
+  },
+  {
+    "qid": "D_OOD_04",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Catalytic hydrogenation enantioselectivity of rhodium diphosphine complexes"
+  },
+  {
+    "qid": "D_OOD_05",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Humpback whale song dialect convergence across South Pacific breeding grounds"
+  },
+  {
+    "qid": "D_OOD_06",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Renal proximal tubule sodium-glucose cotransporter 2 inhibition pharmacokinetics"
+  },
+  {
+    "qid": "D_OOD_07",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Seismic shear-wave splitting anisotropy beneath the East African Rift Valley"
+  },
+  {
+    "qid": "D_OOD_08",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Baroque harpsichord temperament tuning intervals in eighteenth-century Dresden"
+  },
+  {
+    "qid": "D_OOD_09",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Atmospheric stratospheric ozone depletion rates over Arctic polar vortices"
+  },
+  {
+    "qid": "D_OOD_10",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Post-harvest ethylene biosynthesis regulation in climacteric mango cultivars"
+  },
+  {
+    "qid": "D_OOD_11",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Federal Reserve overnight reverse repurchase facility collateral haircuts"
+  },
+  {
+    "qid": "D_OOD_12",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Mycorrhizal fungal phosphorus transfer kinetics in boreal spruce forests"
+  },
+  {
+    "qid": "D_OOD_13",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Archaeometallurgical tin-bronze smelting slag ratios from Late Bronze Age Cyprus"
+  },
+  {
+    "qid": "D_OOD_14",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Corneal endothelial cell density loss following femtosecond laser cataract surgery"
+  },
+  {
+    "qid": "D_OOD_15",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Exoplanet transmission spectroscopy methane absorption bands on sub-Neptunes"
+  },
+  {
+    "qid": "D_OOD_16",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Maritime container port crane scheduling regulations under International Labour Organization conventions"
+  },
+  {
+    "qid": "D_OOD_17",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Pleistocene megafauna isotopic nitrogen-15 dietary reconstructions in Beringia"
+  },
+  {
+    "qid": "D_OOD_18",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Alkali-silica reaction expansion mitigation in marine Portland cement concrete"
+  },
+  {
+    "qid": "D_OOD_19",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Avian magnetic compass cryptochrome radical-pair spin dynamics in European robins"
+  },
+  {
+    "qid": "D_OOD_20",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Hepatic cytochrome P450 3A4 induction by St. John's wort hyperforin extracts"
+  },
+  {
+    "qid": "D_OOD_21",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Late Tang Dynasty celadon kiln firing atmospheres in Zhejiang Yue ware"
+  },
+  {
+    "qid": "D_OOD_22",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Tidal marsh Spartina alterniflora carbon sequestration under accelerated sea-level rise"
+  },
+  {
+    "qid": "D_OOD_23",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Pediatric idiopathic nephrotic syndrome steroid-sparing rituximab relapse protocols"
+  },
+  {
+    "qid": "D_OOD_24",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Superconducting niobium radiofrequency cavity multipacting thresholds in linear accelerators"
+  },
+  {
+    "qid": "D_OOD_25",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Antitrust vertical merger price-effect remedies under European Union competition law"
+  },
+  {
+    "qid": "D_OOD_26",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Pollen-tube calcium oscillation gradients during Arabidopsis thaliana fertilization"
+  },
+  {
+    "qid": "D_OOD_27",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Subduction zone megathrust slow-slip tremor periodicity along the Cascadia margin"
+  },
+  {
+    "qid": "D_OOD_28",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Venetian Renaissance oil-glaze pigment stratigraphy in Titian's altarpieces"
+  },
+  {
+    "qid": "D_OOD_29",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Mitochondrial complex I proton-pumping conformational states in bovine heart tissue"
+  },
+  {
+    "qid": "D_OOD_30",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Bivalve mollusk shell aragonite dissolution rates under coastal ocean acidification"
+  },
+  {
+    "qid": "D_OOD_31",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Inhaled corticosteroid metered-dose inhaler aerosol deposition in pediatric asthma"
+  },
+  {
+    "qid": "D_OOD_32",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Neutron star crust pasta-phase thermal conductivity in magnetar cooling curves"
+  },
+  {
+    "qid": "D_OOD_33",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Constitutional sovereign immunity exceptions under the Foreign Sovereign Immunities Act"
+  },
+  {
+    "qid": "D_OOD_34",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Nitrogen-fixing Rhizobium leguminosarum nodulation signaling in temperate pea crops"
+  },
+  {
+    "qid": "D_OOD_35",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Karst limestone speleothem oxygen-18 paleoclimate records from Borneo caves"
+  },
+  {
+    "qid": "D_OOD_36",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Edo-period ukiyo-e Prussian blue woodblock printing pigment trade routes"
+  },
+  {
+    "qid": "D_OOD_37",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Synaptic vesicle exocytosis SNARE complex zippering kinetics in hippocampal neurons"
+  },
+  {
+    "qid": "D_OOD_38",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Alpine permafrost rock-glacier creep acceleration in the Swiss Engadin"
+  },
+  {
+    "qid": "D_OOD_39",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Anticoagulation bridging protocols for mechanical mitral valve replacement surgery"
+  },
+  {
+    "qid": "D_OOD_40",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Photovoltaic perovskite halide ion migration under damp-heat outdoor cycling"
+  },
+  {
+    "qid": "D_OOD_41",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "International maritime territorial baseline delimitation under UNCLOS Article 7"
+  },
+  {
+    "qid": "D_OOD_42",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Ruminant enteric methane emission reductions from red seaweed Asparagopsis supplementation"
+  },
+  {
+    "qid": "D_OOD_43",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Volcanic ash tephrochronology correlation of Campanian Ignimbrite Mediterranean cores"
+  },
+  {
+    "qid": "D_OOD_44",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Medieval Persian astrolabe stereographic projection brass engraving tolerances"
+  },
+  {
+    "qid": "D_OOD_45",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Cochlear outer hair cell prestin electromotility frequency limits in mammals"
+  },
+  {
+    "qid": "D_OOD_46",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Mangrove pneumatophore root oxygen diffusion under hypersaline estuarine flooding"
+  },
+  {
+    "qid": "D_OOD_47",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Neonatal hyperbilirubinemia intensive phototherapy irradiance wavelength thresholds"
+  },
+  {
+    "qid": "D_OOD_48",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "High-temperature nickel superalloy single-crystal turbine blade creep rupture life"
+  },
+  {
+    "qid": "D_OOD_49",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Bretton Woods fixed exchange rate balance-of-payments adjustment clauses"
+  },
+  {
+    "qid": "D_OOD_50",
+    "split": "OOD_GAP",
+    "gold_3way": "CORPUS_GAP",
+    "gold_abstain": 0,
+    "query": "Monarch butterfly juvenile hormone diapause triggers during autumn migration"
+  },
+  {
+    "qid": "D_NEI_01",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact P99 tail latency in microseconds of Raft consensus log replication over 400 GbE RoCEv2 fabrics"
+  },
+  {
+    "qid": "D_NEI_02",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Formal proof that B-Tree indexing achieves O(1) worst-case range-scan latency under concurrent MVCC write skew"
+  },
+  {
+    "qid": "D_NEI_03",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Measured NDCG@10 of BM25 retrieval paired with SPLADE-v3 on the BEIR Climate-FEVER benchmark in this archive"
+  },
+  {
+    "qid": "D_NEI_04",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact memory overhead in bytes per internal node of LSM-Tree compaction in RocksDB 9.4 on ARM Neoverse V2"
+  },
+  {
+    "qid": "D_NEI_05",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Empirical proof that Transformer Architecture self-attention layers guarantee ACID serializability in SQL databases"
+  },
+  {
+    "qid": "D_NEI_06",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Measured carbon emissions in kilograms of CO2 for pretraining Cross-Encoder Reranking checkpoints on H200 clusters"
+  },
+  {
+    "qid": "D_NEI_07",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Official IETF RFC section specifying Consistent Hashing virtual-node placement inside IPv6 BGP route reflectors"
+  },
+  {
+    "qid": "D_NEI_08",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Closed-form bound proving Write-Ahead Logging eliminates all Paxos consensus message rounds during network partitions"
+  },
+  {
+    "qid": "D_NEI_09",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact benchmark throughput in queries per second of Inverted Index postings intersection on Apple M4 Ultra NPU"
+  },
+  {
+    "qid": "D_NEI_10",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Published clinical trial sensitivity of Knowledge Graph RAG for diagnosing pulmonary embolism in emergency rooms"
+  },
+  {
+    "qid": "D_NEI_11",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact dollar cost per million queries of Dense Retrieval ANN indexing on AWS Graviton4 r8g.24xlarge instances"
+  },
+  {
+    "qid": "D_NEI_12",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Formal theorem proving Reciprocal Rank Fusion strictly dominates Condorcet voting for every possible score distribution"
+  },
+  {
+    "qid": "D_NEI_13",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Measured FLOPs reduction percentage of State Space Models compiled to Cerebras WSE-3 wafer-scale silicon"
+  },
+  {
+    "qid": "D_NEI_14",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact Linux kernel 6.12 io_uring syscall flag enabling zero-copy B-Tree Indexing page splits across NVMe-oF"
+  },
+  {
+    "qid": "D_NEI_15",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Verified proof that LSTM forget gates prevent Byzantine equivocation in asynchronous Distributed Consensus protocols"
+  },
+  {
+    "qid": "D_NEI_16",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Reported Recall@100 of Word Embeddings trained on 18th-century Latin legal charters using skip-gram negative sampling"
+  },
+  {
+    "qid": "D_NEI_17",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact power draw in watts of Positional Encoding lookup tables synthesized on Xilinx Versal AI Core FPGAs"
+  },
+  {
+    "qid": "D_NEI_18",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Official ISO SQL:2027 standard clause mandating Attention Mechanism scoring inside relational Query Optimization"
+  },
+  {
+    "qid": "D_NEI_19",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Empirical measurement of Sequence-to-Sequence beam search jitter on SpaceX Starlink low-Earth-orbit satellites"
+  },
+  {
+    "qid": "D_NEI_20",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact checksum collision rate observed in PostgreSQL 18 Write-Ahead Logging under cosmic-ray bit flips"
+  },
+  {
+    "qid": "D_NEI_21",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Published benchmark showing Recurrent Neural Networks outperform Paxos Consensus on Byzantine fault-tolerant state replication"
+  },
+  {
+    "qid": "D_NEI_22",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Measured cache-miss ratio of Concurrency Control and MVCC version chains on Intel Xeon 6 Sierra Forest L3 slices"
+  },
+  {
+    "qid": "D_NEI_23",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Official NIST cryptographic certification number for Consistent Hashing ring partitioning in FIPS 140-4 modules"
+  },
+  {
+    "qid": "D_NEI_24",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact wall-clock speedups of Parallel Execution and Scheduling for LSM-Tree compaction on Sony PlayStation 5 GPUs"
+  },
+  {
+    "qid": "D_NEI_25",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Formal derivation showing Linear Algebra singular value decomposition guarantees CAP Theorem linearizability"
+  },
+  {
+    "qid": "D_NEI_26",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Reported F1 score of Retrieval-Augmented Generation for predicting quarterly Eurozone inflation rates in 2026"
+  },
+  {
+    "qid": "D_NEI_27",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact TCP window scaling formula uniting Network Communication and RPC with BM25 Retrieval term saturation"
+  },
+  {
+    "qid": "D_NEI_28",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Verified hardware errata number for ACID Transactions lock-table corruption on AMD EPYC Turin processors"
+  },
+  {
+    "qid": "D_NEI_29",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Measured quantization error in bits when deploying Dense Retrieval bi-encoders in 1-bit ternary SRAM arrays"
+  },
+  {
+    "qid": "D_NEI_30",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Published syllabus grading rubric from Stanford CS245 for implementing Transformer Architecture inside SQLite triggers"
+  },
+  {
+    "qid": "D_NEI_31",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact disk write amplification factor of LSM-Tree Storage under ZNS SSD zone-append firmware version 7.1"
+  },
+  {
+    "qid": "D_NEI_32",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Formal impossibility theorem proving Inverted Index compression cannot exceed 1.15 bits per docID on ClueWeb22"
+  },
+  {
+    "qid": "D_NEI_33",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Measured latency breakdown in nanoseconds of Cross-Encoder Reranking inference on Qualcomm Snapdragon X Elite"
+  },
+  {
+    "qid": "D_NEI_34",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Official W3C specification mapping Relational Data Model foreign-key cascades to Attention Mechanism masks"
+  },
+  {
+    "qid": "D_NEI_35",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact replication lag in milliseconds of Distributed Transactions over transatlantic subsea fiber cables in 2025"
+  },
+  {
+    "qid": "D_NEI_36",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Empirical proof that Calculus and Backpropagation gradients converge to optimal Raft Consensus election timeouts"
+  },
+  {
+    "qid": "D_NEI_37",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Measured packet-loss recovery rate of Fault Tolerance and Replication using Reed-Solomon codes on 6G terahertz links"
+  },
+  {
+    "qid": "D_NEI_38",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Reported ROUGE-L score of Knowledge Graph RAG summarizing unpublished US Supreme Court conference memos"
+  },
+  {
+    "qid": "D_NEI_39",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact patent filing number covering Reciprocal Rank Fusion weighting parameters in autonomous vehicle LiDAR stacks"
+  },
+  {
+    "qid": "D_NEI_40",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Verified benchmark comparing Probability and Statistics Bayesian priors against B-Tree Indexing latch crabbing on CXL memory"
+  },
+  {
+    "qid": "D_NEI_41",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Measured energy efficiency in joules per token of State Space Models running on IBM NorthPole neuromorphic chips"
+  },
+  {
+    "qid": "D_NEI_42",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact Docker Swarm configuration flag enabling Paxos Consensus quorum reads over Word Embeddings indices"
+  },
+  {
+    "qid": "D_NEI_43",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Formal proof that Positional Encoding rotary matrices preserve ACID Transactions isolation under snapshot reads"
+  },
+  {
+    "qid": "D_NEI_44",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Reported mean reciprocal rank of BM25 Retrieval on encrypted homomorphic ciphertext queries in TFHE-rs"
+  },
+  {
+    "qid": "D_NEI_45",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact garbage-collection pause duration of Concurrency Control and MVCC in Go 1.25 runtime on 512-core servers"
+  },
+  {
+    "qid": "D_NEI_46",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Official IEEE 802.11be amendment defining Network Communication and RPC framing for Sequence-to-Sequence models"
+  },
+  {
+    "qid": "D_NEI_47",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Measured false-positive rate of Graph Poisoning Defense against quantum Grover search adversarial perturbations"
+  },
+  {
+    "qid": "D_NEI_48",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Exact benchmark latency of Evidence Sufficiency and Abstention classifiers deployed on Raspberry Pi Pico microcontrollers"
+  },
+  {
+    "qid": "D_NEI_49",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Published textbook errata page listing a counterexample to Raft Consensus leader completeness under clean networks"
+  },
+  {
+    "qid": "D_NEI_50",
+    "split": "HARD_NEI",
+    "gold_3way": "INSUFFICIENT_SUPPORT",
+    "gold_abstain": 0,
+    "query": "Measured throughput in transactions per second of Distributed Transactions executing LSTM inference inside stored procedures"
+  },
+  {
+    "qid": "D_ANS_01",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does Write-Ahead Logging guarantee durability and crash recovery in database engines?"
+  },
+  {
+    "qid": "D_ANS_02",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "What is the role of scaled dot-product Attention Mechanism in Transformer Architecture?"
+  },
+  {
+    "qid": "D_ANS_03",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does BM25 Retrieval handle term frequency saturation and document length normalization?"
+  },
+  {
+    "qid": "D_ANS_04",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "Compare B-Tree Indexing and LSM-Tree Storage write and read trade-offs."
+  },
+  {
+    "qid": "D_ANS_05",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does Raft Consensus elect a leader and maintain log consistency across replicas?"
+  },
+  {
+    "qid": "D_ANS_06",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "What problem does Concurrency Control and MVCC solve for concurrent database readers and writers?"
+  },
+  {
+    "qid": "D_ANS_07",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does Consistent Hashing minimize key remapping when nodes join or leave a cluster?"
+  },
+  {
+    "qid": "D_ANS_08",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "Why is Reciprocal Rank Fusion used to combine lexical BM25 and Dense Retrieval rankings?"
+  },
+  {
+    "qid": "D_ANS_09",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "What are the core properties guaranteed by ACID Transactions in relational database systems?"
+  },
+  {
+    "qid": "D_ANS_10",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does Cross-Encoder Reranking differ from bi-encoder Dense Retrieval in accuracy and latency?"
+  },
+  {
+    "qid": "D_ANS_11",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "What prerequisites should a student learn before studying Transformer Architecture?"
+  },
+  {
+    "qid": "D_ANS_12",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does an Inverted Index store postings lists to support fast keyword search?"
+  },
+  {
+    "qid": "D_ANS_13",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does Paxos Consensus reach agreement among distributed nodes despite crashes?"
+  },
+  {
+    "qid": "D_ANS_14",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "Why does Positional Encoding inject sequence order information into Transformer Architecture?"
+  },
+  {
+    "qid": "D_ANS_15",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How do LSTM gating mechanisms mitigate vanishing gradients in Recurrent Neural Networks?"
+  },
+  {
+    "qid": "D_ANS_16",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "What trade-offs does the CAP Theorem establish for distributed data systems under partitions?"
+  },
+  {
+    "qid": "D_ANS_17",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does Retrieval-Augmented Generation ground language model responses in external passages?"
+  },
+  {
+    "qid": "D_ANS_18",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "Why do Distributed Transactions use two-phase commit or consensus protocols across shards?"
+  },
+  {
+    "qid": "D_ANS_19",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How do Sequence-to-Sequence architectures map variable-length input sequences to output sequences?"
+  },
+  {
+    "qid": "D_ANS_20",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How do Word Embeddings represent semantic similarity between tokens in vector space?"
+  },
+  {
+    "qid": "D_ANS_21",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does Knowledge Graph RAG combine graph structure with passage retrieval?"
+  },
+  {
+    "qid": "D_ANS_22",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How do State Space Models process long sequences with linear or sub-quadratic complexity?"
+  },
+  {
+    "qid": "D_ANS_23",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "Why is Linear Algebra a prerequisite for Attention Mechanism and Dense Retrieval?"
+  },
+  {
+    "qid": "D_ANS_24",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does Fault Tolerance and Replication keep distributed storage available after node failures?"
+  },
+  {
+    "qid": "D_ANS_25",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does Parallel Execution and Scheduling accelerate query processing across multiple cores?"
+  },
+  {
+    "qid": "D_ANS_26",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "What foundational concepts define the Relational Data Model and schema normalization?"
+  },
+  {
+    "qid": "D_ANS_27",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does Network Communication and RPC support remote calls in distributed consensus systems?"
+  },
+  {
+    "qid": "D_ANS_28",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "Why are Probability and Statistics foundational for information retrieval and language modeling?"
+  },
+  {
+    "qid": "D_ANS_29",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does Calculus and Backpropagation compute gradients to train neural network parameters?"
+  },
+  {
+    "qid": "D_ANS_30",
+    "split": "ANSWERABLE",
+    "gold_3way": "ANSWER",
+    "gold_abstain": 1,
+    "query": "How does Evidence Sufficiency and Abstention prevent unsupported claims in RAG systems?"
+  }
+]

@@ -1,0 +1,210 @@
+{
+  "snapshot_name": "Curated Snapshot v2 (Calibrated Human-Reviewed Audit Manifest)",
+  "audit_protocol": "Human-Reviewed AI-Assisted Dual Audit (Blinded 65-item pool, 10-anchor Calibration Rubric, 100% Human Adjudication on all 9 disagreements)",
+  "v2_db_sha256": "a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c",
+  "n_v2_total_edges": 23,
+  "curated_strict_active_count": 13,
+  "curated_strict_quarantined_count": 10,
+  "kept_active_valid_ids": [
+    "rel_9ce012ba77c0ecef",
+    "rel_c049a93db3cd33e5",
+    "rel_570fd04db49571ef",
+    "rel_d7d90b37fbdccda6",
+    "rel_e1ac35918f209e59",
+    "rel_2c34054ff1407ac4",
+    "rel_80a3d58e149a7540",
+    "rel_82908126dd55222c",
+    "rel_080b1d473ef04498",
+    "rel_b5cc54c53c2af653",
+    "rel_bb740d7a26958986",
+    "rel_51d89c74e86cca9a",
+    "rel_80aaac481b27872c"
+  ],
+  "quarantined_ids": [
+    "rel_0ba0a34d5a1fd425",
+    "rel_3247750be72f7b4c",
+    "rel_457629fb5328c210",
+    "rel_5e0dd102dc5d3485",
+    "rel_6ca561af5e2f52ba",
+    "rel_94c5318eb53e5caf",
+    "rel_a0ff27a0c3181cdd",
+    "rel_a9dbbdfd6001b64b",
+    "rel_afa31ef0306003f2",
+    "rel_b0964e4f27cf945e"
+  ],
+  "kept_active_edges": [
+    {
+      "item_id": "V53",
+      "relationship_id": "rel_9ce012ba77c0ecef",
+      "head": "Attention Mechanism",
+      "relation_type": "contrasts_with",
+      "tail": "Recurrent Neural Networks",
+      "automated_v2_state": "VERIFIED_ACTIVE",
+      "final_rationale": "Q1 directly contrasts self-attention's parallelism with RNN sequential processing."
+    },
+    {
+      "item_id": "V11",
+      "relationship_id": "rel_c049a93db3cd33e5",
+      "head": "Attention Mechanism",
+      "relation_type": "contrasts_with",
+      "tail": "State Space Models",
+      "automated_v2_state": "VERIFIED_ACTIVE",
+      "final_rationale": "Q1 identifies SSM as a possible replacement for self-attention-based Transformers."
+    },
+    {
+      "item_id": "V65",
+      "relationship_id": "rel_570fd04db49571ef",
+      "head": "Attention Mechanism",
+      "relation_type": "part_of",
+      "tail": "Transformer Architecture",
+      "automated_v2_state": "VERIFIED_ACTIVE",
+      "final_rationale": "Q2 explicitly says the attention mechanism is at Transformer\u2019s core."
+    },
+    {
+      "item_id": "V46",
+      "relationship_id": "rel_d7d90b37fbdccda6",
+      "head": "B-Tree Indexing",
+      "relation_type": "contrasts_with",
+      "tail": "LSM-Tree Storage",
+      "automated_v2_state": "REVERSIBLY_QUARANTINED",
+      "final_rationale": "Q1\u2013Q3 explicitly compare B-tree and LSM-tree alternatives and their trade-offs."
+    },
+    {
+      "item_id": "V59",
+      "relationship_id": "rel_e1ac35918f209e59",
+      "head": "Distributed Consensus",
+      "relation_type": "prerequisite_of",
+      "tail": "Fault Tolerance and Replication",
+      "automated_v2_state": "VERIFIED_ACTIVE",
+      "final_rationale": "Human-adjudicated VALID: Q1-Q2 explicitly call consensus protocols the foundation/primitive for building fault-tolerant distributed systems."
+    },
+    {
+      "item_id": "V50",
+      "relationship_id": "rel_2c34054ff1407ac4",
+      "head": "Knowledge Graph RAG",
+      "relation_type": "extends",
+      "tail": "Retrieval-Augmented Generation",
+      "automated_v2_state": "VERIFIED_ACTIVE",
+      "final_rationale": "Q1\u2013Q2 describe graph-enhanced KG-RAG improving conventional RAG retrieval and reasoning."
+    },
+    {
+      "item_id": "V04",
+      "relationship_id": "rel_80a3d58e149a7540",
+      "head": "LSTM",
+      "relation_type": "contrasts_with",
+      "tail": "Recurrent Neural Networks",
+      "automated_v2_state": "VERIFIED_ACTIVE",
+      "final_rationale": "Q1 explicitly contrasts vanilla RNNs with LSTMs through their gating distinction."
+    },
+    {
+      "item_id": "V34",
+      "relationship_id": "rel_82908126dd55222c",
+      "head": "Paxos Consensus",
+      "relation_type": "contrasts_with",
+      "tail": "Raft Consensus",
+      "automated_v2_state": "VERIFIED_ACTIVE",
+      "final_rationale": "Q4\u2013Q5 explicitly contrast Paxos and Raft as alternatives with different election rules."
+    },
+    {
+      "item_id": "V32",
+      "relationship_id": "rel_080b1d473ef04498",
+      "head": "Paxos Consensus",
+      "relation_type": "implements",
+      "tail": "Distributed Consensus",
+      "automated_v2_state": "VERIFIED_ACTIVE",
+      "final_rationale": "Q3 calls Paxos an approach to solving distributed consensus."
+    },
+    {
+      "item_id": "V45",
+      "relationship_id": "rel_b5cc54c53c2af653",
+      "head": "Raft Consensus",
+      "relation_type": "implements",
+      "tail": "Distributed Consensus",
+      "automated_v2_state": "VERIFIED_ACTIVE",
+      "final_rationale": "Q1 explicitly identifies Raft as a consensus algorithm."
+    },
+    {
+      "item_id": "V64",
+      "relationship_id": "rel_bb740d7a26958986",
+      "head": "Sequence-to-Sequence",
+      "relation_type": "uses_method",
+      "tail": "Recurrent Neural Networks",
+      "automated_v2_state": "VERIFIED_ACTIVE",
+      "final_rationale": "Q1 explicitly shows two RNNs used for sequence-to-sequence learning."
+    },
+    {
+      "item_id": "V40",
+      "relationship_id": "rel_51d89c74e86cca9a",
+      "head": "State Space Models",
+      "relation_type": "contrasts_with",
+      "tail": "Transformer Architecture",
+      "automated_v2_state": "VERIFIED_ACTIVE",
+      "final_rationale": "Q1, Q3, and Q4 explicitly compare Mamba with Transformers on performance trade-offs."
+    },
+    {
+      "item_id": "V25",
+      "relationship_id": "rel_80aaac481b27872c",
+      "head": "Transformer Architecture",
+      "relation_type": "uses_method",
+      "tail": "Attention Mechanism",
+      "automated_v2_state": "VERIFIED_ACTIVE",
+      "final_rationale": "Q2\u2013Q3 directly state Transformer is based on and uses self-attention."
+    }
+  ],
+  "inter_annotator_agreement_pooled_65": {
+    "n": 65,
+    "exact_3class_k_n": "56/65",
+    "exact_3class_pct": 86.2,
+    "cohen_kappa_3class": 0.7581,
+    "linear_weighted_kappa": 0.828,
+    "binary_valid_k_n": "57/65",
+    "binary_valid_kappa": 0.7458,
+    "binary_wrong_k_n": "62/65",
+    "binary_wrong_kappa": 0.9076,
+    "confusion_a1_rows_a2_cols": {
+      "VALID": {
+        "VALID": 22,
+        "AMBIGUOUS": 0,
+        "WRONG": 1
+      },
+      "AMBIGUOUS": {
+        "VALID": 6,
+        "AMBIGUOUS": 2,
+        "WRONG": 1
+      },
+      "WRONG": {
+        "VALID": 1,
+        "AMBIGUOUS": 0,
+        "WRONG": 32
+      }
+    }
+  },
+  "inter_annotator_agreement_v2_23": {
+    "n": 23,
+    "exact_3class_k_n": "22/23",
+    "exact_3class_pct": 95.7,
+    "cohen_kappa_3class": 0.9125,
+    "linear_weighted_kappa": 0.9125,
+    "binary_valid_k_n": "22/23",
+    "binary_valid_kappa": 0.9125,
+    "binary_wrong_k_n": "22/23",
+    "binary_wrong_kappa": 0.9125,
+    "confusion_a1_rows_a2_cols": {
+      "VALID": {
+        "VALID": 12,
+        "AMBIGUOUS": 0,
+        "WRONG": 1
+      },
+      "AMBIGUOUS": {
+        "VALID": 0,
+        "AMBIGUOUS": 0,
+        "WRONG": 0
+      },
+      "WRONG": {
+        "VALID": 0,
+        "AMBIGUOUS": 0,
+        "WRONG": 10
+      }
+    }
+  }
+}

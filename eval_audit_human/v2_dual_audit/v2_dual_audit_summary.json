@@ -1,0 +1,145 @@
+{
+  "audit_protocol": "Human-Reviewed AI-Assisted Dual Audit (Blinded 65-item pool, 10-anchor Calibration Rubric, 100% Human Adjudication on all 9 disagreements)",
+  "disclosure_note": "Annotator 1 and Annotator 2 used AI-assisted drafts that were human-reviewed prior to submission, and all 9 inter-annotator disagreements were resolved explicitly by the lead author. Reported alongside the zero-AI Round-6 142-edge human dual-audit baseline.",
+  "v2_db_sha256": "a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c",
+  "v1_canonical_db_sha256_verified_unchanged": "25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50",
+  "agreement_pooled_65": {
+    "n": 65,
+    "exact_3class_k_n": "56/65",
+    "exact_3class_pct": 86.2,
+    "cohen_kappa_3class": 0.7581,
+    "linear_weighted_kappa": 0.828,
+    "binary_valid_k_n": "57/65",
+    "binary_valid_kappa": 0.7458,
+    "binary_wrong_k_n": "62/65",
+    "binary_wrong_kappa": 0.9076,
+    "confusion_a1_rows_a2_cols": {
+      "VALID": {
+        "VALID": 22,
+        "AMBIGUOUS": 0,
+        "WRONG": 1
+      },
+      "AMBIGUOUS": {
+        "VALID": 6,
+        "AMBIGUOUS": 2,
+        "WRONG": 1
+      },
+      "WRONG": {
+        "VALID": 1,
+        "AMBIGUOUS": 0,
+        "WRONG": 32
+      }
+    }
+  },
+  "agreement_v2_23": {
+    "n": 23,
+    "exact_3class_k_n": "22/23",
+    "exact_3class_pct": 95.7,
+    "cohen_kappa_3class": 0.9125,
+    "linear_weighted_kappa": 0.9125,
+    "binary_valid_k_n": "22/23",
+    "binary_valid_kappa": 0.9125,
+    "binary_wrong_k_n": "22/23",
+    "binary_wrong_kappa": 0.9125,
+    "confusion_a1_rows_a2_cols": {
+      "VALID": {
+        "VALID": 12,
+        "AMBIGUOUS": 0,
+        "WRONG": 1
+      },
+      "AMBIGUOUS": {
+        "VALID": 0,
+        "AMBIGUOUS": 0,
+        "WRONG": 0
+      },
+      "WRONG": {
+        "VALID": 0,
+        "AMBIGUOUS": 0,
+        "WRONG": 10
+      }
+    }
+  },
+  "agreement_qwen_42": {
+    "n": 42,
+    "exact_3class_k_n": "34/42",
+    "exact_3class_pct": 81.0,
+    "cohen_kappa_3class": 0.6791,
+    "linear_weighted_kappa": 0.7734,
+    "binary_valid_k_n": "35/42",
+    "binary_valid_kappa": 0.6297,
+    "binary_wrong_k_n": "40/42",
+    "binary_wrong_kappa": 0.9039,
+    "confusion_a1_rows_a2_cols": {
+      "VALID": {
+        "VALID": 10,
+        "AMBIGUOUS": 0,
+        "WRONG": 0
+      },
+      "AMBIGUOUS": {
+        "VALID": 6,
+        "AMBIGUOUS": 2,
+        "WRONG": 1
+      },
+      "WRONG": {
+        "VALID": 1,
+        "AMBIGUOUS": 0,
+        "WRONG": 22
+      }
+    }
+  },
+  "disagreement_count_total": 9,
+  "disagreement_count_v2": 1,
+  "disagreement_count_qwen": 8,
+  "adjudicated_results": {
+    "v2_sentence_level_all_23": {
+      "n": 23,
+      "VALID": 13,
+      "AMBIGUOUS": 0,
+      "WRONG": 10,
+      "valid_pct": 56.5,
+      "ambiguous_pct": 0.0,
+      "wrong_pct": 43.5
+    },
+    "v2_sentence_level_active_20": {
+      "n": 20,
+      "VALID": 12,
+      "AMBIGUOUS": 0,
+      "WRONG": 8,
+      "valid_pct": 60.0,
+      "ambiguous_pct": 0.0,
+      "wrong_pct": 40.0
+    },
+    "v2_sentence_level_quarantined_3": {
+      "n": 3,
+      "VALID": 1,
+      "AMBIGUOUS": 0,
+      "WRONG": 2,
+      "valid_pct": 33.3,
+      "ambiguous_pct": 0.0,
+      "wrong_pct": 66.7
+    },
+    "qwen25_7b_canonical_in_schema_42": {
+      "n": 42,
+      "VALID": 10,
+      "AMBIGUOUS": 8,
+      "WRONG": 24,
+      "valid_pct": 23.8,
+      "ambiguous_pct": 19.0,
+      "wrong_pct": 57.1
+    },
+    "qwen25_7b_end_to_end_real_242": {
+      "n_real_rows": 242,
+      "strictly_valid_canonical_triples": 10,
+      "end_to_end_valid_yield_pct": 4.1
+    },
+    "v1_round6_human_zero_ai_reference_142": {
+      "n": 142,
+      "VALID": 8,
+      "AMBIGUOUS": 40,
+      "WRONG": 94,
+      "valid_pct": 5.6,
+      "ambiguous_pct": 28.2,
+      "wrong_pct": 66.2
+    }
+  }
+}

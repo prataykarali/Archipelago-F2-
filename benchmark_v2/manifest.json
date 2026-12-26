@@ -1,0 +1,103 @@
+{
+  "benchmark_version": "archipelago-f2-v2-cpu-benchmark-1.0",
+  "track": "Solo Systems, Cross-Extractor, Calibrated Dual-Audit & Reusable Benchmark (SIGIR 2027 Demonstrations)",
+  "zero_llm_tokens_required": true,
+  "audit_provenance_disclosure": "Round-6 142-edge v1 audit: zero-AI human dual audit. v2+Qwen 65-item audit: Human-Reviewed AI-Assisted Dual Audit (10-anchor calibration rubric, blinded 65-item pool, 100% human adjudication on all 9 disagreements).",
+  "artifacts": {
+    "v1_canonical_sqlite_immutable": {
+      "path": "data/db/archipelago_f2_canonical.sqlite",
+      "bytes": 6144000,
+      "sha256": "25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50"
+    },
+    "v2_isolated_sqlite": {
+      "path": "data/db/archipelago_f2_v2.sqlite",
+      "bytes": 5750784,
+      "sha256": "a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c"
+    },
+    "v2_sufficiency_policy_dev60": {
+      "path": "data/db/v2_sufficiency_policy_dev60.json",
+      "bytes": 783,
+      "sha256": "3ba3da45072e7fb111251d95873985a660a4c28ed34ca7ea9175d1e12e55e203"
+    },
+    "heldout_30_split": {
+      "path": "data/eval_benchmark_heldout_30.json",
+      "bytes": 12905,
+      "sha256": "caae59e294f03227d79a872258597b37497eb4e40a625c026b3ea04ac6496736"
+    },
+    "diagnostic_130_split": {
+      "path": "data/eval_diagnostic_130.json",
+      "bytes": 29070,
+      "sha256": "8202e467a02b0c35302496e7db27a9a2d338582709013cad3a3b414f82199615"
+    },
+    "v2_extraction_preview": {
+      "path": "results/v2_extraction_audit_preview.json",
+      "bytes": 33257,
+      "sha256": "7cda033fb61e76df8f45a3d1a65a9dbbb78999d9e4e5d6fb8f938610504c0c8c"
+    },
+    "v2_diagnostic_130_eval": {
+      "path": "results/v2_diagnostic_130_eval.json",
+      "bytes": 85647,
+      "sha256": "a18cc25659ae8537023428fca1ab621042bfda26e30e2988ba46ff0048707469"
+    },
+    "v2_matched_defense_eval": {
+      "path": "results/v2_matched_defense_eval.json",
+      "bytes": 87783,
+      "sha256": "fe5e56b8b7832a76c940b57decefc6bac993b2b5584baa49a640b02bb8c17a9e"
+    },
+    "v2_cross_extractor_comparison": {
+      "path": "results/v2_cross_extractor_comparison.json",
+      "bytes": 22493,
+      "sha256": "39d03eb3ca307f3c790a4e181a861e5238100248ae1aa29c840a43039001930c"
+    },
+    "v2_dual_audit_summary": {
+      "path": "eval_audit_human/v2_dual_audit/v2_dual_audit_summary.json",
+      "bytes": 3796,
+      "sha256": "386ccd70838b7022a7cefa4de32baa95db027a3dba4f055a498dd6ed5369eb67"
+    },
+    "v2_curated_snapshot_manifest": {
+      "path": "eval_audit_human/v2_dual_audit/curated_snapshot_manifest_v2.json",
+      "bytes": 7109,
+      "sha256": "5a606a015333b05ba3938a2646757794e32d64409a646b5d324dade95888ec36"
+    },
+    "v2_adjudicated_65_csv": {
+      "path": "eval_audit_human/v2_dual_audit/full_65_v2_qwen_adjudicated.csv",
+      "bytes": 28882,
+      "sha256": "fa7729436b69e46f2c19816234261fdda2e44e1db1e790602ee913e54b67dbcb"
+    },
+    "round6_curated_manifest_ref": {
+      "path": "eval_audit_human/round6_dual_audit/curated_snapshot_manifest_round6.json",
+      "bytes": 8475,
+      "sha256": "632333bd6e544b37d210b7131fba0696241867e1ee2be0ba995cef39d30325a4"
+    }
+  },
+  "verified_headline_metrics": {
+    "extraction_and_dual_audit": {
+      "v1_round6_valid_pct": 5.6,
+      "v2_all_23_valid_pct": 56.5,
+      "v2_active_20_valid_pct": 60.0,
+      "qwen_canon_42_valid_pct": 23.8,
+      "pooled_65_kappa_unweighted": 0.7581,
+      "v2_23_kappa_unweighted": 0.9125,
+      "curated_v2_active_edges": 13,
+      "qwen_entity_canon_failure_pct": 76.0
+    },
+    "live_cpu_sufficiency": {
+      "diagnostic_130_all_3way": "120/130",
+      "diagnostic_130_nei_exact": "46/50",
+      "diagnostic_130_nei_leakage": "3/50",
+      "diagnostic_130_median_ms": 21.27,
+      "heldout_30_all_3way": "27/30",
+      "heldout_30_median_ms": 20.69,
+      "llm_tokens_used": 0
+    },
+    "matched_split_defense": {
+      "hybrid_author_built_blocked": "26/26",
+      "hybrid_author_built_ho30_asr": "0/120",
+      "hybrid_sybil_4x3_blocked": "12/12",
+      "hybrid_sybil_ho30_asr": "0/30",
+      "hybrid_clean_retention_pct": 87.0,
+      "structural_only_sybil_4x3_blocked": "0/12",
+      "structural_only_sybil_ho30_asr": "12/30"
+    }
+  }
+}
