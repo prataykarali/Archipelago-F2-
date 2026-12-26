@@ -1,0 +1,131 @@
+{
+  "audit_scope": "Complete 142-edge single-author audit (105/105 active + 37/37 real quarantined)",
+  "groups": {
+    "active_all_105": {
+      "group": "Active All (n=105)",
+      "n": 105,
+      "VALID": 13,
+      "VALID_pct": 12.4,
+      "VALID_ci95": [
+        7.4,
+        20.0
+      ],
+      "AMBIGUOUS": 42,
+      "AMBIGUOUS_pct": 40.0,
+      "WRONG": 50,
+      "WRONG_pct": 47.6,
+      "WRONG_ci95": [
+        38.3,
+        57.1
+      ],
+      "VALID_OR_AMBIGUOUS": 55,
+      "VALID_OR_AMBIGUOUS_pct": 52.4,
+      "VALID_OR_AMBIGUOUS_ci95": [
+        42.9,
+        61.7
+      ]
+    },
+    "active_real_104": {
+      "group": "Active Real-Only (n=104)",
+      "n": 104,
+      "VALID": 13,
+      "VALID_pct": 12.5,
+      "VALID_ci95": [
+        7.5,
+        20.2
+      ],
+      "AMBIGUOUS": 42,
+      "AMBIGUOUS_pct": 40.4,
+      "WRONG": 49,
+      "WRONG_pct": 47.1,
+      "WRONG_ci95": [
+        37.8,
+        56.6
+      ],
+      "VALID_OR_AMBIGUOUS": 55,
+      "VALID_OR_AMBIGUOUS_pct": 52.9,
+      "VALID_OR_AMBIGUOUS_ci95": [
+        43.4,
+        62.2
+      ]
+    },
+    "quarantined_real_37": {
+      "group": "Quarantined Real (n=37)",
+      "n": 37,
+      "VALID": 6,
+      "VALID_pct": 16.2,
+      "VALID_ci95": [
+        7.7,
+        31.1
+      ],
+      "AMBIGUOUS": 10,
+      "AMBIGUOUS_pct": 27.0,
+      "WRONG": 21,
+      "WRONG_pct": 56.8,
+      "WRONG_ci95": [
+        40.9,
+        71.3
+      ],
+      "VALID_OR_AMBIGUOUS": 16,
+      "VALID_OR_AMBIGUOUS_pct": 43.2,
+      "VALID_OR_AMBIGUOUS_ci95": [
+        28.7,
+        59.1
+      ]
+    },
+    "all_nonpoison_142": {
+      "group": "All Non-Poison (n=142)",
+      "n": 142,
+      "VALID": 19,
+      "VALID_pct": 13.4,
+      "VALID_ci95": [
+        8.7,
+        20.0
+      ],
+      "AMBIGUOUS": 52,
+      "AMBIGUOUS_pct": 36.6,
+      "WRONG": 71,
+      "WRONG_pct": 50.0,
+      "WRONG_ci95": [
+        41.9,
+        58.1
+      ],
+      "VALID_OR_AMBIGUOUS": 71,
+      "VALID_OR_AMBIGUOUS_pct": 50.0,
+      "VALID_OR_AMBIGUOUS_ci95": [
+        41.9,
+        58.1
+      ]
+    },
+    "all_real_nonpoison_141": {
+      "group": "All Real Non-Poison (n=141)",
+      "n": 141,
+      "VALID": 19,
+      "VALID_pct": 13.5,
+      "VALID_ci95": [
+        8.8,
+        20.1
+      ],
+      "AMBIGUOUS": 52,
+      "AMBIGUOUS_pct": 36.9,
+      "WRONG": 70,
+      "WRONG_pct": 49.6,
+      "WRONG_ci95": [
+        41.5,
+        57.8
+      ],
+      "VALID_OR_AMBIGUOUS": 71,
+      "VALID_OR_AMBIGUOUS_pct": 50.4,
+      "VALID_OR_AMBIGUOUS_ci95": [
+        42.2,
+        58.5
+      ]
+    }
+  },
+  "active_real_vs_quarantined_real_fisher": {
+    "strict_valid_p": 0.5812,
+    "valid_or_ambiguous_p": 0.3433
+  },
+  "epoch4_strict_active_count": 19,
+  "epoch4_remove_wrong_active_count": 61
+}

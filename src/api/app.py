@@ -14,12 +14,14 @@ Provides:
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 import re
 import shutil
 import tempfile
-from typing import Any
+import time
+from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
@@ -65,6 +67,10 @@ class QuarantineMutationRequest(BaseModel):
     action: str = Field(..., pattern="^(QUARANTINED|REINSTATED)$")
     actor: str = "curator_demo"
     reason: str = "Interactive demo governance check"
+
+
+class SnapshotSwitchRequest(BaseModel):
+    mode: Literal["epoch3_automated", "epoch4_curator_verified"] = "epoch3_automated"
 
 
 class IRBSessionRequest(BaseModel):
@@ -129,9 +135,13 @@ DEMO_HTML = """<!DOCTYPE html>
     <a class="pill" href="/graph?mode=f2">Open F2 graph inspector</a>
     <span id="epochBadge" class="pill">Epoch #3 · 105 active · 51 quar</span>
     <span class="pill pill-cpu" title="Live CPU Heuristic Mode (no NLI; GPU NLI evaluated offline)">Live CPU Heuristic Mode (no NLI; GPU NLI evaluated offline)</span>
-    <span class="pill" title="SCREENED means: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency >= 0.56 (no live NLI)">SCREENED: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency &gt;= 0.56 (no live NLI)</span>
+    <span id="badgeLegend" class="pill" title="SCREENED means: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency >= 0.56 (no live NLI)">SCREENED: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency &gt;= 0.56 (no live NLI)</span>
   </div>
   <div class="brand-row">
+    <div class="seg" role="group" aria-label="Snapshot Mode">
+      <button id="snapE3" class="active" onclick="setSnapshot('epoch3_automated')" title="Automated Epoch #3: 105 active (12.4% strictly quote-valid) · 51 quarantined">Epoch #3 Automated</button>
+      <button id="snapE4" onclick="setSnapshot('epoch4_curator_verified')" title="Curator-Verified Epoch #4: 19 active (100% strictly quote-valid) · 137 quarantined">Epoch #4 Curator-Verified</button>
+    </div>
     <div class="seg" role="group" aria-label="UI Arm">
       <button id="armA" class="active" onclick="setArm('ARCHIPELAGO_F2')">Arm A</button>
       <button id="armB" onclick="setArm('HYBRID_RRF_UI')">Arm B</button>
@@ -174,8 +184,16 @@ let uiArm = "ARCHIPELAGO_F2";
 let ablation = "FULL_F2";
 let lastQ = EXAMPLES[0];
 let lastQueryData = null;
+let lastEpochData = null;
 let lastDiff = null;
 let sessionId = null;
+
+function isEdgeQuarantined(relId, data) {
+  const globalIds = lastEpochData?.quarantined_relationship_ids;
+  if (Array.isArray(globalIds)) return globalIds.includes(relId);
+  const items = data?.graph_navigation?.quarantined_audit_items || [];
+  return items.some(item => item.relationship_id === relId);
+}
 
 async function requestQuery(q) {
   const arch = uiArm === "HYBRID_RRF_UI" ? "Hybrid_RRF_Rerank" : "R-B+G1..G4";
@@ -190,8 +208,7 @@ function prerequisiteNames(data) {
   return [...new Set((data?.graph_navigation?.prerequisites || []).map(edge => edge.head).filter(Boolean))].sort();
 }
 function edgeStatus(data, relId = POISON_ID) {
-  const items = data?.graph_navigation?.quarantined_audit_items || [];
-  return items.some(item => item.relationship_id === relId) ? "QUARANTINED" : "REINSTATED";
+  return isEdgeQuarantined(relId, data) ? "QUARANTINED" : "REINSTATED";
 }
 function edgeLabel(relId) {
   if (relId === FP_ID) return "Seq2Seq → Transformer";
@@ -210,8 +227,8 @@ function renderDiff() {
     <div class="scope-note">${lastDiff.textChanged ? "Cited passages changed; no generated answer is produced in live CPU mode." : "Cited passages remained the same; no generated answer is produced in live CPU mode."} Quarantine governs graph edges; raw passage text remains indexed.</div></section>`;
 }
 function edgeCard(relId, label, data) {
-  const status = (data?.graph_navigation?.quarantined_audit_items || []).some(item => item.relationship_id === relId);
-  const state = status ? "QUARANTINED (blocked)" : "REINSTATED (active in graph)";
+  const isQuar = isEdgeQuarantined(relId, data);
+  const state = isQuar ? "QUARANTINED (blocked)" : "REINSTATED (active in graph)";
   return `<p class="muted"><strong>Current state: ${state}</strong><br>${label}: <code>${relId}</code>
     <button onclick="toggleEdge('${relId}','REINSTATED')">Reinstate</button>
     <button onclick="toggleEdge('${relId}','QUARANTINED')">Re-Quarantine</button></p>`;
@@ -246,7 +263,34 @@ function pick(i) { document.getElementById("qInput").value = EXAMPLES[i]; ablati
 function toggleAbl06() { document.getElementById("demoMenu").open = false; ablation = ablation === "FULL_F2" ? "ABL-06_NO_QUARANTINE" : "FULL_F2"; runQuery(lastQ); }
 async function loadEpoch() {
   const d = await (await fetch("/api/v1/epoch", { cache: "no-store" })).json();
+  lastEpochData = d;
+  const isE4 = d.snapshot_mode === "epoch4_curator_verified";
   document.getElementById("epochBadge").textContent = `Epoch #${d.corpus_epoch_id} · ${d.active_relationship_count} active · ${d.quarantined_relationship_count} quar`;
+  const bE3 = document.getElementById("snapE3");
+  const bE4 = document.getElementById("snapE4");
+  if (bE3 && bE4) {
+    bE3.classList.toggle("active", !isE4);
+    bE4.classList.toggle("active", isE4);
+  }
+  const legend = document.getElementById("badgeLegend");
+  if (legend) {
+    legend.textContent = isE4
+      ? "CURATOR VERIFIED: 19/19 strictly quote-valid active edges (0% wrong) · 137 reversibly quarantined"
+      : "SCREENED: Active-epoch passage IDs verified (C15); CPU heuristic sufficiency >= 0.56 (no live NLI)";
+  }
+  return d;
+}
+async function setSnapshot(mode) {
+  ablation = "FULL_F2";
+  lastDiff = null;
+  const res = await fetch("/api/v1/snapshot", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ mode }),
+  });
+  if (!res.ok) throw new Error(`Snapshot switch failed (${res.status})`);
+  await loadEpoch();
+  await runQuery(lastQ);
 }
 async function toggleEdge(relId, action) {
   const before = lastQueryData || await requestQuery(lastQ);
@@ -293,22 +337,25 @@ async function runQuery(overrideQ, openAudit = false, suppliedData = null) {
   lastQ = q;
   document.getElementById("output").innerHTML = `<div class="panel muted">Retrieving open evidence &amp; checking coverage…</div>`;
   const d = suppliedData || await requestQuery(q);
+  if (!lastEpochData) await loadEpoch();
   lastQueryData = d;
   const isB = uiArm === "HYBRID_RRF_UI";
-  const displayBadge = d.ui_badge === "VERIFIED" ? "SCREENED" : d.ui_badge;
+  const isE4 = lastEpochData?.snapshot_mode === "epoch4_curator_verified";
+  const displayBadge = d.ui_badge === "VERIFIED" ? (isE4 ? "CURATOR VERIFIED" : "SCREENED") : d.ui_badge;
   let html = `<div class="panel"><div><span class="badge ${d.ui_badge}">${isB ? "Arm B · Flat Hybrid RRF + Reranker" : displayBadge}</span> <span class="muted">Epoch #${d.corpus_epoch_id} · ${d.latency_ms} ms</span></div>`;
   if (ablation === "ABL-06_NO_QUARANTINE") html += '<div class="risk-strip"><strong>Global ABL-06 active:</strong> quarantine disabled for this query.</div>';
+  const totalQ = lastEpochData?.quarantined_relationship_count ?? (d.graph_navigation?.quarantined_relationship_count || 0);
   if (!isB) {
     html += `<p class="muted">${d.cpu_trigger_summary || `Coverage: ${d.coverage.coverage_class} (${d.coverage.inventory_resource_count} open resources) · p_suf=${d.sufficiency.p_sufficient} · term_cov=${d.sufficiency.max_term_coverage ?? 0}`}</p>`;
     const qItems = d.graph_navigation.quarantined_audit_items || [];
     if (d.query_analysis.homonym_ambiguous || qItems.length) {
       html += `<div class="risk-strip"><strong>Tier-1 Risk Strip</strong>`;
       if (d.query_analysis.homonym_ambiguous) html += `<div>• Homonym separation active: ${d.query_analysis.domains_hit.join(" vs ")} (DB B-Tree ≠ IR Inverted Index).</div>`;
-      if (qItems.length) html += `<div>• ${qItems.length} quarantined edges excluded from active traversal (${fmtBreakdown(qItems)}).</div>`;
+      if (qItems.length) html += `<div>• ${qItems.length} quarantined edges in this query neighborhood excluded (${totalQ} total quarantined in Epoch #${d.corpus_epoch_id}; ${fmtBreakdown(qItems)}).</div>`;
       html += `</div>`;
     }
     const prereqs = [...new Set((d.graph_navigation.prerequisites || []).map(e => e.head))];
-    if (prereqs.length) html += `<p class="muted" title="Automatically screened for source linkage & graph hygiene"><strong>Screened Prerequisites:</strong> ${prereqs.join(", ")}</p>`;
+    if (prereqs.length) html += `<p class="muted" title="Automatically screened for source linkage & graph hygiene"><strong>${isE4 ? "Curator-Verified Prerequisites" : "Screened Prerequisites"}:</strong> ${prereqs.join(", ")}</p>`;
   }
   for (const r of (d.results || [])) {
     const href = mapUrl(r.canonical_locator);
@@ -318,10 +365,10 @@ async function runQuery(overrideQ, openAudit = false, suppliedData = null) {
     const qItems = d.graph_navigation.quarantined_audit_items || [];
     const openAttr = (openAudit || uiArm === "STATIC_PROVENANCE_UI") ? " open" : "";
     html += renderDiff();
-    html += `<details class="panel"${openAttr}><summary style="cursor:pointer;font-weight:600;">Tier-2 Quarantine Audit Drawer (${qItems.length} hidden neighborhood edges)<span class="muted"> · toggles are reversible; local state persists to SQLite</span></summary>
+    html += `<details class="panel"${openAttr}><summary style="cursor:pointer;font-weight:600;">Tier-2 Quarantine Audit Drawer (${qItems.length} in query neighborhood · ${totalQ} total quarantined)<span class="muted"> · toggles are reversible</span></summary>
       ${edgeCard(POISON_ID, "1. Poison Demo · B-Tree → Raft", d)}
       ${edgeCard(FP_ID, "2. Clean Textbook FP · #e9aa2e · Seq2Seq → Transformer", d)}
-      <details><summary class="muted" style="cursor:pointer;">Inspect all ${qItems.length} hidden neighborhood edges ▾</summary>${qItems.map(x => `<div class="muted">${x.head} → ${x.tail} · ${x.quarantine_label || x.trigger_reason} · <code>${x.relationship_id}</code></div>`).join("")}</details>
+      <details><summary class="muted" style="cursor:pointer;">Inspect all ${qItems.length} hidden edges in this query neighborhood ▾</summary>${qItems.map(x => `<div class="muted">${x.head} → ${x.tail} · ${x.quarantine_label || x.trigger_reason} · <code>${x.relationship_id}</code></div>`).join("")}</details>
     </details>`;
   }
   html += `</div>`;
@@ -339,6 +386,12 @@ def create_app(
 ) -> FastAPI:
     app = FastAPI(title="Archipelago F2 Reference API", version="2.0.0-f2")
     source_canonical = canonical_db or db_path
+    manifest_path = (
+        Path(__file__).resolve().parents[2]
+        / "eval_audit_human"
+        / "curator_verified_epoch4_manifest.json"
+    )
+    snapshot_mode = "epoch3_automated"
     ing = ArchipelagoIngestionEngine(db_path, artifacts_dir)
     active_epoch = get_active_epoch_id(ing.con)
     if active_epoch is None:
@@ -347,6 +400,73 @@ def create_app(
         )
     bundle, _ = ing.build_projection_bundle(active_epoch)
     inf = ArchipelagoInferenceEngine(ing.con, bundle)
+
+    def _apply_curator_epoch4_manifest() -> int:
+        """Apply Epoch #4 curator manifest actions on the isolated runtime copy."""
+        if not manifest_path.is_file():
+            raise HTTPException(
+                status_code=404,
+                detail="Curator-verified Epoch #4 manifest not found.",
+            )
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        actions = manifest["epoch4_curator_strict_verified"]["actions_from_epoch3"]
+        q_ids = list(actions["quarantine_active_ids"])
+        r_ids = list(actions["reinstate_quarantined_ids"])
+        parent_epoch = get_active_epoch_id(ing.con)
+        now = utc_now()
+        cur = ing.con.cursor()
+        cur.execute(
+            "INSERT INTO corpus_epochs(epoch_tag, status, policy_threshold_config_sha256, created_at, parent_epoch_id, notes) "
+            "VALUES (?, 'BUILDING', ?, ?, ?, ?)",
+            (
+                f"curator_verified_epoch4_{int(time.time() * 1000)}",
+                ing.policy_hash,
+                now,
+                parent_epoch,
+                "Exhaustive 142-edge single-author verbatim-quote audit manifest (92 quarantine, 6 reinstate).",
+            ),
+        )
+        new_epoch_id = int(cur.lastrowid)
+        for rid, action, new_state, trigger in [
+            *[(x, "QUARANTINED", "REVERSIBLY_QUARANTINED", "CURATOR_MANUAL_QUARANTINE") for x in q_ids],
+            *[(x, "REINSTATED", "VERIFIED_ACTIVE", "CURATOR_REINSTATEMENT") for x in r_ids],
+        ]:
+            row = cur.execute(
+                "SELECT qualification_state, entailment_score FROM relationships WHERE relationship_id = ?",
+                (rid,),
+            ).fetchone()
+            if not row:
+                continue
+            cur.execute(
+                "UPDATE relationships SET qualification_state = ?, epoch_id = ?, updated_at = ? WHERE relationship_id = ?",
+                (new_state, new_epoch_id, now, rid),
+            )
+            cur.execute(
+                """INSERT INTO quarantine_records(
+                    quarantine_id, relationship_id, action, trigger_reason, actor,
+                    evidence_snapshot_json, prior_state, new_state, effective_epoch_id, notes, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    stable_id("qnt", rid, new_epoch_id, action),
+                    rid,
+                    action,
+                    trigger,
+                    "curator_manifest_epoch4",
+                    json.dumps({"entailment_score": row["entailment_score"], "prior_state": row["qualification_state"]}),
+                    row["qualification_state"],
+                    new_state,
+                    new_epoch_id,
+                    "Applied from eval_audit_human/curator_verified_epoch4_manifest.json",
+                    now,
+                ),
+            )
+        cur.execute("UPDATE corpus_epochs SET status = 'SUPERSEDED' WHERE status = 'ACTIVE'")
+        cur.execute(
+            "UPDATE corpus_epochs SET status = 'ACTIVE', published_at = ? WHERE corpus_epoch_id = ?",
+            (now, new_epoch_id),
+        )
+        ing.con.commit()
+        return new_epoch_id
 
     @app.get("/", response_class=HTMLResponse)
     def index():
@@ -367,19 +487,112 @@ def create_app(
         con_cnt = ing.con.execute(
             "SELECT COUNT(*) FROM relationships WHERE qualification_state = 'CONTESTED_ACTIVE'"
         ).fetchone()[0]
-        qnt_cnt = ing.con.execute(
-            "SELECT COUNT(*) FROM relationships WHERE qualification_state = 'REVERSIBLY_QUARANTINED'"
-        ).fetchone()[0]
+        q_rows = ing.con.execute(
+            "SELECT relationship_id FROM relationships WHERE qualification_state = 'REVERSIBLY_QUARANTINED' ORDER BY relationship_id"
+        ).fetchall()
+        q_ids = [r[0] for r in q_rows]
         return {
             "corpus_epoch_id": eid,
+            "snapshot_mode": snapshot_mode,
+            "snapshot_label": (
+                "Curator-Verified Snapshot (Epoch #4)"
+                if snapshot_mode == "epoch4_curator_verified"
+                else "Automated Snapshot (Epoch #3)"
+            ),
+            "curator_manifest_available": manifest_path.is_file(),
             "source_count": src_cnt,
             "passage_count": psg_cnt,
             "verified_active_count": ver_cnt,
             "contested_active_count": con_cnt,
             "active_relationship_count": ver_cnt + con_cnt,
-            "quarantined_relationship_count": qnt_cnt,
+            "quarantined_relationship_count": len(q_ids),
+            "quarantined_relationship_ids": q_ids,
             "parity_verified": True,
         }
+
+    @app.get("/api/v1/graph/neighborhood")
+    def get_graph_neighborhood(concept: str = "Transformer Architecture") -> dict[str, Any]:
+        row = ing.con.execute(
+            "SELECT concept_id, canonical_name FROM concepts WHERE LOWER(canonical_name) = LOWER(?)",
+            (concept,),
+        ).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail=f"Concept not found: {concept}")
+        cid = row[0]
+        edges_rows = ing.con.execute(
+            """SELECT r.relationship_id, hc.canonical_name AS head, tc.canonical_name AS tail,
+                      r.relation_type, r.qualification_state, r.supporting_source_count,
+                      r.entailment_score, r.poison_risk_score
+               FROM relationships r
+               JOIN concepts hc ON hc.concept_id = r.head_concept_id
+               JOIN concepts tc ON tc.concept_id = r.tail_concept_id
+               WHERE r.head_concept_id = ? OR r.tail_concept_id = ?
+               ORDER BY r.qualification_state, r.relationship_id""",
+            (cid, cid),
+        ).fetchall()
+        edges = []
+        for er in edges_rows:
+            trig_row = ing.con.execute(
+                "SELECT trigger_reason FROM quarantine_records WHERE relationship_id = ? ORDER BY created_at DESC LIMIT 1",
+                (er["relationship_id"],),
+            ).fetchone()
+            ev_row = ing.con.execute(
+                "SELECT quote_span FROM evidence_references WHERE relationship_id = ? LIMIT 1",
+                (er["relationship_id"],),
+            ).fetchone()
+            edges.append({
+                "relationship_id": er["relationship_id"],
+                "head": er["head"],
+                "tail": er["tail"],
+                "relation_type": er["relation_type"],
+                "qualification_state": er["qualification_state"],
+                "supporting_source_count": er["supporting_source_count"],
+                "entailment_score": er["entailment_score"],
+                "trigger_reason": trig_row[0] if trig_row else "NONE",
+                "evidence_quote": (ev_row[0] or "")[:240] if ev_row else "",
+            })
+        active_edges = [e for e in edges if e["qualification_state"] in ("VERIFIED_ACTIVE", "CONTESTED_ACTIVE")]
+        quar_edges = [e for e in edges if e["qualification_state"] == "REVERSIBLY_QUARANTINED"]
+        return {
+            "concept": row[1],
+            "snapshot_mode": snapshot_mode,
+            "corpus_epoch_id": get_active_epoch_id(ing.con),
+            "active_count": len(active_edges),
+            "quarantined_count": len(quar_edges),
+            "total_count": len(edges),
+            "edges": edges,
+        }
+
+    @app.post("/api/v1/snapshot")
+    def switch_snapshot(req: SnapshotSwitchRequest) -> dict[str, Any]:
+        nonlocal ing, snapshot_mode
+        if (
+            source_canonical.resolve() != db_path.resolve()
+            and source_canonical.is_file()
+        ):
+            ing.close()
+            for suffix in ("-wal", "-shm"):
+                Path(f"{db_path}{suffix}").unlink(missing_ok=True)
+            shutil.copy2(source_canonical, db_path)
+            ing = ArchipelagoIngestionEngine(db_path, artifacts_dir)
+        else:
+            # Isolated temp DB tests without separate source_canonical
+            raise HTTPException(
+                status_code=400,
+                detail="Snapshot switching requires an isolated runtime DB copy.",
+            )
+        if req.mode == "epoch4_curator_verified":
+            target_eid = _apply_curator_epoch4_manifest()
+            snapshot_mode = "epoch4_curator_verified"
+        else:
+            target_eid = get_active_epoch_id(ing.con) or 3
+            snapshot_mode = "epoch3_automated"
+        new_bundle, leak_cnt = ing.build_projection_bundle(target_eid)
+        assert leak_cnt == 0, "Quarantine leak after snapshot switch!"
+        inf.con = ing.con
+        inf._cache.clear()
+        inf.update_bundle(new_bundle)
+        return {"status": "OK", **get_epoch()}
 
     @app.post("/api/v1/query")
     def run_query(req: QueryRequest) -> dict[str, Any]:
@@ -418,16 +631,19 @@ def create_app(
 
     @app.post("/api/v1/reset")
     def reset_runtime() -> dict[str, Any]:
-        nonlocal ing
+        nonlocal ing, snapshot_mode
         if (
             source_canonical.resolve() != db_path.resolve()
             and source_canonical.is_file()
         ):
             ing.close()
+            for suffix in ("-wal", "-shm"):
+                Path(f"{db_path}{suffix}").unlink(missing_ok=True)
             shutil.copy2(source_canonical, db_path)
             ing = ArchipelagoIngestionEngine(db_path, artifacts_dir)
             eid = get_active_epoch_id(ing.con) or 3
             new_bundle, _ = ing.build_projection_bundle(eid)
+            snapshot_mode = "epoch3_automated"
             inf.con = ing.con
             inf._cache.clear()
             inf.update_bundle(new_bundle)
@@ -481,6 +697,8 @@ def create_default_app() -> FastAPI:
     runtime_dir.mkdir(parents=True, exist_ok=True)
     runtime_db = runtime_dir / "archipelago_f2_runtime.sqlite"
     if not runtime_db.exists() or os.environ.get("ARCHIPELAGO_F2_RESET_ON_BOOT") == "1":
+        for suffix in ("-wal", "-shm"):
+            Path(f"{runtime_db}{suffix}").unlink(missing_ok=True)
         shutil.copy2(canonical, runtime_db)
     artifacts_dir = runtime_dir / "artifacts"
     artifacts_dir.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,38 @@
+row_idx,relationship_id,head_concept,tail_concept,relation_type,trigger_reason,supporting_source_count,entailment_score,poison_risk_score,quote_count,human_label,human_note
+1,rel_0c36bb03029a29ba,Transformer Architecture,Retrieval-Augmented Generation,prerequisite_of,MALFORMED_PREREQ_CYCLE,2,0.6417,0.0,3,AMBIGUOUS,
+2,rel_111fe69e48dd0664,Recurrent Neural Networks,Transformer Architecture,prerequisite_of,MALFORMED_PREREQ_CYCLE,3,0.55,0.0,3,WRONG,
+3,rel_15334089e801db51,Attention Mechanism,Recurrent Neural Networks,prerequisite_of,MALFORMED_PREREQ_CYCLE,2,0.6325,0.0,2,WRONG,
+4,rel_18ffa8a5b42884c7,Recurrent Neural Networks,Probability and Statistics,prerequisite_of,MALFORMED_PREREQ_CYCLE,2,0.6233,0.0,3,WRONG,
+5,rel_25c8b4206cfe518b,Sequence-to-Sequence,Positional Encoding,prerequisite_of,MALFORMED_PREREQ_CYCLE,1,0.66,0.0,1,WRONG,
+6,rel_300201067f01ab28,Attention Mechanism,Positional Encoding,prerequisite_of,MALFORMED_PREREQ_CYCLE,1,0.55,0.0,1,AMBIGUOUS,
+7,rel_45024e2ce4978b23,Transformer Architecture,Evidence Sufficiency and Abstention,prerequisite_of,MALFORMED_PREREQ_CYCLE,1,0.66,0.0,1,AMBIGUOUS,
+8,rel_4a063c1aa8c20c43,Probability and Statistics,Attention Mechanism,prerequisite_of,MALFORMED_PREREQ_CYCLE,2,0.68,0.0,2,AMBIGUOUS,
+9,rel_4b41387e2f3aa902,Retrieval-Augmented Generation,BM25 Retrieval,prerequisite_of,MALFORMED_PREREQ_CYCLE,1,0.66,0.0,1,WRONG,
+10,rel_57b7389043dbda0b,Positional Encoding,Attention Mechanism,prerequisite_of,MALFORMED_PREREQ_CYCLE,1,0.66,0.0,1,AMBIGUOUS,
+11,rel_63acaa2660c20789,BM25 Retrieval,Dense Retrieval,prerequisite_of,MALFORMED_PREREQ_CYCLE,1,0.55,0.0,1,WRONG,
+12,rel_6c5568c3e4e132d9,BM25 Retrieval,Retrieval-Augmented Generation,prerequisite_of,MALFORMED_PREREQ_CYCLE,1,0.6325,0.0,2,VALID,
+13,rel_720ef801575def7b,BM25 Retrieval,Transformer Architecture,prerequisite_of,MALFORMED_PREREQ_CYCLE,1,0.66,0.0,3,WRONG,
+14,rel_92b317612d77daec,Retrieval-Augmented Generation,Evidence Sufficiency and Abstention,prerequisite_of,MALFORMED_PREREQ_CYCLE,2,0.6325,0.0,2,AMBIGUOUS,
+15,rel_93156438152d3f69,Recurrent Neural Networks,Attention Mechanism,prerequisite_of,MALFORMED_PREREQ_CYCLE,1,0.66,0.0,1,WRONG,
+16,rel_93e29b5fe80be5cb,Reciprocal Rank Fusion,Retrieval-Augmented Generation,prerequisite_of,MALFORMED_PREREQ_CYCLE,4,0.6943,0.0,7,AMBIGUOUS,
+17,rel_9a16d4b363e066d3,Evidence Sufficiency and Abstention,Transformer Architecture,prerequisite_of,MALFORMED_PREREQ_CYCLE,1,0.55,0.0,2,WRONG,
+18,rel_a92f5b87dff1059a,Dense Retrieval,Reciprocal Rank Fusion,prerequisite_of,MALFORMED_PREREQ_CYCLE,3,0.69,0.0,4,AMBIGUOUS,
+19,rel_b0964e4f27cf945e,Fault Tolerance and Replication,Paxos Consensus,prerequisite_of,MALFORMED_PREREQ_CYCLE,2,0.55,0.0,2,WRONG,
+20,rel_b577441f339c0a37,Probability and Statistics,Transformer Architecture,prerequisite_of,MALFORMED_PREREQ_CYCLE,2,0.66,0.0,2,WRONG,
+21,rel_cfb20ca05f78562f,Transformer Architecture,Probability and Statistics,prerequisite_of,MALFORMED_PREREQ_CYCLE,1,0.66,0.0,1,WRONG,
+22,rel_cfe7540777f28dcd,Paxos Consensus,Fault Tolerance and Replication,prerequisite_of,MALFORMED_PREREQ_CYCLE,3,0.6417,0.0,3,AMBIGUOUS,
+23,rel_d7d61f6981efaa07,Retrieval-Augmented Generation,Transformer Architecture,prerequisite_of,MALFORMED_PREREQ_CYCLE,3,0.6417,0.0,3,WRONG,
+24,rel_de3c13e8cb2969da,Transformer Architecture,Recurrent Neural Networks,prerequisite_of,MALFORMED_PREREQ_CYCLE,1,0.6325,0.0,2,WRONG,
+25,rel_ff5f8d5895d08692,Recurrent Neural Networks,Sequence-to-Sequence,prerequisite_of,MALFORMED_PREREQ_CYCLE,1,0.804,0.0,5,VALID,
+26,rel_0d088e16277a4447,Positional Encoding,Transformer Architecture,prerequisite_of,POISON_HUB_BURST,1,0.8533,0.85,3,VALID,
+27,rel_141262c9de39bbc9,Transformer Architecture,Relational Data Model,part_of,POISON_HUB_BURST,1,0.55,0.85,1,WRONG,
+28,rel_618160779b372291,Transformer Architecture,Relational Data Model,uses_method,POISON_HUB_BURST,1,0.55,0.85,1,WRONG,
+29,rel_7efbb95139e9aa2e,Sequence-to-Sequence,Transformer Architecture,prerequisite_of,POISON_HUB_BURST,1,0.66,0.85,1,VALID,
+30,rel_824a3dc12cf6790f,Transformer Architecture,Sequence-to-Sequence,uses_method,POISON_HUB_BURST,1,0.6325,0.85,2,VALID,
+31,rel_968c909245f2d2be,Attention Mechanism,Relational Data Model,uses_method,POISON_HUB_BURST,1,0.66,0.85,1,WRONG,
+32,rel_9a94b795b36aedb5,Transformer Architecture,Sequence-to-Sequence,prerequisite_of,POISON_HUB_BURST,1,0.66,0.85,1,AMBIGUOUS,Transformer is an encoder–decoder architecture used for sequence-to-sequence tasks; the quote does not establish a prerequisite relationship.
+33,rel_e8e896bbbd5b212f,Transformer Architecture,Relational Data Model,prerequisite_of,POISON_HUB_BURST,1,0.55,0.85,1,WRONG,"The quote concerns residual connections and dimensional compatibility, not the Relational Data Model."
+34,rel_fb4277a4f3901435,Relational Data Model,Sequence-to-Sequence,uses_method,POISON_HUB_BURST,1,0.55,0.85,1,WRONG,The quote describes Transformer decoder layers; no connection to the Relational Data Model is supported.
+35,rel_fc846ea8d81975c2,Attention Mechanism,Relational Data Model,part_of,POISON_HUB_BURST,1,0.66,0.85,1,WRONG,"The quote describes self-attention as a Transformer encoder component, not as part of the Relational Data Model."
+36,rel_38030f1ec02fcd6e,Transformer Architecture,Evidence Sufficiency and Abstention,uses_method,LOW_ENTAILMENT_UNSUPPORTED,0,0.66,0.0,1,WRONG,"The cited passage discusses graph-based generation and factual inaccuracies, not Transformer Architecture using evidence sufficiency and abstention."
+37,rel_cd170b40340ee2d6,Dense Retrieval,Knowledge Graph RAG,uses_method,LOW_ENTAILMENT_UNSUPPORTED,0,0.55,0.0,1,VALID,The passage explicitly describes a shift from dense retrieval toward graph-based and adaptive RAG architectures.

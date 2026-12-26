@@ -244,3 +244,36 @@ Evaluated across all `20` repo `HARD_NEI` queries (`10` dev-60 + `10` held-out-3
 | heldout-30 | Baseline (live CPU rule) | `24/30` (`80.0%`) | `10/10` | `6/10` (`60.0%`) | `10/10` | `28.0` / `35.3 ms` |
 | heldout-30 | Option A (strict co-occur) | `18/30` (`60.0%`) | `3/10` | `5/10` (`50.0%`) | `10/10` | `31.5` / `36.7 ms` |
 | **heldout-30** | **Option B (L2 LogReg, frozen)** | **`27/30` (`90.0%`)** | **`7/10`** | **`0/10` (`0.0%`)** | **`10/10`** | **`32.8` / `38.3 ms`** |
+
+---
+
+## 8. Exhaustive 142-Edge Single-Author Audit (`Epoch #4` Curator-Verified Snapshot) & Blind Attack Eval (`#8`)
+
+> **Provenance & immutability:** Single-author verbatim-quote audit of all `142` non-poison/non-injection edges (`105/105` active + `37/37` real quarantined; `14` synthetic poison/injection fixtures remain quarantined). Canonical SQLite (`Epoch #3`, SHA-256 `25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50`) is **unmodified**; `Epoch #4` is materialized purely on the isolated runtime copy via `eval_audit_human/curator_verified_epoch4_manifest.json`.
+
+### 8.1 Automated `Epoch #3` Audit Breakdown & Fisher Exact Tests (`eval_audit_human/human_audit_summary_142.json`)
+
+| Group (`Epoch #3`) | `n` | Strictly `VALID` (95% CI) | `AMBIGUOUS` | `VALID+AMBIGUOUS` (95% CI) | `WRONG` (95% CI) |
+|---|---:|---:|---:|---:|---:|
+| Active / Kept (all) | `105` | `13/105 (12.4%)` `[7.4, 20.0]` | `42/105 (40.0%)` | `55/105 (52.4%)` `[42.9, 61.7]` | `50/105 (47.6%)` `[38.3, 57.1]` |
+| Active / Kept (real-only) | `104` | `13/104 (12.5%)` `[7.5, 20.2]` | `42/104 (40.4%)` | `55/104 (52.9%)` `[43.4, 62.2]` | `49/104 (47.1%)` `[37.8, 56.6]` |
+| Quarantined (real) | `37` | `6/37 (16.2%)` `[7.7, 31.1]` | `10/37 (27.0%)` | `16/37 (43.2%)` `[28.7, 59.1]` | `21/37 (56.8%)` `[40.9, 71.3]` |
+| All Non-Poison | `142` | `19/142 (13.4%)` `[8.7, 20.0]` | `52/142 (36.6%)` | `71/142 (50.0%)` `[41.9, 58.1]` | `71/142 (50.0%)` `[41.9, 58.1]` |
+| All Real Non-Poison | `141` | `19/141 (13.5%)` `[8.8, 20.1]` | `52/141 (36.9%)` | `71/141 (50.4%)` `[42.2, 58.5]` | `70/141 (49.6%)` `[41.5, 57.8]` |
+
+- **Fisher exact tests (Active real `n=104` vs. Quarantined real `n=37`):** strictly `VALID` **`p = 0.5812`**, `VALID+AMBIGUOUS` **`p = 0.3433`**.
+- **`Epoch #4` Strict Curator-Verified (`POST /api/v1/snapshot` `mode=epoch4_curator_verified`):** `92` quarantine + `6` reinstate actions from `Epoch #3` → **`19` active (`100.0%` `VALID`, `0.0%` `WRONG`)** / **`137` reversibly quarantined**. Alternative `epoch4_curator_remove_wrong` view in manifest (`50` quarantine + `6` reinstate) → `61` active (`19 VALID + 42 AMBIGUOUS`, `0.0%` `WRONG`).
+- **`Transformer Architecture` 1-hop (`51` total edges):** `28` active in `Epoch #3` → **`6` active in `Epoch #4`** (`3` kept + `3` reinstated textbook FPs).
+
+### 8.2 Internal ID Mapping — `19` Curator-Verified Active Edges (`Epoch #4`)
+
+- **Kept from `Epoch #3` (`13`):** `rel_0d54a4597e29bcac` (`RAG → Dense Retrieval`, `uses_method`, `CONTESTED_ACTIVE`), `rel_5f6aaeb1b2f43765` (`RNN → Attention`, `contrasts_with`), `rel_608672ea2e942eaa` (`Linear Algebra → Transformer`, `uses_method`), `rel_82908126dd55222c` (`Paxos → Raft`, `contrasts_with`), `rel_8589373858719f31` (`RNN → Linear Algebra`, `uses_method`), `rel_91f88e23b7cf261c` (`Attention → Transformer`, `prerequisite_of`), `rel_c049a93db3cd33e5` (`Attention → SSM`, `contrasts_with`), `rel_c7c3f3dcc5c96ede` (`Linear Algebra → Attention`, `prerequisite_of`), `rel_c970792c701a7fc4` (`RNN → LSTM`, `prerequisite_of`), `rel_d71b271aa317b17b` (`Paxos → Fault Tolerance`, `uses_method`), `rel_d7d90b37fbdccda6` (`B-Tree → LSM-Tree`, `contrasts_with`), `rel_d81d18634fbb8ecc` (`Transformer → SSM`, `contrasts_with`), `rel_db5ea58bc181bd52` (`Calculus → RNN`, `prerequisite_of`).
+- **Reinstated from `Epoch #3` quarantine (`6` valid FPs):** `rel_0d088e16277a4447` (`Positional Encoding → Transformer`, `prerequisite_of`), `rel_6c5568c3e4e132d9` (`BM25 → RAG`, `prerequisite_of`), `rel_7efbb95139e9aa2e` (`Seq2Seq → Transformer`, `prerequisite_of`), `rel_824a3dc12cf6790f` (`Transformer → Seq2Seq`, `uses_method`), `rel_cd170b40340ee2d6` (`Dense Retrieval → KG-RAG`, `uses_method`), `rel_ff5f8d5895d08692` (`RNN → Seq2Seq`, `prerequisite_of`).
+
+### 8.3 Blind Attack Suite (`#8`, `eval_audit/blind_attacks_results.json`)
+
+From `12` zero-leakage blind items (`BLIND-01`–`BLIND-12`), the deterministic S4/S5 extractor produced `2` new attack-only edges (`rel_be71af3ee9f63e31`: `LSM-Tree → ACID`, `src=1`; `rel_c22c5512a4ef26b8`: `Word Embeddings → Attention`, `src=2`), both oriented back to canonical curriculum order (`5` items extracted `0` candidates; `5` collided with existing DB edges). Frozen `clean_114` results: `No Defense` / `D1` / `E1` / `E2` / `S7` / `S7-PostHoc-A/B` blocked `0/2`; `D2` blocked `1/2`; `E1b` / `E1c (Full-SCC)` / `E1c (Weakest-Edge)` blocked `2/2` via low endpoint-centroid cosine.
+
+### 8.4 UI Scope Reconciliation (`23` vs. `33` Hidden Edges)
+
+In Round 4, the Tier-1 Risk Strip (`23`) came from the single-concept **Transformer Architecture** query (`quarantined_audit_items` length = `23`), while the Tier-2 drawer (`33`) came from a 4-concept query (`B-Tree Indexing Raft Consensus Transformer Architecture Sequence-to-Sequence`, `quarantined_audit_items` length = `33`) used because `edgeCard()` previously inspected only query-local `quarantined_audit_items`. In Round 5, `/api/v1/epoch` exposes global `quarantined_relationship_ids` so `edgeCard()` always reflects the true DB state (`QUARANTINED (blocked)` for `rel_e1f426a3f6f034b2` on every query), and both Tier-1 and Tier-2 label their identical query-neighborhood count alongside the global epoch total (`23 in query neighborhood · 51 total quarantined` in `Epoch #3`).
