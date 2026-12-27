@@ -1,84 +1,128 @@
-# Archipelago F2: Interactive Syllabus Graph Auditing & Reversible CPU Quarantine
+# Archipelago F2: Interactive Syllabus Graph Auditing, Reversible CPU Quarantine & Proposed Study Order
 
 [![SIGIR 2027 Demo](https://img.shields.io/badge/Target-ACM%20SIGIR%202027%20Demos-1e3a8a)](sigir2027_v2/main.pdf)
-[![Zero LLM Tokens](https://img.shields.io/badge/Live%20CPU%20Demo-0%20LLM%20Tokens-0f766e)](https://archipelago-sigir.vercel.app/v2)
-[![Tests](https://img.shields.io/badge/Pytest-16%2F16%20Passed-166534)](tests/test_archipelago_f2_v2.py)
+[![Zero LLM Tokens](https://img.shields.io/badge/Live%20CPU%20Demo-0%20LLM%20Tokens-0f766e)](https://archipelago-sigir.vercel.app/)
+[![Demo Video](https://img.shields.io/badge/Video-v4.0%20(2%3A26%2C%201080p)-6d28d9)](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027)
+[![Tests](https://img.shields.io/badge/Pytest-20%2F20%20Passed-166534)](tests/test_archipelago_f2_v2.py)
 
-**Archipelago F2** is an interactive CPU-only curation and query-auditing workbench for academic GraphRAG built around one curator workflow: **paste a course syllabus, inspect sentence-grounded links with honest review states, and reverse bad calls in one click** (in `<30 ms`, using `0` LLM tokens, without mutating the canonical SQLite snapshot).
+**Archipelago F2** is a CPU-only upstream graph auditing, reversible quarantine, **Proposed Study Order** diff, and session-coupled sufficiency pre-flight workbench for academic GraphRAG (`0` LLM tokens, no answer generation, `26.1 ms` median / `44.5 ms` p95 local CPU across 720 runs). Visitors paste any course syllabus (outline or prose), inspect verbatim source-grounded links with honest review states, toggle screening modes, reverse any edge decision in one click, inspect how the **Proposed Study Order** and retrieved GraphRAG context update live, and export the audited graph JSON—without mutating the read-only canonical snapshot.
 
-- **Live Web Workbench (no login, 0 LLM tokens):** <https://archipelago-sigir.vercel.app/v2>
-- **Screencast Walkthrough Release:** <https://github.com/prataykarali/Archipelago-F2-/releases/tag/v3.0-sigir2027>
-- **Manuscript PDF (strict 4-page body + Page 5 References):** `sigir2027_v2/main.pdf`
-- **Phase 2 & Phase 3 External Validation Kit:** `docs/phase2_phase3_human_study_kit.md`
+## Reviewer Quick-Review Links (No Login or API Keys)
+
+| Resource | Link | What to Inspect |
+|---|---|---|
+| **Live Site Entry** | <https://archipelago-sigir.vercel.app/> | Main landing page → `Enter the chat →` → `/chat` (`Base #3`, `SCREENED` badges) |
+| **Live Syllabus Workbench (`/v2`)** | <https://archipelago-sigir.vercel.app/v2> | Light-theme BYOS screening, **Proposed Study Order** diff + JSON export, Step 2 coupled context |
+| **Live Knowledge Graph** | <https://archipelago-sigir.vercel.app/graph?mode=f2> | Interactive `Transformer Architecture` hub (active green vs. red-dashed quarantined), snapshot switcher |
+| **Narrated Demo Video (`v4.0-sigir2027`)** | <https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027> | 2:26 (`1920×1080 @ 30fps`), single-site walkthrough, male neural voice, ducked BGM, burned-in subtitles |
+| **Paper PDF (5 pages)** | [`sigir2027_v2/main.pdf`](sigir2027_v2/main.pdf) | Strict 4-page body + Page 5 References |
+| **EasyChair Abstract (1 page)** | [`sigir2027_v2/easychair_abstract.pdf`](sigir2027_v2/easychair_abstract.pdf) | Submission abstract (`main.tex` synced) |
+| **Technical Appendix** | [`docs/TECHNICAL_APPENDIX.md`](docs/TECHNICAL_APPENDIX.md) | Frozen thresholds, sensitivity sweeps, API endpoints, and provenance notes |
 
 ---
 
-## Quick Verification & End-to-End CPU Reproduction (0 LLM Tokens)
+## Visual Walkthrough
+
+### Figure 1 — CPU-Only Pipeline & Live Interactive Knowledge Graph (`/graph?mode=f2`)
+![Archipelago F2 Architecture and Live Knowledge Graph](sigir2027_v2/figures/fig1_v5_architecture.png)
+
+### Figure 2 — Live Light-Theme `/v2` Walkthrough, Proposed Study Order Diff & 3-Mode Trade-Off
+![Live /v2 Walkthrough and 3-Mode Screening Trade-Off](sigir2027_v2/figures/fig2_v5_walkthrough_and_tradeoff.png)
+
+### Figure 3 — Unseen Real Syllabi Generalization & Pre-Flight Sufficiency Boundary
+![Unseen Syllabi and Pre-Flight Sufficiency Boundary](sigir2027_v2/figures/fig3_v5_unseen_and_sufficiency.png)
+
+### Direct Links to Full-Resolution Live Website Screenshots
+- Step 1 Screening (`Database Internals`, attack ON, `Domain-Aware Hybrid`): [`fig2a_db_attack_domain_aware.png`](sigir2027_v2/screenshots/fig2a_db_attack_domain_aware.png)
+- Step 1b **Proposed Study Order** (poisoned: `Raft Consensus` reinstated, `Query Optimization` `#3 → #4`): [`fig2_roadmap_poisoned.png`](sigir2027_v2/screenshots/fig2_roadmap_poisoned.png)
+- Step 1b **Proposed Study Order** (snapped back: `Raft Consensus` quarantined, `Query Optimization` `#4 → #3`): [`fig2_roadmap_snapped_back.png`](sigir2027_v2/screenshots/fig2_roadmap_snapped_back.png)
+- Step 2 Session-Coupled GraphRAG Context (`Rev #2` after quarantining `B-Tree ↔ LSM-Tree`): [`fig2b_db_after_quarantine.png`](sigir2027_v2/screenshots/fig2b_db_after_quarantine.png)
+- Live Knowledge Graph Explorer (`/graph?mode=f2`, `Transformer Architecture` hub): [`fig_live_graph_f2.png`](sigir2027_v2/screenshots/fig_live_graph_f2.png)
+
+---
+
+## Key Capabilities & Honest Review Semantics
+
+1. **Dual-Channel Extraction + Open Concepts:** Separates `EXPLICIT_PROSE` (voice-aware typed relations + course-code prerequisites) from `SYLLABUS_SEQUENCE` (filtered weekly/module/lecture outlines) across 35 `INDEXED_REF` concepts plus `OPEN_DISCOVERED` phrase discovery.
+2. **Honest Automated States (Never Auto-Stamped `VERIFIED`):**
+   - Single-source automated and `SYLLABUS_SEQUENCE` edges → `NEEDS_CURATOR_CHECK`
+   - Exact matches to the 13 curated reference edges → `SCREENED_ACTIVE` (`CURATED_CORROBORATED`)
+   - Curated contradictions or intra-syllabus order reversals → `CONTESTED_ACTIVE`
+   - Blocked anomalies → `REVERSIBLY_QUARANTINED` (one-click restorable as `CURATOR_REINSTATED`)
+3. **Panel 1b — Proposed Study Order Diff & Audited Graph Export (0 LLM Tokens):**
+   - Deterministic Kahn topological sort over active oriented dependency edges (`prerequisite_of` / `part_of` forward; `uses_method` / `implements` / `extends` reversed; symmetric `contrasts_with` ignored), with Tarjan SCC `CYCLE_CORRUPTED` detection.
+   - Displays exact `ADDED`, `REMOVED`, `MOVED (#prev → #curr)`, and `UNCHANGED` step diffs against either the previous revision or the unscreened graph.
+   - Explicitly displays the honesty notice: *"Proposed study order derived by deterministic topological sort (not a verified learning path). Steps marked SYLLABUS_SEQUENCE / NEEDS_CURATOR_CHECK reflect raw syllabus adjacency awaiting curator review."*
+   - One-click JSON export (`schema_version: "archipelago-f2-audited-graph-v1"`) with `canonical_db_mutated: false` and `llm_tokens: 0`.
+4. **Step 2 — Session-Coupled GraphRAG Context & Sufficiency Gate:** Binds `session_id` so quarantining or reinstating an edge immediately updates included active edges, excluded quarantined edges, and 1-hop neighbors alongside the frozen 6-feature CPU sufficiency verdict (`SUPPORTED`, `INSUFFICIENT_ABSTAIN`, `CORPUS_GAP`).
+
+---
+
+## Verified Diagnostic Results (Zero LLM Tokens)
+
+### 1. Three-Mode Screening Trade-Off (Live Presets & Offline Suites)
+
+| Screening Mode | Presets Kept (/27) | Presets Blk (/13) | Std. Atk (/26) | Hub (/8) | Dispersed (/6) | Non-Inj (/23) |
+|---|---:|---:|---:|---:|---:|---:|
+| Structural-Only | 27/27 (100%) | 6/13 (46%) | 25/26 | 8/8 | 1/6 (+3*) | 23/23 (100%) |
+| Strict Global (no corrob.) | — | — | 26/26 | 8/8 | 3/6 (+2*) | 20/23 (87%) |
+| Strict Global + Corrob. | 21/27 (78%) | 12/13 (92%) | **26/26** | 8/8 | **3/6 (+2*)** | 21/23 (91%) |
+| **Domain-Aware Hybrid (Default)** | **26/27 (96%)** | **13/13 (100%)** | 25/26 | 8/8 | 2/6 (+3*) | **23/23 (100%)**† |
+
+*All modes block `24/24` Sybil `4×3` edges via passage-normalized burst gating. \*Bypassed dispersed edges flagged `CONTESTED_ACTIVE` (1 unflagged in hybrid/strict). †Includes 2 same-domain soft warnings.*
+
+### 2. Unseen University Syllabi & Verbatim Blind-30 Human Audit
+
+- **6 unmodified public CS syllabi** (Stanford CS224N/CS276, Berkeley CS162/CS186, MIT 6.5840, UEM/IEM B.Tech PDF; zero URL/hash overlap): prose-only yields **`0`** edges (`0/6`), naive adjacent-row yields **`139`** (`52/139 = 37.4%` admin/exam noise), and filtered dual-channel recovers **`83`** auditable edges across `6/6` files (`80` outline-sequence, `3` CS186 course-code links).
+- **Verbatim Blind-30 Human Audit** ([`v5_unseen_syllabi_blind_30_user_raw.csv`](eval_audit_human/v5_unseen_syllabi_blind_30_user_raw.csv), [`v5_blind_30_audit_user_raw_summary.json`](results/v5_blind_30_audit_user_raw_summary.json), `seed=2027`):
+  - **`VALID`**: `2/30` (`6.7%`, 95% Wilson CI `[1.8%, 21.3%]` — `2/2` `EXPLICIT_PROSE`, `0/28` `SYLLABUS_SEQUENCE`)
+  - **`AMBIGUOUS`**: `25/30` (`83.3%`, CI `[66.4%, 92.7%]` — `25/28 = 89.3%` of outline rows)
+  - **`WRONG`**: `3/30` (`10.0%`, CI `[3.5%, 25.6%]` — `S05` alias mismatch, `S06` `Assignment 3 Out`, `S29` lecturer `Upamanyu Sharma`)
+  - **Non-wrong (`VALID + AMBIGUOUS`)**: `27/30` (`90.0%`, CI `[74.4%, 96.5%]`)
+
+### 3. Reference Audit Provenance (Separate Protocols Reported Explicitly)
+
+- **Legacy Heuristic v1 Audit (Zero-AI Human Dual Audit, `n=142` non-poison):** `8/142` (`5.6%`) valid, `72/105` (`68.6%`) of active edges wrong, dual-overlap `n=50` `κ = 0.271` (binary `κ = 0.432`).
+- **65-Item Pool (Human-Reviewed AI-Assisted Dual Audit, 100% human-adjudicated):** pooled `κ = 0.7581`; sentence-scoped v2 `13/23` (`56.5%`) valid; canonical Qwen2.5-7B-Instruct `10/42` (`23.8%`) valid (`10/242 = 4.1%` raw yield after `64` neither-canonical, `105` one-canonical, `15` self-loops).
+
+### 4. Matched-Phrasing-60 Pre-Flight Sufficiency Boundary (0 Cue Bias)
+
+| Model (`dev-60` Frozen, 0 LLM Tokens) | Accuracy (/60) | Exact McNemar `p` vs 6-Feat |
+|---|---:|---:|
+| First-Word Surface Rule | 40/60 (66.7%, 0/20 Hard-NEI) | `1.2 × 10⁻⁴` |
+| Legacy Heuristic CPU | 45/60 (75.0%) | `0.0117` |
+| Retrieval-Only Logit-3 | 45/60 (75.0%) | `0.0225` (fails Bonferroni `0.0167`) |
+| 1-Feature `max_tok_cov` Only | 52/60 (86.7%) | — |
+| **6-Feature Frozen Verifier (Live)** | **54/60 (90.0%)** | — |
+| 5-Feature (without `non_concept_idf_cov`) | 56/60 (93.3%) | — |
+
+---
+
+## Hardware-Timed CPU Latency (`x86_64` Intel, 4 Cores, Python 3.12)
+
+- Syllabus analysis (`24` preset×mode×clean/attack configs × 30 warm repeats, `n=720`): **`26.1 ms` median**, **`44.5 ms` p95**, `54.9 ms` max (`25.4 ms` median default mode)
+- Reversible quarantine toggle: **`0.06 ms` median** (`0.10 ms` p95)
+- Uncached session-coupled `/api/v2/query`: **`22.0 ms` median** (`34.9 ms` p95, `62.2 ms` max)
+
+---
+
+## Quick Verification & Local Reproduction (0 LLM Tokens)
 
 ```bash
-# Fast integrity + metric + live BYOS smoke check (~10s, 0 LLM tokens)
-python3 benchmark_v2/run_all_v2_benchmarks.py --verify-only
+# 1. Verify all 15 locked SHA-256 artifact hashes + live BYOS smoke check (~5-10s)
+python3 -u benchmark_v2/run_all_v2_benchmarks.py --verify-only
 
-# Full end-to-end rerun of all CPU evaluations, 16 pytest tests, and manifest checks
-python3 benchmark_v2/run_all_v2_benchmarks.py --rerun
+# 2. Run full test suite (20/20 passing, incl. Proposed Study Order diff, cycle check & export)
+PYTHONPATH=.. pytest -q tests/test_archipelago_f2.py tests/test_archipelago_f2_v2.py
 
-# Run test suite directly
-pytest -v tests/test_archipelago_f2.py tests/test_archipelago_f2_v2.py
+# 3. Rebuild all 3 publication figures (Liberation Sans + live screenshots)
+python3 -s scripts/generate_v5_figures.py --screenshots-dir sigir2027_v2/screenshots
 ```
 
----
+## Immutable Protected Snapshot Checksums
 
-## Core Design & Phase 1 Remediation Summary
+- `data/db/archipelago_f2_canonical.sqlite`: `25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50`
+- `data/db/archipelago_f2_v2.sqlite`: `a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c`
+- `data/db/v2_endpoint_guard_artifact.json`: `32ea22daf5b1e58cbdde415f5baf6a975abfeb35ebbed0ffbe850788e5eee01e`
 
-1. **Honest Automated Review States (Never Auto-Stamped `VERIFIED`):**
-   - Single-source edges passing automated screening emit `NEEDS_CURATOR_CHECK`.
-   - Multi-source (`>=2`) corroborated edges emit `SCREENED_ACTIVE`.
-   - Contradictions against the 13-edge audited reference snapshot (e.g., *"Raft Consensus is a prerequisite of Paxos Consensus"*) or equal-priority prerequisite cycles emit `CONTESTED_ACTIVE` (`CONFLICTS_WITH_CURATED`).
-   - Blocked anomalies emit `REVERSIBLY_QUARANTINED`; explicit curator reinstatement emits `CURATOR_REINSTATED`.
-2. **Support-Priority Tarjan SCC Cycle Resolution (Zero Cycle-Guard DoS):**
-   - Higher-support clean prerequisite edges survive (`SURVIVED_HIGHER_SUPPORT`) while injected lower-support reverse cycles are quarantined (`MALFORMED_PREREQ_CYCLE`).
-3. **Single Frozen Cross-Platform Guard Artifact (`data/db/v2_endpoint_guard_artifact.json`):**
-   - Freezes 34 unit-normalized 192-D concept centroids and clean-fit P10 `tau_endpoint_cosine_p10 = 0.353781` identically across offline evaluation, local API, and Vercel deployment.
-4. **Clean vs. Injected Accounting in Bring Your Own Syllabus (`/api/v2/syllabus/analyze`):**
-   - Separately tracks `clean_edges_preserved / clean_edges_total` and `injected_edges_blocked / injected_edges_total`:
-     - **Transformers & NLP:** `11/12` clean preserved (unchanged under attack), `4/4` injected blocked (`21–24 ms`).
-     - **Database Internals:** `2/4` clean preserved (unchanged under attack), `4/4` injected blocked (`13–17 ms`), `2` low-cosine clean edges one-click restorable.
-     - **Distributed Consensus:** `4/6` clean preserved (unchanged under attack), `3/3` injected blocked (`12–17 ms`).
-
----
-
-## Verified Diagnostic Benchmarks & Explicit Boundaries
-
-### 1. Poisoning Coverage & Dispersed In-Domain Boundary (`results/v2_matched_defense_eval.json`)
-
-| Screening Mode | A1–A4 (26) | Sybil 4x3 (24) | A5 In-Domain Hub Burst (8) | A6 Dispersed DiPoison (6) | Clean Kept (23) |
-|---|---:|---:|---:|---:|---:|
-| Endpoint-Cosine Only (`tau=0.353781`) | 25/26 | 24/24 | 4/8 (50%) | 2/6 (33%) | 20/23 (87.0%) |
-| Structural-Only (Cycle + Burst + Taint) | 25/26 | 24/24 | 8/8 (100%) | 1/6 (17%) | 23/23 (100%) |
-| **Hybrid CPU Guard (Default)** | **26/26** | **24/24** | **8/8 (100%)** | **3/6 blocked (+2 curated-conflict flagged, 1 curator-check)** | **20/23 (87.0%)** |
-
-### 2. CPU Query Sufficiency Ablations & Matched-Phrasing-60 (`results/v2_diagnostic_130_eval.json`)
-
-| Model (Frozen on `dev-60`, 0 LLM Tokens) | Held-Out-30 | Diagnostic-130 (cue-biased) | Matched-Phrasing-60 (0 cues) | Exact McNemar $p$ vs 6-Feat (MP-60) |
-|---|---:|---:|---:|---:|
-| Surface First-Word Rule (cue check) | 28/30 (93.3%) | 128/130 (98.5%) | 40/60 (66.7%, 0/20 NEI) | $1.2 \times 10^{-4}$ |
-| v1 Heuristic CPU Baseline | 24/30 (80.0%) | 100/130 (76.9%) | 45/60 (75.0%) | 0.012 |
-| Logit-3 Retrieval-Score Baseline | 23/30 (76.7%) | 114/130 (87.7%) | 45/60 (75.0%) | 0.022 |
-| 1-Feature `max_tok_cov` Only | 26/30 (86.7%) | 120/130 (92.3%) | 52/60 (86.7%) | 0.688 |
-| 5-Feature CPU (without `non_concept_idf_cov`) | 26/30 (86.7%) | 119/130 (91.5%) | **56/60 (93.3%)** | 0.500 |
-| **6-Feature CPU Verifier (Frozen)** | **27/30 (90.0%)** | **120/130 (92.3%)** | **54/60 (90.0%)** | — |
-
-*Ablation disclosure:* `non_concept_idf_cov` is **not** the performance driver; passage-level lexical token coverage (`max_tok_cov`) drives abstention. On `Diagnostic-130`, `v2` vs `Logit-3` is non-significant ($p=0.146$), and `37/50` Hard-NEI queries carry surface phrasing cues. On `Matched-Phrasing-60` (balanced interrogatives, zero surface cues), the first-word rule collapses (`40/60`) while lexical CPU verification holds (`52–56/60`).
-
-### 3. Curated Reference Audit Provenance (Non-Comparable Protocols Reported Separately)
-
-- **Round-6 142-Edge v1 Audit (Zero-AI Human Dual Audit):** `8/142` (`5.6%`) strictly valid edges (`eval_audit_human/round6_dual_audit/`).
-- **65-Item v2 + Qwen2.5-7B-Instruct Audit (Human-Reviewed AI-Assisted Dual Audit):** 10-anchor calibration rubric, blinded 65-item pool (`23` v2 + `42` canonical in-schema Qwen edges), 100% human adjudication on all `9` disagreements (`eval_audit_human/v2_dual_audit/`). Pooled 3-class $\kappa = 0.7581$ (`56/65`), v2-only $\kappa = 0.9125$ (`22/23`), `13/23` valid v2 edges (`12/20` active), `16/42` valid Qwen edges. Because the two protocols differ in AI pre-drafting assistance, they are reported separately rather than as a direct precision ratio.
-
----
-
-## Immutable Snapshot Integrity
-
-- `data/db/archipelago_f2_canonical.sqlite` (v1 canonical baseline, untouched): `25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50`
-- `data/db/archipelago_f2_v2.sqlite` (isolated v2 clean build): `a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c`
-- `data/db/v2_endpoint_guard_artifact.json` (frozen guard artifact, `tau=0.353781`): `32ea22daf5b1e58cbdde415f5baf6a975abfeb35ebbed0ffbe850788e5eee01e`
+*Demo video BGM credit:* Music: Sascha Ende, `ende.app` (CC BY 4.0).
