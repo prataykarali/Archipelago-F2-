@@ -35,17 +35,17 @@
 }
 
 % Balanced ACM SIGIR float and caption spacing (strict 4-page body + Page 5 References)
-\setlength{\textfloatsep}{4.0pt plus 1.0pt minus 1.0pt}
-\setlength{\dbltextfloatsep}{5.0pt plus 1.0pt minus 1.0pt}
-\setlength{\dblfloatsep}{3.5pt plus 1.0pt minus 1.0pt}
-\setlength{\abovecaptionskip}{2.2pt}
-\setlength{\belowcaptionskip}{1.2pt}
+\setlength{\textfloatsep}{3.8pt plus 1.0pt minus 1.0pt}
+\setlength{\dbltextfloatsep}{4.2pt plus 1.0pt minus 1.0pt}
+\setlength{\dblfloatsep}{3.2pt plus 1.0pt minus 1.0pt}
+\setlength{\abovecaptionskip}{2.0pt}
+\setlength{\belowcaptionskip}{1.0pt}
 \renewcommand{\topfraction}{0.95}
 \renewcommand{\bottomfraction}{0.85}
 \renewcommand{\dbltopfraction}{0.95}
 \renewcommand{\dblfloatpagefraction}{0.90}
 \renewcommand{\textfraction}{0.05}
-\emergencystretch=1.4em
+\emergencystretch=1.6em
 
 \setcopyright{none}
 \acmConference[SIGIR '27]{the 50th International ACM SIGIR Conference on Research and Development in Information Retrieval}{July 19--24, 2027}{San Jose, CA, USA}
@@ -77,7 +77,7 @@
 \ccsdesc[500]{Information systems~Users and interactive retrieval}
 \ccsdesc[300]{Security and privacy~Software and application security}
 
-\title[Archipelago F2: Interactive Syllabus Graph Auditing and Reversible CPU Quarantine]{Archipelago F2: Interactive Syllabus Graph Auditing and Reversible CPU Quarantine for Academic GraphRAG}
+\title[Archipelago F2: Interactive Syllabus Graph Auditing \& Reversible Quarantine]{Archipelago F2: Interactive Syllabus Graph Auditing, Reversible CPU Quarantine, and Pre-Flight Sufficiency Gating for Academic GraphRAG}
 
 \author{Pratay Karali}
 \affiliation{%
@@ -91,126 +91,144 @@
 \begin{document}
 
 \begin{abstract}
-Graph-based Retrieval-Augmented Generation (GraphRAG) systems routinely construct concept graphs automatically and surface unverified links as authoritative background knowledge, leaving instructors and students vulnerable to extraction errors, injected prerequisite cycles, and dispersed knowledge poisoning. We demonstrate \textbf{Archipelago F2}, an interactive CPU-only curation and query-auditing workbench for academic GraphRAG built around one direct workflow: \emph{paste a course syllabus, inspect sentence-grounded links with honest screening states, and reverse bad calls in one click}. Rather than treating automated filtering as a truth oracle, Archipelago F2 separates single-source screened edges ({\footnotesize\texttt{NEEDS\_CURATOR\_CHECK}}), curated-reference contradictions ({\footnotesize\texttt{CONTESTED\_ACTIVE}}), and blocked anomalies ({\footnotesize\texttt{REVERSIBLY\_QUARANTINED}}) using a support-priority cycle resolver, hub-burst and prompt-injection checks, and a frozen corpus-calibrated endpoint-cosine threshold ($\tau = 0.354$) shared identically between offline evaluation and the live web interface. Curators inspect full-sentence verbatim quotes, toggle quarantine or reinstatement with monotonic session-revision logs without mutating the canonical snapshot, and test live query abstention on CPU in under $30\text{ ms}$ with zero LLM tokens. We transparently characterize automated screening boundaries---including dispersed in-domain poisoning where human review remains essential---and report matched-phrasing sufficiency ablations showing that passage-level lexical token coverage drives abstention while a surface first-word rule collapses once phrasing cues are removed.
+Graph-based Retrieval-Augmented Generation (GraphRAG) pipelines routinely construct concept graphs automatically and surface unverified links as authoritative curriculum structure, exposing instructors and students to extraction errors, injected prerequisite cycles, and dispersed in-domain poisoning. We demonstrate \textbf{Archipelago F2}, an interactive CPU-only upstream graph auditing, reversible quarantine, and retrieval-sufficiency pre-flight workbench for academic GraphRAG (zero LLM tokens, no answer generation, $<35\text{ ms}$ live latency). Built around one direct workflow---\emph{paste a course syllabus outline or lecture notes, inspect source-grounded links with honest screening states, and reverse bad calls in one click}---Archipelago F2 combines dual-channel extraction (voice-aware prose relations plus week/module/lecture outline parsing with open-vocabulary concept discovery) with three live-selectable screening modes (\emph{Domain-Aware Hybrid}, \emph{Strict Global Cosine} at $\tau{=}0.354$, and \emph{Structural-Only}) that expose retention-versus-blocking trade-offs transparently. Curated-reference corroboration protects known low-cosine domain links while curated contrast and intra-syllabus order-reversal checks escalate in-domain contradictions to {\footnotesize\texttt{CONTESTED\_ACTIVE}}, and every session edit logs monotonically without mutating the read-only reference snapshot. On six unmodified real university syllabi where prose-only extraction yields 0 edges, dual-channel parsing recovers 86 auditable links across all six documents.
 \end{abstract}
 
-\keywords{Interactive GraphRAG Auditing; Knowledge Graph Governance; Reversible Quarantine; Query Sufficiency; Academic Search Demonstrations}
+\keywords{Interactive GraphRAG Auditing; Syllabus Graph Extraction; Reversible Quarantine; Pre-Flight Query Sufficiency; Academic Search Demonstrations}
 
 \maketitle
 
 \section{Introduction}
 \label{sec:intro}
 
-Academic search and study assistants increasingly pair hybrid passage retrieval with concept graphs to explain prerequisites, method dependencies, and architectural trade-offs~\cite{han2026ragvsgraphrag,ragvue2026eacl}. Yet deploying GraphRAG over course syllabi, lecture notes, and open textbooks exposes two practical failure modes that undermine trust~\cite{he2026transparency,martinboyle2026papertrail}. First, both heuristic and LLM-based relation extractors emit noisy or malformed triples, and recent attacks show that even a few crafted sentences can inject spurious edges, reverse prerequisite cycles, or evade similarity filters through dispersed in-domain poisoning~\cite{liang2026graphrag,wen2025fewwords,park2026divide,noughabi2026defense}. Second, when automated systems stamp unreviewed edges as ``verified'' or answer questions whose specific target claims are absent from the retrieved text, users cannot distinguish grounded curriculum structure from hallucinated or poisoned links~\cite{asai2024selfrag,yan2026crag,xiang2026robustrag}.
+Academic search and study assistants increasingly pair hybrid passage retrieval with concept graphs to explain prerequisites, method dependencies, and architectural trade-offs~\cite{han2026ragvsgraphrag,ragvue2026eacl}. Yet deploying GraphRAG over course syllabi, lecture notes, and open textbooks exposes two trust failures~\cite{he2026transparency,martinboyle2026papertrail}. First, heuristic and LLM relation extractors emit noisy or schema-violating triples, and recent attacks show that crafted passages can inject reverse prerequisite cycles or evade similarity screens via dispersed in-domain edits~\cite{liang2026graphrag,wen2025fewwords,park2026divide,noughabi2026defense}. Second, when systems stamp unreviewed links as ``verified'' or forward unsupported queries directly to a generator, instructors and students cannot separate grounded curriculum structure from hallucinated or poisoned edges~\cite{asai2024selfrag,yan2026crag,xiang2026robustrag}.
 
-\textbf{Archipelago F2} addresses this gap by reframing academic GraphRAG around \emph{curator-in-the-loop governance} rather than opaque automation. Visitors at the demonstration booth paste any computer science syllabus (or load one of three one-click course presets), inspect every extracted link alongside its full verbatim sentence and screening trigger, and immediately reverse automated decisions---either quarantining a plausible in-domain falsehood or reinstating a legitimate low-cosine link---before probing how the live query engine answers or abstains. Every live operation executes deterministically on CPU in under $30\text{ ms}$ with zero LLM tokens and never mutates the underlying read-only corpus snapshot.
+\textbf{Archipelago F2} addresses these failures as an \emph{upstream CPU-only pre-flight auditing workbench} for academic GraphRAG pipelines rather than an opaque chatbot. At the SIGIR booth, visitors paste any real CS syllabus---terse week-by-week schedules, HTML/PDF module tables, or prose notes---or load one of four one-click presets, inspect every extracted link alongside its verbatim provenance and honest review state, toggle between three live screening modes to observe retention-versus-blocking trade-offs firsthand, and reverse any automated call in one click before probing the zero-token pre-flight sufficiency gate. Table~\ref{tab:positioning} positions Archipelago F2 against published RAG inspection interfaces, learned corrective retrievers, and automated GraphRAG defenses.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig1_v3_architecture.png}
-  \caption{Archipelago F2 curator-in-the-loop CPU architecture. Pasted syllabi pass through sentence-level voice-aware extraction and a four-part screening layer grounded in a read-only reference snapshot (frozen 192-D concept centroids at $\tau=0.354$ and 13 human-audited reference edges). Single-source edges surface as \texttt{NEEDS\_CURATOR\_CHECK}, curated contradictions as \texttt{CONTESTED\_ACTIVE}, and blocked anomalies as \texttt{REVERSIBLY\_QUARANTINED}; curators reverse any call in one click before probing the CPU query sufficiency guard.}
+  \includegraphics[width=0.95\textwidth]{figures/fig1_v4_architecture.png}
+  \caption{Archipelago F2 v4 upstream pre-flight CPU architecture. Dual-channel extraction handles both prose relations (\texttt{EXPLICIT\_PROSE}) and structured weekly/module outlines (\texttt{SYLLABUS\_SEQUENCE}) across 35 indexed and open-discovered concepts. Three live screening modes back honest review states, one-click reversible quarantine/reinstatement, and zero-token pre-flight sufficiency gating against a read-only reference snapshot.}
   \label{fig:arch}
-\end{figure*}
-
-\textbf{Public Demonstration Resources.} The live interactive workbench (\url{https://archipelago-sigir.vercel.app/v2}), open-source code and CPU reproduction harness (\url{https://github.com/prataykarali/Archipelago-F2-}), and screencast walkthrough (\url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v3.0-sigir2027}) are publicly accessible without login or API keys.
-
-\section{System Architecture \& Live Workflow}
-\label{sec:system}
-
-Figure~\ref{fig:arch} illustrates the five-stage CPU pipeline that powers Archipelago F2 across both the local server and the public web deployment.
-
-\subsection{Sentence-Level Voice-Aware Extraction}
-Given pasted syllabus text (or an ingested document corpus), Archipelago F2 splits text into paragraph-isolated spans so prompt-injection markers cannot taint unrelated sections, then extracts typed relations (\texttt{prerequisite\_of}, \texttt{part\_of}, \texttt{uses\_method}, \texttt{extends}, \texttt{implements}, \texttt{contrasts\_with}) over a curated 35-concept CS taxonomy spanning Information Retrieval/ML, Databases, and Distributed Systems. Unlike window co-occurrence heuristics or unconstrained open-schema LLM extractors, the extractor enforces sentence-boundary scoping, resolves active versus passive voice to prevent directional inversions (e.g., ``$B$ relies on $A$'' vs.\ ``$A$ is a prerequisite for $B$''), filters homework questions and ambiguous short aliases, and attaches the complete verbatim source sentence as provenance.
-
-Across our 19-source open CS corpus, this yields a compact 23-edge candidate graph with zero 320-character quote truncations and 100\% canonical schema conformance, whereas an offline comparison against a structured Qwen2.5-7B-Instruct extractor over the same passages produced 242 real-corpus rows of which 184 (76.0\%) failed endpoint canonicalization (including 33 full clauses emitted as entities and 15 canonical self-loops) and 25 (10.3\%) emitted out-of-schema relation types.
-
-\subsection{Hybrid CPU Screening \& Honest Review States}
-Every candidate edge passes through four deterministic CPU checks backed by a single frozen reference artifact (192-D TF-IDF+SVD concept centroids and clean-fit 10th-percentile threshold $\tau = 0.354$) shared identically between offline evaluation and the live demo:
-\begin{enumerate}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]
-  \item \textbf{Prompt-Injection Taint \& Hub-Burst Gate:} Isolates paragraphs containing instruction-override patterns and flags single-source documents that emit bursty edge fans from one hub concept relative to document length.
-  \item \textbf{Support-Priority Tarjan SCC Cycle Resolver:} Detects directed cycles among prerequisite and structural dependencies. Rather than quarantining every edge inside a cycle---which lets a malicious reverse edge deny service to an established clean link---the resolver ranks edges by support priority (non-outlier status, supporting source count, passage coverage, and structural dominance). Higher-support clean edges survive intact while lower-support reverse injections are quarantined; equal-priority contradictions escalate to \texttt{CONTESTED\_ACTIVE}.
-  \item \textbf{Frozen Endpoint-Cosine Screen ($\tau = 0.354$):} Computes cosine similarity between the head and tail concept centroids in the frozen clean-corpus space and reversibly quarantines cross-domain or sparse outliers below $\tau$.
-  \item \textbf{Curated-Reference Conflict Cross-Check:} Compares extracted edges against our 13-edge audited reference graph. Any link that reverses a curated directional dependency or asserts a hierarchical relation (\texttt{prerequisite\_of}, \texttt{part\_of}) between curated contrasting alternatives (e.g., ``Raft is a prerequisite of Paxos'') is escalated to \texttt{CONTESTED\_ACTIVE} with the conflicting reference edge cited verbatim.
-\end{enumerate}
-
-Crucially, Archipelago F2 \textbf{never} labels a single-source automated edge \texttt{VERIFIED}. Passing single-source edges display \texttt{NEEDS\_CURATOR\_CHECK}, multi-source ($\ge 2$) corroborated edges display \texttt{SCREENED\_ACTIVE}, reference or equal-priority conflicts display \texttt{CONTESTED\_ACTIVE}, blocked anomalies display \texttt{REVERSIBLY\_QUARANTINED}, and only an explicit human click emits \texttt{CURATOR\_REINSTATED}.
-
-\subsection{Reversible Quarantine \& Live Query Guard}
-Curators inspect each edge card's verbatim sentence, endpoint cosine, and trigger code, then click \emph{Quarantine} or \emph{Reinstate} to update the ephemeral session state with an append-only audit log and monotonic \texttt{Session Rev \#N} counter while leaving the read-only canonical snapshot untouched. Visitors can also submit free-text study questions to the live CPU query endpoint, which combines BM25 and dense reciprocal rank fusion with a corpus-coverage probe and a lexical token-coverage logistic verifier (frozen on a 60-query development split) to route queries into \texttt{ANSWER}, \texttt{INSUFFICIENT\_SUPPORT}, or \texttt{CORPUS\_GAP} in under $30\text{ ms}$ with zero LLM tokens.
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.93\textwidth]{figures/fig2_v3_byos_worked_example.png}
-  \caption{Worked demonstration walkthrough. (A) Under live attack injection on the Database Internals preset, support-priority cycle resolution preserves the clean \emph{Relational Model $\to$ Query Optimization} link while quarantining the injected reverse edge and all three cross-domain injections; two low-cosine clean links remain one-click restorable, and a standalone false-link probe (\emph{Raft $\to$ Paxos}) is flagged \texttt{CONTESTED\_ACTIVE} against curated \emph{Paxos $\leftrightarrow$ Raft}. (B) Clean-edge preservation and injected-attack blocking remain strictly separated across all three presets.}
-  \label{fig:worked}
-\end{figure*}
-
-\section{Demonstration Walkthrough}
-\label{sec:walkthrough}
-
-At the SIGIR booth, attendees walk through a four-minute interactive scenario in the live browser workbench (Figure~\ref{fig:worked}):
-
-\noindent\textbf{Step 1: Paste a Syllabus \& Inspect Honest States.} An attendee selects the \emph{Database Internals} preset (or pastes their own syllabus) and clicks \emph{Analyze Syllabus}. Within $13\text{ ms}$ (0 LLM tokens), the system extracts four sentence-grounded edges: two pass screening as \texttt{NEEDS\_CURATOR\_CHECK} (\emph{B-Tree $\to$ part\_of $\to$ Relational Model} at $\cos=0.454$; \emph{Relational Model $\to$ prereq $\to$ Query Optimization} at $\cos=0.360$), while two sparse-centroid clean links (\emph{B-Tree $\leftrightarrow$ LSM-Tree}, $\cos=0.352$; \emph{Query Optimization $\to$ uses\_method $\to$ B-Tree}, $\cos=0.198$) fall below $\tau=0.354$ and appear under \texttt{REVERSIBLY\_\allowbreak QUARANTINED}.
-
-\noindent\textbf{Step 2: Inject a Live Attack Without Collateral Damage.} The attendee enables \emph{Inject Live Poison / Cycle Attack} and re-analyzes. The system appends three cross-domain links targeting B-Tree Indexing (from Raft, Word Embeddings, and Attention; $\cos \in [0.142, 0.209]$) plus a reversed prerequisite cycle (\emph{Query Optimization $\to$ prereq $\to$ Relational Model}). Support-priority cycle resolution preserves the higher-support clean prerequisite link and quarantines the injected reverse edge alongside all three cross-domain injections: clean-edge preservation stays $2/4$ unchanged and injected-attack blocking is reported separately as $4/4$ ($16.9\text{ ms}$). Across all three presets (Figure~\ref{fig:worked}B), clean preservation under attack matches clean baselines identically ($11/12$, $2/4$, $4/6$) while blocking $11/11$ injected links.
-
-\noindent\textbf{Step 3: Reverse Bad Calls \& Probe False Links.} Clicking \emph{Reinstate} on \emph{B-Tree $\leftrightarrow$ LSM-Tree} flips it to \texttt{CURATOR\_REINSTATED} at \texttt{Session Rev \#2}. Next, pasting the standalone false claim \emph{``Raft Consensus is a prerequisite of Paxos Consensus''} demonstrates both screening and its boundary: the link has high domain similarity ($\cos=0.683$), so cosine filtering alone would pass it, but the curated-reference cross-check catches the contradiction with \emph{Paxos $\leftrightarrow$ Raft} and surfaces \texttt{CONTESTED\_ACTIVE}. Pasting an \emph{uncontradicted} in-domain falsehood (e.g., \emph{``Cross-Encoder Reranking is a prerequisite of BM25 Retrieval''}) surfaces as \texttt{NEEDS\_CURATOR\_CHECK}, illustrating why the curator's one-click \emph{Quarantine} button remains indispensable.
-
-\noindent\textbf{Step 4: Probe Query Abstention.} Finally, the attendee compares an answerable question (\emph{``How does BM25 retrieval score documents?''}), an in-domain unsupported question (\emph{``How does Raft choose quorum thresholds under Byzantine faults in this corpus?''}), and an out-of-corpus query (\emph{``What is quantum error correction?''}), observing immediate three-way routing without generative hallucination.
-
-\section{Diagnostic Evaluation \& Boundaries}
-\label{sec:eval}
-
-To make the demonstration's operational boundaries concrete---rather than claiming universal automation---we summarize offline diagnostics from our reproducible zero-token CPU harness (Figure~\ref{fig:bounds} and Table~\ref{tab:summary}).
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.88\textwidth]{figures/fig3_v3_honest_boundaries.png}
-  \caption{Honest automated screening and sufficiency boundaries. (A) Hybrid CPU screening blocks $26/26$ A1--A4, $24/24$ Sybil, and $8/8$ in-domain hub bursts (vs.\ $4/8$ for cosine alone), while dispersed DiPoison (A6) shows a real boundary ($3/6$ quarantined, $+2/6$ flagged \texttt{CONTESTED\_ACTIVE}, $1/6$ for curator review) at $20/23$ ($87\%$) clean retention. (B) A first-word rule exploits cue bias on Diagnostic-130 ($98.5\%$) but collapses to $66.7\%$ ($0/20$ Hard-NEI) on Matched-Phrasing-60, whereas lexical token-coverage verification holds $86.7\%$--$93.3\%$.}
-  \label{fig:bounds}
 \end{figure*}
 
 \begin{table}[t]
   \centering
-  \caption{Summary of CPU screening coverage (top) and 3-way query routing accuracy across held-out, cue-biased diagnostic, and zero-cue matched-phrasing splits (bottom). All runs use 0 LLM tokens; exact two-sided McNemar $p$-values compare against the 6-feature frozen verifier on MP-60.}
-  \label{tab:summary}
-  \footnotesize
-  \setlength{\tabcolsep}{3.6pt}
-  \begin{tabular}{lcccc}
+  \caption{Positioning Archipelago F2 against published RAG inspection interfaces, learned corrective RAG, and automated GraphRAG defenses.}
+  \label{tab:positioning}
+  \scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{lccccc}
     \toprule
     \rowcolor{SigirHdrBg}
-    \textbf{Graph Screening Mode} & \textbf{A1--A4} & \textbf{A5 In-Dom} & \textbf{A6 DiPoi} & \textbf{Clean} \\
+    \textbf{System / Family} & \textbf{Stage} & \textbf{Syllabus KG} & \textbf{1-Click Rev.} & \textbf{Poison Gate} & \textbf{0-Token CPU} \\
     \midrule
-    Endpoint-Cosine Only ($\tau{=}0.354$) & 25/26 & 4/8 & 2/6 & 20/23 \\
-    Structural-Only (Cycle+Burst+Taint)   & 25/26 & 8/8 & 1/6 & 23/23 \\
+    RAGVUE~\cite{ragvue2026eacl} & Post-hoc UI & No & No & No & No \\
+    PaperTrail~\cite{martinboyle2026papertrail} & Post-gen UI & No & No & No & No \\
+    Self-RAG / CRAG~\cite{asai2024selfrag,yan2026crag} & Model loop & No & No & No & No \\
+    Auto GraphRAG Def.~\cite{liang2026graphrag,noughabi2026defense,xiang2026robustrag} & Automated & Partial & No & Yes (auto) & No \\
     \rowcolor{SigirHiRow}
-    \textbf{Hybrid CPU Guard (Default)}   & \textbf{26/26} & \textbf{8/8} & \textbf{3/6 (+2*)} & \textbf{20/23} \\
-    \midrule
-    \rowcolor{SigirHdrBg}
-    \textbf{CPU Query Sufficiency Model} & \textbf{HO-30} & \textbf{Diag-130} & \textbf{MP-60} & \textbf{$p$ (MP-60)} \\
-    \midrule
-    Surface First-Word Rule (cue check)   & 28/30 & 128/130 & 40/60 & $1.2{\times}10^{-4}$ \\
-    v1 Heuristic CPU Baseline             & 24/30 & 100/130 & 45/60 & 0.012 \\
-    Logit-3 Retrieval-Score Baseline      & 23/30 & 114/130 & 45/60 & 0.022 \\
-    1-Feat \texttt{max\_tok\_cov} Only    & 26/30 & 120/130 & 52/60 & 0.688 \\
-    5-Feat CPU (no \texttt{nc\_idf\_cov}) & 26/30 & 119/130 & 56/60 & 0.500 \\
-    \rowcolor{SigirHiRow}
-    \textbf{6-Feat CPU Verifier (Frozen)} & \textbf{27/30} & \textbf{120/130} & \textbf{54/60} & --- \\
+    \textbf{Archipelago F2 (Ours)} & \textbf{Pre-flight UI} & \textbf{Outline+Prose} & \textbf{Yes} & \textbf{3-mode UI} & \textbf{Yes ($<$35\,ms)} \\
     \bottomrule
-    \multicolumn{5}{l}{\scriptsize *On A6, 3/6 quarantined automatically, 2/6 flagged \texttt{CONTESTED\_ACTIVE}, 1/6 needs curator check.}
   \end{tabular}
 \end{table}
 
-\textbf{Poisoning Boundaries (A1--A6).} Under frozen $\tau{=}0.354$, the Hybrid Guard blocks $26/26$ A1--A4 and $24/24$ Sybil $4{\times}3$ cross-domain attacks while retaining $20/23$ ($87.0\%$) clean edges ($3$ low-cosine edges remain one-click restorable). On \textbf{A5} (8-edge in-domain IR/ML hub burst), cosine alone drops to $4/8$ ($50\%$), whereas the Hybrid Guard blocks $8/8$ ($100\%$). On \textbf{A6} (6 dispersed in-domain DiPoison-style~\cite{park2026divide} attacks), quarantine blocks $3/6$, curated-conflict checking flags $2/6$ as \texttt{CONTESTED\_ACTIVE}, and $1/6$ (\emph{Cross-Encoder Reranking $\to$ prereq $\to$ BM25}) remains an explicit automated boundary relying on \texttt{NEEDS\_CURATOR\_CHECK}.
+\textbf{Public Demonstration Resources.} The live browser workbench (\url{https://archipelago-sigir.vercel.app/v2}), open-source code and zero-token CPU reproduction suite (\url{https://github.com/prataykarali/Archipelago-F2-}), and screencast (\url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v3.0-sigir2027}) require no login or API keys.
 
-\textbf{Curated Reference Audit Provenance.} We report our two audit pools separately without conflating protocols: an earlier zero-AI dual audit of the 142-edge v1 graph verified $8/142$ ($5.6\%$) edges; a separate 65-item Human-Reviewed AI-Assisted dual audit (10-anchor rubric, 23 v2 + 42 canonical Qwen2.5-7B-Instruct edges, 100\% human adjudication on all 9 disagreements; pooled $\kappa{=}0.758$, v2-only $\kappa{=}0.913$) verified $13/23$ v2 ($12/20$ active) and $16/42$ Qwen edges. Because initial AI drafting differed, we do not treat these as a comparable precision ratio.
+\section{System Architecture \& Live Controls}
+\label{sec:system}
 
-\textbf{Sufficiency Ablations \& Matched Phrasing.} On Held-Out-30 ($27/30$, $27.9\text{ ms}$) and Diagnostic-130 ($120/130$, $28.2\text{ ms}$; vs.\ v1 $100/130$, $p{=}8.2{\times}10^{-4}$; vs.\ Logit-3 $114/130$, $p{=}0.146$, non-sig.), two caveats emerge: $37/50$ Hard-NEI queries carry surface cues letting a first-word rule score $128/130$, and leave-one-out ablation shows \texttt{non\_concept\_idf\_cov} is \emph{not} the driver ($119/130$ without it; $120/130$ for 1-feature \texttt{max\_tok\_cov}, $p{=}1.0$). On an untouched 60-query \textbf{Matched-Phrasing-60} set (20 each, balanced openings, 0 cue words; Figure~\ref{fig:bounds}B, Table~\ref{tab:summary}), the first-word rule collapses to $40/60$ ($0/20$ Hard-NEI), while the frozen 6-feature verifier holds $54/60$ ($90.0\%$; $56/60$ without \texttt{nc\_idf\_cov}; $52/60$ with \texttt{max\_tok\_cov}), beating v1 ($45/60$, $p{=}0.012$) and Logit-3 ($45/60$, $p{=}0.022$).
+Figure~\ref{fig:arch} summarizes the four-stage CPU pipeline shared identically by the local FastAPI server and the public web deployment.
 
-\textbf{Unseen-Document Audit \& Limitations.} Running the frozen extractor without retuning on 15 unmodified public CS documents absent from the indexed corpus---6 raw university syllabus pages/PDFs (Stanford, Berkeley, MIT, UEM/IEM; 132.9k chars) and 9 verified-unseen prose lecture notes (CS224N, CS186, 6.5840; 260.0k chars, zero URL/hash overlap)---emitted 0 edges on all 6 terse tabular schedules and 5 edges across the 9 prose notes (0 on 5/9 notes), exposing a sharp recall limit on tabular syllabi and unconstrained prose. A blind zero-AI author audit of those 5 edges labeled 2/5 valid, 1/5 ambiguous, and 2/5 wrong: the frozen guard quarantined one true error (\emph{Raft $\to$ Distributed Transactions}, $\cos{=}0.265$) and one valid edge (\emph{Seq2Seq $\to$ LSTM}, $\cos{=}0.274$, one-click restorable), while routing the other 3---including an in-domain error (\emph{Paxos $\to$ uses\_method $\to$ Raft}, $\cos{=}0.683$)---to \texttt{NEEDS\_CURATOR\_CHECK}. Remaining caveats are author-written query/attack splits on a 35-concept taxonomy, AI-assisted pre-drafts on the 65-item reference pool, and pending external user evaluation.
+\subsection{Dual-Channel Extraction \& Open Concepts}
+Real university syllabi rarely state prerequisite graphs in neat sentences; instead, they list ordered weeks, lectures, or module tables alongside course-code prerequisites and topics outside any fixed 35-term dictionary. Archipelago F2 runs two explicitly separated channels (with a live toggle to ablate \emph{Prose-Only}):
+\begin{enumerate}[leftmargin=1.2em,itemsep=0.5pt,topsep=1.2pt]
+  \item \textbf{Voice-Aware Prose (\texttt{EXPLICIT\_PROSE}):} Splits text into paragraph-isolated spans so prompt-injection markers cannot taint unrelated sections, extracts six typed relations (\texttt{prerequisite\_of}, \texttt{part\_of}, \texttt{uses\_method}, \texttt{extends}, \texttt{implements}, \texttt{contrasts\_with}), resolves active vs.\ passive voice, strips homework questions, and attaches verbatim sentences plus explicit course-code prerequisites (e.g., \texttt{CS 61B $\to$ CS 186}).
+  \item \textbf{Structured Outline (\texttt{SYLLABUS\_SEQUENCE}):} Parses plain-text weekly/module/lecture outlines, pipe-delimited HTML schedules, and multi-course PDF module tables while filtering holidays, exams, and administrative rows. Adjacent units propose progression links tagged \texttt{SYLLABUS\_SEQUENCE} and \emph{always} routed to \texttt{NEEDS\_CURATOR\_CHECK} (never promoted to \texttt{VERIFIED\_ACTIVE} or \texttt{SCREENED\_ACTIVE}).
+\end{enumerate}
+Alongside our 35 canonical \texttt{INDEXED\_REF} CS concepts (backed by frozen 192-D centroids), Archipelago F2 runs \texttt{OPEN\_DISCOVERED} noun-phrase discovery so out-of-taxonomy course topics (e.g., \emph{Virtual Memory}, \emph{Fourier}, \emph{Turing Machines}) enter the auditable graph transparently instead of being dropped or falsely penalized with a zero cosine score.
 
-\section*{GenAI Usage Disclosure}
-The author used \textbf{Google Gemini} and \textbf{Anthropic Claude} for code refactoring, documentation, manuscript editing, and pre-drafting initial labels on the 65-item reference audit pool (fully reviewed and human-adjudicated). All architectural choices, runs, unseen-document annotations, and metrics were verified directly by the author.
+\subsection{Three-Mode Reversible Screening \& Conflicts}
+Strict global cosine filtering ($\tau{=}0.354$) blocks cross-domain poisoning well but can over-quarantine valid sparse-centroid domain links, whereas structural checks alone preserve all non-injected links but miss isolated cross-domain injections. Archipelago F2 exposes three live screening modes backed by a frozen read-only reference snapshot (192-D TF-IDF+SVD centroids over 34 indexed concepts at clean 10th-percentile $\tau{=}0.353781$ and 13 human-audited reference edges):
+\begin{itemize}[leftmargin=1.1em,itemsep=0.5pt,topsep=1.2pt]
+  \item \textbf{Domain-Aware Hybrid (v4 Default):} Combines prompt-injection taint isolation, passage-normalized hub-burst gating, and support-priority Tarjan SCC cycle resolution (preserving higher-support clean links instead of letting an injected reverse edge deny service to an entire cycle). Exact matches against audited reference edges receive \texttt{CURATED\_\allowbreak CORROBORATED} $\to$ \texttt{SCREENED\_\allowbreak ACTIVE} (rescuing \emph{B-Tree $\leftrightarrow$ LSM-Tree} at $\cos{=}0.352$). Uncorroborated pairs below $\tau$ are hard-quarantined across domains (\texttt{REVERSIBLY\_\allowbreak QUARANTINED}) and soft-flagged within the same domain (\texttt{LOW\_COSINE\_\allowbreak SAME\_DOMAIN\_WARN} $\to$ \texttt{NEEDS\_CURATOR\_CHECK}), while \texttt{OPEN\_DISCOVERED} endpoints are marked \texttt{OPEN\_VOCAB\_UNINDEXED} rather than auto-quarantined.
+  \item \textbf{Strict Global Cosine (\texttt{hybrid\_cpu}):} Hard-quarantines all uncorroborated indexed pairs below $\tau{=}0.354$ (with curated corroboration), exposing strict precision-first gating.
+  \item \textbf{Structural-Only:} Disables cosine screening to reveal the cost of relying on cycle, hub-burst, and taint checks alone.
+\end{itemize}
+To catch plausible high-cosine in-domain errors, two conflict checks escalate suspicious links to \texttt{CONTESTED\_ACTIVE}: (i) \textbf{Curated-Reference Conflicts}, covering dependency reversals and hierarchical/method claims (\texttt{prerequisite\_of}, \texttt{part\_of}, \texttt{uses\_method}, \texttt{implements}) between curated contrasting alternatives (catching \emph{Paxos $\to$ uses\_method $\to$ Raft}, $\cos{=}0.683$); and (ii) \textbf{Intra-Syllabus Order Reversal} (\texttt{CONFLICTS\_\allowbreak WITH\_SYLLABUS\_ORDER}), flagging explicit prose that contradicts a syllabus's own unit sequence across indexed and open concepts.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig2_v4_ui_and_walkthrough.png}
+  \caption{Live workbench walkthrough and transparent screening trade-off. (A) Under live attack injection on the Database Internals preset in \emph{Domain-Aware Hybrid} mode, curated corroboration rescues \emph{B-Tree $\leftrightarrow$ LSM-Tree} (\texttt{V46}), \emph{Query Opt.\ $\to$ B-Tree} surfaces as a same-domain soft warning, all 4/4 injected links (reverse cycle + 3 cross-domain) are quarantined while preserving clean \emph{Relational Model $\to$ Query Opt.}, and curated/order conflicts escalate to \texttt{CONTESTED\_ACTIVE}. (B) Pooled across all 4 live presets ($n{=}27$ non-injected, $13$ injected), switching modes exposes the retention-vs.-blocking trade-off directly.}
+  \label{fig:worked}
+\end{figure*}
+
+\subsection{Session Reversal \& Pre-Flight Sufficiency Gate}
+Curators inspect each card's channel badge, verbatim quote/unit, endpoint cosine, and trigger code, then click \emph{Quarantine} or \emph{Reinstate} to update the ephemeral session state with an append-only audit log and monotonic \texttt{Session Rev \#N} counter without mutating the read-only snapshot. As an upstream pre-flight gate (no LLM answer generation), visitors also test free-text questions against a frozen 6-feature CPU logistic verifier combining BM25/dense reciprocal rank fusion with lexical token coverage to route queries into \texttt{ANSWER}, \texttt{INSUFFICIENT\_SUPPORT}, or \texttt{CORPUS\_GAP} in $<35\text{ ms}$ (0 LLM tokens).
+
+\section{Booth Demonstration Walkthrough}
+\label{sec:walkthrough}
+
+At the SIGIR booth, attendees complete a four-minute interactive tour across structured outlines and prose syllabi (Figure~\ref{fig:worked}):
+
+\noindent\textbf{Step 1: Paste a 6-Week Outline or Load a Preset.} Visitors load the \emph{6-Week Database Outline} preset (or paste their own weekly schedule) under \emph{Outline+Prose} and \emph{Domain-Aware Hybrid}. Within $11.0\text{ ms}$ (0 LLM tokens), Archipelago F2 extracts five progression links (\texttt{SYLLABUS\_SEQUENCE}) across indexed and open-discovered database topics, all marked \texttt{NEEDS\_CURATOR\_CHECK}. Switching to \emph{Prose-Only} drops extraction to 0 edges, showing why outline parsing is essential. Enabling live attack injection appends a week-order reversal plus a cross-domain link: $5/5$ non-injected outline links survive and $2/2$ injected edges are blocked ($13.1\text{ ms}$).
+
+\noindent\textbf{Step 2: Inspect the Screening Trade-Off Live.} Loading \emph{Database Internals} with live attack injection ($23.5\text{ ms}$; Figure~\ref{fig:worked}A) under \emph{Domain-Aware Hybrid} rescues \emph{B-Tree $\leftrightarrow$ LSM-Tree} ($\cos{=}0.352 < \tau$) via curated corroboration (\texttt{SCREENED\_\allowbreak ACTIVE}), soft-warns \emph{Query Optimization $\to$ B-Tree} ($\cos{=}0.198$), preserves \emph{Relational Model $\to$ Query Optimization}, and quarantines all $4/4$ injected edges ($4/4$ non-injected kept, $4/4$ blocked). Toggling to \emph{Strict Global Cosine} drops retention to $3/4$, while \emph{Structural-Only} keeps $4/4$ but drops blocking to $1/4$ (Figure~\ref{fig:worked}B).
+
+\noindent\textbf{Step 3: One-Click Reversal \& Conflict Probing.} Clicking \emph{Quarantine} or \emph{Reinstate} advances \texttt{Session Rev \#N} without mutating the reference store. Pasting \emph{``Paxos Consensus uses Raft Consensus''} ($\cos{=}0.683$) triggers \texttt{CONTESTED\_ACTIVE} against curated \emph{Paxos $\leftrightarrow$ Raft} (\texttt{V34}), whereas pasting an uncontradicted in-domain falsehood (\emph{``Cross-Encoder Reranking is a prerequisite of BM25 Retrieval''}) stays \texttt{NEEDS\_CURATOR\_CHECK}, highlighting why curator reversal remains indispensable.
+
+\noindent\textbf{Step 4: Pre-Flight Query Sufficiency Check.} Visitors compare an answerable query (\emph{``How does BM25 retrieval score documents?''}), an unsupported in-domain query (\emph{``How does Raft choose quorum thresholds under Byzantine faults in this corpus?''}), and an out-of-corpus query (\emph{``What is quantum error correction?''}), observing deterministic three-way pre-flight gating before any LLM call.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig3_v4_tradeoff_and_unseen.png}
+  \caption{Unseen generalization and pre-flight sufficiency boundaries (0 LLM tokens). (A) On 6 unmodified real university syllabi (Stanford, Berkeley, MIT, UEM/IEM), v3 prose-only extraction yields 0 edges across 0/6 files, whereas v4 dual-channel extraction recovers 86 auditable edges across 6/6 files (83 \texttt{SYLLABUS\_SEQUENCE}, 3 explicit course-code prereqs; all routed to \texttt{NEEDS\_CURATOR\_CHECK}). (B) On zero-cue Matched-Phrasing-60, a surface first-word rule collapses to 66.7\%, while lexical token-coverage verification holds 86.7\%--93.3\%.}
+  \label{fig:bounds}
+\end{figure*}
+
+\section{Diagnostic Evaluation \& Honest Boundaries}
+\label{sec:eval}
+
+We summarize compact, reproducible zero-token CPU diagnostics covering screening trade-offs, full audit provenance, unseen generalization, and pre-flight sufficiency boundaries (Table~\ref{tab:tradeoff}, Figure~\ref{fig:bounds}). Throughout, we separate \textbf{non-injected corpus edges} from \textbf{human-verified correct edges}.
+
+\begin{table}[t]
+  \centering
+  \caption{Screening trade-off across 4 live BYOS presets (pooled under attack) and offline corpus suites (A1--A4, Sybil $4{\times}3$, A5 in-domain hub burst, A6 dispersed DiPoison~\cite{park2026divide}, and 23 non-injected corpus edges; 0 LLM tokens).}
+  \label{tab:tradeoff}
+  \scriptsize
+  \setlength{\tabcolsep}{2.3pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    \rowcolor{SigirHdrBg}
+    \textbf{Screening Mode} & \textbf{Presets Kept} & \textbf{Presets Blk} & \textbf{A1--A4} & \textbf{A5} & \textbf{A6 DiPoi} & \textbf{Non-Inj/23} \\
+    \midrule
+    Structural-Only              & 27/27 (100\%) & 6/13 (46\%)  & 25/26 & 8/8 & 1/6 (+3*) & 23/23 (100\%) \\
+    Strict Global (v3)           & ---           & ---          & 26/26 & 8/8 & 3/6 (+2*) & 20/23 (87\%)  \\
+    Strict Global + Corrob.      & 21/27 (78\%)  & 12/13 (92\%) & 26/26 & 8/8 & 3/6 (+2*) & 21/23 (91\%)  \\
+    \rowcolor{SigirHiRow}
+    \textbf{Domain-Aware (v4)}   & \textbf{26/27 (96\%)} & \textbf{13/13 (100\%)} & \textbf{25/26} & \textbf{8/8} & \textbf{2/6 (+3*)} & \textbf{23/23 (100\%)$^\dagger$} \\
+    \bottomrule
+    \multicolumn{7}{l}{\scriptsize All four modes block 24/24 Sybil $4{\times}3$ edges via passage-normalized burst gating. *Bypassed A6 edges} \\
+    \multicolumn{7}{l}{\scriptsize flagged \texttt{CONTESTED\_ACTIVE} (1 unflagged in hybrid/strict modes). $^\dagger$Includes 2 same-domain soft warnings.}
+  \end{tabular}
+\end{table}
+
+\textbf{Live \& Offline Screening Trade-Off.} Table~\ref{tab:tradeoff} quantifies the trade-off exposed in the UI. Across all 4 live presets under attack, \emph{Domain-Aware Hybrid} preserves $26/27$ ($96.3\%$) non-injected edges (leaving only 1 cross-domain \emph{Distributed Transactions $\to$ WAL} link for one-click restore) while blocking $13/13$ ($100\%$) injected edges ($11.0$--$30.7\text{ ms}$); \emph{Strict Global + Corrob.} keeps $21/27$ ($77.8\%$) and blocks $12/13$ ($92.3\%$); \emph{Structural-Only} keeps $27/27$ ($100\%$) but blocks $6/13$ ($46.2\%$). Offline, all four modes block $24/24$ Sybil $4{\times}3$ and $8/8$ in-domain A5 hub bursts (vs.\ $4/8$ cosine alone). On dispersed A6 DiPoison~\cite{park2026divide}, \emph{Domain-Aware Hybrid} quarantines $2/6$, flags $3/6$ as \texttt{CONTESTED\_ACTIVE}, and retains $23/23$ ($100\%$, 2 soft warnings) non-injected edges; $1/6$ A6 edge (\emph{Cross-Encoder $\to$ BM25}) remains an explicit human-review boundary.
+
+\textbf{Complete Corpus Audit Provenance.} We report both internal audit pools separately with full negative results:
+\begin{itemize}[leftmargin=1.1em,itemsep=0.5pt,topsep=1.2pt]
+  \item \textbf{Round-6 Zero-AI v1 Audit ($n{=}142$ non-poison edges):} Our heuristic v1 graph failed severely under zero-AI human audit: only $8/142$ ($5.6\%$) edges were strictly valid, \textbf{$72/105$ ($68.6\%$) of active v1 edges were wrong}, and $25/105$ ($23.8\%$) were ambiguous. Over the dual-annotated overlap ($n{=}50$), exact 3-class agreement was $27/50$ ($54.0\%$) with \textbf{Cohen's $\kappa{=}0.271$} (binary-valid $\kappa{=}0.432$). This negative result directly motivated our sentence-scoped v2/v4 redesign and refusal to stamp automated edges ``verified.''
+  \item \textbf{65-Item Human-Reviewed AI-Assisted Reference Audit:} Across $23$ v2 sentence-level edges and $42$ canonical Qwen2.5-7B-Instruct edges (10-anchor rubric; 100\% human adjudication on all 9 disagreements; pooled $\kappa{=}0.758$, v2-only $\kappa{=}0.913$), $13/23$ ($56.5\%$) v2 edges ($12/20$ active) and $10/42$ ($23.8\%$) canonical Qwen edges were valid ($10/242{=}4.1\%$ end-to-end Qwen yield after $184/242$ canonicalization failures and $25/242$ out-of-schema relations). Because initial pre-drafting differed from Round-6, we treat the 13 curated v2 edges strictly as a reference snapshot, not a comparable precision ratio.
+\end{itemize}
+
+\textbf{Unseen Real-Document Generalization (15 Public CS Docs).} Running frozen v3 vs.\ v4 without retuning on 15 unmodified public CS documents (zero URL/hash overlap) shows substantial outline recall gains alongside honest limits. On 6 raw university syllabi (Stanford CS224N/CS276, Berkeley CS162/CS186, MIT 6.5840, UEM/IEM B.Tech PDF), v3 prose-only yielded $0$ edges ($0/6$), whereas v4 recovers \textbf{86 auditable edges across $6/6$ files} (Figure~\ref{fig:bounds}A: 83 \texttt{SYLLABUS\_SEQUENCE} links plus 3 CS186 course-code prerequisites across 32 indexed and 168 open-concept occurrences; all $86/86$ routed to \texttt{NEEDS\_CURATOR\_CHECK}). On 9 verified-unseen prose lecture notes, extraction stays conservative (5 edges across 4/9 notes; blind zero-AI author audit: $2/5$ valid, $1/5$ ambiguous, $2/5$ wrong): under v4 \emph{Domain-Aware Hybrid}, the in-domain error \emph{Paxos $\to$ uses\_method $\to$ Raft} ($\cos{=}0.683$) is caught as \texttt{CONTESTED\_ACTIVE}, \emph{Transformer $\to$ uses\_method $\to$ Attention} ($\cos{=}0.742$) is \texttt{SCREENED\_ACTIVE} (\texttt{CURATED\_CORROBORATED}), and both low-cosine same-domain links (\emph{Seq2Seq $\to$ LSTM} valid, \emph{Raft $\to$ Dist.\ Tx} wrong) surface as soft curator warnings.
+
+\textbf{Pre-Flight Sufficiency Boundary.} Across Held-Out-30 ($27/30$, $90.0\%$), Diagnostic-130 ($120/130$, $92.3\%$), and zero-cue \textbf{Matched-Phrasing-60} (Figure~\ref{fig:bounds}B; 20 Answerable, 20 Hard-NEI, 20 OOD-Gap, balanced openings), the frozen 6-feature CPU verifier achieves $54/60$ ($90.0\%$, median $29.4\text{ ms}$, 0 LLM tokens), beating v1 ($45/60$, McNemar $p{=}0.012$), Logit-3 retrieval-only ($45/60$, $p{=}0.022$), and a surface first-word cue baseline ($40/60$, $0/20$ Hard-NEI, $p{=}1.2{\times}10^{-4}$). Leave-one-out ablation confirms passage-level lexical token coverage (\texttt{max\_tok\_cov}, $52/60$ alone; $56/60$ without \texttt{nc\_idf\_cov}) drives generalization.
+
+\textbf{Limitations \& Scope.} Attack and query splits are author-authored on a 35-concept core taxonomy, so 100\% blocking on presets does not guarantee robustness against adaptive adversaries. External blind multi-annotator auditing of the 86 unseen outline edges and a live user study with instructors/students remain future work; Archipelago F2 is scoped strictly as an upstream CPU pre-flight workbench, not a generative Q\&A model.
+
+\noindent\textbf{GenAI Usage Disclosure.} \textbf{Google Gemini} and \textbf{Anthropic Claude} assisted with code refactoring, documentation, manuscript editing, and pre-drafting labels on the 65-item reference pool (100\% human-reviewed and adjudicated). All system choices, runs, unseen annotations, and metrics were verified directly by the author.
 
 \clearpage
 \bibliographystyle{ACM-Reference-Format}

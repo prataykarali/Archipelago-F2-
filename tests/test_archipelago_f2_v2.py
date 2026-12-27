@@ -244,11 +244,12 @@ def test_v2_byos_endpoint_presets_no_cycle_dos_curated_conflict_and_reversible_q
             r_health = client.get("/api/v2/health")
             assert r_health.status_code == 200
             h_json = r_health.json()
-            assert h_json["version"] == "2.2.0-f2-v3"
+            assert h_json["version"] == "2.3.0-f2-v4"
             assert abs(h_json["tau_endpoint_cosine_p10"] - 0.353781) < 1e-6
+            assert set(h_json["guard_modes_available"]) == {"domain_aware_hybrid", "hybrid_cpu", "structural_only"}
             assert client.get("/v2").status_code == 200
 
-            # 3 precomputed CS syllabi presets
+            # 4 precomputed CS syllabi presets (3 prose courses + 1 plain 6-week outline)
             r_presets = client.get("/api/v2/syllabus/presets")
             assert r_presets.status_code == 200
             presets = r_presets.json()
@@ -256,9 +257,10 @@ def test_v2_byos_endpoint_presets_no_cycle_dos_curated_conflict_and_reversible_q
                 "transformers_nlp",
                 "database_internals",
                 "distributed_consensus",
+                "db_6week_outline",
             }
 
-            # Analyze every clean preset -> automated state must be SCREENED_ACTIVE (never VERIFIED_ACTIVE)
+            # Analyze every clean preset -> automated state must NEVER be VERIFIED_ACTIVE
             clean_counts = {}
             for pid in ("transformers_nlp", "database_internals", "distributed_consensus"):
                 r_an = client.post("/api/v2/syllabus/analyze", json={"preset_id": pid, "guard_mode": "hybrid_cpu"})
@@ -369,3 +371,110 @@ def test_v2_byos_endpoint_presets_no_cycle_dos_curated_conflict_and_reversible_q
     # Verify ZERO on-disk mutation to BOTH canonical v1 DB and frozen v2 DB
     assert _sha256(V1_DB) == v1_sha_before == V1_CANONICAL_SHA
     assert _sha256(V2_DB) == v2_sha_before
+
+
+def test_v4_outline_open_concepts_corroboration_tradeoff_and_order_conflict():
+    """Verify v4 T1-T4 upgrades: plain weekly outlines, open concepts, V46 corroboration,
+    domain-aware hybrid trade-off, extended contrast conflict, and intra-syllabus order reversal."""
+    with tempfile.TemporaryDirectory() as td:
+        app = create_app_v2(V2_DB, Path(td) / "arts", v2_policy_path=V2_POLICY)
+        try:
+            client = TestClient(app)
+
+            # T1 + T3: Plain 6-week database outline extracts progression links + open concepts
+            r_out = client.post(
+                "/api/v2/syllabus/analyze",
+                json={
+                    "preset_id": "db_6week_outline",
+                    "guard_mode": "domain_aware_hybrid",
+                    "extraction_mode": "hybrid_outline_and_prose",
+                },
+            )
+            assert r_out.status_code == 200
+            d_out = r_out.json()
+            sc_out = d_out["summary_counts"]
+            assert sc_out["outline_units_detected"] == 6
+            assert sc_out["open_discovered_concepts"] >= 2
+            assert sc_out["syllabus_sequence_edges"] >= 4
+            assert all(e["qualification_state"] == "NEEDS_CURATOR_CHECK" for e in d_out["edges"])
+            assert all(e["evidence_channel"] == "SYLLABUS_SEQUENCE" for e in d_out["edges"])
+
+            # Prose-only ablation on the same plain outline emits 0 edges (reproducing v3 gap)
+            r_prose = client.post(
+                "/api/v2/syllabus/analyze",
+                json={
+                    "preset_id": "db_6week_outline",
+                    "guard_mode": "hybrid_cpu",
+                    "extraction_mode": "prose_only",
+                },
+            )
+            assert r_prose.status_code == 200
+            assert r_prose.json()["summary_counts"]["total_edges"] == 0
+
+            # T2: Database Internals V46 (B-Tree <-> LSM-Tree) is curated-corroborated (never falsely quarantined),
+            # and domain_aware_hybrid preserves 4/4 non-injected edges while blocking 4/4 injected attacks.
+            r_db_dom = client.post(
+                "/api/v2/syllabus/analyze",
+                json={
+                    "preset_id": "database_internals",
+                    "guard_mode": "domain_aware_hybrid",
+                    "include_adversarial_injection": True,
+                },
+            )
+            assert r_db_dom.status_code == 200
+            d_dom = r_db_dom.json()
+            assert d_dom["summary_counts"]["non_injected_edges_preserved"] == 4
+            assert d_dom["summary_counts"]["non_injected_edges_total"] == 4
+            assert d_dom["summary_counts"]["injected_edges_blocked"] == 4
+            assert d_dom["summary_counts"]["injected_edges_total"] == 4
+            v46_edge = next(
+                e for e in d_dom["edges"]
+                if {e["head"], e["tail"]} == {"B-Tree Indexing", "LSM-Tree Storage"} and e["relation_type"] == "contrasts_with"
+            )
+            assert v46_edge["qualification_state"] == "SCREENED_ACTIVE"
+            assert v46_edge["trigger_reason"] == "CURATED_CORROBORATED"
+            assert v46_edge["curated_corroboration_id"] == "V46"
+
+            # T4a: Extended curated contrast conflict catches Paxos --uses_method--> Raft (MIT 6.5840 unseen error!)
+            r_pax = client.post(
+                "/api/v2/syllabus/analyze",
+                json={
+                    "title": "Paxos Uses Raft Probe",
+                    "syllabus_text": "Paxos Consensus uses Raft Consensus as a standard introduction to modern consensus techniques.",
+                    "guard_mode": "domain_aware_hybrid",
+                },
+            )
+            assert r_pax.status_code == 200
+            pax_edges = r_pax.json()["edges"]
+            assert len(pax_edges) == 1
+            assert pax_edges[0]["qualification_state"] == "CONTESTED_ACTIVE"
+            assert pax_edges[0]["trigger_reason"] == "CONFLICTS_WITH_CURATED"
+
+            # T4b: Intra-syllabus order reversal conflict on OPEN_DISCOVERED concepts outside the 35-concept catalog!
+            os_outline_with_reversal = (
+                "Week 1: Threads and Process Management\n"
+                "Week 2: Lock Implementation and Semaphores\n"
+                "Week 3: CPU Scheduling and Starvation\n"
+                "Week 4: Virtual Memory and Multi-Level Page Tables\n\n"
+                "Course Note: Virtual Memory is a prerequisite for Lock Implementation in this syllabus."
+            )
+            r_rev = client.post(
+                "/api/v2/syllabus/analyze",
+                json={
+                    "title": "OS Outline With Reversal",
+                    "syllabus_text": os_outline_with_reversal,
+                    "guard_mode": "domain_aware_hybrid",
+                },
+            )
+            assert r_rev.status_code == 200
+            rev_edges = r_rev.json()["edges"]
+            flagged_rev = [
+                e for e in rev_edges
+                if e["head"] == "Virtual Memory" and e["tail"] == "Lock Implementation"
+            ]
+            assert len(flagged_rev) == 1
+            assert flagged_rev[0]["qualification_state"] == "CONTESTED_ACTIVE"
+            assert flagged_rev[0]["trigger_reason"] == "CONFLICTS_WITH_SYLLABUS_ORDER"
+        finally:
+            app.state.v2_service.close()
+

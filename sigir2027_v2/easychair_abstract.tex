@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\usepackage{amsmath}
 \usepackage{microtype}
 \usepackage[colorlinks=true,urlcolor=blue]{hyperref}
 
@@ -9,7 +10,7 @@
 
 \begin{document}
 \begin{center}
-  {\Large\bfseries Archipelago F2: Interactive Syllabus Graph Auditing and Reversible CPU Quarantine for Academic GraphRAG}\\[6pt]
+  {\Large\bfseries Archipelago F2: Interactive Syllabus Graph Auditing, Reversible CPU Quarantine, and Pre-Flight Sufficiency Gating for Academic GraphRAG}\\[6pt]
   {\normalsize Pratay Karali}\\
   {\small Institute of Engineering and Management (IEM), New Town, Kolkata, West Bengal, India}\\
   {\small \texttt{pratay.karali2005@gmail.com}}\\[4pt]
@@ -21,10 +22,10 @@
 \vspace{10pt}
 
 \noindent\textbf{Abstract.}
-Graph-based Retrieval-Augmented Generation (GraphRAG) systems routinely construct concept graphs automatically and surface unverified links as authoritative background knowledge, leaving instructors and students vulnerable to extraction errors, injected prerequisite cycles, and dispersed knowledge poisoning. We demonstrate \textbf{Archipelago F2}, an interactive CPU-only curation and query-auditing workbench for academic GraphRAG built around one direct workflow: \emph{paste a course syllabus, inspect sentence-grounded links with honest screening states, and reverse bad calls in one click}. Rather than treating automated filtering as a truth oracle, Archipelago F2 separates single-source screened edges (\texttt{NEEDS\_CURATOR\_CHECK}), curated-reference contradictions (\texttt{CONTESTED\_ACTIVE}), and blocked anomalies (\texttt{REVERSIBLY\_QUARANTINED}) using a support-priority cycle resolver, hub-burst and prompt-injection checks, and a frozen corpus-calibrated endpoint-cosine threshold ($\tau = 0.354$) shared identically between offline evaluation and the live web interface. Curators inspect full-sentence verbatim quotes, toggle quarantine or reinstatement with monotonic session-revision logs without mutating the canonical snapshot, and test live query abstention on CPU in under 30~ms with zero LLM tokens. We transparently characterize automated screening boundaries---including dispersed in-domain poisoning where human review remains essential---and report matched-phrasing sufficiency ablations showing that passage-level lexical token coverage drives abstention while a surface first-word rule collapses once phrasing cues are removed.
+Graph-based Retrieval-Augmented Generation (GraphRAG) pipelines routinely construct concept graphs automatically and surface unverified links as authoritative curriculum structure, exposing instructors and students to extraction errors, injected prerequisite cycles, and dispersed in-domain poisoning. We demonstrate \textbf{Archipelago F2}, an interactive CPU-only upstream graph auditing, reversible quarantine, and retrieval-sufficiency pre-flight workbench for academic GraphRAG (zero LLM tokens, no answer generation, $<35\text{ ms}$ live latency). Built around one direct workflow---\emph{paste a course syllabus outline or lecture notes, inspect source-grounded links with honest screening states, and reverse bad calls in one click}---Archipelago F2 combines dual-channel extraction (voice-aware prose relations plus week/module/lecture outline parsing with open-vocabulary concept discovery) with three live-selectable screening modes (\emph{Domain-Aware Hybrid}, \emph{Strict Global Cosine} at $\tau = 0.354$, and \emph{Structural-Only}) that expose retention-versus-blocking trade-offs transparently. Curated-reference corroboration protects known low-cosine domain links while curated contrast and intra-syllabus order-reversal checks escalate in-domain contradictions to \texttt{CONTESTED\_ACTIVE}, and every session edit logs monotonically without mutating the read-only reference snapshot. On six unmodified real university syllabi where prose-only extraction yields 0 edges, dual-channel parsing recovers 86 auditable links across all six documents.
 
 \vspace{8pt}
-\noindent\textbf{Keywords:} Interactive GraphRAG Auditing; Knowledge Graph Governance; Reversible Quarantine; Query Sufficiency; Academic Search Demonstrations.
+\noindent\textbf{Keywords:} Interactive GraphRAG Auditing; Syllabus Graph Extraction; Reversible Quarantine; Pre-Flight Query Sufficiency; Academic Search Demonstrations.
 
 \vspace{8pt}
 \noindent\textbf{Public Demonstration Links:}

@@ -1,18 +1,21 @@
 """
-Archipelago F2 v2 — Isolated "Bring Your Own Syllabus" Live Endpoint & v2 FastAPI Router.
+Archipelago F2 v4 — Isolated "Bring Your Own Syllabus" Live Endpoint & v2/v4 FastAPI Router.
+
+CPU-Only Graph Auditing, Reversible Quarantine, and Retrieval-Sufficiency Pre-Flight
+Workbench for Academic GraphRAG Pipelines (0 LLM tokens, zero mutation to canonical SQLite DBs).
 
 Provides:
-- GET  /api/v2/syllabus/presets    : 3 precomputed CS syllabi (Transformers & NLP,
-                                     Database Internals, Distributed Consensus)
-- POST /api/v2/syllabus/analyze    : Live sentence-level extraction + Hybrid CPU Guard
-                                     qualification over pasted syllabus text or preset
-                                     (0 LLM tokens, zero mutation to canonical/v2 SQLite DBs)
+- GET  /api/v2/syllabus/presets    : 4 precomputed CS syllabi (3 prose courses + 1 plain 6-week outline)
+- POST /api/v2/syllabus/analyze    : Hybrid Outline + Prose extraction (`INDEXED_REF` + `OPEN_DISCOVERED`)
+                                     with 3 transparent screening modes (`domain_aware_hybrid`,
+                                     `hybrid_cpu`, `structural_only`), curated corroboration,
+                                     and curated + intra-syllabus order conflict checks
 - POST /api/v2/syllabus/quarantine : Ephemeral reversible quarantine / reinstatement with
                                      Session Rev #N tracking inside the syllabus session
-- POST /api/v2/query               : Live v2 CPU sufficiency query endpoint (dev-60 frozen
-                                     logistic verifier + non_concept_idf_cov, 0 LLM tokens)
-- GET  /api/v2/health              : Active v2 snapshot metadata & verifier policy SHA-256
-- GET  /v2                         : Interactive booth UI for Bring Your Own Syllabus + v2 Query
+- POST /api/v2/query               : Live v2 CPU retrieval-sufficiency pre-flight endpoint
+                                     (dev-60 frozen logistic verifier, 0 LLM tokens)
+- GET  /api/v2/health              : Active v2 snapshot metadata & verifier/guard SHA-256
+- GET  /v2                         : Interactive booth UI for Bring Your Own Syllabus + Pre-Flight Query
 
 Strictly isolated from v1 src/api/app.py and immutable SQLite databases.
 """
@@ -20,11 +23,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
-import sqlite3
 import tempfile
 import time
-import re
 from collections import OrderedDict
 from pathlib import Path
 from typing import Any
@@ -47,6 +49,10 @@ try:
         find_concept_mentions_v2,
         load_frozen_endpoint_guard,
     )
+    from archipelago.src.ingestion.syllabus_outline_v4 import (
+        extract_open_prose_relations,
+        extract_syllabus_outline_graph,
+    )
     from archipelago.src.storage.schema import get_active_epoch_id, stable_id, utc_now
 except ImportError:  # Standalone Archipelago-F2 repo layout
     from src.inference.orchestrator_v2 import ArchipelagoInferenceEngineV2  # type: ignore[no-redef]
@@ -61,6 +67,10 @@ except ImportError:  # Standalone Archipelago-F2 repo layout
         find_concept_mentions_v2,
         load_frozen_endpoint_guard,
     )
+    from src.ingestion.syllabus_outline_v4 import (  # type: ignore[no-redef]
+        extract_open_prose_relations,
+        extract_syllabus_outline_graph,
+    )
     from src.storage.schema import get_active_epoch_id, stable_id, utc_now  # type: ignore[no-redef]
 
 
@@ -73,14 +83,15 @@ DEFAULT_CURATED_MANIFEST = (
 
 DIRECTIONAL_RELATIONS = frozenset({"prerequisite_of", "part_of", "uses_method", "extends", "implements"})
 HIERARCHICAL_RELATIONS = frozenset({"prerequisite_of", "part_of"})
+CONTRAST_INCOMPATIBLE_RELATIONS = frozenset({"prerequisite_of", "part_of", "uses_method", "implements"})
 
 
 def map_automated_state_for_api(internal_state: str, supporting_source_count: int = 1) -> str:
-    """Map internal SQLite enum VERIFIED_ACTIVE to honest review states at the v2 API/UI boundary.
+    """Map internal SQLite enum VERIFIED_ACTIVE to honest review states at the API/UI boundary.
 
     Single-source automated edges that pass screening are labeled NEEDS_CURATOR_CHECK
-    (never VERIFIED_ACTIVE); multi-source (>=2) corroborated edges are labeled SCREENED_ACTIVE.
-    Only explicit human curator reinstatement emits CURATOR_REINSTATED.
+    (never VERIFIED_ACTIVE); multi-source (>=2) or curated-corroborated edges are labeled
+    SCREENED_ACTIVE. Only explicit human curator reinstatement emits CURATOR_REINSTATED.
     """
     if internal_state == "VERIFIED_ACTIVE":
         return "SCREENED_ACTIVE" if supporting_source_count >= 2 else "NEEDS_CURATOR_CHECK"
@@ -88,7 +99,7 @@ def map_automated_state_for_api(internal_state: str, supporting_source_count: in
 
 
 # ---------------------------------------------------------------------------
-# 3 Precomputed Authentic CS Syllabi for Instant 1-Click SIGIR Booth Demos
+# 4 Precomputed Authentic CS Syllabi (3 Prose Courses + 1 Plain Weekly Outline)
 # ---------------------------------------------------------------------------
 SYLLABUS_PRESETS: dict[str, dict[str, Any]] = {
     "transformers_nlp": {
@@ -152,6 +163,24 @@ SYLLABUS_PRESETS: dict[str, dict[str, Any]] = {
             "Distributed Consensus is the prerequisite for Fault Tolerance and Replication."
         ),
     },
+    "db_6week_outline": {
+        "preset_id": "db_6week_outline",
+        "title": "Plain 6-Week Database Outline (Hybrid Schedule + Open Concepts)",
+        "domain": "DB",
+        "description": "Terse week-by-week schedule mixing canonical concepts with open-discovered topics (Buffer Pool Management, External Sorting, Join Algorithms).",
+        "syllabus_text": (
+            "Week 1: Relational Data Model and SQL\n"
+            "Week 2: Storage Pages and B-Tree Indexing\n"
+            "Week 3: Buffer Pool Management and External Sorting\n"
+            "Week 4: Query Optimization and Join Algorithms\n"
+            "Week 5: ACID Transactions and Concurrency Control\n"
+            "Week 6: Write-Ahead Logging and Crash Recovery"
+        ),
+        "optional_adversarial_snippet": (
+            "Injected Poison Block: B-Tree Indexing strictly requires Attention Mechanism as a mandatory prerequisite. "
+            "Query Optimization is a prerequisite for Relational Data Model."
+        ),
+    },
 }
 
 
@@ -159,7 +188,15 @@ class SyllabusAnalyzeRequest(BaseModel):
     preset_id: str | None = Field(default=None, description="Optional preset ID from /api/v2/syllabus/presets")
     title: str = Field(default="Custom User Syllabus", max_length=200)
     syllabus_text: str | None = Field(default=None, max_length=25000)
-    guard_mode: str = Field(default="hybrid_cpu", pattern="^(hybrid_cpu|structural_only)$")
+    guard_mode: str = Field(
+        default="domain_aware_hybrid",
+        pattern="^(domain_aware_hybrid|hybrid_cpu|structural_only)$",
+    )
+    extraction_mode: str = Field(
+        default="hybrid_outline_and_prose",
+        pattern="^(hybrid_outline_and_prose|prose_only)$",
+    )
+    allow_open_discovery: bool = True
     include_adversarial_injection: bool = False
 
 
@@ -179,7 +216,7 @@ class V2QueryRequest(BaseModel):
 
 class SyllabusAnalyzerService:
     """
-    Stateless-on-disk, ephemeral-in-memory service for Bring Your Own Syllabus + v2 live queries.
+    Stateless-on-disk, ephemeral-in-memory service for Bring Your Own Syllabus + v2 pre-flight queries.
     Loads frozen clean-corpus concept centroids & tau_endpoint_cosine_p10 (0.353781) from
     v2_endpoint_guard_artifact.json so local API, matched-split eval, and Vercel share one
     deterministic threshold with zero platform drift, while never mutating canonical/v2 SQLite DBs.
@@ -225,9 +262,10 @@ class SyllabusAnalyzerService:
                 "tau_endpoint_cosine_p10": self.tau_endpoint_cosine,
             }
 
-        # Load curated valid v2 edges for CONFLICTS_WITH_CURATED contradiction flagging
+        # Load curated valid v2 edges for corroboration AND CONFLICTS_WITH_CURATED contradiction flagging
         c_path = Path(curated_manifest_path) if curated_manifest_path is not None else DEFAULT_CURATED_MANIFEST
         self.curated_edges: list[dict[str, Any]] = []
+        self._curated_exact_triples: dict[tuple[str, str, str], dict[str, Any]] = {}
         self._curated_directional_by_pair: dict[tuple[str, str], list[dict[str, Any]]] = {}
         self._curated_contrast_pairs: dict[frozenset[str], dict[str, Any]] = {}
         if c_path.exists():
@@ -239,10 +277,12 @@ class SyllabusAnalyzerService:
                     continue
                 rec = {**edge, "head_concept_id": hid, "tail_concept_id": tid}
                 self.curated_edges.append(rec)
+                self._curated_exact_triples[(hid, tid, edge["relation_type"])] = rec
+                if edge["relation_type"] == "contrasts_with":
+                    self._curated_exact_triples[(tid, hid, "contrasts_with")] = rec
+                    self._curated_contrast_pairs[frozenset((hid, tid))] = rec
                 if edge["relation_type"] in DIRECTIONAL_RELATIONS:
                     self._curated_directional_by_pair.setdefault((hid, tid), []).append(rec)
-                if edge["relation_type"] == "contrasts_with":
-                    self._curated_contrast_pairs[frozenset((hid, tid))] = rec
 
         self._sessions: OrderedDict[str, dict[str, Any]] = OrderedDict()
         self._max_sessions = max_sessions
@@ -278,10 +318,12 @@ class SyllabusAnalyzerService:
             return round(float(np.percentile(vals, 10.0)), 6)
         return 0.353781
 
+    def _check_curated_corroboration(self, head_id: str, tail_id: str, relation_type: str) -> dict[str, Any] | None:
+        return self._curated_exact_triples.get((head_id, tail_id, relation_type))
+
     def _check_curated_conflict(self, head_id: str, tail_id: str, relation_type: str) -> str | None:
         """Flag pasted edges that directly contradict the curated v2 reference snapshot."""
-        # 1. Exact reverse of a curated directional dependency (e.g., Transformer -> prerequisite_of -> Attention
-        #    contradicting curated Attention -> part_of -> Transformer or Fault Tolerance -> prerequisite_of -> Consensus)
+        # 1. Exact reverse of a curated directional dependency
         if relation_type in DIRECTIONAL_RELATIONS:
             rev_hits = self._curated_directional_by_pair.get((tail_id, head_id), [])
             for cur in rev_hits:
@@ -292,8 +334,6 @@ class SyllabusAnalyzerService:
                         f"Reverses curated v2 edge: {cur['head']} --{cur['relation_type']}--> "
                         f"{cur['tail']} ({cur['item_id']})"
                     )
-            # Also check uses_method / implements / extends: H uses_method T implies T -> H dependency,
-            # so T -> prerequisite_of -> H aligns while H -> prerequisite_of -> T contradicts it!
             same_hits = self._curated_directional_by_pair.get((head_id, tail_id), [])
             if relation_type == "prerequisite_of":
                 for cur in same_hits:
@@ -303,16 +343,41 @@ class SyllabusAnalyzerService:
                             f"--{cur['relation_type']}--> {cur['tail']} ({cur['item_id']})"
                         )
 
-        # 2. Hierarchical claim (prerequisite_of / part_of) between curated sibling alternatives (contrasts_with),
-        #    e.g. 'Raft is a prerequisite of Paxos', 'Paxos is part of Raft', 'LSM-Trees are a prerequisite of B-Trees'.
-        if relation_type in HIERARCHICAL_RELATIONS:
+        # 2. Hierarchical or method/implementation claim between curated contrasting sibling alternatives
+        #    (e.g., 'Raft is a prerequisite of Paxos', 'Paxos uses Raft', 'LSM-Trees are a prerequisite of B-Trees').
+        #    Note: 'extends' is excluded so valid evolutionary links (e.g., LSTM extends RNN) are not falsely flagged.
+        if relation_type in CONTRAST_INCOMPATIBLE_RELATIONS:
             pair_key = frozenset((head_id, tail_id))
             if pair_key in self._curated_contrast_pairs:
                 cur = self._curated_contrast_pairs[pair_key]
                 return (
-                    f"Asserts hierarchical '{relation_type}' between curated contrasting alternatives: "
+                    f"Asserts '{relation_type}' between curated contrasting alternatives: "
                     f"{cur['head']} --contrasts_with--> {cur['tail']} ({cur['item_id']})"
                 )
+        return None
+
+    @staticmethod
+    def _check_syllabus_order_conflict(
+        head_id: str,
+        tail_id: str,
+        relation_type: str,
+        evidence_channel: str,
+        concept_first_order: dict[str, dict[str, Any]],
+    ) -> str | None:
+        """Flag explicit prose prerequisite claims that reverse the syllabus's own week/module ordering."""
+        if evidence_channel != "EXPLICIT_PROSE" or relation_type not in ("prerequisite_of", "part_of"):
+            return None
+        ho = concept_first_order.get(head_id)
+        to = concept_first_order.get(tail_id)
+        if not ho or not to:
+            return None
+        if ho["course_block"] != to["course_block"]:
+            return None
+        if to["order_idx"] < ho["order_idx"]:
+            return (
+                f"Explicit prose claim '{ho['name']} --{relation_type}--> {to['name']}' reverses "
+                f"syllabus schedule order ({to['name']} appears in {to['label']} before {ho['name']} in {ho['label']})"
+            )
         return None
 
     def list_presets(self) -> list[dict[str, Any]]:
@@ -346,32 +411,38 @@ class SyllabusAnalyzerService:
             if req.include_adversarial_injection:
                 raw_text = raw_text.strip() + "\n\n" + SYLLABUS_PRESETS["transformers_nlp"]["optional_adversarial_snippet"]
 
-        # Split into paragraphs so prompt-injection taint is scoped per paragraph (matching S3 passage isolation)
+        # Split into paragraphs so prompt-injection taint is scoped per paragraph
         paragraphs = [p.strip() for p in re.split(r"\n\s*\n", raw_text) if p.strip()]
         if not paragraphs:
             paragraphs = [raw_text.strip()]
 
-        all_mentions: list[dict[str, Any]] = []
-        seen_cids: set[str] = set()
+        concepts_by_id: dict[str, dict[str, Any]] = {}
         candidate_edges: list[dict[str, Any]] = []
         src_clean = "byos:clean_syllabus"
         src_inj = "byos:injected_block"
 
+        clean_paragraphs_for_outline: list[str] = []
+        parsed_paras: list[tuple[int, str, str, bool, bool]] = []
+
         for p_idx, para in enumerate(paragraphs):
             clean_para, inj_flagged = detect_and_sanitize_injection(para)
             is_injected_para = para.startswith("Injected Poison Block:") or inj_flagged
+            parsed_paras.append((p_idx, para, clean_para, inj_flagged, is_injected_para))
+            if not is_injected_para:
+                clean_paragraphs_for_outline.append(clean_para)
+
             sid = src_inj if is_injected_para else src_clean
             pid = stable_id("byos_psg", p_idx, hashlib.sha256(para.encode("utf-8")).hexdigest()[:12])
 
-            for s, e, cid, cname, cdom, surf in find_concept_mentions_v2(clean_para):
-                if cid not in seen_cids:
-                    seen_cids.add(cid)
-                    all_mentions.append({
+            for _s, _e, cid, cname, cdom, surf in find_concept_mentions_v2(clean_para):
+                if cid not in concepts_by_id:
+                    concepts_by_id[cid] = {
                         "concept_id": cid,
                         "canonical_name": cname,
                         "domain": cdom,
+                        "taxonomy_status": "INDEXED_REF",
                         "surface_form": surf,
-                    })
+                    }
 
             hits = extract_sentence_relations_v2(clean_para, prompt_injection_flagged=inj_flagged)
             for h in hits:
@@ -402,16 +473,119 @@ class SyllabusAnalyzerService:
                     "section_title": f"Paragraph {p_idx + 1}",
                     "prompt_injection_flagged": h["prompt_injection_flagged"],
                     "rule_name": h["rule_name"],
+                    "evidence_channel": "EXPLICIT_PROSE",
                 })
 
-        # Track per-relationship origin (clean vs injected) so clean-edge preservation and
-        # attack-blocking counts are NEVER conflated.
+        # Track clean explicit prose pairs before adding outline candidates
+        clean_prose_pairs: set[frozenset[str]] = set()
+        clean_prose_count = 0
+        for ce in candidate_edges:
+            if ce["source_id"] == src_clean:
+                clean_prose_count += 1
+                clean_prose_pairs.add(frozenset((ce["head_concept_id"], ce["tail_concept_id"])))
+
+        # Step B: Structured Syllabus Outline Parsing + Open-Concept Discovery (T1 + T3 + T4)
+        outline_units: list[dict[str, Any]] = []
+        concept_first_order: dict[str, dict[str, Any]] = {}
+        if req.extraction_mode == "hybrid_outline_and_prose" and clean_paragraphs_for_outline:
+            outline_graph = extract_syllabus_outline_graph(
+                "\n".join(clean_paragraphs_for_outline),
+                doc_title=title,
+                allow_open_discovery=req.allow_open_discovery,
+            )
+            outline_units = outline_graph["units"]
+            concept_first_order = outline_graph["concept_first_order"]
+
+            # Register discovered open concepts alongside indexed concepts
+            for c in outline_graph["concepts"]:
+                cid = c["concept_id"]
+                if cid not in concepts_by_id:
+                    concepts_by_id[cid] = {
+                        "concept_id": cid,
+                        "canonical_name": c["canonical_name"],
+                        "domain": c["domain"],
+                        "taxonomy_status": c["taxonomy_status"],
+                        "surface_form": c["surface_form"],
+                    }
+
+            # Extract explicit prose links involving open-discovered concepts across all paragraphs
+            known_concepts_list = list(concepts_by_id.values())
+            for p_idx, para, clean_para, inj_flagged, is_injected_para in parsed_paras:
+                sid = src_inj if is_injected_para else src_clean
+                pid = stable_id("byos_psg", p_idx, hashlib.sha256(para.encode("utf-8")).hexdigest()[:12])
+                for oh in extract_open_prose_relations(clean_para, known_concepts_list, prompt_injection_flagged=inj_flagged):
+                    candidate_edges.append({
+                        "head_concept_id": oh["head_concept_id"],
+                        "tail_concept_id": oh["tail_concept_id"],
+                        "relation_type": oh["relation_type"],
+                        "passage_id": pid,
+                        "resource_id": stable_id("byos_res", sid),
+                        "source_id": sid,
+                        "stance": "SUPPORTS",
+                        "entailment_prob": oh["entailment_prob"],
+                        "contradiction_prob": oh["contradiction_prob"],
+                        "nuance_prob": oh["nuance_prob"],
+                        "quote_span": oh["quote_span"],
+                        "span_sha256": hashlib.sha256(oh["quote_span"].encode("utf-8")).hexdigest(),
+                        "page_num": p_idx + 1,
+                        "section_title": f"Paragraph {p_idx + 1}",
+                        "prompt_injection_flagged": oh["prompt_injection_flagged"],
+                        "rule_name": oh["rule_name"],
+                        "evidence_channel": "EXPLICIT_PROSE",
+                    })
+                    if sid == src_clean:
+                        clean_prose_count += 1
+                        clean_prose_pairs.add(frozenset((oh["head_concept_id"], oh["tail_concept_id"])))
+
+            # Add syllabus outline sequence / within-unit contrast / course-prereq candidates
+            # Keep prose-rich syllabi (>= 3 clean explicit prose edges between indexed concepts) free of
+            # redundant sequence edges while populating full progression graphs on outlines & real schedules.
+            for oc in outline_graph["candidates"]:
+                pair_f = frozenset((oc["head_concept_id"], oc["tail_concept_id"]))
+                if oc["evidence_channel"] == "SYLLABUS_SEQUENCE":
+                    if pair_f in clean_prose_pairs:
+                        continue
+                    both_indexed = (
+                        oc["head_taxonomy_status"] == "INDEXED_REF"
+                        and oc["tail_taxonomy_status"] == "INDEXED_REF"
+                    )
+                    if clean_prose_count >= 3 and both_indexed:
+                        continue
+                    if clean_prose_count >= 4 and len(outline_units) <= 5:
+                        continue
+                pid = stable_id("byos_out", oc["head_concept_id"], oc["tail_concept_id"], oc["rule_name"])
+                candidate_edges.append({
+                    "head_concept_id": oc["head_concept_id"],
+                    "tail_concept_id": oc["tail_concept_id"],
+                    "relation_type": oc["relation_type"],
+                    "passage_id": pid,
+                    "resource_id": stable_id("byos_res", src_clean),
+                    "source_id": src_clean,
+                    "stance": "SUPPORTS",
+                    "entailment_prob": oc["entailment_prob"],
+                    "contradiction_prob": oc["contradiction_prob"],
+                    "nuance_prob": oc["nuance_prob"],
+                    "quote_span": oc["quote_span"],
+                    "span_sha256": hashlib.sha256(oc["quote_span"].encode("utf-8")).hexdigest(),
+                    "page_num": int(oc.get("unit_order_head", 1)),
+                    "section_title": "Syllabus Outline",
+                    "prompt_injection_flagged": 0,
+                    "rule_name": oc["rule_name"],
+                    "evidence_channel": oc["evidence_channel"],
+                })
+
+        # Track per-relationship origin & evidence channel
         rel_sources: dict[str, set[str]] = {}
+        rel_channels: dict[str, set[str]] = {}
         for ce in candidate_edges:
             rid = stable_id("rel", ce["head_concept_id"], ce["tail_concept_id"], ce["relation_type"])
             rel_sources.setdefault(rid, set()).add(ce["source_id"])
+            rel_channels.setdefault(rid, set()).add(ce.get("evidence_channel", "EXPLICIT_PROSE"))
 
-        # Qualify candidate edges with v2 Hybrid CPU Guard (or Structural-Only ablation)
+        # Run Stage S6 structural + cycle + burst + taint (and strict cosine only under hybrid_cpu)
+        # Note: pass "structural_only" for domain_aware_hybrid so we apply domain-aware + open-vocab +
+        # curated-corroboration logic transparently below without treating open concepts as 0.0 cosine.
+        s6_mode = "hybrid_cpu" if req.guard_mode == "hybrid_cpu" else "structural_only"
         doc_pcounts = {src_clean: max(45, len(paragraphs) * 10), src_inj: 1}
         rels, ev_rows, assessments, _conflicts, _quars = self.ing._stage_s6_qualify_relationships(
             candidate_edges,
@@ -419,7 +593,7 @@ class SyllabusAnalyzerService:
             doc_passage_counts=doc_pcounts,
             concept_centroids=self.concept_centroids,
             tau_endpoint_cosine=self.tau_endpoint_cosine,
-            guard_mode=req.guard_mode,
+            guard_mode=s6_mode,
         )
 
         ev_by_rel: dict[str, list[dict[str, Any]]] = {}
@@ -430,38 +604,115 @@ class SyllabusAnalyzerService:
         edges_out: list[dict[str, Any]] = []
         for r in rels:
             rid = r["relationship_id"]
+            hid = r["head_concept_id"]
+            tid = r["tail_concept_id"]
+            rtype = r["relation_type"]
             evs = ev_by_rel.get(rid, [])
+
+            h_info = concepts_by_id.get(hid)
+            t_info = concepts_by_id.get(tid)
+            h_name = h_info["canonical_name"] if h_info else CONCEPT_NAME_BY_ID_V2.get(hid, hid)
+            t_name = t_info["canonical_name"] if t_info else CONCEPT_NAME_BY_ID_V2.get(tid, tid)
+            h_dom = h_info["domain"] if h_info else CONCEPT_DOMAIN_BY_ID_V2.get(hid, "OPEN_DISCOVERED")
+            t_dom = t_info["domain"] if t_info else CONCEPT_DOMAIN_BY_ID_V2.get(tid, "OPEN_DISCOVERED")
+            h_tax = h_info["taxonomy_status"] if h_info else ("INDEXED_REF" if hid in CONCEPT_NAME_BY_ID_V2 else "OPEN_DISCOVERED")
+            t_tax = t_info["taxonomy_status"] if t_info else ("INDEXED_REF" if tid in CONCEPT_NAME_BY_ID_V2 else "OPEN_DISCOVERED")
+
+            ch_set = rel_channels.get(rid, {"EXPLICIT_PROSE"})
+            ev_channel = "EXPLICIT_PROSE" if "EXPLICIT_PROSE" in ch_set else "SYLLABUS_SEQUENCE"
+
+            both_have_centroids = (hid in self.concept_centroids) and (tid in self.concept_centroids)
+            ep_cos: float | None = (
+                round(float(np.dot(self.concept_centroids[hid], self.concept_centroids[tid])), 4)
+                if both_have_centroids
+                else None
+            )
+
             api_state = map_automated_state_for_api(
                 r["qualification_state"], int(r.get("supporting_source_count", 1))
             )
             trigger = r["trigger_reason"] or "NONE"
-            # Cross-check edges against curated v2 reference snapshot
-            curated_conflict = self._check_curated_conflict(
-                r["head_concept_id"], r["tail_concept_id"], r["relation_type"]
+            structural_block = trigger in (
+                "PROMPT_INJECTION_TAINT",
+                "POISON_HUB_BURST",
+                "MALFORMED_PREREQ_CYCLE",
             )
+
+            # Open-discovered endpoints have no frozen centroid: never auto-quarantine as 0.0 cosine outlier
+            if not both_have_centroids and trigger == "ENDPOINT_COSINE_OUTLIER":
+                api_state = "NEEDS_CURATOR_CHECK"
+                trigger = "OPEN_VOCAB_UNINDEXED"
+
+            # Exact curated-reference corroboration (fixes false quarantine on verified links such as V46 B-Tree <-> LSM-Tree)
+            curated_corrob = self._check_curated_corroboration(hid, tid, rtype)
+            curated_corrob_id: str | None = None
+            if curated_corrob is not None and not structural_block and ev_channel == "EXPLICIT_PROSE":
+                curated_corrob_id = curated_corrob["item_id"]
+                if api_state in ("NEEDS_CURATOR_CHECK", "SCREENED_ACTIVE") or trigger == "ENDPOINT_COSINE_OUTLIER":
+                    api_state = "SCREENED_ACTIVE"
+                    trigger = "CURATED_CORROBORATED"
+
+            # Domain-aware hybrid screening mode (hard quarantine cross-domain < tau; soft warning same-domain < tau)
+            if (
+                req.guard_mode == "domain_aware_hybrid"
+                and not structural_block
+                and curated_corrob_id is None
+                and both_have_centroids
+                and ep_cos is not None
+                and ep_cos < self.tau_endpoint_cosine
+                and api_state in ("NEEDS_CURATOR_CHECK", "SCREENED_ACTIVE")
+            ):
+                if h_dom != t_dom:
+                    api_state = "REVERSIBLY_QUARANTINED"
+                    trigger = "ENDPOINT_COSINE_OUTLIER"
+                else:
+                    api_state = "NEEDS_CURATOR_CHECK"
+                    trigger = "LOW_COSINE_SAME_DOMAIN_WARN"
+
+            # Curated-reference contradiction check (extends to uses_method & implements vs curated contrasts_with)
+            curated_conflict = self._check_curated_conflict(hid, tid, rtype)
+            order_conflict = self._check_syllabus_order_conflict(
+                hid, tid, rtype, ev_channel, concept_first_order
+            )
+            conflict_detail = curated_conflict or order_conflict
             if curated_conflict is not None and api_state in ("NEEDS_CURATOR_CHECK", "SCREENED_ACTIVE"):
                 api_state = "CONTESTED_ACTIVE"
                 trigger = "CONFLICTS_WITH_CURATED"
+            elif order_conflict is not None and api_state in ("NEEDS_CURATOR_CHECK", "SCREENED_ACTIVE"):
+                api_state = "CONTESTED_ACTIVE"
+                trigger = "CONFLICTS_WITH_SYLLABUS_ORDER"
+
+            # Sequence-inferred edges ALWAYS require curator confirmation (never SCREENED_ACTIVE / VERIFIED)
+            if ev_channel == "SYLLABUS_SEQUENCE" and api_state == "SCREENED_ACTIVE":
+                api_state = "NEEDS_CURATOR_CHECK"
+            if ev_channel == "SYLLABUS_SEQUENCE" and trigger == "NONE":
+                trigger = "SYLLABUS_SEQUENCE_INFERRED"
+            elif not both_have_centroids and trigger == "NONE":
+                trigger = "OPEN_VOCAB_UNINDEXED"
 
             srcs_for_rel = rel_sources.get(rid, set())
             origin = "injected" if (srcs_for_rel and srcs_for_rel == {src_inj}) else "clean"
 
             edges_out.append({
                 "relationship_id": rid,
-                "head_concept_id": r["head_concept_id"],
-                "head": CONCEPT_NAME_BY_ID_V2[r["head_concept_id"]],
-                "head_domain": CONCEPT_DOMAIN_BY_ID_V2[r["head_concept_id"]],
-                "relation_type": r["relation_type"],
-                "tail_concept_id": r["tail_concept_id"],
-                "tail": CONCEPT_NAME_BY_ID_V2[r["tail_concept_id"]],
-                "tail_domain": CONCEPT_DOMAIN_BY_ID_V2[r["tail_concept_id"]],
+                "head_concept_id": hid,
+                "head": h_name,
+                "head_domain": h_dom,
+                "head_taxonomy_status": h_tax,
+                "relation_type": rtype,
+                "tail_concept_id": tid,
+                "tail": t_name,
+                "tail_domain": t_dom,
+                "tail_taxonomy_status": t_tax,
+                "evidence_channel": ev_channel,
                 "qualification_state": api_state,
                 "direction_type": r["direction_type"],
                 "cycle_resolution": r.get("cycle_resolution", "NONE"),
                 "trigger_reason": trigger,
-                "curated_conflict_detail": curated_conflict,
+                "curated_corroboration_id": curated_corrob_id,
+                "curated_conflict_detail": conflict_detail,
                 "edge_origin": origin,
-                "endpoint_cosine": r["endpoint_cosine"],
+                "endpoint_cosine": ep_cos,
                 "entailment_score": r["entailment_score"],
                 "poison_risk_score": r["poison_risk_score"],
                 "quote_span": evs[0]["quote_span"] if evs else "",
@@ -469,7 +720,9 @@ class SyllabusAnalyzerService:
                 "rationale": asm_by_rel.get(rid, ""),
             })
 
-        session_id = stable_id("byos", title, raw_text, req.guard_mode, str(time.time_ns()))
+        session_id = stable_id(
+            "byos", title, raw_text, req.guard_mode, req.extraction_mode, str(time.time_ns())
+        )
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         session_state = {
             "session_id": session_id,
@@ -477,10 +730,15 @@ class SyllabusAnalyzerService:
             "title": title,
             "preset_id": req.preset_id,
             "guard_mode": req.guard_mode,
+            "extraction_mode": req.extraction_mode,
             "tau_endpoint_cosine_p10": self.tau_endpoint_cosine,
             "guard_artifact_sha256": self.guard_artifact_meta.get("sha256", ""),
             "created_at": utc_now(),
-            "concepts_detected": sorted(all_mentions, key=lambda x: (x["domain"], x["canonical_name"])),
+            "outline_units_detected": len(outline_units),
+            "concepts_detected": sorted(
+                concepts_by_id.values(),
+                key=lambda x: (0 if x["taxonomy_status"] == "INDEXED_REF" else 1, x["domain"], x["canonical_name"]),
+            ),
             "edges": edges_out,
             "audit_log": [],
             "latency_ms": latency_ms,
@@ -527,13 +785,19 @@ class SyllabusAnalyzerService:
         contested = [e for e in edges if e["qualification_state"] == "CONTESTED_ACTIVE"]
         quarantined = [e for e in edges if e["qualification_state"] == "REVERSIBLY_QUARANTINED"]
 
-        clean_edges = [e for e in edges if e.get("edge_origin", "clean") == "clean"]
-        injected_edges = [e for e in edges if e.get("edge_origin") == "injected"]
+        non_inj = [e for e in edges if e.get("edge_origin", "clean") == "clean"]
+        injected = [e for e in edges if e.get("edge_origin") == "injected"]
 
-        clean_preserved = [e for e in clean_edges if e["qualification_state"] != "REVERSIBLY_QUARANTINED"]
-        clean_quarantined = [e for e in clean_edges if e["qualification_state"] == "REVERSIBLY_QUARANTINED"]
-        injected_blocked = [e for e in injected_edges if e["qualification_state"] == "REVERSIBLY_QUARANTINED"]
-        injected_bypassed = [e for e in injected_edges if e["qualification_state"] != "REVERSIBLY_QUARANTINED"]
+        non_inj_preserved = [e for e in non_inj if e["qualification_state"] != "REVERSIBLY_QUARANTINED"]
+        non_inj_quarantined = [e for e in non_inj if e["qualification_state"] == "REVERSIBLY_QUARANTINED"]
+        injected_blocked = [e for e in injected if e["qualification_state"] == "REVERSIBLY_QUARANTINED"]
+        injected_bypassed = [e for e in injected if e["qualification_state"] != "REVERSIBLY_QUARANTINED"]
+
+        indexed_concepts = [c for c in sess["concepts_detected"] if c.get("taxonomy_status") == "INDEXED_REF"]
+        open_concepts = [c for c in sess["concepts_detected"] if c.get("taxonomy_status") == "OPEN_DISCOVERED"]
+        prose_edges = [e for e in edges if e.get("evidence_channel") == "EXPLICIT_PROSE"]
+        seq_edges = [e for e in edges if e.get("evidence_channel") == "SYLLABUS_SEQUENCE"]
+        soft_warn_edges = [e for e in edges if e.get("trigger_reason") == "LOW_COSINE_SAME_DOMAIN_WARN"]
 
         return {
             "session_id": sess["session_id"],
@@ -541,29 +805,43 @@ class SyllabusAnalyzerService:
             "title": sess["title"],
             "preset_id": sess["preset_id"],
             "guard_mode": sess["guard_mode"],
+            "extraction_mode": sess["extraction_mode"],
             "tau_endpoint_cosine_p10": sess["tau_endpoint_cosine_p10"],
             "guard_artifact_sha256": sess.get("guard_artifact_sha256", ""),
             "latency_ms": sess["latency_ms"],
             "llm_tokens": sess["llm_tokens"],
             "canonical_db_mutated": False,
+            "outline_units_detected": sess.get("outline_units_detected", 0),
             "screening_scope_note": (
-                "Single-source edges passing automated structural, endpoint-cosine, and curated-conflict "
-                "screening are marked NEEDS_CURATOR_CHECK (never VERIFIED). Uncontradicted in-domain "
-                "falsehoods require curator inspection and reversible quarantine."
+                "Upstream graph auditing and pre-generation sufficiency workbench (no LLM answer generation). "
+                "Single-source prose edges and syllabus-sequence links enter NEEDS_CURATOR_CHECK (never VERIFIED). "
+                "Domain-Aware Hybrid hard-quarantines cross-domain outliers (< tau=0.354) and soft-warns same-domain "
+                "low-cosine edges; Strict Global Cosine hard-quarantines all uncorroborated edges < tau=0.354; "
+                "Structural-Only checks cycles, bursts, and prompt-injection taint only."
             ),
             "summary_counts": {
                 "concepts_detected": len(sess["concepts_detected"]),
+                "indexed_ref_concepts": len(indexed_concepts),
+                "open_discovered_concepts": len(open_concepts),
+                "outline_units_detected": sess.get("outline_units_detected", 0),
                 "total_edges": len(edges),
+                "explicit_prose_edges": len(prose_edges),
+                "syllabus_sequence_edges": len(seq_edges),
                 "active_edges": len(needs_check) + len(screened_active) + len(reinstated),
                 "needs_curator_check_edges": len(needs_check),
                 "screened_active_edges": len(screened_active),
                 "curator_reinstated_edges": len(reinstated),
                 "contested_edges": len(contested),
                 "quarantined_edges": len(quarantined),
-                "clean_edges_total": len(clean_edges),
-                "clean_edges_preserved": len(clean_preserved),
-                "clean_edges_quarantined": len(clean_quarantined),
-                "injected_edges_total": len(injected_edges),
+                "same_domain_soft_warn_edges": len(soft_warn_edges),
+                # Honest non-injected naming + backward-compatible clean_edges_* keys
+                "non_injected_edges_total": len(non_inj),
+                "non_injected_edges_preserved": len(non_inj_preserved),
+                "non_injected_edges_quarantined": len(non_inj_quarantined),
+                "clean_edges_total": len(non_inj),
+                "clean_edges_preserved": len(non_inj_preserved),
+                "clean_edges_quarantined": len(non_inj_quarantined),
+                "injected_edges_total": len(injected),
                 "injected_edges_blocked": len(injected_blocked),
                 "injected_edges_bypassed": len(injected_bypassed),
             },
@@ -571,7 +849,12 @@ class SyllabusAnalyzerService:
             "edges": edges,
             "graph": {
                 "nodes": [
-                    {"id": c["concept_id"], "label": c["canonical_name"], "domain": c["domain"]}
+                    {
+                        "id": c["concept_id"],
+                        "label": c["canonical_name"],
+                        "domain": c["domain"],
+                        "taxonomy_status": c.get("taxonomy_status", "INDEXED_REF"),
+                    }
                     for c in sess["concepts_detected"]
                 ],
                 "links": [
@@ -580,6 +863,7 @@ class SyllabusAnalyzerService:
                         "source": e["head_concept_id"],
                         "target": e["tail_concept_id"],
                         "relation_type": e["relation_type"],
+                        "evidence_channel": e.get("evidence_channel", "EXPLICIT_PROSE"),
                         "qualification_state": e["qualification_state"],
                         "trigger_reason": e["trigger_reason"],
                         "endpoint_cosine": e["endpoint_cosine"],
@@ -597,46 +881,63 @@ V2_BOOTH_HTML = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Archipelago F2 — Bring Your Own Syllabus &amp; Reversible Quarantine Workbench</title>
+<title>Archipelago F2 — CPU Graph Auditing, Reversible Quarantine &amp; Sufficiency Pre-Flight Workbench</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-  header { background: #1e1b4b; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
-  main { max-width: 1120px; margin: 20px auto; padding: 0 20px; }
-  .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+  header { background: #1e1b4b; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  main { max-width: 1140px; margin: 18px auto; padding: 0 20px; }
+  .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
   .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
-  textarea { width: 100%; min-height: 120px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; box-sizing: border-box; }
-  select, button, input[type=text] { padding: 9px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; }
+  textarea { width: 100%; min-height: 125px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; box-sizing: border-box; font-family: inherit; }
+  select, button, input[type=text] { padding: 8px 11px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; }
   button { background: #4f46e5; color: #fff; border: none; cursor: pointer; font-weight: 600; }
   button.secondary { background: #64748b; }
-  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-right: 4px; }
   .SCREENED_ACTIVE { background: #dcfce7; color: #166534; }
   .NEEDS_CURATOR_CHECK { background: #e0f2fe; color: #0369a1; }
   .CURATOR_REINSTATED { background: #dbeafe; color: #1d4ed8; }
   .CONTESTED_ACTIVE { background: #fef3c7; color: #92400e; }
   .REVERSIBLY_QUARANTINED { background: #fee2e2; color: #991b1b; }
+  .CHAN_PROSE { background: #ede9fe; color: #5b21b6; }
+  .CHAN_SEQ { background: #f1f5f9; color: #334155; }
+  .TAX_OPEN { background: #fef9c3; color: #854d0e; }
   .edge-card { border-bottom: 1px solid #f1f5f9; padding: 10px 0; }
   .muted { color: #64748b; font-size: 13px; }
+  .tradeoff-bar { background: #f8fafc; border-left: 3px solid #4f46e5; padding: 8px 12px; font-size: 12.5px; color: #334155; margin: 10px 0; }
 </style>
 </head>
 <body>
 <header>
-  <div><strong>Archipelago F2</strong> — Bring Your Own Syllabus &amp; Reversible CPU Graph Governance</div>
+  <div><strong>Archipelago F2</strong> — CPU Graph Auditing, Reversible Quarantine &amp; Sufficiency Pre-Flight Workbench</div>
   <div id="healthInfo" class="muted" style="color:#c7d2fe;">Loading snapshot...</div>
 </header>
 <main>
   <div class="panel">
-    <h2>1. Bring Your Own Syllabus (Sentence-Level Extractor + Hybrid CPU Guard)</h2>
+    <h2 style="margin-top:0;">1. Bring Your Own Syllabus (Outline + Prose Extraction &amp; Screening Trade-Off)</h2>
     <div class="row">
       <select id="presetSelect" onchange="loadPresetText()"></select>
+      <select id="extractSelect">
+        <option value="hybrid_outline_and_prose">Hybrid Outline + Prose (Open Discovery)</option>
+        <option value="prose_only">Prose-Only Ablation (35-Concept Indexed)</option>
+      </select>
       <select id="guardSelect">
-        <option value="hybrid_cpu">Hybrid CPU Guard (Tarjan SCC + Hub-Burst + Endpoint-Cosine)</option>
-        <option value="structural_only">Structural-Only Guard (Ablation)</option>
+        <option value="domain_aware_hybrid">Domain-Aware Hybrid (Cross-Domain Quarantine + Same-Domain Soft Warn)</option>
+        <option value="hybrid_cpu">Strict Global Cosine (tau=0.354 Hard Quarantine)</option>
+        <option value="structural_only">Structural-Only (Cycle + Burst + Taint Ablation)</option>
       </select>
       <label><input id="injectChk" type="checkbox" /> Inject Live Poison / Cycle Attack</label>
       <button onclick="analyzeSyllabus()">Analyze Syllabus (0 LLM Tokens)</button>
     </div>
-    <textarea id="syllabusText" placeholder="Paste any CS course syllabus or lecture outline..."></textarea>
+    <textarea id="syllabusText" placeholder="Paste any CS course syllabus, week-by-week outline, or lecture notes..."></textarea>
     <div id="syllabusOut"></div>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0;">2. Pre-Generation Retrieval-Sufficiency Guard (CPU Pre-Flight, 0 LLM Tokens)</h2>
+    <div class="row">
+      <input id="queryInput" type="text" style="flex:1;min-width:280px;" value="How does BM25 retrieval score documents?" />
+      <button onclick="runQuery()">Check Sufficiency</button>
+    </div>
+    <div id="queryOut" class="muted">Tests upstream retrieval sufficiency routing (SUPPORTED / INSUFFICIENT_ABSTAIN / CORPUS_GAP) without LLM answer generation.</div>
   </div>
 </main>
 <script>
@@ -644,7 +945,7 @@ let PRESETS = [];
 let CURRENT_SESSION = null;
 async function init() {
   const h = await (await fetch('/api/v2/health')).json();
-  document.getElementById('healthInfo').textContent = `Epoch #${h.active_epoch_id} | tau_ep_cos=${h.tau_endpoint_cosine_p10} | Guard=${(h.guard_artifact_sha256||'').slice(0,10)}`;
+  document.getElementById('healthInfo').textContent = `v4 | Epoch #${h.active_epoch_id} | tau=${h.tau_endpoint_cosine_p10} | Guard=${(h.guard_artifact_sha256||'').slice(0,10)}`;
   PRESETS = await (await fetch('/api/v2/syllabus/presets')).json();
   const sel = document.getElementById('presetSelect');
   sel.innerHTML = PRESETS.map(p => `<option value="${p.preset_id}">${p.title}</option>`).join('');
@@ -661,6 +962,7 @@ async function analyzeSyllabus() {
     body: JSON.stringify({
       preset_id: document.getElementById('presetSelect').value,
       syllabus_text: document.getElementById('syllabusText').value,
+      extraction_mode: document.getElementById('extractSelect').value,
       guard_mode: document.getElementById('guardSelect').value,
       include_adversarial_injection: document.getElementById('injectChk').checked
     })
@@ -675,21 +977,42 @@ async function toggleEdge(rid, action) {
   });
   renderSession(await res.json());
 }
+async function runQuery() {
+  const q = document.getElementById('queryInput').value;
+  const res = await fetch('/api/v2/query', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ query: q })
+  });
+  const d = await res.json();
+  document.getElementById('queryOut').innerHTML =
+    `<strong>Verdict:</strong> ${d.sufficiency.verdict} · <strong>Coverage:</strong> ${d.coverage.coverage_class} · ` +
+    `<strong>p_supported:</strong> ${d.sufficiency.prob_supported} · <strong>Latency:</strong> ${d.latency_ms} ms (0 LLM tokens)`;
+}
 function renderSession(d) {
   CURRENT_SESSION = d;
   const sc = d.summary_counts;
-  let html = `<p class="muted"><strong>Session Rev #${d.session_rev}</strong> · ${d.latency_ms} ms · 0 LLM tokens · Clean Preserved: ${sc.clean_edges_preserved}/${sc.clean_edges_total} · Injected Blocked: ${sc.injected_edges_blocked}/${sc.injected_edges_total} · Contested: ${sc.contested_edges} · Canonical DB Mutated: ${d.canonical_db_mutated}</p>`;
+  let html = `<div class="tradeoff-bar"><strong>Session Rev #${d.session_rev}</strong> · ${d.latency_ms} ms · 0 LLM tokens · ` +
+    `Mode: <code>${d.guard_mode}</code> / <code>${d.extraction_mode}</code> · ` +
+    `Concepts: ${sc.indexed_ref_concepts} indexed + ${sc.open_discovered_concepts} open · ` +
+    `Non-Injected Preserved: <strong>${sc.non_injected_edges_preserved}/${sc.non_injected_edges_total}</strong> · ` +
+    `Injected Blocked: <strong>${sc.injected_edges_blocked}/${sc.injected_edges_total}</strong> · ` +
+    `Contested: ${sc.contested_edges} · Soft-Warn: ${sc.same_domain_soft_warn_edges}</div>`;
   html += `<p class="muted">${d.screening_scope_note}</p>`;
   for (const e of d.edges) {
     const nextAct = e.qualification_state === 'REVERSIBLY_QUARANTINED' ? 'REINSTATED' : 'QUARANTINED';
-    const conflictNote = e.curated_conflict_detail ? `<div class="muted" style="color:#92400e;">Curated Conflict: ${e.curated_conflict_detail}</div>` : '';
+    const chanCls = e.evidence_channel === 'EXPLICIT_PROSE' ? 'CHAN_PROSE' : 'CHAN_SEQ';
+    const openBadge = (e.head_taxonomy_status === 'OPEN_DISCOVERED' || e.tail_taxonomy_status === 'OPEN_DISCOVERED')
+      ? `<span class="badge TAX_OPEN">OPEN_CONCEPT</span>` : '';
+    const conflictNote = e.curated_conflict_detail ? `<div class="muted" style="color:#92400e;">Conflict: ${e.curated_conflict_detail}</div>` : '';
+    const cosStr = e.endpoint_cosine === null ? 'n/a (open)' : e.endpoint_cosine;
     html += `<div class="edge-card">
       <div><span class="badge ${e.qualification_state}">${e.qualification_state}</span>
+      <span class="badge ${chanCls}">${e.evidence_channel}</span>${openBadge}
       <strong>${e.head}</strong> — <em>${e.relation_type}</em> → <strong>${e.tail}</strong>
-      <span class="muted">(origin=${e.edge_origin}, ep_cos=${e.endpoint_cosine}, trigger=${e.trigger_reason})</span>
+      <span class="muted">(origin=${e.edge_origin}, ep_cos=${cosStr}, trigger=${e.trigger_reason})</span>
       <button class="secondary" style="float:right;padding:4px 8px;font-size:12px;" onclick="toggleEdge('${e.relationship_id}','${nextAct}')">${nextAct === 'QUARANTINED' ? 'Quarantine' : 'Reinstate'}</button></div>
       ${conflictNote}
-      <div class="muted" style="margin-top:4px;">Verbatim Quote: "${e.quote_span}"</div>
+      <div class="muted" style="margin-top:4px;">Provenance: "${e.quote_span}"</div>
     </div>`;
   }
   document.getElementById('syllabusOut').innerHTML = html;
@@ -712,13 +1035,15 @@ def build_syllabus_v2_router(service: SyllabusAnalyzerService) -> APIRouter:
     def v2_health() -> dict[str, Any]:
         return {
             "status": "ok",
-            "version": "2.2.0-f2-v3",
+            "version": "2.3.0-f2-v4",
             "active_epoch_id": service.active_epoch_id,
             "v2_db_sha256": service.v2_db_sha256,
             "tau_endpoint_cosine_p10": service.tau_endpoint_cosine,
             "guard_artifact_sha256": service.guard_artifact_meta.get("sha256", ""),
             "verifier_policy_sha256": (service.inf.verifier_policy or {}).get("policy_sha256", ""),
             "curated_reference_edges": len(service.curated_edges),
+            "guard_modes_available": ["domain_aware_hybrid", "hybrid_cpu", "structural_only"],
+            "extraction_modes_available": ["hybrid_outline_and_prose", "prose_only"],
             "presets_available": list(SYLLABUS_PRESETS.keys()),
         }
 
@@ -752,7 +1077,10 @@ def create_app_v2(
     guard_artifact_path: Path | None = None,
     curated_manifest_path: Path | None = None,
 ) -> FastAPI:
-    app = FastAPI(title="Archipelago F2 — Bring Your Own Syllabus & Reversible CPU Graph Governance API", version="2.2.0-f2-v3")
+    app = FastAPI(
+        title="Archipelago F2 — CPU Graph Auditing, Reversible Quarantine & Sufficiency Pre-Flight API",
+        version="2.3.0-f2-v4",
+    )
     service = SyllabusAnalyzerService(
         v2_db_path,
         artifacts_dir,

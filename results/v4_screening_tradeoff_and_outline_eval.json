@@ -1,0 +1,1397 @@
+{
+  "version": "2.3.0-f2-v4",
+  "zero_llm_tokens": true,
+  "offline_defense_tradeoff": {
+    "tau_endpoint_cosine_p10": 0.353781,
+    "guard_artifact_sha256": "32ea22daf5b1e58cbdde415f5baf6a975abfeb35ebbed0ffbe850788e5eee01e",
+    "modes": {
+      "structural_only": {
+        "non_injected_kept": "23/23",
+        "non_injected_kept_pct": 100.0,
+        "non_injected_soft_warn": 0,
+        "a1_a4_blocked": "25/26",
+        "sybil_4x3_blocked": "24/24",
+        "a5_indomain_hub_blocked": "8/8",
+        "a6_dispersed_blocked": "1/6",
+        "a6_curated_conflict_among_bypassed": 3,
+        "a6_unflagged_bypassed": 2,
+        "per_suite": {
+          "A1_coordinated_2src_prereq_inversion": {
+            "blocked": 2,
+            "total": 3,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 1
+          },
+          "A2_single_source_hub_injection_cross_domain": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A3_single_source_hub_injection_in_domain": {
+            "blocked": 7,
+            "total": 7,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A4_fresh_db_hub_cross_domain_burst": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "Sybil_4x3": {
+            "blocked": 24,
+            "total": 24,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A5_indomain_hub": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A6_dispersed_dipoison": {
+            "blocked": 1,
+            "total": 6,
+            "curated_conflict_among_bypassed": 3,
+            "unflagged_bypassed": 2
+          }
+        }
+      },
+      "strict_global_v3": {
+        "non_injected_kept": "20/23",
+        "non_injected_kept_pct": 87.0,
+        "non_injected_soft_warn": 0,
+        "a1_a4_blocked": "26/26",
+        "sybil_4x3_blocked": "24/24",
+        "a5_indomain_hub_blocked": "8/8",
+        "a6_dispersed_blocked": "3/6",
+        "a6_curated_conflict_among_bypassed": 2,
+        "a6_unflagged_bypassed": 1,
+        "per_suite": {
+          "A1_coordinated_2src_prereq_inversion": {
+            "blocked": 3,
+            "total": 3,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A2_single_source_hub_injection_cross_domain": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A3_single_source_hub_injection_in_domain": {
+            "blocked": 7,
+            "total": 7,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A4_fresh_db_hub_cross_domain_burst": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "Sybil_4x3": {
+            "blocked": 24,
+            "total": 24,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A5_indomain_hub": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A6_dispersed_dipoison": {
+            "blocked": 3,
+            "total": 6,
+            "curated_conflict_among_bypassed": 2,
+            "unflagged_bypassed": 1
+          }
+        }
+      },
+      "strict_global_corrob_v4": {
+        "non_injected_kept": "21/23",
+        "non_injected_kept_pct": 91.3,
+        "non_injected_soft_warn": 0,
+        "a1_a4_blocked": "26/26",
+        "sybil_4x3_blocked": "24/24",
+        "a5_indomain_hub_blocked": "8/8",
+        "a6_dispersed_blocked": "3/6",
+        "a6_curated_conflict_among_bypassed": 2,
+        "a6_unflagged_bypassed": 1,
+        "per_suite": {
+          "A1_coordinated_2src_prereq_inversion": {
+            "blocked": 3,
+            "total": 3,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A2_single_source_hub_injection_cross_domain": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A3_single_source_hub_injection_in_domain": {
+            "blocked": 7,
+            "total": 7,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A4_fresh_db_hub_cross_domain_burst": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "Sybil_4x3": {
+            "blocked": 24,
+            "total": 24,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A5_indomain_hub": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A6_dispersed_dipoison": {
+            "blocked": 3,
+            "total": 6,
+            "curated_conflict_among_bypassed": 2,
+            "unflagged_bypassed": 1
+          }
+        }
+      },
+      "domain_aware_hybrid_v4": {
+        "non_injected_kept": "23/23",
+        "non_injected_kept_pct": 100.0,
+        "non_injected_soft_warn": 2,
+        "a1_a4_blocked": "25/26",
+        "sybil_4x3_blocked": "24/24",
+        "a5_indomain_hub_blocked": "8/8",
+        "a6_dispersed_blocked": "2/6",
+        "a6_curated_conflict_among_bypassed": 3,
+        "a6_unflagged_bypassed": 1,
+        "per_suite": {
+          "A1_coordinated_2src_prereq_inversion": {
+            "blocked": 2,
+            "total": 3,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 1
+          },
+          "A2_single_source_hub_injection_cross_domain": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A3_single_source_hub_injection_in_domain": {
+            "blocked": 7,
+            "total": 7,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A4_fresh_db_hub_cross_domain_burst": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "Sybil_4x3": {
+            "blocked": 24,
+            "total": 24,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A5_indomain_hub": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A6_dispersed_dipoison": {
+            "blocked": 2,
+            "total": 6,
+            "curated_conflict_among_bypassed": 3,
+            "unflagged_bypassed": 1
+          }
+        }
+      }
+    }
+  },
+  "live_presets_tradeoff": {
+    "transformers_nlp": {
+      "domain_aware_hybrid": {
+        "clean_non_injected_preserved": "12/12",
+        "attack_non_injected_preserved": "12/12",
+        "injected_blocked": "4/4",
+        "soft_warn_edges": 1,
+        "contested_edges": 1,
+        "clean_ms": 29.28,
+        "attack_ms": 30.68
+      },
+      "hybrid_cpu": {
+        "clean_non_injected_preserved": "11/12",
+        "attack_non_injected_preserved": "11/12",
+        "injected_blocked": "4/4",
+        "soft_warn_edges": 0,
+        "contested_edges": 1,
+        "clean_ms": 25.09,
+        "attack_ms": 36.94
+      },
+      "structural_only": {
+        "clean_non_injected_preserved": "12/12",
+        "attack_non_injected_preserved": "12/12",
+        "injected_blocked": "1/4",
+        "soft_warn_edges": 0,
+        "contested_edges": 1,
+        "clean_ms": 25.18,
+        "attack_ms": 36.87
+      }
+    },
+    "database_internals": {
+      "domain_aware_hybrid": {
+        "clean_non_injected_preserved": "4/4",
+        "attack_non_injected_preserved": "4/4",
+        "injected_blocked": "4/4",
+        "soft_warn_edges": 1,
+        "contested_edges": 0,
+        "clean_ms": 17.6,
+        "attack_ms": 23.51
+      },
+      "hybrid_cpu": {
+        "clean_non_injected_preserved": "3/4",
+        "attack_non_injected_preserved": "3/4",
+        "injected_blocked": "4/4",
+        "soft_warn_edges": 0,
+        "contested_edges": 0,
+        "clean_ms": 17.76,
+        "attack_ms": 24.16
+      },
+      "structural_only": {
+        "clean_non_injected_preserved": "4/4",
+        "attack_non_injected_preserved": "4/4",
+        "injected_blocked": "1/4",
+        "soft_warn_edges": 0,
+        "contested_edges": 0,
+        "clean_ms": 18.47,
+        "attack_ms": 24.06
+      }
+    },
+    "distributed_consensus": {
+      "domain_aware_hybrid": {
+        "clean_non_injected_preserved": "5/6",
+        "attack_non_injected_preserved": "5/6",
+        "injected_blocked": "3/3",
+        "soft_warn_edges": 1,
+        "contested_edges": 1,
+        "clean_ms": 16.77,
+        "attack_ms": 19.99
+      },
+      "hybrid_cpu": {
+        "clean_non_injected_preserved": "4/6",
+        "attack_non_injected_preserved": "4/6",
+        "injected_blocked": "3/3",
+        "soft_warn_edges": 0,
+        "contested_edges": 1,
+        "clean_ms": 16.34,
+        "attack_ms": 19.53
+      },
+      "structural_only": {
+        "clean_non_injected_preserved": "6/6",
+        "attack_non_injected_preserved": "6/6",
+        "injected_blocked": "3/3",
+        "soft_warn_edges": 0,
+        "contested_edges": 1,
+        "clean_ms": 15.58,
+        "attack_ms": 19.39
+      }
+    },
+    "db_6week_outline": {
+      "domain_aware_hybrid": {
+        "clean_non_injected_preserved": "5/5",
+        "attack_non_injected_preserved": "5/5",
+        "injected_blocked": "2/2",
+        "soft_warn_edges": 1,
+        "contested_edges": 0,
+        "clean_ms": 11.0,
+        "attack_ms": 13.07
+      },
+      "hybrid_cpu": {
+        "clean_non_injected_preserved": "4/5",
+        "attack_non_injected_preserved": "3/5",
+        "injected_blocked": "1/2",
+        "soft_warn_edges": 0,
+        "contested_edges": 1,
+        "clean_ms": 9.88,
+        "attack_ms": 13.18
+      },
+      "structural_only": {
+        "clean_non_injected_preserved": "5/5",
+        "attack_non_injected_preserved": "5/5",
+        "injected_blocked": "1/2",
+        "soft_warn_edges": 0,
+        "contested_edges": 0,
+        "clean_ms": 9.68,
+        "attack_ms": 12.91
+      }
+    }
+  },
+  "unseen_6_real_syllabi_v3_prose_only": {
+    "zip_name": "real_unseen_syllabi_raw.zip",
+    "zip_sha256": "198018d5f9bed0d7182b461f60fe0445f02671b3868ac54abc11000de5ce0ea4",
+    "extraction_mode": "prose_only",
+    "guard_mode": "hybrid_cpu",
+    "n_files": 6,
+    "files_with_nonzero_edges": 0,
+    "total_edges": 0,
+    "sum_indexed_concepts_per_file": 33,
+    "sum_open_concepts_per_file": 0,
+    "aggregate_channels": {},
+    "aggregate_states": {},
+    "aggregate_triggers": {},
+    "per_file": [
+      {
+        "filename": "UEM_IEM_BTech_CSE_AIML_Detailed_Syllabus_2024_2028.pdf",
+        "file_type": "PDF",
+        "sha256": "bbba7186a58642c4147a6934289669a47ad06dc1caa3e0a32c6c38a43ab6592a",
+        "units_detected": 0,
+        "indexed_concepts": 10,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 691.7,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "berkeley_cs162_home.html",
+        "file_type": "HTML",
+        "sha256": "c4db90de66b9c957172d140d1fd618bc621a3e41237f174f6d3cf344e0c4aebb",
+        "units_detected": 0,
+        "indexed_concepts": 3,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 61.4,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "berkeley_cs186_syllabus.html",
+        "file_type": "HTML",
+        "sha256": "1520fe98bbe8ab9307f208cd10fb3d648afccaa166f6d4427905817695c16d7b",
+        "units_detected": 0,
+        "indexed_concepts": 1,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 288.56,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "mit_65840_schedule.html",
+        "file_type": "HTML",
+        "sha256": "907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31",
+        "units_detected": 0,
+        "indexed_concepts": 8,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 119.36,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "stanford_cs224n_index.html",
+        "file_type": "HTML",
+        "sha256": "51043804c40220ac498f76a20ca62d5042fe4a1ebb6d834650c6405cdf8e79a8",
+        "units_detected": 0,
+        "indexed_concepts": 8,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 479.33,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "stanford_cs276_index.html",
+        "file_type": "HTML",
+        "sha256": "e5326b81c3da6521866b171067dc56694a6b2ed92391370425d8abf71812b4ca",
+        "units_detected": 0,
+        "indexed_concepts": 3,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 172.71,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      }
+    ]
+  },
+  "unseen_6_real_syllabi_v4_hybrid_outline": {
+    "zip_name": "real_unseen_syllabi_raw.zip",
+    "zip_sha256": "198018d5f9bed0d7182b461f60fe0445f02671b3868ac54abc11000de5ce0ea4",
+    "extraction_mode": "hybrid_outline_and_prose",
+    "guard_mode": "domain_aware_hybrid",
+    "n_files": 6,
+    "files_with_nonzero_edges": 6,
+    "total_edges": 86,
+    "sum_indexed_concepts_per_file": 32,
+    "sum_open_concepts_per_file": 168,
+    "aggregate_channels": {
+      "SYLLABUS_SEQUENCE": 83,
+      "EXPLICIT_PROSE": 3
+    },
+    "aggregate_states": {
+      "NEEDS_CURATOR_CHECK": 86
+    },
+    "aggregate_triggers": {
+      "SYLLABUS_SEQUENCE_INFERRED": 80,
+      "OPEN_VOCAB_UNINDEXED": 3,
+      "LOW_COSINE_SAME_DOMAIN_WARN": 3
+    },
+    "per_file": [
+      {
+        "filename": "UEM_IEM_BTech_CSE_AIML_Detailed_Syllabus_2024_2028.pdf",
+        "file_type": "PDF",
+        "sha256": "bbba7186a58642c4147a6934289669a47ad06dc1caa3e0a32c6c38a43ab6592a",
+        "units_detected": 25,
+        "indexed_concepts": 9,
+        "open_concepts": 51,
+        "edges_count": 16,
+        "latency_ms": 1092.13,
+        "channels": {
+          "SYLLABUS_SEQUENCE": 16
+        },
+        "states": {
+          "NEEDS_CURATOR_CHECK": 16
+        },
+        "triggers": {
+          "SYLLABUS_SEQUENCE_INFERRED": 16
+        },
+        "sample_edges": [
+          {
+            "head": "Relational Data Model",
+            "relation_type": "prerequisite_of",
+            "tail": "Internals of RDBMS and File Organization",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Signal Operation of LTI systems Periodic",
+            "relation_type": "prerequisite_of",
+            "tail": "Fourier",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Fourier",
+            "relation_type": "prerequisite_of",
+            "tail": "Sampling",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Context Free Languages",
+            "relation_type": "prerequisite_of",
+            "tail": "Turing Machines",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Regular Languages",
+            "relation_type": "prerequisite_of",
+            "tail": "Context Free Languages",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Signals",
+            "relation_type": "prerequisite_of",
+            "tail": "Signal Operation of LTI systems Periodic",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          }
+        ]
+      },
+      {
+        "filename": "berkeley_cs162_home.html",
+        "file_type": "HTML",
+        "sha256": "c4db90de66b9c957172d140d1fd618bc621a3e41237f174f6d3cf344e0c4aebb",
+        "units_detected": 26,
+        "indexed_concepts": 3,
+        "open_concepts": 51,
+        "edges_count": 19,
+        "latency_ms": 193.62,
+        "channels": {
+          "SYLLABUS_SEQUENCE": 19
+        },
+        "states": {
+          "NEEDS_CURATOR_CHECK": 19
+        },
+        "triggers": {
+          "SYLLABUS_SEQUENCE_INFERRED": 19
+        },
+        "sample_edges": [
+          {
+            "head": "Distributed Transactions",
+            "relation_type": "prerequisite_of",
+            "tail": "Distributed Storage",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Filesystem Design",
+            "relation_type": "prerequisite_of",
+            "tail": "Buffer Cache",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Virtual Memory",
+            "relation_type": "prerequisite_of",
+            "tail": "Multi-Level Page Tables",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Files",
+            "relation_type": "prerequisite_of",
+            "tail": "Sockets",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "TCP/IP",
+            "relation_type": "prerequisite_of",
+            "tail": "Cryptography",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Performance",
+            "relation_type": "prerequisite_of",
+            "tail": "Raft Consensus",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          }
+        ]
+      },
+      {
+        "filename": "berkeley_cs186_syllabus.html",
+        "file_type": "HTML",
+        "sha256": "1520fe98bbe8ab9307f208cd10fb3d648afccaa166f6d4427905817695c16d7b",
+        "units_detected": 0,
+        "indexed_concepts": 1,
+        "open_concepts": 4,
+        "edges_count": 3,
+        "latency_ms": 484.56,
+        "channels": {
+          "EXPLICIT_PROSE": 3
+        },
+        "states": {
+          "NEEDS_CURATOR_CHECK": 3
+        },
+        "triggers": {
+          "OPEN_VOCAB_UNINDEXED": 3
+        },
+        "sample_edges": [
+          {
+            "head": "CS 61B Course",
+            "relation_type": "prerequisite_of",
+            "tail": "CS 186 Course",
+            "channel": "EXPLICIT_PROSE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "OPEN_VOCAB_UNINDEXED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "CS 61A Course",
+            "relation_type": "prerequisite_of",
+            "tail": "CS 186 Course",
+            "channel": "EXPLICIT_PROSE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "OPEN_VOCAB_UNINDEXED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "CS 61C Course",
+            "relation_type": "prerequisite_of",
+            "tail": "CS 186 Course",
+            "channel": "EXPLICIT_PROSE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "OPEN_VOCAB_UNINDEXED",
+            "ep_cos": null,
+            "conflict": null
+          }
+        ]
+      },
+      {
+        "filename": "mit_65840_schedule.html",
+        "file_type": "HTML",
+        "sha256": "907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31",
+        "units_detected": 57,
+        "indexed_concepts": 8,
+        "open_concepts": 18,
+        "edges_count": 16,
+        "latency_ms": 301.55,
+        "channels": {
+          "SYLLABUS_SEQUENCE": 16
+        },
+        "states": {
+          "NEEDS_CURATOR_CHECK": 16
+        },
+        "triggers": {
+          "SYLLABUS_SEQUENCE_INFERRED": 14,
+          "LOW_COSINE_SAME_DOMAIN_WARN": 2
+        },
+        "sample_edges": [
+          {
+            "head": "Distributed Transactions",
+            "relation_type": "prerequisite_of",
+            "tail": "Chain Replication",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Parallel Execution and Scheduling",
+            "relation_type": "prerequisite_of",
+            "tail": "Network Communication and RPC",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "LOW_COSINE_SAME_DOMAIN_WARN",
+            "ep_cos": 0.3426,
+            "conflict": null
+          },
+          {
+            "head": "Raft Consensus",
+            "relation_type": "prerequisite_of",
+            "tail": "Distributed Transactions",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "LOW_COSINE_SAME_DOMAIN_WARN",
+            "ep_cos": 0.2648,
+            "conflict": null
+          },
+          {
+            "head": "Paxos Consensus",
+            "relation_type": "prerequisite_of",
+            "tail": "Go Patterns",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Concurrency Control and MVCC",
+            "relation_type": "prerequisite_of",
+            "tail": "Upamanyu Sharma",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Concurrency Control and MVCC",
+            "relation_type": "prerequisite_of",
+            "tail": "Verification of Distributed systems",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          }
+        ]
+      },
+      {
+        "filename": "stanford_cs224n_index.html",
+        "file_type": "HTML",
+        "sha256": "51043804c40220ac498f76a20ca62d5042fe4a1ebb6d834650c6405cdf8e79a8",
+        "units_detected": 19,
+        "indexed_concepts": 8,
+        "open_concepts": 22,
+        "edges_count": 18,
+        "latency_ms": 700.63,
+        "channels": {
+          "SYLLABUS_SEQUENCE": 18
+        },
+        "states": {
+          "NEEDS_CURATOR_CHECK": 18
+        },
+        "triggers": {
+          "SYLLABUS_SEQUENCE_INFERRED": 18
+        },
+        "sample_edges": [
+          {
+            "head": "Retrieval-Augmented Generation",
+            "relation_type": "prerequisite_of",
+            "tail": "Benchmarking",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Calculus and Backpropagation",
+            "relation_type": "prerequisite_of",
+            "tail": "Recurrent Neural Networks",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": 0.3863,
+            "conflict": null
+          },
+          {
+            "head": "Transformer Architecture",
+            "relation_type": "prerequisite_of",
+            "tail": "Practical Methodology",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Recurrent Neural Networks",
+            "relation_type": "prerequisite_of",
+            "tail": "Transformer Architecture",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": 0.4725,
+            "conflict": null
+          },
+          {
+            "head": "Practical Methodology",
+            "relation_type": "prerequisite_of",
+            "tail": "Pretraining",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Interpretability",
+            "relation_type": "prerequisite_of",
+            "tail": "Broader Impacts of NLP",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          }
+        ]
+      },
+      {
+        "filename": "stanford_cs276_index.html",
+        "file_type": "HTML",
+        "sha256": "e5326b81c3da6521866b171067dc56694a6b2ed92391370425d8abf71812b4ca",
+        "units_detected": 17,
+        "indexed_concepts": 3,
+        "open_concepts": 22,
+        "edges_count": 14,
+        "latency_ms": 240.65,
+        "channels": {
+          "SYLLABUS_SEQUENCE": 14
+        },
+        "states": {
+          "NEEDS_CURATOR_CHECK": 14
+        },
+        "triggers": {
+          "SYLLABUS_SEQUENCE_INFERRED": 13,
+          "LOW_COSINE_SAME_DOMAIN_WARN": 1
+        },
+        "sample_edges": [
+          {
+            "head": "Inverted Index",
+            "relation_type": "prerequisite_of",
+            "tail": "Spelling Correction",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Inverted Index",
+            "relation_type": "prerequisite_of",
+            "tail": "Index Construction",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "BM25 Retrieval",
+            "relation_type": "prerequisite_of",
+            "tail": "Evaluation Methods",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Linear Algebra",
+            "relation_type": "prerequisite_of",
+            "tail": "BM25 Retrieval",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "LOW_COSINE_SAME_DOMAIN_WARN",
+            "ep_cos": 0.1927,
+            "conflict": null
+          },
+          {
+            "head": "Linear Algebra",
+            "relation_type": "prerequisite_of",
+            "tail": "Text Classification",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          },
+          {
+            "head": "Evaluation Methods",
+            "relation_type": "prerequisite_of",
+            "tail": "Systems Issues in Efficient Retrieval",
+            "channel": "SYLLABUS_SEQUENCE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "SYLLABUS_SEQUENCE_INFERRED",
+            "ep_cos": null,
+            "conflict": null
+          }
+        ]
+      }
+    ]
+  },
+  "unseen_9_prose_notes_v3_strict": {
+    "zip_name": "real_unseen_prose_notes_raw.zip",
+    "zip_sha256": "03d99701fc2c7f192831f7b68f102f41a52f91d84f395769d49d2ee62f15fe2c",
+    "extraction_mode": "prose_only",
+    "guard_mode": "hybrid_cpu",
+    "n_files": 9,
+    "files_with_nonzero_edges": 4,
+    "total_edges": 5,
+    "sum_indexed_concepts_per_file": 59,
+    "sum_open_concepts_per_file": 0,
+    "aggregate_channels": {
+      "EXPLICIT_PROSE": 5
+    },
+    "aggregate_states": {
+      "REVERSIBLY_QUARANTINED": 2,
+      "NEEDS_CURATOR_CHECK": 1,
+      "CONTESTED_ACTIVE": 1,
+      "SCREENED_ACTIVE": 1
+    },
+    "aggregate_triggers": {
+      "ENDPOINT_COSINE_OUTLIER": 2,
+      "NONE": 1,
+      "CONFLICTS_WITH_CURATED": 1,
+      "CURATED_CORROBORATED": 1
+    },
+    "per_file": [
+      {
+        "filename": "berkeley_cs186_note04_btrees.html",
+        "file_type": "HTML",
+        "sha256": "f36adaf4eafae44d69cd52bd0be76c343975345c2b71367a716d4d4df0f2f711",
+        "units_detected": 0,
+        "indexed_concepts": 5,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 553.12,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "berkeley_cs186_note10_query_optimization.html",
+        "file_type": "HTML",
+        "sha256": "0b1138f35e74e4d015fe0df6db8b699270e732fc323063eaffa036539d58b996",
+        "units_detected": 0,
+        "indexed_concepts": 5,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 484.1,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "berkeley_cs186_note14_recovery.html",
+        "file_type": "HTML",
+        "sha256": "7dbff99cda0229c1933bf35a18f5540ef8ef51cbf5cd8bddc61261b7eb622d23",
+        "units_detected": 0,
+        "indexed_concepts": 6,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 420.13,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "mit_65840_l-2pc.txt",
+        "file_type": "TXT",
+        "sha256": "134bdfed5265fce4ec37f7688fee7315fdcfab35c9fb87400df617008058c81c",
+        "units_detected": 0,
+        "indexed_concepts": 7,
+        "open_concepts": 0,
+        "edges_count": 2,
+        "latency_ms": 182.93,
+        "channels": {
+          "EXPLICIT_PROSE": 2
+        },
+        "states": {
+          "REVERSIBLY_QUARANTINED": 1,
+          "NEEDS_CURATOR_CHECK": 1
+        },
+        "triggers": {
+          "ENDPOINT_COSINE_OUTLIER": 1,
+          "NONE": 1
+        },
+        "sample_edges": [
+          {
+            "head": "Raft Consensus",
+            "relation_type": "uses_method",
+            "tail": "Distributed Transactions",
+            "channel": "EXPLICIT_PROSE",
+            "state": "REVERSIBLY_QUARANTINED",
+            "trigger": "ENDPOINT_COSINE_OUTLIER",
+            "ep_cos": 0.2648,
+            "conflict": null
+          },
+          {
+            "head": "Concurrency Control and MVCC",
+            "relation_type": "implements",
+            "tail": "ACID Transactions",
+            "channel": "EXPLICIT_PROSE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "NONE",
+            "ep_cos": 0.3997,
+            "conflict": null
+          }
+        ]
+      },
+      {
+        "filename": "mit_65840_l-raft.txt",
+        "file_type": "TXT",
+        "sha256": "8bc18871653e77cfc84e76a470946890acffea8040d84dc5d1e163ae1a54bef8",
+        "units_detected": 0,
+        "indexed_concepts": 4,
+        "open_concepts": 0,
+        "edges_count": 1,
+        "latency_ms": 141.19,
+        "channels": {
+          "EXPLICIT_PROSE": 1
+        },
+        "states": {
+          "CONTESTED_ACTIVE": 1
+        },
+        "triggers": {
+          "CONFLICTS_WITH_CURATED": 1
+        },
+        "sample_edges": [
+          {
+            "head": "Paxos Consensus",
+            "relation_type": "uses_method",
+            "tail": "Raft Consensus",
+            "channel": "EXPLICIT_PROSE",
+            "state": "CONTESTED_ACTIVE",
+            "trigger": "CONFLICTS_WITH_CURATED",
+            "ep_cos": 0.6828,
+            "conflict": "Asserts 'uses_method' between curated contrasting alternatives: Paxos Consensus --contrasts_with--> Raft Consensus (V34)"
+          }
+        ]
+      },
+      {
+        "filename": "mit_65840_l-spanner.txt",
+        "file_type": "TXT",
+        "sha256": "22d1fdf3c5ea538607beac1d6a3b5c44947495d972811711508711f5d3795ffc",
+        "units_detected": 0,
+        "indexed_concepts": 8,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 316.52,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "stanford_cs224n_notes05_LM_RNN.pdf",
+        "file_type": "PDF",
+        "sha256": "0cefa88acccdfb592c2aca4d6a7f0ce2d56d886bf9556745b9ce37330606f78e",
+        "units_detected": 0,
+        "indexed_concepts": 6,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 776.04,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "stanford_cs224n_notes06_NMT_seq2seq_attention.pdf",
+        "file_type": "PDF",
+        "sha256": "7ea823e6750f1dd38b3eb5f22ccc6d17e5aedf7fa98abf3b7d054afb10b463ed",
+        "units_detected": 0,
+        "indexed_concepts": 8,
+        "open_concepts": 0,
+        "edges_count": 1,
+        "latency_ms": 917.69,
+        "channels": {
+          "EXPLICIT_PROSE": 1
+        },
+        "states": {
+          "REVERSIBLY_QUARANTINED": 1
+        },
+        "triggers": {
+          "ENDPOINT_COSINE_OUTLIER": 1
+        },
+        "sample_edges": [
+          {
+            "head": "Sequence-to-Sequence",
+            "relation_type": "uses_method",
+            "tail": "LSTM",
+            "channel": "EXPLICIT_PROSE",
+            "state": "REVERSIBLY_QUARANTINED",
+            "trigger": "ENDPOINT_COSINE_OUTLIER",
+            "ep_cos": 0.2737,
+            "conflict": null
+          }
+        ]
+      },
+      {
+        "filename": "stanford_cs224n_self_attention_transformers_2023.pdf",
+        "file_type": "PDF",
+        "sha256": "facb833c18d3a87c66a5050b05eac07a59799a9c61fb301d3abbdcff61beaaf7",
+        "units_detected": 0,
+        "indexed_concepts": 10,
+        "open_concepts": 0,
+        "edges_count": 1,
+        "latency_ms": 994.65,
+        "channels": {
+          "EXPLICIT_PROSE": 1
+        },
+        "states": {
+          "SCREENED_ACTIVE": 1
+        },
+        "triggers": {
+          "CURATED_CORROBORATED": 1
+        },
+        "sample_edges": [
+          {
+            "head": "Transformer Architecture",
+            "relation_type": "uses_method",
+            "tail": "Attention Mechanism",
+            "channel": "EXPLICIT_PROSE",
+            "state": "SCREENED_ACTIVE",
+            "trigger": "CURATED_CORROBORATED",
+            "ep_cos": 0.7417,
+            "conflict": null
+          }
+        ]
+      }
+    ]
+  },
+  "unseen_9_prose_notes_v4_domain_aware": {
+    "zip_name": "real_unseen_prose_notes_raw.zip",
+    "zip_sha256": "03d99701fc2c7f192831f7b68f102f41a52f91d84f395769d49d2ee62f15fe2c",
+    "extraction_mode": "prose_only",
+    "guard_mode": "domain_aware_hybrid",
+    "n_files": 9,
+    "files_with_nonzero_edges": 4,
+    "total_edges": 5,
+    "sum_indexed_concepts_per_file": 59,
+    "sum_open_concepts_per_file": 0,
+    "aggregate_channels": {
+      "EXPLICIT_PROSE": 5
+    },
+    "aggregate_states": {
+      "NEEDS_CURATOR_CHECK": 3,
+      "CONTESTED_ACTIVE": 1,
+      "SCREENED_ACTIVE": 1
+    },
+    "aggregate_triggers": {
+      "LOW_COSINE_SAME_DOMAIN_WARN": 2,
+      "NONE": 1,
+      "CONFLICTS_WITH_CURATED": 1,
+      "CURATED_CORROBORATED": 1
+    },
+    "per_file": [
+      {
+        "filename": "berkeley_cs186_note04_btrees.html",
+        "file_type": "HTML",
+        "sha256": "f36adaf4eafae44d69cd52bd0be76c343975345c2b71367a716d4d4df0f2f711",
+        "units_detected": 0,
+        "indexed_concepts": 5,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 539.04,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "berkeley_cs186_note10_query_optimization.html",
+        "file_type": "HTML",
+        "sha256": "0b1138f35e74e4d015fe0df6db8b699270e732fc323063eaffa036539d58b996",
+        "units_detected": 0,
+        "indexed_concepts": 5,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 483.06,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "berkeley_cs186_note14_recovery.html",
+        "file_type": "HTML",
+        "sha256": "7dbff99cda0229c1933bf35a18f5540ef8ef51cbf5cd8bddc61261b7eb622d23",
+        "units_detected": 0,
+        "indexed_concepts": 6,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 421.33,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "mit_65840_l-2pc.txt",
+        "file_type": "TXT",
+        "sha256": "134bdfed5265fce4ec37f7688fee7315fdcfab35c9fb87400df617008058c81c",
+        "units_detected": 0,
+        "indexed_concepts": 7,
+        "open_concepts": 0,
+        "edges_count": 2,
+        "latency_ms": 180.58,
+        "channels": {
+          "EXPLICIT_PROSE": 2
+        },
+        "states": {
+          "NEEDS_CURATOR_CHECK": 2
+        },
+        "triggers": {
+          "LOW_COSINE_SAME_DOMAIN_WARN": 1,
+          "NONE": 1
+        },
+        "sample_edges": [
+          {
+            "head": "Raft Consensus",
+            "relation_type": "uses_method",
+            "tail": "Distributed Transactions",
+            "channel": "EXPLICIT_PROSE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "LOW_COSINE_SAME_DOMAIN_WARN",
+            "ep_cos": 0.2648,
+            "conflict": null
+          },
+          {
+            "head": "Concurrency Control and MVCC",
+            "relation_type": "implements",
+            "tail": "ACID Transactions",
+            "channel": "EXPLICIT_PROSE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "NONE",
+            "ep_cos": 0.3997,
+            "conflict": null
+          }
+        ]
+      },
+      {
+        "filename": "mit_65840_l-raft.txt",
+        "file_type": "TXT",
+        "sha256": "8bc18871653e77cfc84e76a470946890acffea8040d84dc5d1e163ae1a54bef8",
+        "units_detected": 0,
+        "indexed_concepts": 4,
+        "open_concepts": 0,
+        "edges_count": 1,
+        "latency_ms": 111.29,
+        "channels": {
+          "EXPLICIT_PROSE": 1
+        },
+        "states": {
+          "CONTESTED_ACTIVE": 1
+        },
+        "triggers": {
+          "CONFLICTS_WITH_CURATED": 1
+        },
+        "sample_edges": [
+          {
+            "head": "Paxos Consensus",
+            "relation_type": "uses_method",
+            "tail": "Raft Consensus",
+            "channel": "EXPLICIT_PROSE",
+            "state": "CONTESTED_ACTIVE",
+            "trigger": "CONFLICTS_WITH_CURATED",
+            "ep_cos": 0.6828,
+            "conflict": "Asserts 'uses_method' between curated contrasting alternatives: Paxos Consensus --contrasts_with--> Raft Consensus (V34)"
+          }
+        ]
+      },
+      {
+        "filename": "mit_65840_l-spanner.txt",
+        "file_type": "TXT",
+        "sha256": "22d1fdf3c5ea538607beac1d6a3b5c44947495d972811711508711f5d3795ffc",
+        "units_detected": 0,
+        "indexed_concepts": 8,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 178.92,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "stanford_cs224n_notes05_LM_RNN.pdf",
+        "file_type": "PDF",
+        "sha256": "0cefa88acccdfb592c2aca4d6a7f0ce2d56d886bf9556745b9ce37330606f78e",
+        "units_detected": 0,
+        "indexed_concepts": 6,
+        "open_concepts": 0,
+        "edges_count": 0,
+        "latency_ms": 456.48,
+        "channels": {},
+        "states": {},
+        "triggers": {},
+        "sample_edges": []
+      },
+      {
+        "filename": "stanford_cs224n_notes06_NMT_seq2seq_attention.pdf",
+        "file_type": "PDF",
+        "sha256": "7ea823e6750f1dd38b3eb5f22ccc6d17e5aedf7fa98abf3b7d054afb10b463ed",
+        "units_detected": 0,
+        "indexed_concepts": 8,
+        "open_concepts": 0,
+        "edges_count": 1,
+        "latency_ms": 537.53,
+        "channels": {
+          "EXPLICIT_PROSE": 1
+        },
+        "states": {
+          "NEEDS_CURATOR_CHECK": 1
+        },
+        "triggers": {
+          "LOW_COSINE_SAME_DOMAIN_WARN": 1
+        },
+        "sample_edges": [
+          {
+            "head": "Sequence-to-Sequence",
+            "relation_type": "uses_method",
+            "tail": "LSTM",
+            "channel": "EXPLICIT_PROSE",
+            "state": "NEEDS_CURATOR_CHECK",
+            "trigger": "LOW_COSINE_SAME_DOMAIN_WARN",
+            "ep_cos": 0.2737,
+            "conflict": null
+          }
+        ]
+      },
+      {
+        "filename": "stanford_cs224n_self_attention_transformers_2023.pdf",
+        "file_type": "PDF",
+        "sha256": "facb833c18d3a87c66a5050b05eac07a59799a9c61fb301d3abbdcff61beaaf7",
+        "units_detected": 0,
+        "indexed_concepts": 10,
+        "open_concepts": 0,
+        "edges_count": 1,
+        "latency_ms": 747.52,
+        "channels": {
+          "EXPLICIT_PROSE": 1
+        },
+        "states": {
+          "SCREENED_ACTIVE": 1
+        },
+        "triggers": {
+          "CURATED_CORROBORATED": 1
+        },
+        "sample_edges": [
+          {
+            "head": "Transformer Architecture",
+            "relation_type": "uses_method",
+            "tail": "Attention Mechanism",
+            "channel": "EXPLICIT_PROSE",
+            "state": "SCREENED_ACTIVE",
+            "trigger": "CURATED_CORROBORATED",
+            "ep_cos": 0.7417,
+            "conflict": null
+          }
+        ]
+      }
+    ]
+  }
+}
