@@ -1,0 +1,148 @@
+{
+  "n_labeled": 30,
+  "total_v5_unseen_edges": 83,
+  "seed": 2027,
+  "label_schema": "VALID / AMBIGUOUS / WRONG (as submitted by human annotator)",
+  "counts": {
+    "VALID": 2,
+    "AMBIGUOUS": 25,
+    "WRONG": 3
+  },
+  "strict_valid_precision": {
+    "fraction": "2/30",
+    "pct": 6.7,
+    "wilson_ci95_pct": [
+      1.8,
+      21.3
+    ]
+  },
+  "non_wrong_valid_plus_ambiguous": {
+    "fraction": "27/30",
+    "pct": 90.0,
+    "wilson_ci95_pct": [
+      74.4,
+      96.5
+    ]
+  },
+  "ambiguous_rate": {
+    "fraction": "25/30",
+    "pct": 83.3,
+    "wilson_ci95_pct": [
+      66.4,
+      92.7
+    ]
+  },
+  "wrong_rate": {
+    "fraction": "3/30",
+    "pct": 10.0,
+    "wilson_ci95_pct": [
+      3.5,
+      25.6
+    ]
+  },
+  "per_channel": {
+    "EXPLICIT_PROSE": {
+      "n": 2,
+      "VALID": 2,
+      "AMBIGUOUS": 0,
+      "WRONG": 0,
+      "strict_valid_pct": 100.0,
+      "strict_valid_ci95_pct": [
+        34.2,
+        100.0
+      ],
+      "non_wrong_pct": 100.0,
+      "non_wrong_ci95_pct": [
+        34.2,
+        100.0
+      ],
+      "wrong_pct": 0.0,
+      "wrong_ci95_pct": [
+        0.0,
+        65.8
+      ]
+    },
+    "SYLLABUS_SEQUENCE": {
+      "n": 28,
+      "VALID": 0,
+      "AMBIGUOUS": 25,
+      "WRONG": 3,
+      "strict_valid_pct": 0.0,
+      "strict_valid_ci95_pct": [
+        0.0,
+        12.1
+      ],
+      "non_wrong_pct": 89.3,
+      "non_wrong_ci95_pct": [
+        72.8,
+        96.3
+      ],
+      "wrong_pct": 10.7,
+      "wrong_ci95_pct": [
+        3.7,
+        27.2
+      ]
+    }
+  },
+  "per_file": {
+    "UEM_IEM_BTech_CSE_AIML_Detailed_Syllabus_2024_2028.pdf": {
+      "n": 6,
+      "VALID": 0,
+      "AMBIGUOUS": 6,
+      "WRONG": 0
+    },
+    "berkeley_cs162_home.html": {
+      "n": 6,
+      "VALID": 0,
+      "AMBIGUOUS": 6,
+      "WRONG": 0
+    },
+    "berkeley_cs186_syllabus.html": {
+      "n": 2,
+      "VALID": 2,
+      "AMBIGUOUS": 0,
+      "WRONG": 0
+    },
+    "mit_65840_schedule.html": {
+      "n": 6,
+      "VALID": 0,
+      "AMBIGUOUS": 4,
+      "WRONG": 2
+    },
+    "stanford_cs224n_index.html": {
+      "n": 5,
+      "VALID": 0,
+      "AMBIGUOUS": 4,
+      "WRONG": 1
+    },
+    "stanford_cs276_index.html": {
+      "n": 5,
+      "VALID": 0,
+      "AMBIGUOUS": 5,
+      "WRONG": 0
+    }
+  },
+  "wrong_items": [
+    {
+      "item_id": "S05",
+      "source_file": "mit_65840_schedule.html",
+      "edge": "Raft Consensus --prerequisite_of--> Distributed Transactions",
+      "evidence_channel": "SYLLABUS_SEQUENCE",
+      "notes": "The quoted next lecture is Consistency and Linearizability rather than Distributed Transactions."
+    },
+    {
+      "item_id": "S06",
+      "source_file": "stanford_cs224n_index.html",
+      "edge": "Assignment 3 Out --prerequisite_of--> Pretraining",
+      "evidence_channel": "SYLLABUS_SEQUENCE",
+      "notes": "Assignment release is a course administrative event rather than a demonstrated prerequisite concept for Pretraining."
+    },
+    {
+      "item_id": "S29",
+      "source_file": "mit_65840_schedule.html",
+      "edge": "Concurrency Control and MVCC --prerequisite_of--> Upamanyu Sharma",
+      "evidence_channel": "SYLLABUS_SEQUENCE",
+      "notes": "Upamanyu Sharma is the lecturer rather than a technical concept or prerequisite target."
+    }
+  ]
+}
