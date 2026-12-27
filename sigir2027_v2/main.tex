@@ -140,7 +140,7 @@ Academic search and study assistants increasingly pair passage retrieval with co
   }
 \end{table}
 
-\textbf{Public Demonstration Resources.} Live browser workbench (\url{https://archipelago-sigir.vercel.app/v2}), open-source code and CPU reproduction suite (\url{https://github.com/prataykarali/Archipelago-F2-}), and screencast (\url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v3.0-sigir2027}) require no login or API keys.
+\textbf{Public Demonstration Resources.} Live browser workbench (\url{https://archipelago-sigir.vercel.app/v2}), open-source code and CPU reproduction suite (\url{https://github.com/prataykarali/Archipelago-F2-}), and screencast (\url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027}) require no login or API keys.
 
 \section{System Architecture \& Live Controls}
 \label{sec:system}
@@ -167,7 +167,7 @@ Two conflict checks escalate high-cosine in-domain errors to \texttt{CONTESTED\_
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.88\textwidth]{figures/fig2_v5_walkthrough_and_tradeoff.png}
-  \caption{Real light-theme captures from \url{https://archipelago-sigir.vercel.app/v2} and screening trade-off. (A) Step~1 on \emph{Database Internals} under attack in \emph{Domain-Aware Hybrid} ($4/4$ non-injected kept, $4/4$ blocked, $0$ contested). (B) Step~1b \emph{Proposed Study Order} targeting \emph{Query Optimization} after reinstating injected \emph{Raft Consensus $\to$ B-Tree Indexing} (\texttt{+ ADDED}, target shifted $\#3{\to}\#4$). (C) Instant snap-back after clicking \emph{Quarantine} (\texttt{- REMOVED}, restored $\#4{\to}\#3$, with JSON export and honesty notice). (D) Pooled 3-mode trade-off across 4 live presets ($n{=}27$ non-injected, $13$ injected).}
+  \caption{Real live captures from \url{https://archipelago-sigir.vercel.app} (unified dark Archipelago UI) and screening trade-off. (A) Live \texttt{/chat} AI Librarian workspace showing \emph{Automated Snapshot (Base \#3)}, \texttt{SCREENED} badge, grounded synthesis, and cited sources. (B) Live \texttt{/v2} Step~1b \emph{Proposed Study Order} targeting \emph{Query Optimization} after reinstating injected \emph{Raft Consensus $\to$ B-Tree Indexing} (\texttt{+ ADDED}, target shifted $\#3{\to}\#4$). (C) Instant snap-back after clicking \emph{Quarantine} (\texttt{- REMOVED}, restored $\#4{\to}\#3$, with JSON export and honesty notice). (D) Pooled 3-mode trade-off across 4 live presets ($n{=}27$ non-injected, $13$ injected).}
   \label{fig:worked}
 \end{figure*}
 

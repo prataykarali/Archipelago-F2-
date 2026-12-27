@@ -1526,44 +1526,71 @@ V2_BOOTH_HTML = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Archipelago F2 — CPU Graph Auditing, Reversible Quarantine &amp; Sufficiency Pre-Flight Workbench</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-  header { background: #1e1b4b; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  main { max-width: 1140px; margin: 18px auto; padding: 0 20px; }
-  .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Liberation Sans", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    margin: 0;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(139,92,246,0.14), transparent 45%),
+      radial-gradient(circle at 88% 100%, rgba(6,182,212,0.10), transparent 45%),
+      #070b14;
+    background-attachment: fixed;
+    color: #f1f5f9;
+    line-height: 1.48;
+  }
+  header {
+    background: rgba(15,23,42,0.90);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(148,163,184,0.22);
+    color: #f8fafc;
+    padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  main { max-width: 1140px; margin: 20px auto 40px; padding: 0 20px; display: grid; gap: 16px; }
+  .panel {
+    background: rgba(15,23,42,0.88);
+    border: 1px solid rgba(148,163,184,0.22);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 8px 28px rgba(2,6,23,0.45);
+  }
+  h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; color: #f8fafc; }
   .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
-  textarea { width: 100%; min-height: 125px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; box-sizing: border-box; font-family: inherit; }
-  select, button, input[type=text] { padding: 8px 11px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; }
-  button { background: #4f46e5; color: #fff; border: none; cursor: pointer; font-weight: 600; }
-  button.secondary { background: #64748b; }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-right: 4px; }
-  .SCREENED_ACTIVE { background: #dcfce7; color: #166534; }
-  .NEEDS_CURATOR_CHECK { background: #e0f2fe; color: #0369a1; }
-  .CURATOR_REINSTATED { background: #dbeafe; color: #1d4ed8; }
-  .CONTESTED_ACTIVE { background: #fef3c7; color: #92400e; }
-  .REVERSIBLY_QUARANTINED { background: #fee2e2; color: #991b1b; }
-  .CHAN_PROSE { background: #ede9fe; color: #5b21b6; }
-  .CHAN_SEQ { background: #f1f5f9; color: #334155; }
-  .TAX_OPEN { background: #fef9c3; color: #854d0e; }
-  .edge-card { border-bottom: 1px solid #f1f5f9; padding: 10px 0; }
-  .muted { color: #64748b; font-size: 13px; }
-  .tradeoff-bar { background: #f8fafc; border-left: 3px solid #4f46e5; padding: 8px 12px; font-size: 12.5px; color: #334155; margin: 10px 0; }
-  .cycle-banner { background: #fef2f2; border: 1px solid #fca5a5; border-left: 4px solid #dc2626; border-radius: 8px; padding: 10px 12px; color: #991b1b; font-size: 13px; margin: 10px 0; }
-  .step-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 6px; background: #fff; font-size: 13px; }
-  .step-row.added { border-color: #f59e0b; background: #fffbeb; }
-  .step-row.removed { border-color: #fca5a5; background: #fef2f2; color: #7f1d1d; text-decoration: line-through; }
-  .step-row.moved { border-color: #60a5fa; background: #eff6ff; }
-  .step-rank { font-weight: 800; font-family: ui-monospace, monospace; min-width: 28px; color: #334155; }
-  .diff-ADDED { background: #fef3c7; color: #92400e; }
-  .diff-REMOVED { background: #fee2e2; color: #991b1b; }
-  .diff-MOVED { background: #dbeafe; color: #1d4ed8; }
-  .diff-UNCHANGED { background: #f1f5f9; color: #475569; }
-  .honesty-note { margin-top: 8px; padding: 8px 12px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 12px; color: #78350f; }
+  textarea { width: 100%; min-height: 120px; padding: 10px 12px; border: 1px solid #334155; border-radius: 8px; font-size: 13.5px; font-family: inherit; background: #070b14; color: #f8fafc; }
+  select, button, input[type=text] { padding: 8px 11px; border-radius: 8px; border: 1px solid #334155; font-size: 13px; background: #070b14; color: #f8fafc; font-family: inherit; }
+  button { background: linear-gradient(135deg, #6366f1, #7c3aed); color: #fff; border: 1px solid #818cf8; cursor: pointer; font-weight: 700; }
+  button.secondary { background: #1e293b; border: 1px solid #475569; color: #f1f5f9; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; margin-right: 4px; border: 1px solid transparent; }
+  .SCREENED_ACTIVE { background: rgba(16,185,129,0.20); color: #6ee7b7; border-color: rgba(16,185,129,0.45); }
+  .NEEDS_CURATOR_CHECK { background: rgba(56,189,248,0.18); color: #bae6fd; border-color: rgba(56,189,248,0.45); }
+  .CURATOR_REINSTATED { background: rgba(139,92,246,0.24); color: #ddd6fe; border-color: rgba(167,139,250,0.5); }
+  .CONTESTED_ACTIVE { background: rgba(245,158,11,0.22); color: #fde68a; border-color: rgba(251,191,36,0.5); }
+  .REVERSIBLY_QUARANTINED { background: rgba(239,68,68,0.22); color: #fca5a5; border-color: rgba(248,113,113,0.48); }
+  .CHAN_PROSE { background: rgba(168,85,247,0.22); color: #e9d5ff; border-color: rgba(192,132,252,0.45); }
+  .CHAN_SEQ { background: rgba(148,163,184,0.18); color: #e2e8f0; border-color: rgba(148,163,184,0.4); }
+  .TAX_OPEN { background: rgba(234,179,8,0.20); color: #fef08a; border-color: rgba(250,204,21,0.45); }
+  .edge-card { border-bottom: 1px solid #1e293b; padding: 10px 0; color: #f1f5f9; }
+  .muted { color: #cbd5e1; font-size: 13px; }
+  .tradeoff-bar { background: rgba(30,41,59,0.78); border: 1px solid #334155; border-left: 4px solid #818cf8; border-radius: 8px; padding: 9px 12px; font-size: 12.5px; color: #f1f5f9; margin: 10px 0; }
+  .cycle-banner { background: rgba(127,29,29,0.35); border: 1px solid rgba(248,113,113,0.55); border-left: 4px solid #ef4444; border-radius: 8px; padding: 10px 12px; color: #fecaca; font-size: 13px; margin: 10px 0; }
+  .step-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border: 1px solid #263449; border-radius: 8px; margin-bottom: 6px; background: #0b1220; color: #f1f5f9; font-size: 13px; }
+  .step-row.added { border-color: #f59e0b; background: rgba(120,53,15,0.28); }
+  .step-row.removed { border-color: #f87171; background: rgba(127,29,29,0.30); color: #fecaca; text-decoration: line-through; }
+  .step-row.moved { border-color: #60a5fa; background: rgba(30,58,138,0.32); }
+  .step-rank { font-weight: 800; font-family: ui-monospace, monospace; min-width: 28px; color: #93c5fd; }
+  .diff-ADDED { background: rgba(245,158,11,0.24); color: #fde68a; border-color: #f59e0b; }
+  .diff-REMOVED { background: rgba(239,68,68,0.24); color: #fca5a5; border-color: #f87171; }
+  .diff-MOVED { background: rgba(59,130,246,0.24); color: #93c5fd; border-color: #60a5fa; }
+  .diff-UNCHANGED { background: rgba(148,163,184,0.16); color: #cbd5e1; border-color: #475569; }
+  .honesty-note { margin-top: 8px; padding: 8px 12px; background: rgba(120,53,15,0.24); border: 1px solid rgba(251,191,36,0.45); border-radius: 8px; font-size: 12px; color: #fde68a; }
+  code { font-family: ui-monospace, monospace; font-size: 12px; background: rgba(30,41,59,0.9); color: #c4b5fd; padding: 1px 5px; border-radius: 4px; }
 </style>
 </head>
 <body>
 <header>
   <div><strong>Archipelago F2</strong> — CPU Graph Auditing, Reversible Quarantine &amp; Sufficiency Pre-Flight Workbench</div>
-  <div id="healthInfo" class="muted" style="color:#c7d2fe;">Loading snapshot...</div>
+  <div id="healthInfo" class="muted" style="color:#6ee7b7;font-family:ui-monospace,monospace;">Loading snapshot...</div>
 </header>
 <main>
   <div class="panel" id="step1Panel">
@@ -1802,7 +1829,7 @@ async function runQuery() {
         sgc.active_edges_used.map(e => `${e.head} --${e.relation_type}--> ${e.tail} [${e.qualification_state}]`).join(' ; ') + `</div>`;
     }
     if (sgc.excluded_quarantined_edges.length) {
-      html += `<div class="muted" style="color:#991b1b;margin-top:4px;"><strong>Excluded quarantined session edges:</strong> ` +
+      html += `<div class="muted" style="color:#fca5a5;margin-top:4px;"><strong>Excluded quarantined session edges:</strong> ` +
         sgc.excluded_quarantined_edges.map(e => `${e.head} --${e.relation_type}--> ${e.tail} [REVERSIBLY_QUARANTINED]`).join(' ; ') + `</div>`;
     }
   } else {
@@ -1825,7 +1852,7 @@ function renderSession(d) {
     const chanCls = e.evidence_channel === 'EXPLICIT_PROSE' ? 'CHAN_PROSE' : 'CHAN_SEQ';
     const openBadge = (e.head_taxonomy_status === 'OPEN_DISCOVERED' || e.tail_taxonomy_status === 'OPEN_DISCOVERED')
       ? `<span class="badge TAX_OPEN">OPEN_CONCEPT</span>` : '';
-    const conflictNote = e.curated_conflict_detail ? `<div class="muted" style="color:#92400e;">Conflict: ${e.curated_conflict_detail}</div>` : '';
+    const conflictNote = e.curated_conflict_detail ? `<div class="muted" style="color:#fde68a;">Conflict: ${e.curated_conflict_detail}</div>` : '';
     const cosStr = e.endpoint_cosine === null ? 'n/a (open)' : e.endpoint_cosine;
     html += `<div class="edge-card">
       <div><span class="badge ${e.qualification_state}">${e.qualification_state}</span>

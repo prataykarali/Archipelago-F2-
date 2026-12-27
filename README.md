@@ -33,6 +33,7 @@
 ![Unseen Syllabi and Pre-Flight Sufficiency Boundary](sigir2027_v2/figures/fig3_v5_unseen_and_sufficiency.png)
 
 ### Direct Links to Full-Resolution Live Website Screenshots
+- Live Chat & Base #3 Snapshot (`/chat`, `Transformer Architecture`, `SCREENED` badge): [`fig_live_chat_f2.png`](sigir2027_v2/screenshots/fig_live_chat_f2.png)
 - Step 1 Screening (`Database Internals`, attack ON, `Domain-Aware Hybrid`): [`fig2a_db_attack_domain_aware.png`](sigir2027_v2/screenshots/fig2a_db_attack_domain_aware.png)
 - Step 1b **Proposed Study Order** (poisoned: `Raft Consensus` reinstated, `Query Optimization` `#3 → #4`): [`fig2_roadmap_poisoned.png`](sigir2027_v2/screenshots/fig2_roadmap_poisoned.png)
 - Step 1b **Proposed Study Order** (snapped back: `Raft Consensus` quarantined, `Query Optimization` `#4 → #3`): [`fig2_roadmap_snapped_back.png`](sigir2027_v2/screenshots/fig2_roadmap_snapped_back.png)

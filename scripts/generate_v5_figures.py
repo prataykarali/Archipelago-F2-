@@ -179,9 +179,9 @@ def build_fig1_architecture(screenshots_dir: Path | None = None) -> None:
     if ax_g is not None and graph_shot is not None:
         g_raw = mpimg.imread(str(graph_shot))
         gh, gw = g_raw.shape[:2]
-        # Crop tightly around the interactive Transformer Architecture graph stage (no hero bar, no right drawer clutter)
-        x0, x1 = int(gw * 0.06), int(gw * 0.66)
-        y0, y1 = int(gh * 0.14), int(gh * 0.90)
+        # Crop tightly around the interactive Transformer Architecture graph stage (glowing hub + active green / red dashed edges)
+        x0, x1 = int(gw * 0.07), int(gw * 0.66)
+        y0, y1 = int(gh * 0.51), int(gh * 0.995)
         g_crop = g_raw[y0:y1, x0:x1]
         ax_g.imshow(g_crop)
         ax_g.set_xticks([])
@@ -220,18 +220,30 @@ def build_fig2_walkthrough_and_tradeoff(screenshots_dir: Path | None = None) -> 
         injblk_pct.append(100.0 * ik / in_)
         injblk_str.append(f"{ik}/{in_}\n{100.0 * ik / in_:.0f}%")
 
-    # Check if real light-theme browser screenshots exist
+    # Check if real browser screenshots exist (prefer cohesive /chat + /v2 2x2 showcase)
+    shot_chat = (screenshots_dir / "fig_live_chat_f2.png") if screenshots_dir else None
     shot_a = (screenshots_dir / "fig2a_db_attack_domain_aware.png") if screenshots_dir else None
     shot_p = (screenshots_dir / "fig2_roadmap_poisoned.png") if screenshots_dir else None
     shot_s = (screenshots_dir / "fig2_roadmap_snapped_back.png") if screenshots_dir else None
+    has_chat_3 = (
+        shot_chat is not None and shot_chat.exists()
+        and shot_p is not None and shot_p.exists()
+        and shot_s is not None and shot_s.exists()
+    )
     has_3 = (
         shot_a is not None and shot_a.exists()
         and shot_p is not None and shot_p.exists()
         and shot_s is not None and shot_s.exists()
     )
 
-    if has_3:
-        img_a = mpimg.imread(str(shot_a))
+    if has_chat_3 or has_3:
+        first_shot = shot_chat if has_chat_3 else shot_a
+        first_title = (
+            "(A) Live /chat: Archipelago AI Librarian (Base #3)"
+            if has_chat_3
+            else "(A) Live /v2 Step 1: Screening (DB Preset, Domain-Aware)"
+        )
+        img_a = mpimg.imread(str(first_shot))
         img_p = mpimg.imread(str(shot_p))
         img_s = mpimg.imread(str(shot_s))
 
@@ -249,7 +261,7 @@ def build_fig2_walkthrough_and_tradeoff(screenshots_dir: Path | None = None) -> 
         ax_bar = fig.add_subplot(gs[1, 1])
 
         for ax_s, img_arr, ttl in [
-            (ax_tl, img_a, "(A) Live /v2 Step 1: Screening (DB Preset, Domain-Aware)"),
+            (ax_tl, img_a, first_title),
             (ax_tr, img_p, "(B) Live /v2 Step 1b: Poisoned Study Order (#3→#4)"),
             (ax_bl, img_s, "(C) Live /v2 Step 1b: Quarantine Snap-Back (#4→#3)"),
         ]:
@@ -259,7 +271,7 @@ def build_fig2_walkthrough_and_tradeoff(screenshots_dir: Path | None = None) -> 
             for sp in ax_s.spines.values():
                 sp.set_edgecolor(BORDER)
                 sp.set_linewidth(1.3)
-            ax_s.set_title(ttl, fontsize=10.8, fontweight="bold", pad=5)
+            ax_s.set_title(ttl, fontsize=10.6, fontweight="bold", pad=5)
     elif shot_a is not None and shot_a.exists() and (screenshots_dir / "fig2b_db_after_quarantine.png").exists():
         img_a_raw = mpimg.imread(str(shot_a))
         img_b = mpimg.imread(str(screenshots_dir / "fig2b_db_after_quarantine.png"))
