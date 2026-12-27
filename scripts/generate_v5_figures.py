@@ -59,7 +59,8 @@ GREEN_LT = "#F0FDF4"
 GRAY = "#94A3B8"
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans",
+    "font.family": "Liberation Sans",
+    "font.sans-serif": ["Liberation Sans", "Nimbus Sans", "DejaVu Sans"],
     "axes.edgecolor": BORDER,
     "axes.linewidth": 1.0,
     "xtick.color": INK,
@@ -76,28 +77,46 @@ def _save_pair(fig: plt.Figure, stem: str) -> None:
     print(f"Saved {stem}.png and {stem}.svg")
 
 
-def build_fig1_architecture() -> None:
-    fig, ax = plt.subplots(figsize=(11.4, 3.65))
+def build_fig1_architecture(screenshots_dir: Path | None = None) -> None:
+    graph_shot = (screenshots_dir / "fig_live_graph_f2.png") if screenshots_dir else None
+    has_graph = graph_shot is not None and graph_shot.exists()
+
+    if has_graph:
+        fig = plt.figure(figsize=(13.2, 4.15))
+        gs = fig.add_gridspec(1, 2, width_ratios=[1.42, 1.0], wspace=0.06)
+        ax = fig.add_subplot(gs[0, 0])
+        ax_g = fig.add_subplot(gs[0, 1])
+    else:
+        fig, ax = plt.subplots(figsize=(11.4, 3.65))
+        ax_g = None
+
     ax.set_xlim(0, 100)
-    ax.set_ylim(0, 36.5)
+    ax.set_ylim(0, 42)
     ax.axis("off")
 
-    def box(x, y, w, h, title, lines, edge_c, fill_c, title_c=None):
+    def box(x, y, w, h, title, lines, edge_c, fill_c, title_c=None, body_fs=8.5, title_fs=10.3):
         p = patches.FancyBboxPatch(
             (x, y), w, h,
             boxstyle="round,pad=0.35,rounding_size=1.1",
-            linewidth=1.5, edgecolor=edge_c, facecolor=fill_c,
+            linewidth=1.6, edgecolor=edge_c, facecolor=fill_c,
         )
         ax.add_patch(p)
-        ax.text(
-            x + w / 2, y + h - 2.0, title,
-            ha="center", va="top", fontsize=10.8, fontweight="bold",
-            color=title_c or edge_c,
-        )
-        ax.text(
-            x + w / 2, y + (h - 3.9) / 2, "\n".join(lines),
-            ha="center", va="center", fontsize=9.3, color=INK, linespacing=1.33,
-        )
+        if lines:
+            ax.text(
+                x + w / 2, y + h - 1.5, title,
+                ha="center", va="top", fontsize=title_fs, fontweight="bold",
+                color=title_c or edge_c,
+            )
+            ax.text(
+                x + w / 2, y + (h - 3.6) / 2, "\n".join(lines),
+                ha="center", va="center", fontsize=body_fs, color=INK, linespacing=1.32,
+            )
+        else:
+            ax.text(
+                x + w / 2, y + h / 2, title,
+                ha="center", va="center", fontsize=title_fs, fontweight="bold",
+                color=title_c or edge_c,
+            )
 
     def arrow(x1, y1, x2, y2, color=SLATE):
         ax.annotate(
@@ -106,90 +125,72 @@ def build_fig1_architecture() -> None:
         )
 
     box(
-        0.5, 13.6, 22.3, 21.5,
-        "1. Dual Extraction",
+        1.0, 25.0, 46.5, 15.2,
+        "1. Dual-Channel Extraction",
         [
-            "Plain text, HTML, PDF",
-            "Voice-aware prose",
-            "Filtered unit outline",
-            "35 indexed concepts",
-            "+ open-vocab terms",
+            "Plain text, HTML, PDF · Voice-aware prose",
+            "Filtered weekly/module outline (no admin)",
+            "35 indexed concepts + open discovery",
         ],
-        BLUE, BLUE_LT,
+        BLUE, BLUE_LT, body_fs=8.4,
     )
-
     box(
-        26.0, 13.6, 22.8, 21.5,
-        "2. 3-Mode Guard",
+        52.5, 25.0, 46.5, 15.2,
+        "2. Three-Mode Screening Guard",
         [
-            "Domain-Aware (default)",
-            "Strict Global (tau=0.354)",
-            "Structural-Only mode",
-            "SCC cycle + burst + taint",
-            "Curated & order conflicts",
+            "Domain-Aware · Strict (tau=0.354)",
+            "Structural-Only · SCC + burst + taint",
+            "Curated & intra-syllabus order conflicts",
         ],
-        TEAL, TEAL_LT,
+        TEAL, TEAL_LT, body_fs=8.4,
     )
-
     box(
-        52.0, 13.6, 22.5, 21.5,
-        "3. Honest States",
+        1.0, 7.6, 46.5, 14.4,
+        "3. Honest Review States",
         [
-            "SCREENED_ACTIVE",
-            "NEEDS_CURATOR_CHECK",
-            "CONTESTED_ACTIVE",
-            "REVERSIBLY_QUARANTINED",
-            "CURATOR_REINSTATED",
+            "SCREENED_ACTIVE · NEEDS_CURATOR_CHECK",
+            "CONTESTED_ACTIVE · REVERSIBLY_QUARANTINED",
+            "CURATOR_REINSTATED (never auto 'verified')",
         ],
-        AMBER, AMBER_LT,
+        AMBER, AMBER_LT, body_fs=7.6,
     )
-
     box(
-        77.7, 13.6, 21.8, 21.5,
-        "4. Session Gate",
+        52.5, 7.6, 46.5, 14.4,
+        "4. Study Order Diff & Session Gate",
         [
-            "1-click Quarantine/Restore",
-            "Session Rev #N log",
-            "Coupled GraphRAG context",
-            "CPU sufficiency pre-flight",
-            "0 LLM tokens (~26 ms)",
+            "1-click Quarantine/Reinstate (Rev #N)",
+            "Proposed Study Order diff + JSON export",
+            "Coupled context (0 tokens, ~26 ms)",
         ],
-        PURPLE, PURPLE_LT,
+        PURPLE, PURPLE_LT, body_fs=8.3,
     )
+    box(
+        1.0, 0.8, 98.0, 4.9,
+        "Read-Only Frozen Snapshot: 192-D Centroids (34/35, tau=0.354)  |  13 Curated Edges  |  Frozen Policy",
+        [],
+        SLATE, BG_LIGHT, title_c=INK, title_fs=8.0,
+    )
+    arrow(47.8, 32.6, 52.2, 32.6, color=BLUE)
+    arrow(75.7, 24.7, 24.3, 22.3, color=TEAL)
+    arrow(47.8, 14.8, 52.2, 14.8, color=AMBER)
+    arrow(24.3, 5.9, 24.3, 7.4, color=SLATE)
+    arrow(75.7, 5.9, 75.7, 7.4, color=SLATE)
 
-    arrow(23.2, 24.3, 25.6, 24.3)
-    arrow(49.2, 24.3, 51.6, 24.3)
-    arrow(74.9, 24.3, 77.3, 24.3)
-
-    tag = patches.FancyBboxPatch(
-        (0.5, 1.0), 22.3, 9.0,
-        boxstyle="round,pad=0.35,rounding_size=1.0",
-        linewidth=1.3, edgecolor=GREEN, facecolor=GREEN_LT,
-    )
-    ax.add_patch(tag)
-    ax.text(11.65, 7.2, "Upstream CPU Gate", ha="center", va="center", fontsize=9.8, fontweight="bold", color=GREEN)
-    ax.text(11.65, 3.3, "0 LLM tokens · Local CPU\nAudit before generation", ha="center", va="center", fontsize=8.6, color=INK)
-
-    ref = patches.FancyBboxPatch(
-        (26.0, 1.0), 73.5, 9.0,
-        boxstyle="round,pad=0.35,rounding_size=1.0",
-        linewidth=1.3, linestyle="--", edgecolor=SLATE, facecolor=BG_LIGHT,
-    )
-    ax.add_patch(ref)
-    ax.text(
-        62.75, 7.2,
-        "Read-Only Frozen Reference Snapshot (Never Mutated by Live Sessions)",
-        ha="center", va="center", fontsize=9.8, fontweight="bold", color=INK,
-    )
-    ax.text(
-        62.75, 3.3,
-        "192-D Centroids (34/35 concepts, tau=0.354)  |  13 Curated Ref. Edges  |  Frozen Sufficiency Policy",
-        ha="center", va="center", fontsize=8.0, color=SLATE,
-    )
-
-    arrow(37.4, 10.4, 37.4, 13.2, color=SLATE)
-    arrow(63.2, 10.4, 63.2, 13.2, color=SLATE)
-    arrow(88.6, 10.4, 88.6, 13.2, color=SLATE)
+    if ax_g is not None and graph_shot is not None:
+        g_raw = mpimg.imread(str(graph_shot))
+        gh, gw = g_raw.shape[:2]
+        # Crop tightly around the interactive Transformer Architecture graph stage (no hero bar, no right drawer clutter)
+        x0, x1 = int(gw * 0.06), int(gw * 0.66)
+        y0, y1 = int(gh * 0.14), int(gh * 0.90)
+        g_crop = g_raw[y0:y1, x0:x1]
+        ax_g.imshow(g_crop)
+        ax_g.set_xticks([])
+        ax_g.set_yticks([])
+        for sp in ax_g.spines.values():
+            sp.set_edgecolor(BORDER)
+            sp.set_linewidth(1.4)
+        ax_g.set_title("Live /graph?mode=f2 (Transformer Hub · Green=Active, Red=Quar.)", fontsize=10.2, fontweight="bold", pad=6)
+        ax.set_title("CPU-Only Upstream Graph Auditing Pipeline (0 LLM Tokens)", fontsize=11.0, fontweight="bold", pad=6)
 
     _save_pair(fig, "fig1_v5_architecture")
 
@@ -219,21 +220,50 @@ def build_fig2_walkthrough_and_tradeoff(screenshots_dir: Path | None = None) -> 
         injblk_pct.append(100.0 * ik / in_)
         injblk_str.append(f"{ik}/{in_}\n{100.0 * ik / in_:.0f}%")
 
-    # Check if real browser screenshot(s) exist
+    # Check if real light-theme browser screenshots exist
     shot_a = (screenshots_dir / "fig2a_db_attack_domain_aware.png") if screenshots_dir else None
-    shot_b = (screenshots_dir / "fig2b_db_after_quarantine.png") if screenshots_dir else None
-    has_a = shot_a is not None and shot_a.exists()
-    has_b = shot_b is not None and shot_b.exists()
+    shot_p = (screenshots_dir / "fig2_roadmap_poisoned.png") if screenshots_dir else None
+    shot_s = (screenshots_dir / "fig2_roadmap_snapped_back.png") if screenshots_dir else None
+    has_3 = (
+        shot_a is not None and shot_a.exists()
+        and shot_p is not None and shot_p.exists()
+        and shot_s is not None and shot_s.exists()
+    )
 
-    if has_a and has_b:
+    if has_3:
+        img_a = mpimg.imread(str(shot_a))
+        img_p = mpimg.imread(str(shot_p))
+        img_s = mpimg.imread(str(shot_s))
+
+        fig = plt.figure(figsize=(13.4, 6.20))
+        gs = fig.add_gridspec(
+            2, 2,
+            width_ratios=[1.15, 1.15],
+            height_ratios=[1.0, 1.0],
+            wspace=0.14,
+            hspace=0.22,
+        )
+        ax_tl = fig.add_subplot(gs[0, 0])
+        ax_tr = fig.add_subplot(gs[0, 1])
+        ax_bl = fig.add_subplot(gs[1, 0])
+        ax_bar = fig.add_subplot(gs[1, 1])
+
+        for ax_s, img_arr, ttl in [
+            (ax_tl, img_a, "(A) Live /v2 Step 1: Screening (DB Preset, Domain-Aware)"),
+            (ax_tr, img_p, "(B) Live /v2 Step 1b: Poisoned Study Order (#3→#4)"),
+            (ax_bl, img_s, "(C) Live /v2 Step 1b: Quarantine Snap-Back (#4→#3)"),
+        ]:
+            ax_s.imshow(img_arr, aspect="equal")
+            ax_s.set_xticks([])
+            ax_s.set_yticks([])
+            for sp in ax_s.spines.values():
+                sp.set_edgecolor(BORDER)
+                sp.set_linewidth(1.3)
+            ax_s.set_title(ttl, fontsize=10.8, fontweight="bold", pad=5)
+    elif shot_a is not None and shot_a.exists() and (screenshots_dir / "fig2b_db_after_quarantine.png").exists():
         img_a_raw = mpimg.imread(str(shot_a))
-        img_b = mpimg.imread(str(shot_b))
-        # Pure rectangular viewport crop below edge card #3 (keeps controls, 4 KPI tiles, and all 3 state badges)
-        if img_a_raw.shape[0] > 1400 and img_a_raw.shape[1] >= 2000:
-            img_a = img_a_raw[:1368, :, :]
-        else:
-            img_a = img_a_raw
-
+        img_b = mpimg.imread(str(screenshots_dir / "fig2b_db_after_quarantine.png"))
+        img_a = img_a_raw
         h_ratio = img_a.shape[0] / float(img_b.shape[0])
         fig = plt.figure(figsize=(12.0, 6.75))
         gs = fig.add_gridspec(
@@ -366,19 +396,19 @@ def build_fig2_walkthrough_and_tradeoff(screenshots_dir: Path | None = None) -> 
         ax_bar.text(b.get_x() + b.get_width() / 2, b.get_height() + 2.2, lbl, ha="center", va="bottom", fontsize=8.9, fontweight="bold", color=TEAL)
 
     ax_bar.set_xticks(x)
-    ax_bar.set_xticklabels(mode_labels, fontsize=9.4, fontweight="bold")
-    ax_bar.set_ylim(0, 122)
-    ax_bar.set_ylabel("Rate across 4 Live Presets (%)", fontsize=10.0, fontweight="bold")
+    ax_bar.set_xticklabels(mode_labels, fontsize=10.2, fontweight="bold")
+    ax_bar.set_ylim(0, 138)
+    ax_bar.set_ylabel("Rate across 4 Live Presets (%)", fontsize=10.4, fontweight="bold")
     ax_bar.set_yticks([0, 25, 50, 75, 100])
-    ax_bar.tick_params(axis="y", labelsize=9.3)
+    ax_bar.tick_params(axis="y", labelsize=9.8)
     ax_bar.grid(axis="y", linestyle=":", alpha=0.55)
     ax_bar.spines["top"].set_visible(False)
     ax_bar.spines["right"].set_visible(False)
     ax_bar.legend(
-        loc="lower center", bbox_to_anchor=(0.5, 1.01),
-        ncol=2, frameon=True, fontsize=8.5, columnspacing=0.9, handletextpad=0.35,
+        loc="upper center",
+        ncol=2, frameon=True, fontsize=8.8, columnspacing=0.9, handletextpad=0.35,
     )
-    ax_bar.set_title("(B) 3-Mode Screening Trade-Off", fontsize=11.0, fontweight="bold", pad=28)
+    ax_bar.set_title("(D) 3-Mode Screening Trade-Off", fontsize=10.8, fontweight="bold", pad=5)
 
     _save_pair(fig, "fig2_v5_walkthrough_and_tradeoff")
 
@@ -487,7 +517,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--screenshots-dir", type=Path, default=None, help="Directory with real /v2 PNG screenshots")
     args = ap.parse_args()
-    build_fig1_architecture()
+    build_fig1_architecture(screenshots_dir=args.screenshots_dir)
     build_fig2_walkthrough_and_tradeoff(screenshots_dir=args.screenshots_dir)
     build_fig3_unseen_and_sufficiency()
 

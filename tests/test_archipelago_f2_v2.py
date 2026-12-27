@@ -556,3 +556,195 @@ def test_v5_session_coupled_retrieval_reflects_quarantine_and_reinstatement():
             app.state.v2_service.close()
 
 
+def test_v5_proposed_study_order_clean_poison_snapback_and_cycle():
+    """Verify deterministic Proposed Study Order (0 LLM tokens): clean order, poison scramble,
+    quarantine snap-back diff, cycle corruption, and stateless inline fallback."""
+    with tempfile.TemporaryDirectory() as td:
+        app = create_app_v2(V2_DB, Path(td) / "arts", v2_policy_path=V2_POLICY)
+        try:
+            client = TestClient(app)
+
+            # 1. Clean database_internals order targeting Query Optimization
+            r_clean = client.post(
+                "/api/v2/syllabus/analyze",
+                json={"preset_id": "database_internals", "guard_mode": "domain_aware_hybrid", "include_adversarial_injection": False},
+            )
+            assert r_clean.status_code == 200
+            s_clean = r_clean.json()
+            r_so_clean = client.post("/api/v2/syllabus/study-order", json={"session_id": s_clean["session_id"]})
+            assert r_so_clean.status_code == 200
+            so_clean = r_so_clean.json()
+            assert so_clean["llm_tokens"] == 0
+            assert so_clean["canonical_db_mutated"] is False
+            assert so_clean["target_concept_name"] == "Query Optimization"
+            ao = so_clean["active_order"]
+            assert ao["status"] == "DAG_ORDERED"
+            assert ao["has_cycle"] is False
+            assert [s["canonical_name"] for s in ao["steps"]] == [
+                "B-Tree Indexing",
+                "Relational Data Model",
+                "Query Optimization",
+            ]
+            assert ao["unchecked_edge_count"] > 0
+            assert "Proposed study order derived by deterministic topological sort" in ao["honesty_note"]
+
+            # 2. Clean db_6week_outline order targeting Query Optimization (all SYLLABUS_SEQUENCE)
+            r_o = client.post(
+                "/api/v2/syllabus/analyze",
+                json={"preset_id": "db_6week_outline", "guard_mode": "domain_aware_hybrid", "include_adversarial_injection": False},
+            )
+            assert r_o.status_code == 200
+            s_o = r_o.json()
+            so_o = client.post("/api/v2/syllabus/study-order", json={"session_id": s_o["session_id"]}).json()
+            assert so_o["active_order"]["status"] == "DAG_ORDERED"
+            assert [s["canonical_name"] for s in so_o["active_order"]["steps"]] == [
+                "Relational Data Model",
+                "B-Tree Indexing",
+                "Buffer Pool Management",
+                "Query Optimization",
+            ]
+            assert all(
+                e["evidence_channel"] == "SYLLABUS_SEQUENCE"
+                for step in so_o["active_order"]["steps"]
+                for e in step["supporting_edges"]
+            )
+
+            # 3. Structural-only + attack scramble shows injected steps added vs clean order
+            r_str = client.post(
+                "/api/v2/syllabus/analyze",
+                json={"preset_id": "database_internals", "guard_mode": "structural_only", "include_adversarial_injection": True},
+            )
+            assert r_str.status_code == 200
+            s_str = r_str.json()
+            so_str = client.post("/api/v2/syllabus/study-order", json={"session_id": s_str["session_id"]}).json()
+            names_str = [s["canonical_name"] for s in so_str["active_order"]["steps"]]
+            assert "Raft Consensus" in names_str
+            assert "Attention Mechanism" in names_str
+            assert "Word Embeddings" in names_str
+            assert len(names_str) == 6
+
+            # 4. Domain-aware + attack: reinstate Raft -> B-Tree (scramble), then quarantine (exact snap-back diff)
+            r_atk = client.post(
+                "/api/v2/syllabus/analyze",
+                json={"preset_id": "database_internals", "guard_mode": "domain_aware_hybrid", "include_adversarial_injection": True},
+            )
+            assert r_atk.status_code == 200
+            s_atk = r_atk.json()
+            sid = s_atk["session_id"]
+            raft_edge = next(
+                e for e in s_atk["edges"]
+                if e["head"] == "Raft Consensus" and e["tail"] == "B-Tree Indexing"
+            )
+            rev_edge = next(
+                e for e in s_atk["edges"]
+                if e["head"] == "Query Optimization" and e["tail"] == "Relational Data Model"
+            )
+
+            # Reinstate Raft -> B-Tree
+            assert client.post(
+                "/api/v2/syllabus/quarantine",
+                json={"session_id": sid, "relationship_id": raft_edge["relationship_id"], "action": "REINSTATED"},
+            ).status_code == 200
+            so_poisoned = client.post("/api/v2/syllabus/study-order", json={"session_id": sid}).json()
+            p_names = [s["canonical_name"] for s in so_poisoned["active_order"]["steps"]]
+            assert p_names == ["Raft Consensus", "B-Tree Indexing", "Relational Data Model", "Query Optimization"]
+
+            # Quarantine Raft -> B-Tree and verify exact snap-back diff vs previous_order
+            assert client.post(
+                "/api/v2/syllabus/quarantine",
+                json={"session_id": sid, "relationship_id": raft_edge["relationship_id"], "action": "QUARANTINED"},
+            ).status_code == 200
+            so_snapped = client.post(
+                "/api/v2/syllabus/study-order",
+                json={"session_id": sid, "previous_order": so_poisoned["active_order"]},
+            ).json()
+            assert [s["canonical_name"] for s in so_snapped["active_order"]["steps"]] == [
+                "B-Tree Indexing",
+                "Relational Data Model",
+                "Query Optimization",
+            ]
+            diff = so_snapped["diff_vs_previous_rev"]
+            assert diff["removed_concepts"] == ["Raft Consensus"]
+            assert "Query Optimization" in diff["moved_concepts"]
+            qo_step = next(s for s in diff["steps"] if s["canonical_name"] == "Query Optimization")
+            assert qo_step["prev_rank"] == 4 and qo_step["curr_rank"] == 3 and qo_step["rank_delta"] == -1
+
+            # 5. Reinstating reversed prerequisite triggers CYCLE_CORRUPTED (never crashes!)
+            assert client.post(
+                "/api/v2/syllabus/quarantine",
+                json={"session_id": sid, "relationship_id": rev_edge["relationship_id"], "action": "REINSTATED"},
+            ).status_code == 200
+            so_cyc = client.post("/api/v2/syllabus/study-order", json={"session_id": sid}).json()
+            assert so_cyc["active_order"]["status"] == "CYCLE_CORRUPTED"
+            assert so_cyc["active_order"]["has_cycle"] is True
+            cyc_names = {n["canonical_name"] for n in so_cyc["active_order"]["cycle_nodes"]}
+            assert {"Query Optimization", "Relational Data Model"} <= cyc_names
+            assert len(so_cyc["active_order"]["acyclic_prefix"]) >= 1
+
+            # 6. Stateless inline fallback works even with an unknown session_id
+            so_stateless = client.post(
+                "/api/v2/syllabus/study-order",
+                json={
+                    "session_id": "missing_serverless_instance",
+                    "edges": s_clean["edges"],
+                    "concepts_detected": s_clean["concepts_detected"],
+                    "session_rev": 1,
+                    "preset_id": "database_internals",
+                },
+            )
+            assert so_stateless.status_code == 200
+            assert so_stateless.json()["active_order"]["status"] == "DAG_ORDERED"
+        finally:
+            app.state.v2_service.close()
+
+
+def test_v5_audited_graph_export_schema_and_immutability():
+    """Verify GET /api/v2/syllabus/export/{session_id} returns the full audited JSON schema
+    with zero LLM tokens and zero mutation to canonical/v2 SQLite files."""
+    v1_sha_before = _sha256(V1_DB)
+    v2_sha_before = _sha256(V2_DB)
+    with tempfile.TemporaryDirectory() as td:
+        app = create_app_v2(V2_DB, Path(td) / "arts", v2_policy_path=V2_POLICY)
+        try:
+            client = TestClient(app)
+            s = client.post(
+                "/api/v2/syllabus/analyze",
+                json={"preset_id": "database_internals", "guard_mode": "domain_aware_hybrid", "include_adversarial_injection": True},
+            ).json()
+            sid = s["session_id"]
+            bt_lsm = next(e for e in s["edges"] if {e["head"], e["tail"]} == {"B-Tree Indexing", "LSM-Tree Storage"})
+            client.post(
+                "/api/v2/syllabus/quarantine",
+                json={"session_id": sid, "relationship_id": bt_lsm["relationship_id"], "action": "QUARANTINED"},
+            )
+
+            r_exp = client.get(f"/api/v2/syllabus/export/{sid}")
+            assert r_exp.status_code == 200
+            exp = r_exp.json()
+            assert exp["schema_version"] == "archipelago-f2-audited-graph-v1"
+            for key in (
+                "session_id",
+                "session_rev",
+                "guard_mode",
+                "extraction_mode",
+                "guard_artifact_sha256",
+                "nodes",
+                "active_edges",
+                "quarantined_edges",
+                "contested_edges",
+                "proposed_study_order",
+                "audit_log",
+            ):
+                assert key in exp, f"Missing export key: {key}"
+            assert exp["session_rev"] == 2
+            assert exp["canonical_db_mutated"] is False
+            assert exp["llm_tokens"] == 0
+            assert len(exp["audit_log"]) == 1
+            assert exp["proposed_study_order"]["status"] == "DAG_ORDERED"
+        finally:
+            app.state.v2_service.close()
+    assert _sha256(V1_DB) == v1_sha_before
+    assert _sha256(V2_DB) == v2_sha_before
+
+
+

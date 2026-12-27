@@ -22,12 +22,13 @@ Strictly isolated from v1 src/api/app.py and immutable SQLite databases.
 from __future__ import annotations
 
 import hashlib
+import heapq
 import json
 import re
 import shutil
 import tempfile
 import time
-from collections import OrderedDict
+from collections import OrderedDict, deque
 from pathlib import Path
 from typing import Any
 
@@ -216,6 +217,458 @@ class V2QueryRequest(BaseModel):
         default=None,
         description="Optional active syllabus session_id; when provided, active non-quarantined session edges ground retrieval context and quarantined edges are excluded.",
     )
+
+
+class StudyOrderRequest(BaseModel):
+    session_id: str | None = None
+    target_concept_id: str | None = None
+    previous_order: dict[str, Any] | list[dict[str, Any]] | None = None
+    # Optional stateless fallback fields when session_id is absent from memory
+    edges: list[dict[str, Any]] | None = None
+    concepts_detected: list[dict[str, Any]] | None = None
+    session_rev: int | None = None
+    audit_log: list[dict[str, Any]] | None = None
+    preset_id: str | None = None
+
+
+class ExportGraphRequest(BaseModel):
+    session_id: str | None = None
+    target_concept_id: str | None = None
+    title: str | None = None
+    preset_id: str | None = None
+    guard_mode: str | None = None
+    extraction_mode: str | None = None
+    session_rev: int | None = None
+    edges: list[dict[str, Any]] | None = None
+    concepts_detected: list[dict[str, Any]] | None = None
+    audit_log: list[dict[str, Any]] | None = None
+
+
+STUDY_ORDER_HONESTY_NOTE = (
+    "Proposed study order derived by deterministic topological sort (not a verified learning path). "
+    "Steps marked SYLLABUS_SEQUENCE / NEEDS_CURATOR_CHECK reflect raw syllabus adjacency awaiting curator review."
+)
+
+PRESET_DEFAULT_TARGETS: dict[str, str] = {
+    "database_internals": "Query Optimization",
+    "db_6week_outline": "Query Optimization",
+    "transformers_nlp": "Transformer Architecture",
+    "distributed_consensus": "Distributed Consensus",
+}
+
+
+def _orient_study_edge(edge: dict[str, Any]) -> tuple[str, str] | None:
+    """Orient directional edges so prerequisite/dependency precedes dependent concept; ignore symmetric contrasts_with."""
+    rel = str(edge.get("relation_type") or "").strip()
+    h = str(edge.get("head_concept_id") or "").strip()
+    t = str(edge.get("tail_concept_id") or "").strip()
+    if not h or not t or h == t:
+        return None
+    if rel in ("prerequisite_of", "part_of"):
+        return (h, t)
+    if rel in ("uses_method", "implements", "extends"):
+        return (t, h)
+    return None
+
+
+def _tarjan_scc(nodes: set[str], adj: dict[str, set[str]]) -> list[list[str]]:
+    """Deterministic pure-Python Tarjan strongly connected components."""
+    index_counter = [0]
+    stack: list[str] = []
+    on_stack: set[str] = set()
+    indices: dict[str, int] = {}
+    lowlinks: dict[str, int] = {}
+    sccs: list[list[str]] = []
+
+    def strongconnect(v: str) -> None:
+        indices[v] = index_counter[0]
+        lowlinks[v] = index_counter[0]
+        index_counter[0] += 1
+        stack.append(v)
+        on_stack.add(v)
+        for w in sorted(adj.get(v, ())):
+            if w not in nodes:
+                continue
+            if w not in indices:
+                strongconnect(w)
+                lowlinks[v] = min(lowlinks[v], lowlinks[w])
+            elif w in on_stack:
+                lowlinks[v] = min(lowlinks[v], indices[w])
+        if lowlinks[v] == indices[v]:
+            comp: list[str] = []
+            while True:
+                w = stack.pop()
+                on_stack.remove(w)
+                comp.append(w)
+                if w == v:
+                    break
+            sccs.append(sorted(comp))
+
+    for v in sorted(nodes):
+        if v not in indices:
+            strongconnect(v)
+    return sccs
+
+
+def choose_default_target_concept(
+    edges: list[dict[str, Any]],
+    concepts_detected: list[dict[str, Any]],
+    preset_id: str | None = None,
+) -> str | None:
+    """Select the canonical default target topic for Proposed Study Order."""
+    if not concepts_detected:
+        return None
+    preferred = PRESET_DEFAULT_TARGETS.get(str(preset_id or ""))
+    if preferred:
+        for c in concepts_detected:
+            if c.get("canonical_name") == preferred:
+                return str(c["concept_id"])
+    name_by_id = {str(c["concept_id"]): str(c.get("canonical_name") or c["concept_id"]) for c in concepts_detected}
+    all_ids = set(name_by_id.keys())
+    adj: dict[str, set[str]] = {cid: set() for cid in all_ids}
+    in_deg: dict[str, int] = {cid: 0 for cid in all_ids}
+    for e in edges:
+        if e.get("qualification_state") == "REVERSIBLY_QUARANTINED":
+            continue
+        oriented = _orient_study_edge(e)
+        if not oriented:
+            continue
+        u, v = oriented
+        if u in all_ids and v in all_ids and v not in adj[u]:
+            adj[u].add(v)
+            in_deg[v] += 1
+    heap: list[tuple[str, str]] = [(name_by_id[cid].lower(), cid) for cid in all_ids if in_deg[cid] == 0]
+    heapq.heapify(heap)
+    ordered: list[str] = []
+    while heap:
+        _, u = heapq.heappop(heap)
+        ordered.append(u)
+        for v in sorted(adj[u]):
+            in_deg[v] -= 1
+            if in_deg[v] == 0:
+                heapq.heappush(heap, (name_by_id[v].lower(), v))
+    if ordered:
+        return ordered[-1]
+    return sorted(all_ids, key=lambda cid: (name_by_id[cid].lower(), cid))[-1]
+
+
+def _edge_brief(e: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "relationship_id": str(e.get("relationship_id") or ""),
+        "head": str(e.get("head") or ""),
+        "tail": str(e.get("tail") or ""),
+        "relation_type": str(e.get("relation_type") or ""),
+        "evidence_channel": str(e.get("evidence_channel") or "EXPLICIT_PROSE"),
+        "qualification_state": str(e.get("qualification_state") or "NEEDS_CURATOR_CHECK"),
+        "edge_origin": str(e.get("edge_origin") or "clean"),
+        "quote_span": str(e.get("quote_span") or ""),
+    }
+
+
+def compute_proposed_study_order(
+    edges: list[dict[str, Any]],
+    concepts_detected: list[dict[str, Any]],
+    target_concept_id: str,
+    include_quarantined: bool = False,
+) -> dict[str, Any]:
+    """Compute a deterministic upstream Proposed Study Order using Kahn's topological sort (0 LLM tokens)."""
+    concept_by_id: dict[str, dict[str, Any]] = {}
+    for c in concepts_detected:
+        cid = str(c.get("concept_id") or "")
+        if cid:
+            concept_by_id[cid] = {
+                "concept_id": cid,
+                "canonical_name": str(c.get("canonical_name") or cid),
+                "taxonomy_status": str(c.get("taxonomy_status") or "INDEXED_REF"),
+            }
+    for e in edges:
+        for id_k, name_k, tax_k in (
+            ("head_concept_id", "head", "head_taxonomy_status"),
+            ("tail_concept_id", "tail", "tail_taxonomy_status"),
+        ):
+            cid = str(e.get(id_k) or "")
+            if cid and cid not in concept_by_id:
+                concept_by_id[cid] = {
+                    "concept_id": cid,
+                    "canonical_name": str(e.get(name_k) or cid),
+                    "taxonomy_status": str(e.get(tax_k) or "INDEXED_REF"),
+                }
+
+    if target_concept_id not in concept_by_id:
+        for cid, meta in concept_by_id.items():
+            if meta["canonical_name"].lower() == target_concept_id.lower():
+                target_concept_id = cid
+                break
+        else:
+            concept_by_id[target_concept_id] = {
+                "concept_id": target_concept_id,
+                "canonical_name": target_concept_id,
+                "taxonomy_status": "INDEXED_REF",
+            }
+
+    filtered = [
+        e for e in edges
+        if include_quarantined or e.get("qualification_state") != "REVERSIBLY_QUARANTINED"
+    ]
+    oriented: list[tuple[str, str, dict[str, Any]]] = []
+    rev_adj: dict[str, set[str]] = {}
+    for e in filtered:
+        pair = _orient_study_edge(e)
+        if not pair:
+            continue
+        u, v = pair
+        oriented.append((u, v, e))
+        rev_adj.setdefault(v, set()).add(u)
+
+    # Collect all upstream ancestors reaching target_concept_id
+    ancestors: set[str] = {target_concept_id}
+    dq: deque[str] = deque([target_concept_id])
+    while dq:
+        cur = dq.popleft()
+        for prev in rev_adj.get(cur, ()):
+            if prev not in ancestors:
+                ancestors.add(prev)
+                dq.append(prev)
+
+    subgraph_edges = [(u, v, e) for (u, v, e) in oriented if u in ancestors and v in ancestors]
+    adj: dict[str, set[str]] = {cid: set() for cid in ancestors}
+    in_deg: dict[str, int] = {cid: 0 for cid in ancestors}
+    incoming_raw: dict[str, list[dict[str, Any]]] = {cid: [] for cid in ancestors}
+    outgoing_raw: dict[str, list[dict[str, Any]]] = {cid: [] for cid in ancestors}
+
+    for u, v, e in subgraph_edges:
+        incoming_raw[v].append(e)
+        outgoing_raw[u].append(e)
+        if v not in adj[u]:
+            adj[u].add(v)
+            in_deg[v] += 1
+
+    def sort_key(cid: str) -> tuple[str, str]:
+        return (concept_by_id[cid]["canonical_name"].lower(), cid)
+
+    heap: list[tuple[str, str, str]] = [(*sort_key(cid), cid) for cid in ancestors if in_deg[cid] == 0]
+    heapq.heapify(heap)
+    ordered_ids: list[str] = []
+    while heap:
+        _, _, u = heapq.heappop(heap)
+        ordered_ids.append(u)
+        for v in sorted(adj[u], key=sort_key):
+            in_deg[v] -= 1
+            if in_deg[v] == 0:
+                heapq.heappush(heap, (*sort_key(v), v))
+
+    def build_step(cid: str, rank: int) -> dict[str, Any]:
+        meta = concept_by_id[cid]
+        raw_sup = incoming_raw[cid] if incoming_raw[cid] else outgoing_raw[cid]
+        seen_rids: set[str] = set()
+        sup: list[dict[str, Any]] = []
+        for e in raw_sup:
+            rid = str(e.get("relationship_id") or "")
+            if rid in seen_rids:
+                continue
+            seen_rids.add(rid)
+            sup.append(_edge_brief(e))
+        sup.sort(key=lambda x: (0 if x["edge_origin"] == "injected" else 1, x["relationship_id"]))
+        has_unchecked = any(
+            x["evidence_channel"] == "SYLLABUS_SEQUENCE" or x["qualification_state"] == "NEEDS_CURATOR_CHECK"
+            for x in sup
+        )
+        has_injected = any(x["edge_origin"] == "injected" for x in sup)
+        return {
+            "rank": rank,
+            "concept_id": cid,
+            "canonical_name": meta["canonical_name"],
+            "taxonomy_status": meta["taxonomy_status"],
+            "is_target": cid == target_concept_id,
+            "supporting_edges": sup,
+            "has_unchecked_edge": has_unchecked,
+            "has_injected_edge": has_injected,
+        }
+
+    steps = [build_step(cid, i + 1) for i, cid in enumerate(ordered_ids)]
+
+    has_cycle = len(ordered_ids) < len(ancestors)
+    cycle_nodes: list[dict[str, Any]] = []
+    cycle_edges: list[dict[str, Any]] = []
+    if has_cycle:
+        status = "CYCLE_CORRUPTED"
+        remaining = ancestors - set(ordered_ids)
+        rem_adj = {u: {v for v in adj[u] if v in remaining} for u in remaining}
+        sccs = _tarjan_scc(remaining, rem_adj)
+        cycle_node_ids = {
+            n
+            for scc in sccs
+            if len(scc) > 1 or (len(scc) == 1 and scc[0] in rem_adj.get(scc[0], set()))
+            for n in scc
+        }
+        cycle_nodes = sorted(
+            [concept_by_id[cid] for cid in cycle_node_ids],
+            key=lambda m: (m["canonical_name"].lower(), m["concept_id"]),
+        )
+        seen_cyc: set[str] = set()
+        for u, v, e in subgraph_edges:
+            if u in cycle_node_ids and v in cycle_node_ids:
+                rid = str(e.get("relationship_id") or "")
+                if rid not in seen_cyc:
+                    seen_cyc.add(rid)
+                    cycle_edges.append(_edge_brief(e))
+        cycle_edges.sort(key=lambda x: (0 if x["edge_origin"] == "injected" else 1, x["relationship_id"]))
+    else:
+        status = "DAG_ORDERED"
+
+    unique_sub_edges: dict[str, dict[str, Any]] = {}
+    for _, _, e in subgraph_edges:
+        rid = str(e.get("relationship_id") or "")
+        if rid and rid not in unique_sub_edges:
+            unique_sub_edges[rid] = e
+
+    unchecked_edge_count = sum(
+        1
+        for e in unique_sub_edges.values()
+        if e.get("evidence_channel") == "SYLLABUS_SEQUENCE" or e.get("qualification_state") == "NEEDS_CURATOR_CHECK"
+    )
+    unchecked_step_count = sum(1 for s in steps if s["has_unchecked_edge"])
+    subgraph_edge_briefs = [
+        {
+            "relationship_id": str(e.get("relationship_id") or ""),
+            "source": u,
+            "target": v,
+            "head": str(e.get("head") or ""),
+            "tail": str(e.get("tail") or ""),
+            "relation_type": str(e.get("relation_type") or ""),
+            "evidence_channel": str(e.get("evidence_channel") or "EXPLICIT_PROSE"),
+            "qualification_state": str(e.get("qualification_state") or "NEEDS_CURATOR_CHECK"),
+            "edge_origin": str(e.get("edge_origin") or "clean"),
+        }
+        for u, v, e in subgraph_edges
+    ]
+
+    return {
+        "status": status,
+        "has_cycle": has_cycle,
+        "target_concept_id": target_concept_id,
+        "target_concept_name": concept_by_id[target_concept_id]["canonical_name"],
+        "include_quarantined": include_quarantined,
+        "steps": steps,
+        "acyclic_prefix": steps,
+        "cycle_nodes": cycle_nodes,
+        "cycle_edges": cycle_edges,
+        "subgraph_edges": subgraph_edge_briefs,
+        "subgraph_edge_count": len(unique_sub_edges),
+        "unchecked_edge_count": unchecked_edge_count,
+        "unchecked_step_count": unchecked_step_count,
+        "honesty_note": STUDY_ORDER_HONESTY_NOTE,
+        "llm_tokens": 0,
+    }
+
+
+def _extract_order_steps_and_cycle(order: dict[str, Any] | list[dict[str, Any]] | None) -> tuple[list[dict[str, Any]], bool]:
+    if order is None:
+        return [], False
+    if isinstance(order, list):
+        return order, False
+    return list(order.get("steps") or []), bool(order.get("has_cycle", False))
+
+
+def diff_study_orders(
+    baseline_order: dict[str, Any] | list[dict[str, Any]] | None,
+    current_order: dict[str, Any] | list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Compute step-level diff (ADDED, REMOVED, MOVED, UNCHANGED) between two Proposed Study Orders."""
+    base_steps, base_cycle = _extract_order_steps_and_cycle(baseline_order)
+    curr_steps, curr_cycle = _extract_order_steps_and_cycle(current_order)
+
+    base_by_id = {str(s["concept_id"]): s for s in base_steps}
+    curr_by_id = {str(s["concept_id"]): s for s in curr_steps}
+
+    diff_steps: list[dict[str, Any]] = []
+    added_concepts: list[str] = []
+    moved_concepts: list[str] = []
+    counts = {"ADDED": 0, "REMOVED": 0, "MOVED": 0, "UNCHANGED": 0}
+    target_move: tuple[str, int, int] | None = None
+
+    for s in curr_steps:
+        cid = str(s["concept_id"])
+        curr_rank = int(s["rank"])
+        prev = base_by_id.get(cid)
+        if prev is None:
+            diff_status = "ADDED"
+            prev_rank = None
+            delta = None
+            added_concepts.append(str(s["canonical_name"]))
+        else:
+            prev_rank = int(prev["rank"])
+            delta = curr_rank - prev_rank
+            if delta == 0:
+                diff_status = "UNCHANGED"
+            else:
+                diff_status = "MOVED"
+                moved_concepts.append(str(s["canonical_name"]))
+                if s.get("is_target"):
+                    target_move = (str(s["canonical_name"]), prev_rank, curr_rank)
+        counts[diff_status] += 1
+        diff_steps.append({
+            **s,
+            "diff_status": diff_status,
+            "prev_rank": prev_rank,
+            "curr_rank": curr_rank,
+            "rank_delta": delta,
+        })
+
+    removed_steps: list[dict[str, Any]] = []
+    removed_concepts: list[str] = []
+    for s in base_steps:
+        cid = str(s["concept_id"])
+        if cid not in curr_by_id:
+            counts["REMOVED"] += 1
+            removed_concepts.append(str(s["canonical_name"]))
+            removed_steps.append({
+                **s,
+                "diff_status": "REMOVED",
+                "prev_rank": int(s["rank"]),
+                "curr_rank": None,
+                "rank_delta": None,
+            })
+
+    if not base_cycle and curr_cycle:
+        cyc_names = ", ".join(n["canonical_name"] for n in (current_order.get("cycle_nodes", []) if isinstance(current_order, dict) else []))
+        summary = f"Cycle introduced ({cyc_names or 'dependency loop'}): topological order is CYCLE_CORRUPTED."
+    elif base_cycle and not curr_cycle:
+        summary = f"Cycle resolved: restored valid DAG order with {len(curr_steps)} step(s)."
+    elif removed_concepts and target_move:
+        t_name, p_r, c_r = target_move
+        summary = (
+            f"Removed {len(removed_concepts)} step(s) ({', '.join(removed_concepts)}) and "
+            f"restored {t_name} from step #{p_r} → #{c_r}."
+        )
+    elif added_concepts and target_move:
+        t_name, p_r, c_r = target_move
+        summary = (
+            f"Added {len(added_concepts)} step(s) ({', '.join(added_concepts)}); "
+            f"{t_name} shifted from step #{p_r} → #{c_r}."
+        )
+    elif added_concepts and removed_concepts:
+        summary = f"Added {', '.join(added_concepts)} and removed {', '.join(removed_concepts)}."
+    elif removed_concepts:
+        summary = f"Removed {len(removed_concepts)} step(s): {', '.join(removed_concepts)}."
+    elif added_concepts:
+        summary = f"Added {len(added_concepts)} step(s): {', '.join(added_concepts)}."
+    elif moved_concepts:
+        summary = f"Reordered {len(moved_concepts)} step(s): {', '.join(moved_concepts)}."
+    else:
+        summary = "No change in proposed study order."
+
+    return {
+        "status_counts": counts,
+        "steps": diff_steps,
+        "removed_steps": removed_steps,
+        "added_concepts": added_concepts,
+        "removed_concepts": removed_concepts,
+        "moved_concepts": moved_concepts,
+        "baseline_has_cycle": base_cycle,
+        "current_has_cycle": curr_cycle,
+        "summary": summary,
+    }
 
 
 class SyllabusAnalyzerService:
@@ -852,6 +1305,120 @@ class SyllabusAnalyzerService:
         }
         return res
 
+    def compute_session_study_order(self, req: StudyOrderRequest) -> dict[str, Any]:
+        """Compute active vs. unscreened Proposed Study Order and optional rev diff (0 LLM tokens)."""
+        t0 = time.perf_counter()
+        sess = self._sessions.get(req.session_id) if req.session_id else None
+        if sess is not None:
+            edges = sess["edges"]
+            concepts = sess["concepts_detected"]
+            session_id = sess["session_id"]
+            session_rev = sess["session_rev"]
+            preset_id = sess.get("preset_id")
+        elif req.edges is not None and req.concepts_detected is not None:
+            edges = req.edges
+            concepts = req.concepts_detected
+            session_id = req.session_id or "stateless"
+            session_rev = int(req.session_rev or 1)
+            preset_id = req.preset_id
+        else:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Syllabus session_id not found: {req.session_id}. Supply inline edges and concepts_detected for stateless evaluation.",
+            )
+
+        target_id = req.target_concept_id or choose_default_target_concept(edges, concepts, preset_id=preset_id)
+        if not target_id:
+            raise HTTPException(status_code=400, detail="No concepts available to compute a proposed study order.")
+
+        active_order = compute_proposed_study_order(edges, concepts, target_id, include_quarantined=False)
+        unscreened_order = compute_proposed_study_order(edges, concepts, target_id, include_quarantined=True)
+        diff_vs_unscreened = diff_study_orders(unscreened_order, active_order)
+        diff_vs_previous_rev = (
+            diff_study_orders(req.previous_order, active_order)
+            if req.previous_order is not None
+            else None
+        )
+        latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        return {
+            "session_id": session_id,
+            "session_rev": session_rev,
+            "target_concept_id": active_order["target_concept_id"],
+            "target_concept_name": active_order["target_concept_name"],
+            "active_order": active_order,
+            "unscreened_order": unscreened_order,
+            "diff_vs_unscreened": diff_vs_unscreened,
+            "diff_vs_previous_rev": diff_vs_previous_rev,
+            "latency_ms": latency_ms,
+            "llm_tokens": 0,
+            "canonical_db_mutated": False,
+        }
+
+    def export_session_graph(
+        self,
+        session_id: str | None,
+        target_concept_id: str | None = None,
+        inline_req: ExportGraphRequest | None = None,
+    ) -> dict[str, Any]:
+        """Export audited session graph JSON for downstream GraphRAG ingestion (0 LLM tokens)."""
+        sess = self._sessions.get(session_id) if session_id else None
+        if sess is not None:
+            edges = sess["edges"]
+            concepts = sess["concepts_detected"]
+            sid = sess["session_id"]
+            rev = sess["session_rev"]
+            title = sess["title"]
+            preset_id = sess.get("preset_id")
+            guard_mode = sess.get("guard_mode")
+            extraction_mode = sess.get("extraction_mode")
+            tau = sess.get("tau_endpoint_cosine_p10", self.tau_endpoint_cosine)
+            guard_sha = sess.get("guard_artifact_sha256", self.guard_artifact_meta.get("sha256", ""))
+            audit_log = sess.get("audit_log", [])
+        elif inline_req is not None and inline_req.edges is not None and inline_req.concepts_detected is not None:
+            edges = inline_req.edges
+            concepts = inline_req.concepts_detected
+            sid = inline_req.session_id or "stateless"
+            rev = int(inline_req.session_rev or 1)
+            title = inline_req.title or "Audited Syllabus Graph"
+            preset_id = inline_req.preset_id
+            guard_mode = inline_req.guard_mode or "domain_aware_hybrid"
+            extraction_mode = inline_req.extraction_mode or "hybrid_outline_and_prose"
+            tau = self.tau_endpoint_cosine
+            guard_sha = self.guard_artifact_meta.get("sha256", "")
+            audit_log = inline_req.audit_log or []
+        else:
+            raise HTTPException(status_code=404, detail=f"Syllabus session_id not found: {session_id}")
+
+        target_id = target_concept_id or choose_default_target_concept(edges, concepts, preset_id=preset_id)
+        study_order = (
+            compute_proposed_study_order(edges, concepts, target_id, include_quarantined=False)
+            if target_id
+            else None
+        )
+        active_edges = [e for e in edges if e["qualification_state"] != "REVERSIBLY_QUARANTINED"]
+        quarantined_edges = [e for e in edges if e["qualification_state"] == "REVERSIBLY_QUARANTINED"]
+        contested_edges = [e for e in edges if e["qualification_state"] == "CONTESTED_ACTIVE"]
+        return {
+            "schema_version": "archipelago-f2-audited-graph-v1",
+            "exported_at": utc_now(),
+            "session_id": sid,
+            "session_rev": rev,
+            "title": title,
+            "preset_id": preset_id,
+            "guard_mode": guard_mode,
+            "extraction_mode": extraction_mode,
+            "guard_artifact_sha256": guard_sha,
+            "tau_endpoint_cosine_p10": tau,
+            "canonical_db_mutated": False,
+            "llm_tokens": 0,
+            "nodes": concepts,
+            "active_edges": active_edges,
+            "quarantined_edges": quarantined_edges,
+            "contested_edges": contested_edges,
+            "proposed_study_order": study_order,
+            "audit_log": audit_log,
+        }
+
     @staticmethod
     def _format_session_response(sess: dict[str, Any]) -> dict[str, Any]:
         edges = sess["edges"]
@@ -980,6 +1547,17 @@ V2_BOOTH_HTML = """<!DOCTYPE html>
   .edge-card { border-bottom: 1px solid #f1f5f9; padding: 10px 0; }
   .muted { color: #64748b; font-size: 13px; }
   .tradeoff-bar { background: #f8fafc; border-left: 3px solid #4f46e5; padding: 8px 12px; font-size: 12.5px; color: #334155; margin: 10px 0; }
+  .cycle-banner { background: #fef2f2; border: 1px solid #fca5a5; border-left: 4px solid #dc2626; border-radius: 8px; padding: 10px 12px; color: #991b1b; font-size: 13px; margin: 10px 0; }
+  .step-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 6px; background: #fff; font-size: 13px; }
+  .step-row.added { border-color: #f59e0b; background: #fffbeb; }
+  .step-row.removed { border-color: #fca5a5; background: #fef2f2; color: #7f1d1d; text-decoration: line-through; }
+  .step-row.moved { border-color: #60a5fa; background: #eff6ff; }
+  .step-rank { font-weight: 800; font-family: ui-monospace, monospace; min-width: 28px; color: #334155; }
+  .diff-ADDED { background: #fef3c7; color: #92400e; }
+  .diff-REMOVED { background: #fee2e2; color: #991b1b; }
+  .diff-MOVED { background: #dbeafe; color: #1d4ed8; }
+  .diff-UNCHANGED { background: #f1f5f9; color: #475569; }
+  .honesty-note { margin-top: 8px; padding: 8px 12px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 12px; color: #78350f; }
 </style>
 </head>
 <body>
@@ -988,7 +1566,7 @@ V2_BOOTH_HTML = """<!DOCTYPE html>
   <div id="healthInfo" class="muted" style="color:#c7d2fe;">Loading snapshot...</div>
 </header>
 <main>
-  <div class="panel">
+  <div class="panel" id="step1Panel">
     <h2 style="margin-top:0;">1. Bring Your Own Syllabus (Outline + Prose Extraction &amp; Screening Trade-Off)</h2>
     <div class="row">
       <select id="presetSelect" onchange="loadPresetText()"></select>
@@ -1007,7 +1585,21 @@ V2_BOOTH_HTML = """<!DOCTYPE html>
     <textarea id="syllabusText" placeholder="Paste any CS course syllabus, week-by-week outline, or lecture notes..."></textarea>
     <div id="syllabusOut"></div>
   </div>
-  <div class="panel">
+  <div class="panel" id="step1bPanel">
+    <h2 style="margin-top:0;">1b. Proposed Study Order Diff &amp; Audited Graph Export (Topological Sort, 0 LLM Tokens)</h2>
+    <div class="row">
+      <label class="muted" for="studyTargetSelect"><strong>Target Topic:</strong></label>
+      <select id="studyTargetSelect" onchange="refreshStudyOrder(false)"></select>
+      <label class="muted" for="studyCompareSelect"><strong>Compare Against:</strong></label>
+      <select id="studyCompareSelect" onchange="renderStudyOrder()">
+        <option value="unscreened">Unscreened Graph (Before F2 Guard)</option>
+        <option value="previous_rev">Previous Revision (Quarantine/Reinstate Diff)</option>
+      </select>
+      <button id="exportGraphBtn" class="secondary" onclick="exportAuditedGraph()">Export Audited Graph JSON</button>
+    </div>
+    <div id="studyOrderOut" class="muted">Run Step 1 to compute a deterministic Proposed Study Order (topological sort over active dependency edges, 0 LLM tokens).</div>
+  </div>
+  <div class="panel" id="step2Panel">
     <h2 style="margin-top:0;">2. Session-Coupled GraphRAG Context &amp; Sufficiency Pre-Flight (CPU, 0 LLM Tokens)</h2>
     <div class="row">
       <input id="queryInput" type="text" style="flex:1;min-width:280px;" value="How does B-Tree Indexing compare with LSM-Tree Storage?" />
@@ -1019,6 +1611,8 @@ V2_BOOTH_HTML = """<!DOCTYPE html>
 <script>
 let PRESETS = [];
 let CURRENT_SESSION = null;
+let CURRENT_STUDY_DATA = null;
+let PREV_STUDY_ORDER = null;
 let LAST_QUERY_RUN = false;
 const PRESET_DEFAULT_QUERIES = {
   transformers_nlp: "Why is Attention Mechanism a prerequisite for Transformer Architecture?",
@@ -1026,6 +1620,15 @@ const PRESET_DEFAULT_QUERIES = {
   distributed_consensus: "How does Raft Consensus contrast with Paxos Consensus?",
   db_6week_outline: "How does B-Tree Indexing relate to Query Optimization?"
 };
+const PRESET_DEFAULT_TARGETS = {
+  database_internals: "Query Optimization",
+  db_6week_outline: "Query Optimization",
+  transformers_nlp: "Transformer Architecture",
+  distributed_consensus: "Distributed Consensus"
+};
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 async function init() {
   const h = await (await fetch('/api/v2/health')).json();
   document.getElementById('healthInfo').textContent = `v5 | Epoch #${h.active_epoch_id} | tau=${h.tau_endpoint_cosine_p10} | Guard=${(h.guard_artifact_sha256||'').slice(0,10)}`;
@@ -1040,7 +1643,23 @@ function loadPresetText() {
   if (p) document.getElementById('syllabusText').value = p.syllabus_text;
   if (PRESET_DEFAULT_QUERIES[pid]) document.getElementById('queryInput').value = PRESET_DEFAULT_QUERIES[pid];
 }
+function populateTargets(d, keepCurrent) {
+  const sel = document.getElementById('studyTargetSelect');
+  const prev = keepCurrent ? sel.value : '';
+  const concepts = d.concepts_detected || [];
+  sel.innerHTML = concepts.map(c => `<option value="${esc(c.concept_id)}">${esc(c.canonical_name)}</option>`).join('');
+  if (prev && concepts.some(c => c.concept_id === prev)) {
+    sel.value = prev;
+    return;
+  }
+  const wantName = PRESET_DEFAULT_TARGETS[d.preset_id];
+  const hit = wantName ? concepts.find(c => c.canonical_name === wantName) : null;
+  if (hit) sel.value = hit.concept_id;
+  else if (concepts.length) sel.value = concepts[concepts.length - 1].concept_id;
+}
 async function analyzeSyllabus() {
+  PREV_STUDY_ORDER = null;
+  document.getElementById('studyCompareSelect').value = 'unscreened';
   const res = await fetch('/api/v2/syllabus/analyze', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({
@@ -1051,17 +1670,118 @@ async function analyzeSyllabus() {
       include_adversarial_injection: document.getElementById('injectChk').checked
     })
   });
-  renderSession(await res.json());
+  const d = await res.json();
+  renderSession(d);
+  populateTargets(d, false);
+  await refreshStudyOrder(false);
   if (LAST_QUERY_RUN) await runQuery();
 }
 async function toggleEdge(rid, action) {
   if (!CURRENT_SESSION) return;
+  if (CURRENT_STUDY_DATA && CURRENT_STUDY_DATA.active_order) {
+    PREV_STUDY_ORDER = CURRENT_STUDY_DATA.active_order;
+  }
+  document.getElementById('studyCompareSelect').value = 'previous_rev';
   const res = await fetch('/api/v2/syllabus/quarantine', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({ session_id: CURRENT_SESSION.session_id, relationship_id: rid, action })
   });
-  renderSession(await res.json());
+  const d = await res.json();
+  renderSession(d);
+  populateTargets(d, true);
+  await refreshStudyOrder(true);
   if (LAST_QUERY_RUN) await runQuery();
+}
+async function refreshStudyOrder(usePrev) {
+  if (!CURRENT_SESSION) return;
+  const targetId = document.getElementById('studyTargetSelect').value || null;
+  const res = await fetch('/api/v2/syllabus/study-order', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      session_id: CURRENT_SESSION.session_id,
+      target_concept_id: targetId,
+      previous_order: usePrev ? PREV_STUDY_ORDER : null,
+      edges: CURRENT_SESSION.edges,
+      concepts_detected: CURRENT_SESSION.concepts_detected,
+      session_rev: CURRENT_SESSION.session_rev,
+      preset_id: CURRENT_SESSION.preset_id
+    })
+  });
+  CURRENT_STUDY_DATA = await res.json();
+  renderStudyOrder();
+}
+function renderStudyOrder() {
+  const el = document.getElementById('studyOrderOut');
+  if (!CURRENT_STUDY_DATA) return;
+  const d = CURRENT_STUDY_DATA;
+  const cmpMode = document.getElementById('studyCompareSelect').value;
+  const usePrev = cmpMode === 'previous_rev' && d.diff_vs_previous_rev;
+  const diff = usePrev ? d.diff_vs_previous_rev : d.diff_vs_unscreened;
+  const order = d.active_order;
+  const cmpLabel = usePrev ? 'Previous Revision' : 'Unscreened Graph';
+  let html = '';
+  if (order.has_cycle) {
+    const cNodes = (order.cycle_nodes || []).map(n => esc(n.canonical_name)).join(' ↔ ');
+    html += `<div class="cycle-banner"><strong>CYCLE_CORRUPTED:</strong> Dependency loop detected among <strong>${cNodes}</strong>. Showing acyclic prefix below; quarantine a reversed edge to restore a valid DAG.</div>`;
+  }
+  html += `<div class="tradeoff-bar"><strong>Target:</strong> ${esc(order.target_concept_name)} · <strong>Status:</strong> <code>${esc(order.status)}</code> · <strong>Comparing vs. ${cmpLabel}:</strong> ${esc(diff.summary)} · ${d.latency_ms} ms · 0 LLM tokens</div>`;
+  for (const s of (diff.steps || [])) {
+    const cls = s.diff_status === 'ADDED' ? 'added' : (s.diff_status === 'MOVED' ? 'moved' : '');
+    let dBadge = '';
+    if (s.diff_status === 'ADDED') dBadge = `<span class="badge diff-ADDED">+ ADDED</span>`;
+    else if (s.diff_status === 'MOVED') {
+      const arrow = s.rank_delta < 0 ? '↑' : '↓';
+      dBadge = `<span class="badge diff-MOVED">${arrow} MOVED #${s.prev_rank}→#${s.curr_rank}</span>`;
+    } else {
+      dBadge = `<span class="badge diff-UNCHANGED">UNCHANGED</span>`;
+    }
+    const prov = (s.supporting_edges || []).map(e => {
+      const inj = e.edge_origin === 'injected' ? ` <span class="badge REVERSIBLY_QUARANTINED">[injected]</span>` : '';
+      return `<span class="badge ${e.qualification_state}">${esc(e.qualification_state)}</span><span class="badge ${e.evidence_channel === 'EXPLICIT_PROSE' ? 'CHAN_PROSE' : 'CHAN_SEQ'}">${esc(e.evidence_channel)}</span>${inj}`;
+    }).join(' ');
+    html += `<div class="step-row ${cls}"><span class="step-rank">#${s.rank}</span><div style="flex:1;"><strong>${esc(s.canonical_name)}</strong>${s.is_target ? ' <span class="badge SCREENED_ACTIVE">TARGET</span>' : ''} ${dBadge} ${prov}</div></div>`;
+  }
+  for (const r of (diff.removed_steps || [])) {
+    html += `<div class="step-row removed"><span class="step-rank">#${r.prev_rank}</span><div style="flex:1;"><strong>${esc(r.canonical_name)}</strong> <span class="badge diff-REMOVED">- REMOVED</span></div></div>`;
+  }
+  html += `<div class="honesty-note"><strong>Unchecked edges in subgraph: ${order.unchecked_edge_count}</strong> (${order.unchecked_step_count} step(s) rely on unchecked links). ${esc(order.honesty_note)}</div>`;
+  el.innerHTML = html;
+}
+async function exportAuditedGraph() {
+  if (!CURRENT_SESSION) return;
+  const targetId = document.getElementById('studyTargetSelect').value || '';
+  let data;
+  try {
+    const q = targetId ? `?target_concept_id=${encodeURIComponent(targetId)}` : '';
+    const r = await fetch(`/api/v2/syllabus/export/${encodeURIComponent(CURRENT_SESSION.session_id)}${q}`);
+    if (!r.ok) throw new Error('fallback');
+    data = await r.json();
+  } catch (err) {
+    const r2 = await fetch('/api/v2/syllabus/export', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        session_id: CURRENT_SESSION.session_id,
+        target_concept_id: targetId || null,
+        title: CURRENT_SESSION.title,
+        preset_id: CURRENT_SESSION.preset_id,
+        guard_mode: CURRENT_SESSION.guard_mode,
+        extraction_mode: CURRENT_SESSION.extraction_mode,
+        session_rev: CURRENT_SESSION.session_rev,
+        edges: CURRENT_SESSION.edges,
+        concepts_detected: CURRENT_SESSION.concepts_detected,
+        audit_log: CURRENT_SESSION.audit_log
+      })
+    });
+    data = await r2.json();
+  }
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `archipelago_f2_audited_graph_rev${data.session_rev}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 async function runQuery() {
   LAST_QUERY_RUN = true;
@@ -1160,6 +1880,18 @@ def build_syllabus_v2_router(service: SyllabusAnalyzerService) -> APIRouter:
     @router.post("/api/v2/syllabus/quarantine")
     def mutate_syllabus_quarantine(req: SyllabusQuarantineRequest) -> dict[str, Any]:
         return service.mutate_session_quarantine(req)
+
+    @router.post("/api/v2/syllabus/study-order")
+    def compute_study_order(req: StudyOrderRequest) -> dict[str, Any]:
+        return service.compute_session_study_order(req)
+
+    @router.get("/api/v2/syllabus/export/{session_id}")
+    def export_graph_get(session_id: str, target_concept_id: str | None = None) -> dict[str, Any]:
+        return service.export_session_graph(session_id, target_concept_id=target_concept_id)
+
+    @router.post("/api/v2/syllabus/export")
+    def export_graph_post(req: ExportGraphRequest) -> dict[str, Any]:
+        return service.export_session_graph(req.session_id, target_concept_id=req.target_concept_id, inline_req=req)
 
     @router.post("/api/v2/query")
     def query_v2(req: V2QueryRequest) -> dict[str, Any]:
