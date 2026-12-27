@@ -1,0 +1,317 @@
+{
+  "frozen_tag_reference": "v3.0-pre-external-freeze (6bcc20c)",
+  "input_zip_name": "real_unseen_prose_notes_raw.zip",
+  "input_zip_bytes": 4023097,
+  "input_zip_sha256": "03d99701fc2c7f192831f7b68f102f41a52f91d84f395769d49d2ee62f15fe2c",
+  "tau_endpoint_cosine_p10": 0.353781,
+  "guard_artifact_sha256": "32ea22daf5b1e58cbdde415f5baf6a975abfeb35ebbed0ffbe850788e5eee01e",
+  "n_files": 9,
+  "total_extracted_edges": 5,
+  "aggregate_qualification_state_counts": {
+    "REVERSIBLY_QUARANTINED": 2,
+    "NEEDS_CURATOR_CHECK": 3
+  },
+  "aggregate_trigger_reason_counts": {
+    "ENDPOINT_COSINE_OUTLIER": 2,
+    "NONE": 3
+  },
+  "per_file": [
+    {
+      "filename": "berkeley_cs186_note04_btrees.html",
+      "file_type": "HTML",
+      "byte_size": 83200,
+      "sha256": "f36adaf4eafae44d69cd52bd0be76c343975345c2b71367a716d4d4df0f2f711",
+      "extracted_text_chars": 40495,
+      "chunks_analyzed": 3,
+      "concepts_detected_count": 5,
+      "concepts_detected": [
+        "B-Tree Indexing",
+        "Distributed Transactions",
+        "Parallel Execution and Scheduling",
+        "Query Optimization",
+        "Relational Data Model"
+      ],
+      "latency_ms": 641.32,
+      "total_extracted_edges": 0,
+      "qualification_state_counts": {},
+      "trigger_reason_counts": {},
+      "relation_type_counts": {}
+    },
+    {
+      "filename": "berkeley_cs186_note10_query_optimization.html",
+      "file_type": "HTML",
+      "byte_size": 55853,
+      "sha256": "0b1138f35e74e4d015fe0df6db8b699270e732fc323063eaffa036539d58b996",
+      "extracted_text_chars": 35685,
+      "chunks_analyzed": 2,
+      "concepts_detected_count": 5,
+      "concepts_detected": [
+        "B-Tree Indexing",
+        "Distributed Transactions",
+        "Parallel Execution and Scheduling",
+        "Query Optimization",
+        "Relational Data Model"
+      ],
+      "latency_ms": 571.85,
+      "total_extracted_edges": 0,
+      "qualification_state_counts": {},
+      "trigger_reason_counts": {},
+      "relation_type_counts": {}
+    },
+    {
+      "filename": "berkeley_cs186_note14_recovery.html",
+      "file_type": "HTML",
+      "byte_size": 46440,
+      "sha256": "7dbff99cda0229c1933bf35a18f5540ef8ef51cbf5cd8bddc61261b7eb622d23",
+      "extracted_text_chars": 31320,
+      "chunks_analyzed": 2,
+      "concepts_detected_count": 6,
+      "concepts_detected": [
+        "ACID Transactions",
+        "Distributed Transactions",
+        "Parallel Execution and Scheduling",
+        "Query Optimization",
+        "Relational Data Model",
+        "Write-Ahead Logging"
+      ],
+      "latency_ms": 503.05,
+      "total_extracted_edges": 0,
+      "qualification_state_counts": {},
+      "trigger_reason_counts": {},
+      "relation_type_counts": {}
+    },
+    {
+      "filename": "mit_65840_l-2pc.txt",
+      "file_type": "TXT",
+      "byte_size": 13653,
+      "sha256": "134bdfed5265fce4ec37f7688fee7315fdcfab35c9fb87400df617008058c81c",
+      "extracted_text_chars": 13653,
+      "chunks_analyzed": 1,
+      "concepts_detected_count": 7,
+      "concepts_detected": [
+        "ACID Transactions",
+        "Concurrency Control and MVCC",
+        "Distributed Transactions",
+        "Fault Tolerance and Replication",
+        "Network Communication and RPC",
+        "Raft Consensus",
+        "Relational Data Model"
+      ],
+      "latency_ms": 206.53,
+      "total_extracted_edges": 2,
+      "qualification_state_counts": {
+        "REVERSIBLY_QUARANTINED": 1,
+        "NEEDS_CURATOR_CHECK": 1
+      },
+      "trigger_reason_counts": {
+        "ENDPOINT_COSINE_OUTLIER": 1,
+        "NONE": 1
+      },
+      "relation_type_counts": {
+        "uses_method": 1,
+        "implements": 1
+      }
+    },
+    {
+      "filename": "mit_65840_l-raft.txt",
+      "file_type": "TXT",
+      "byte_size": 8935,
+      "sha256": "8bc18871653e77cfc84e76a470946890acffea8040d84dc5d1e163ae1a54bef8",
+      "extracted_text_chars": 8935,
+      "chunks_analyzed": 1,
+      "concepts_detected_count": 4,
+      "concepts_detected": [
+        "Fault Tolerance and Replication",
+        "Network Communication and RPC",
+        "Paxos Consensus",
+        "Raft Consensus"
+      ],
+      "latency_ms": 128.52,
+      "total_extracted_edges": 1,
+      "qualification_state_counts": {
+        "NEEDS_CURATOR_CHECK": 1
+      },
+      "trigger_reason_counts": {
+        "NONE": 1
+      },
+      "relation_type_counts": {
+        "uses_method": 1
+      }
+    },
+    {
+      "filename": "mit_65840_l-spanner.txt",
+      "file_type": "TXT",
+      "byte_size": 13500,
+      "sha256": "22d1fdf3c5ea538607beac1d6a3b5c44947495d972811711508711f5d3795ffc",
+      "extracted_text_chars": 13500,
+      "chunks_analyzed": 1,
+      "concepts_detected_count": 8,
+      "concepts_detected": [
+        "ACID Transactions",
+        "Concurrency Control and MVCC",
+        "Consistent Hashing",
+        "Distributed Transactions",
+        "Fault Tolerance and Replication",
+        "Paxos Consensus",
+        "Raft Consensus",
+        "Relational Data Model"
+      ],
+      "latency_ms": 215.35,
+      "total_extracted_edges": 0,
+      "qualification_state_counts": {},
+      "trigger_reason_counts": {},
+      "relation_type_counts": {}
+    },
+    {
+      "filename": "stanford_cs224n_notes05_LM_RNN.pdf",
+      "file_type": "PDF",
+      "byte_size": 1491300,
+      "sha256": "0cefa88acccdfb592c2aca4d6a7f0ce2d56d886bf9556745b9ce37330606f78e",
+      "extracted_text_chars": 34270,
+      "chunks_analyzed": 2,
+      "concepts_detected_count": 6,
+      "concepts_detected": [
+        "Calculus and Backpropagation",
+        "Consistent Hashing",
+        "LSTM",
+        "Probability and Statistics",
+        "Recurrent Neural Networks",
+        "Word Embeddings"
+      ],
+      "latency_ms": 527.89,
+      "total_extracted_edges": 0,
+      "qualification_state_counts": {},
+      "trigger_reason_counts": {},
+      "relation_type_counts": {}
+    },
+    {
+      "filename": "stanford_cs224n_notes06_NMT_seq2seq_attention.pdf",
+      "file_type": "PDF",
+      "byte_size": 594322,
+      "sha256": "7ea823e6750f1dd38b3eb5f22ccc6d17e5aedf7fa98abf3b7d054afb10b463ed",
+      "extracted_text_chars": 39833,
+      "chunks_analyzed": 3,
+      "concepts_detected_count": 8,
+      "concepts_detected": [
+        "Attention Mechanism",
+        "Calculus and Backpropagation",
+        "LSTM",
+        "Linear Algebra",
+        "Probability and Statistics",
+        "Recurrent Neural Networks",
+        "Sequence-to-Sequence",
+        "Word Embeddings"
+      ],
+      "latency_ms": 620.76,
+      "total_extracted_edges": 1,
+      "qualification_state_counts": {
+        "REVERSIBLY_QUARANTINED": 1
+      },
+      "trigger_reason_counts": {
+        "ENDPOINT_COSINE_OUTLIER": 1
+      },
+      "relation_type_counts": {
+        "uses_method": 1
+      }
+    },
+    {
+      "filename": "stanford_cs224n_self_attention_transformers_2023.pdf",
+      "file_type": "PDF",
+      "byte_size": 2319259,
+      "sha256": "facb833c18d3a87c66a5050b05eac07a59799a9c61fb301d3abbdcff61beaaf7",
+      "extracted_text_chars": 42264,
+      "chunks_analyzed": 3,
+      "concepts_detected_count": 10,
+      "concepts_detected": [
+        "Attention Mechanism",
+        "Calculus and Backpropagation",
+        "LSTM",
+        "Linear Algebra",
+        "Probability and Statistics",
+        "Recurrent Neural Networks",
+        "Sequence-to-Sequence",
+        "Transformer Architecture",
+        "Word Embeddings",
+        "Write-Ahead Logging"
+      ],
+      "latency_ms": 695.41,
+      "total_extracted_edges": 1,
+      "qualification_state_counts": {
+        "NEEDS_CURATOR_CHECK": 1
+      },
+      "trigger_reason_counts": {
+        "NONE": 1
+      },
+      "relation_type_counts": {
+        "uses_method": 1
+      }
+    }
+  ],
+  "edges_with_system_states": [
+    {
+      "item_id": "REAL_001",
+      "syllabus_file": "mit_65840_l-2pc.txt",
+      "source_concept": "Raft Consensus",
+      "relation_type": "uses_method",
+      "target_concept": "Distributed Transactions",
+      "verbatim_sentence": "Use Raft to get high availability by replicating\n    i.e. to be able to operate when some servers are crashed\n    the servers all do the *same* thing\n  Use 2PC when each participant does something different\n    And *all* of them must do their part\n  2PC does not help availability\n    since all servers must be up to get anything done\n  Raft does not ensure that all servers do something\n    since only requires a majority to execute.",
+      "system_qualification_state": "REVERSIBLY_QUARANTINED",
+      "system_trigger_reason": "ENDPOINT_COSINE_OUTLIER",
+      "system_cycle_resolution": "NONE",
+      "system_endpoint_cosine": 0.2648,
+      "system_curated_conflict": null
+    },
+    {
+      "item_id": "REAL_002",
+      "syllabus_file": "mit_65840_l-2pc.txt",
+      "source_concept": "Concurrency Control and MVCC",
+      "relation_type": "implements",
+      "target_concept": "ACID Transactions",
+      "verbatim_sentence": "\"Two-phase locking\" is one way to implement serializability\n  each database record has a lock\n  2PL rules:\n    a transaction must acquire a record's lock before using it\n    a transaction must hold its locks until *after* commit or abort",
+      "system_qualification_state": "NEEDS_CURATOR_CHECK",
+      "system_trigger_reason": "NONE",
+      "system_cycle_resolution": "NONE",
+      "system_endpoint_cosine": 0.3997,
+      "system_curated_conflict": null
+    },
+    {
+      "item_id": "REAL_003",
+      "syllabus_file": "mit_65840_l-raft.txt",
+      "source_concept": "Paxos Consensus",
+      "relation_type": "uses_method",
+      "target_concept": "Raft Consensus",
+      "verbatim_sentence": "Two partition-tolerant replication schemes were invented around 1990,\n  Paxos and View-Stamped Replication\n  called \"consensus\" or \"agreement\" protocols\n  in the last 15 years this technology has seen a lot of real-world use\n  the Raft paper is a good introduction to modern techniques",
+      "system_qualification_state": "NEEDS_CURATOR_CHECK",
+      "system_trigger_reason": "NONE",
+      "system_cycle_resolution": "NONE",
+      "system_endpoint_cosine": 0.6828,
+      "system_curated_conflict": null
+    },
+    {
+      "item_id": "REAL_004",
+      "syllabus_file": "stanford_cs224n_notes06_NMT_seq2seq_attention.pdf",
+      "source_concept": "Sequence-to-Sequence",
+      "relation_type": "uses_method",
+      "target_concept": "LSTM",
+      "verbatim_sentence": "The advantage that Seq2Seq brought to the table, especially with its use of LSTMs, is that modern translation systems can generate arbitrary output sequences after seeing the entire input.",
+      "system_qualification_state": "REVERSIBLY_QUARANTINED",
+      "system_trigger_reason": "ENDPOINT_COSINE_OUTLIER",
+      "system_cycle_resolution": "NONE",
+      "system_endpoint_cosine": 0.2737,
+      "system_curated_conflict": null
+    },
+    {
+      "item_id": "REAL_005",
+      "syllabus_file": "stanford_cs224n_self_attention_transformers_2023.pdf",
+      "source_concept": "Transformer Architecture",
+      "relation_type": "uses_method",
+      "target_concept": "Attention Mechanism",
+      "verbatim_sentence": "3 The Transformer The Transformer is an architecture based on self-attention that con- sists of stacked Blocks, each of which contains self-attention and feed- forward layers, and a few other components we\u2019ll discuss.",
+      "system_qualification_state": "NEEDS_CURATOR_CHECK",
+      "system_trigger_reason": "NONE",
+      "system_cycle_resolution": "NONE",
+      "system_endpoint_cosine": 0.7417,
+      "system_curated_conflict": null
+    }
+  ]
+}

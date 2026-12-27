@@ -1,0 +1,144 @@
+{
+  "frozen_tag_reference": "v3.0-pre-external-freeze (6bcc20c)",
+  "input_zip_name": "real_unseen_syllabi_raw.zip",
+  "input_zip_bytes": 636217,
+  "input_zip_sha256": "198018d5f9bed0d7182b461f60fe0445f02671b3868ac54abc11000de5ce0ea4",
+  "tau_endpoint_cosine_p10": 0.353781,
+  "guard_artifact_sha256": "32ea22daf5b1e58cbdde415f5baf6a975abfeb35ebbed0ffbe850788e5eee01e",
+  "n_files": 6,
+  "total_extracted_edges": 0,
+  "aggregate_qualification_state_counts": {},
+  "aggregate_trigger_reason_counts": {},
+  "per_file": [
+    {
+      "filename": "UEM_IEM_BTech_CSE_AIML_Detailed_Syllabus_2024_2028.pdf",
+      "file_type": "PDF",
+      "byte_size": 748621,
+      "sha256": "bbba7186a58642c4147a6934289669a47ad06dc1caa3e0a32c6c38a43ab6592a",
+      "extracted_text_chars": 47392,
+      "chunks_analyzed": 3,
+      "concepts_detected_count": 10,
+      "concepts_detected": [
+        "ACID Transactions",
+        "B-Tree Indexing",
+        "Calculus and Backpropagation",
+        "Concurrency Control and MVCC",
+        "LSTM",
+        "Linear Algebra",
+        "Network Communication and RPC",
+        "Query Optimization",
+        "Recurrent Neural Networks",
+        "Relational Data Model"
+      ],
+      "latency_ms": 647.6,
+      "total_extracted_edges": 0,
+      "qualification_state_counts": {},
+      "trigger_reason_counts": {},
+      "relation_type_counts": {}
+    },
+    {
+      "filename": "berkeley_cs162_home.html",
+      "file_type": "HTML",
+      "byte_size": 59396,
+      "sha256": "c4db90de66b9c957172d140d1fd618bc621a3e41237f174f6d3cf344e0c4aebb",
+      "extracted_text_chars": 4131,
+      "chunks_analyzed": 1,
+      "concepts_detected_count": 3,
+      "concepts_detected": [
+        "Distributed Transactions",
+        "Network Communication and RPC",
+        "Raft Consensus"
+      ],
+      "latency_ms": 65.77,
+      "total_extracted_edges": 0,
+      "qualification_state_counts": {},
+      "trigger_reason_counts": {},
+      "relation_type_counts": {}
+    },
+    {
+      "filename": "berkeley_cs186_syllabus.html",
+      "file_type": "HTML",
+      "byte_size": 30637,
+      "sha256": "1520fe98bbe8ab9307f208cd10fb3d648afccaa166f6d4427905817695c16d7b",
+      "extracted_text_chars": 21540,
+      "chunks_analyzed": 2,
+      "concepts_detected_count": 1,
+      "concepts_detected": [
+        "Relational Data Model"
+      ],
+      "latency_ms": 339.49,
+      "total_extracted_edges": 0,
+      "qualification_state_counts": {},
+      "trigger_reason_counts": {},
+      "relation_type_counts": {}
+    },
+    {
+      "filename": "mit_65840_schedule.html",
+      "file_type": "HTML",
+      "byte_size": 17414,
+      "sha256": "907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31",
+      "extracted_text_chars": 11097,
+      "chunks_analyzed": 1,
+      "concepts_detected_count": 8,
+      "concepts_detected": [
+        "Concurrency Control and MVCC",
+        "Distributed Consensus",
+        "Distributed Transactions",
+        "Fault Tolerance and Replication",
+        "Network Communication and RPC",
+        "Parallel Execution and Scheduling",
+        "Paxos Consensus",
+        "Raft Consensus"
+      ],
+      "latency_ms": 128.31,
+      "total_extracted_edges": 0,
+      "qualification_state_counts": {},
+      "trigger_reason_counts": {},
+      "relation_type_counts": {}
+    },
+    {
+      "filename": "stanford_cs224n_index.html",
+      "file_type": "HTML",
+      "byte_size": 63891,
+      "sha256": "51043804c40220ac498f76a20ca62d5042fe4a1ebb6d834650c6405cdf8e79a8",
+      "extracted_text_chars": 36061,
+      "chunks_analyzed": 2,
+      "concepts_detected_count": 8,
+      "concepts_detected": [
+        "Attention Mechanism",
+        "Calculus and Backpropagation",
+        "Linear Algebra",
+        "Positional Encoding",
+        "Recurrent Neural Networks",
+        "Retrieval-Augmented Generation",
+        "Transformer Architecture",
+        "Word Embeddings"
+      ],
+      "latency_ms": 531.59,
+      "total_extracted_edges": 0,
+      "qualification_state_counts": {},
+      "trigger_reason_counts": {},
+      "relation_type_counts": {}
+    },
+    {
+      "filename": "stanford_cs276_index.html",
+      "file_type": "HTML",
+      "byte_size": 43180,
+      "sha256": "e5326b81c3da6521866b171067dc56694a6b2ed92391370425d8abf71812b4ca",
+      "extracted_text_chars": 12652,
+      "chunks_analyzed": 1,
+      "concepts_detected_count": 3,
+      "concepts_detected": [
+        "BM25 Retrieval",
+        "Inverted Index",
+        "Linear Algebra"
+      ],
+      "latency_ms": 200.63,
+      "total_extracted_edges": 0,
+      "qualification_state_counts": {},
+      "trigger_reason_counts": {},
+      "relation_type_counts": {}
+    }
+  ],
+  "edges_with_system_states": []
+}

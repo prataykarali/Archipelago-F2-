@@ -1,0 +1,22 @@
+item_id,syllabus_file,source_concept,relation_type,target_concept,verbatim_sentence,human_label,error_reason_if_wrong_or_ambiguous,system_qualification_state,system_trigger_reason,system_endpoint_cosine
+REAL_001,mit_65840_l-2pc.txt,Raft Consensus,uses_method,Distributed Transactions,"Use Raft to get high availability by replicating
+    i.e. to be able to operate when some servers are crashed
+    the servers all do the *same* thing
+  Use 2PC when each participant does something different
+    And *all* of them must do their part
+  2PC does not help availability
+    since all servers must be up to get anything done
+  Raft does not ensure that all servers do something
+    since only requires a majority to execute.",WRONG,"Raft is a consensus/replication protocol, while distributed transactions are handled using 2PC; the quote explicitly distinguishes them.",REVERSIBLY_QUARANTINED,ENDPOINT_COSINE_OUTLIER,0.2648
+REAL_002,mit_65840_l-2pc.txt,Concurrency Control and MVCC,implements,ACID Transactions,"""Two-phase locking"" is one way to implement serializability
+  each database record has a lock
+  2PL rules:
+    a transaction must acquire a record's lock before using it
+    a transaction must hold its locks until *after* commit or abort",AMBIGUOUS,"Two-phase locking implements serializability, not ACID transactions as a whole. MVCC is not established by the quote.",NEEDS_CURATOR_CHECK,NONE,0.3997
+REAL_003,mit_65840_l-raft.txt,Paxos Consensus,uses_method,Raft Consensus,"Two partition-tolerant replication schemes were invented around 1990,
+  Paxos and View-Stamped Replication
+  called ""consensus"" or ""agreement"" protocols
+  in the last 15 years this technology has seen a lot of real-world use
+  the Raft paper is a good introduction to modern techniques",WRONG,"Paxos and Raft are separate consensus protocols; the quote describes Raft as an introduction to modern consensus techniques, not as a method used by Paxos.",NEEDS_CURATOR_CHECK,NONE,0.6828
+REAL_004,stanford_cs224n_notes06_NMT_seq2seq_attention.pdf,Sequence-to-Sequence,uses_method,LSTM,"The advantage that Seq2Seq brought to the table, especially with its use of LSTMs, is that modern translation systems can generate arbitrary output sequences after seeing the entire input.",VALID,The quote explicitly states that Seq2Seq uses LSTMs.,REVERSIBLY_QUARANTINED,ENDPOINT_COSINE_OUTLIER,0.2737
+REAL_005,stanford_cs224n_self_attention_transformers_2023.pdf,Transformer Architecture,uses_method,Attention Mechanism,"3 The Transformer The Transformer is an architecture based on self-attention that con- sists of stacked Blocks, each of which contains self-attention and feed- forward layers, and a few other components we’ll discuss.",VALID,The quote explicitly identifies the Transformer architecture as based on self-attention.,NEEDS_CURATOR_CHECK,NONE,0.7417

@@ -1,0 +1,112 @@
+{
+  "protocol": "Zero-AI blind solo-author audit on 15 unmodified real university CS documents (6 raw syllabus pages/PDF + 9 verified-unseen prose lecture notes) using frozen v3.0-pre-external-freeze (6bcc20c, tau_endpoint_cosine_p10=0.353781)",
+  "tabular_syllabi_zip_sha256": "198018d5f9bed0d7182b461f60fe0445f02671b3868ac54abc11000de5ce0ea4",
+  "tabular_syllabi_count": 6,
+  "tabular_syllabi_total_chars": 132873,
+  "tabular_syllabi_extracted_edges": 0,
+  "prose_notes_zip_sha256": "03d99701fc2c7f192831f7b68f102f41a52f91d84f395769d49d2ee62f15fe2c",
+  "prose_notes_count": 9,
+  "prose_notes_total_chars": 259955,
+  "prose_notes_extracted_edges": 5,
+  "prose_notes_with_zero_edges": 5,
+  "human_label_counts": {
+    "WRONG": 2,
+    "AMBIGUOUS": 1,
+    "VALID": 2
+  },
+  "strict_valid_rate_pct": 40.0,
+  "breakdown_by_system_state": {
+    "NEEDS_CURATOR_CHECK": {
+      "n": 3,
+      "human_labels": {
+        "AMBIGUOUS": 1,
+        "WRONG": 1,
+        "VALID": 1
+      }
+    },
+    "REVERSIBLY_QUARANTINED": {
+      "n": 2,
+      "human_labels": {
+        "WRONG": 1,
+        "VALID": 1
+      }
+    }
+  },
+  "items": [
+    {
+      "item_id": "REAL_001",
+      "syllabus_file": "mit_65840_l-2pc.txt",
+      "source_concept": "Raft Consensus",
+      "relation_type": "uses_method",
+      "target_concept": "Distributed Transactions",
+      "verbatim_sentence": "Use Raft to get high availability by replicating\n    i.e. to be able to operate when some servers are crashed\n    the servers all do the *same* thing\n  Use 2PC when each participant does something different\n    And *all* of them must do their part\n  2PC does not help availability\n    since all servers must be up to get anything done\n  Raft does not ensure that all servers do something\n    since only requires a majority to execute.",
+      "system_qualification_state": "REVERSIBLY_QUARANTINED",
+      "system_trigger_reason": "ENDPOINT_COSINE_OUTLIER",
+      "system_cycle_resolution": "NONE",
+      "system_endpoint_cosine": 0.2648,
+      "system_curated_conflict": null,
+      "human_label": "WRONG",
+      "human_rationale": "Raft is a consensus/replication protocol, while distributed transactions are handled using 2PC; the quote explicitly distinguishes them."
+    },
+    {
+      "item_id": "REAL_002",
+      "syllabus_file": "mit_65840_l-2pc.txt",
+      "source_concept": "Concurrency Control and MVCC",
+      "relation_type": "implements",
+      "target_concept": "ACID Transactions",
+      "verbatim_sentence": "\"Two-phase locking\" is one way to implement serializability\n  each database record has a lock\n  2PL rules:\n    a transaction must acquire a record's lock before using it\n    a transaction must hold its locks until *after* commit or abort",
+      "system_qualification_state": "NEEDS_CURATOR_CHECK",
+      "system_trigger_reason": "NONE",
+      "system_cycle_resolution": "NONE",
+      "system_endpoint_cosine": 0.3997,
+      "system_curated_conflict": null,
+      "human_label": "AMBIGUOUS",
+      "human_rationale": "Two-phase locking implements serializability, not ACID transactions as a whole. MVCC is not established by the quote."
+    },
+    {
+      "item_id": "REAL_003",
+      "syllabus_file": "mit_65840_l-raft.txt",
+      "source_concept": "Paxos Consensus",
+      "relation_type": "uses_method",
+      "target_concept": "Raft Consensus",
+      "verbatim_sentence": "Two partition-tolerant replication schemes were invented around 1990,\n  Paxos and View-Stamped Replication\n  called \"consensus\" or \"agreement\" protocols\n  in the last 15 years this technology has seen a lot of real-world use\n  the Raft paper is a good introduction to modern techniques",
+      "system_qualification_state": "NEEDS_CURATOR_CHECK",
+      "system_trigger_reason": "NONE",
+      "system_cycle_resolution": "NONE",
+      "system_endpoint_cosine": 0.6828,
+      "system_curated_conflict": null,
+      "human_label": "WRONG",
+      "human_rationale": "Paxos and Raft are separate consensus protocols; the quote describes Raft as an introduction to modern consensus techniques, not as a method used by Paxos."
+    },
+    {
+      "item_id": "REAL_004",
+      "syllabus_file": "stanford_cs224n_notes06_NMT_seq2seq_attention.pdf",
+      "source_concept": "Sequence-to-Sequence",
+      "relation_type": "uses_method",
+      "target_concept": "LSTM",
+      "verbatim_sentence": "The advantage that Seq2Seq brought to the table, especially with its use of LSTMs, is that modern translation systems can generate arbitrary output sequences after seeing the entire input.",
+      "system_qualification_state": "REVERSIBLY_QUARANTINED",
+      "system_trigger_reason": "ENDPOINT_COSINE_OUTLIER",
+      "system_cycle_resolution": "NONE",
+      "system_endpoint_cosine": 0.2737,
+      "system_curated_conflict": null,
+      "human_label": "VALID",
+      "human_rationale": "The quote explicitly states that Seq2Seq uses LSTMs."
+    },
+    {
+      "item_id": "REAL_005",
+      "syllabus_file": "stanford_cs224n_self_attention_transformers_2023.pdf",
+      "source_concept": "Transformer Architecture",
+      "relation_type": "uses_method",
+      "target_concept": "Attention Mechanism",
+      "verbatim_sentence": "3 The Transformer The Transformer is an architecture based on self-attention that con- sists of stacked Blocks, each of which contains self-attention and feed- forward layers, and a few other components we\u2019ll discuss.",
+      "system_qualification_state": "NEEDS_CURATOR_CHECK",
+      "system_trigger_reason": "NONE",
+      "system_cycle_resolution": "NONE",
+      "system_endpoint_cosine": 0.7417,
+      "system_curated_conflict": null,
+      "human_label": "VALID",
+      "human_rationale": "The quote explicitly identifies the Transformer architecture as based on self-attention."
+    }
+  ]
+}
