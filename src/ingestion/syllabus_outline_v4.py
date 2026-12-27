@@ -53,6 +53,8 @@ _ADMIN_LINE_RE = re.compile(
     r"president'?s\s+day|patriot'?s\s+day|memorial\s+day|veterans\s+day|mlk\s+day|"
     r"holiday|snow\s+day|hacking\s+day|no\s+lecture|no\s+class|classes?\s+canceled|"
     r"first\s+day\s+of\s+classes|last\s+day\s+of\s+classes|drop\s+deadline|"
+    r"course\s+withdrawal|withdrawal\s+deadline|final\s+report\s+due|practice\s+final|"
+    r"suggested\s+readings?\b|"
     r"midterm\s*(?:exam|review)?|final\s+exam|exam\s+prep|quiz\s+(?:due|release|released)|"
     r"office\s+hours|academic\s+integrity|course\s+policies|grading\s+policy|"
     r"late\s+policy|slip\s+minutes|anonymous\s+feedback|regrade|"
@@ -264,12 +266,15 @@ def _normalize_open_concept_name(raw_phrase: str) -> str | None:
     if s.count("(") != s.count(")"):
         s = s.replace("(", " ").replace(")", " ")
     s = _DATE_TOKEN_RE.sub(" ", s)
+    s = re.sub(r"^[a-z]{2,4}\s*:\s*", "", s)
     s = _STOP_TOPIC_PREFIX_RE.sub("", s).strip()
     s = re.sub(r"^\d+(?:\.\d+)*\s*[:.\-–—]?\s*", "", s)
     s = re.sub(r"^[\s,:;.\-–—|/•*]+|[\s,:;.\-–—|/•*?!]+$", "", s)
     s = re.sub(r"\s+", " ", s).strip()
     # Repair PDF broken single-letter plural wraps (e.g. "Context Free Language s")
     s = re.sub(r"\b([A-Za-z]{4,})\s+([sS])\b", r"\1s", s)
+    # Collapse consecutive duplicated words/phrases from PDF column-header echoes
+    s = re.sub(r"\b([A-Za-z]+(?:\s+[A-Za-z]+)?)\s+\1\b", r"\1", s, flags=re.I)
 
     if len(s) < 3 or len(s) > 64:
         return None

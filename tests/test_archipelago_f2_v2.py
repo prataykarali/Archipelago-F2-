@@ -244,7 +244,7 @@ def test_v2_byos_endpoint_presets_no_cycle_dos_curated_conflict_and_reversible_q
             r_health = client.get("/api/v2/health")
             assert r_health.status_code == 200
             h_json = r_health.json()
-            assert h_json["version"] == "2.3.0-f2-v4"
+            assert h_json["version"] == "2.4.0-f2-v5"
             assert abs(h_json["tau_endpoint_cosine_p10"] - 0.353781) < 1e-6
             assert set(h_json["guard_modes_available"]) == {"domain_aware_hybrid", "hybrid_cpu", "structural_only"}
             assert client.get("/v2").status_code == 200
@@ -477,4 +477,82 @@ def test_v4_outline_open_concepts_corroboration_tradeoff_and_order_conflict():
             assert flagged_rev[0]["trigger_reason"] == "CONFLICTS_WITH_SYLLABUS_ORDER"
         finally:
             app.state.v2_service.close()
+
+
+def test_v5_session_coupled_retrieval_reflects_quarantine_and_reinstatement():
+    """Verify /api/v2/query couples to active session graph state so quarantining an edge
+    immediately removes it from retrieved GraphRAG context and reinstating restores it."""
+    with tempfile.TemporaryDirectory() as td:
+        app = create_app_v2(V2_DB, Path(td) / "arts", v2_policy_path=V2_POLICY)
+        try:
+            client = TestClient(app)
+
+            r_an = client.post(
+                "/api/v2/syllabus/analyze",
+                json={
+                    "preset_id": "database_internals",
+                    "guard_mode": "domain_aware_hybrid",
+                    "include_adversarial_injection": True,
+                },
+            )
+            assert r_an.status_code == 200
+            sess = r_an.json()
+            sid = sess["session_id"]
+
+            btree_lsm = next(
+                e for e in sess["edges"]
+                if {e["head"], e["tail"]} == {"B-Tree Indexing", "LSM-Tree Storage"}
+                and e["relation_type"] == "contrasts_with"
+            )
+            rid = btree_lsm["relationship_id"]
+
+            # 1. Before manual quarantine: B-Tree <-> LSM-Tree is included in active GraphRAG context
+            q_before = client.post(
+                "/api/v2/query",
+                json={"query": "How does B-Tree Indexing organize storage pages?", "session_id": sid},
+            )
+            assert q_before.status_code == 200
+            ctx_before = q_before.json()["session_graph_context"]
+            assert ctx_before["attached"] is True
+            assert ctx_before["session_rev"] == 1
+            assert any(e["relationship_id"] == rid for e in ctx_before["active_edges_used"])
+            assert "LSM-Tree Storage" in ctx_before["active_neighbor_concepts"]
+            assert not any(e["relationship_id"] == rid for e in ctx_before["excluded_quarantined_edges"])
+
+            # 2. Quarantine the edge: immediately excluded from retrieved context and 1-hop neighbors
+            r_q = client.post(
+                "/api/v2/syllabus/quarantine",
+                json={"session_id": sid, "relationship_id": rid, "action": "QUARANTINED"},
+            )
+            assert r_q.status_code == 200
+            q_after = client.post(
+                "/api/v2/query",
+                json={"query": "How does B-Tree Indexing organize storage pages?", "session_id": sid},
+            )
+            assert q_after.status_code == 200
+            ctx_after = q_after.json()["session_graph_context"]
+            assert ctx_after["session_rev"] == 2
+            assert not any(e["relationship_id"] == rid for e in ctx_after["active_edges_used"])
+            assert "LSM-Tree Storage" not in ctx_after["active_neighbor_concepts"]
+            assert any(e["relationship_id"] == rid for e in ctx_after["excluded_quarantined_edges"])
+
+            # 3. Reinstate the edge: immediately restored to active context with CURATOR_REINSTATED
+            r_re = client.post(
+                "/api/v2/syllabus/quarantine",
+                json={"session_id": sid, "relationship_id": rid, "action": "REINSTATED"},
+            )
+            assert r_re.status_code == 200
+            q_re = client.post(
+                "/api/v2/query",
+                json={"query": "How does B-Tree Indexing organize storage pages?", "session_id": sid},
+            )
+            assert q_re.status_code == 200
+            ctx_re = q_re.json()["session_graph_context"]
+            assert ctx_re["session_rev"] == 3
+            re_edge = next(e for e in ctx_re["active_edges_used"] if e["relationship_id"] == rid)
+            assert re_edge["qualification_state"] == "CURATOR_REINSTATED"
+            assert "LSM-Tree Storage" in ctx_re["active_neighbor_concepts"]
+        finally:
+            app.state.v2_service.close()
+
 

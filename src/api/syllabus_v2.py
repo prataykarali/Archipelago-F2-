@@ -212,6 +212,10 @@ class V2QueryRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=512)
     architecture_mode: str = "R-B+G1..G4"
     top_k: int = Field(default=8, ge=1, le=25)
+    session_id: str | None = Field(
+        default=None,
+        description="Optional active syllabus session_id; when provided, active non-quarantined session edges ground retrieval context and quarantined edges are excluded.",
+    )
 
 
 class SyllabusAnalyzerService:
@@ -776,6 +780,78 @@ class SyllabusAnalyzerService:
         })
         return self._format_session_response(sess)
 
+    def query_with_session(self, req: V2QueryRequest, use_cache: bool = True) -> dict[str, Any]:
+        """Run CPU pre-flight sufficiency query and bind active (non-quarantined) session graph context."""
+        res = self.inf.query(
+            req.query,
+            architecture_mode=req.architecture_mode,
+            top_k=req.top_k,
+            use_cache=use_cache,
+        )
+        if not req.session_id or req.session_id not in self._sessions:
+            res["session_graph_context"] = {
+                "attached": False,
+                "session_id": req.session_id,
+                "note": "No active syllabus session attached; using frozen read-only reference corpus only.",
+            }
+            return res
+
+        sess = self._sessions[req.session_id]
+        q_low = req.query.lower()
+        matched_names: set[str] = set()
+        for c in (res.get("coverage") or {}).get("matched_concepts", []):
+            cname = c.get("canonical_name") if isinstance(c, dict) else str(c)
+            if cname:
+                matched_names.add(cname)
+        for c in sess.get("concepts_detected", []):
+            cname = c.get("canonical_name", "")
+            if cname and cname.lower() in q_low:
+                matched_names.add(cname)
+
+        active_used: list[dict[str, Any]] = []
+        excluded_quar: list[dict[str, Any]] = []
+        for e in sess.get("edges", []):
+            if matched_names and (e["head"] in matched_names or e["tail"] in matched_names):
+                brief = {
+                    "relationship_id": e["relationship_id"],
+                    "head": e["head"],
+                    "relation_type": e["relation_type"],
+                    "tail": e["tail"],
+                    "qualification_state": e["qualification_state"],
+                    "evidence_channel": e.get("evidence_channel", "EXPLICIT_PROSE"),
+                    "edge_origin": e.get("edge_origin", "clean"),
+                    "quote_span": e["quote_span"],
+                }
+                if e["qualification_state"] == "REVERSIBLY_QUARANTINED":
+                    excluded_quar.append(brief)
+                else:
+                    active_used.append(brief)
+
+        neighbor_concepts = sorted(
+            {
+                n
+                for e in active_used
+                for n in (e["head"], e["tail"])
+                if n not in matched_names
+            }
+        )
+        res["session_graph_context"] = {
+            "attached": True,
+            "session_id": sess["session_id"],
+            "session_rev": sess["session_rev"],
+            "query_matched_concepts": sorted(matched_names),
+            "active_edges_used": active_used,
+            "excluded_quarantined_edges": excluded_quar,
+            "active_neighbor_concepts": neighbor_concepts,
+            "active_edges_count": len(active_used),
+            "excluded_quarantined_count": len(excluded_quar),
+            "summary": (
+                f"Session Rev #{sess['session_rev']}: {len(active_used)} active session edge(s) included in "
+                f"GraphRAG retrieval context; {len(excluded_quar)} quarantined edge(s) excluded."
+            ),
+        }
+        return res
+
     @staticmethod
     def _format_session_response(sess: dict[str, Any]) -> dict[str, Any]:
         edges = sess["edges"]
@@ -932,20 +1008,27 @@ V2_BOOTH_HTML = """<!DOCTYPE html>
     <div id="syllabusOut"></div>
   </div>
   <div class="panel">
-    <h2 style="margin-top:0;">2. Pre-Generation Retrieval-Sufficiency Guard (CPU Pre-Flight, 0 LLM Tokens)</h2>
+    <h2 style="margin-top:0;">2. Session-Coupled GraphRAG Context &amp; Sufficiency Pre-Flight (CPU, 0 LLM Tokens)</h2>
     <div class="row">
-      <input id="queryInput" type="text" style="flex:1;min-width:280px;" value="How does BM25 retrieval score documents?" />
-      <button onclick="runQuery()">Check Sufficiency</button>
+      <input id="queryInput" type="text" style="flex:1;min-width:280px;" value="How does B-Tree Indexing compare with LSM-Tree Storage?" />
+      <button onclick="runQuery()">Check Sufficiency &amp; Active Graph Context</button>
     </div>
-    <div id="queryOut" class="muted">Tests upstream retrieval sufficiency routing (SUPPORTED / INSUFFICIENT_ABSTAIN / CORPUS_GAP) without LLM answer generation.</div>
+    <div id="queryOut" class="muted">Tests upstream retrieval sufficiency routing (SUPPORTED / INSUFFICIENT_ABSTAIN / CORPUS_GAP) and shows which active (non-quarantined) syllabus edges from Step 1 enter the GraphRAG retrieval context.</div>
   </div>
 </main>
 <script>
 let PRESETS = [];
 let CURRENT_SESSION = null;
+let LAST_QUERY_RUN = false;
+const PRESET_DEFAULT_QUERIES = {
+  transformers_nlp: "Why is Attention Mechanism a prerequisite for Transformer Architecture?",
+  database_internals: "How does B-Tree Indexing compare with LSM-Tree Storage?",
+  distributed_consensus: "How does Raft Consensus contrast with Paxos Consensus?",
+  db_6week_outline: "How does B-Tree Indexing relate to Query Optimization?"
+};
 async function init() {
   const h = await (await fetch('/api/v2/health')).json();
-  document.getElementById('healthInfo').textContent = `v4 | Epoch #${h.active_epoch_id} | tau=${h.tau_endpoint_cosine_p10} | Guard=${(h.guard_artifact_sha256||'').slice(0,10)}`;
+  document.getElementById('healthInfo').textContent = `v5 | Epoch #${h.active_epoch_id} | tau=${h.tau_endpoint_cosine_p10} | Guard=${(h.guard_artifact_sha256||'').slice(0,10)}`;
   PRESETS = await (await fetch('/api/v2/syllabus/presets')).json();
   const sel = document.getElementById('presetSelect');
   sel.innerHTML = PRESETS.map(p => `<option value="${p.preset_id}">${p.title}</option>`).join('');
@@ -955,6 +1038,7 @@ function loadPresetText() {
   const pid = document.getElementById('presetSelect').value;
   const p = PRESETS.find(x => x.preset_id === pid);
   if (p) document.getElementById('syllabusText').value = p.syllabus_text;
+  if (PRESET_DEFAULT_QUERIES[pid]) document.getElementById('queryInput').value = PRESET_DEFAULT_QUERIES[pid];
 }
 async function analyzeSyllabus() {
   const res = await fetch('/api/v2/syllabus/analyze', {
@@ -968,6 +1052,7 @@ async function analyzeSyllabus() {
     })
   });
   renderSession(await res.json());
+  if (LAST_QUERY_RUN) await runQuery();
 }
 async function toggleEdge(rid, action) {
   if (!CURRENT_SESSION) return;
@@ -976,17 +1061,34 @@ async function toggleEdge(rid, action) {
     body: JSON.stringify({ session_id: CURRENT_SESSION.session_id, relationship_id: rid, action })
   });
   renderSession(await res.json());
+  if (LAST_QUERY_RUN) await runQuery();
 }
 async function runQuery() {
+  LAST_QUERY_RUN = true;
   const q = document.getElementById('queryInput').value;
   const res = await fetch('/api/v2/query', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ query: q })
+    body: JSON.stringify({ query: q, session_id: CURRENT_SESSION ? CURRENT_SESSION.session_id : null })
   });
   const d = await res.json();
-  document.getElementById('queryOut').innerHTML =
-    `<strong>Verdict:</strong> ${d.sufficiency.verdict} · <strong>Coverage:</strong> ${d.coverage.coverage_class} · ` +
-    `<strong>p_supported:</strong> ${d.sufficiency.prob_supported} · <strong>Latency:</strong> ${d.latency_ms} ms (0 LLM tokens)`;
+  let html = `<div><strong>Verdict:</strong> ${d.sufficiency.verdict} · <strong>Coverage:</strong> ${d.coverage.coverage_class} · ` +
+    `<strong>p_sufficient:</strong> ${d.sufficiency.p_sufficient} · <strong>Latency:</strong> ${d.latency_ms} ms (0 LLM tokens)</div>`;
+  const sgc = d.session_graph_context;
+  if (sgc && sgc.attached) {
+    html += `<div class="tradeoff-bar" style="margin-top:8px;"><strong>${sgc.summary}</strong>` +
+      (sgc.active_neighbor_concepts.length ? `<br/>Active 1-hop syllabus neighbors: ${sgc.active_neighbor_concepts.join(', ')}` : '') + `</div>`;
+    if (sgc.active_edges_used.length) {
+      html += `<div class="muted" style="margin-top:4px;"><strong>Included active session edges:</strong> ` +
+        sgc.active_edges_used.map(e => `${e.head} --${e.relation_type}--> ${e.tail} [${e.qualification_state}]`).join(' ; ') + `</div>`;
+    }
+    if (sgc.excluded_quarantined_edges.length) {
+      html += `<div class="muted" style="color:#991b1b;margin-top:4px;"><strong>Excluded quarantined session edges:</strong> ` +
+        sgc.excluded_quarantined_edges.map(e => `${e.head} --${e.relation_type}--> ${e.tail} [REVERSIBLY_QUARANTINED]`).join(' ; ') + `</div>`;
+    }
+  } else {
+    html += `<div class="muted" style="margin-top:4px;">${(sgc && sgc.note) || 'No active syllabus session attached.'}</div>`;
+  }
+  document.getElementById('queryOut').innerHTML = html;
 }
 function renderSession(d) {
   CURRENT_SESSION = d;
@@ -1035,7 +1137,7 @@ def build_syllabus_v2_router(service: SyllabusAnalyzerService) -> APIRouter:
     def v2_health() -> dict[str, Any]:
         return {
             "status": "ok",
-            "version": "2.3.0-f2-v4",
+            "version": "2.4.0-f2-v5",
             "active_epoch_id": service.active_epoch_id,
             "v2_db_sha256": service.v2_db_sha256,
             "tau_endpoint_cosine_p10": service.tau_endpoint_cosine,
@@ -1061,11 +1163,7 @@ def build_syllabus_v2_router(service: SyllabusAnalyzerService) -> APIRouter:
 
     @router.post("/api/v2/query")
     def query_v2(req: V2QueryRequest) -> dict[str, Any]:
-        return service.inf.query(
-            req.query,
-            architecture_mode=req.architecture_mode,
-            top_k=req.top_k,
-        )
+        return service.query_with_session(req)
 
     return router
 
@@ -1079,7 +1177,7 @@ def create_app_v2(
 ) -> FastAPI:
     app = FastAPI(
         title="Archipelago F2 — CPU Graph Auditing, Reversible Quarantine & Sufficiency Pre-Flight API",
-        version="2.3.0-f2-v4",
+        version="2.4.0-f2-v5",
     )
     service = SyllabusAnalyzerService(
         v2_db_path,
