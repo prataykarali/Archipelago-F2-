@@ -6,11 +6,11 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-27T19:34:14.450379</dc:date>
+    <dc:date>2026-12-27T14:20:42.364749</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -40,7 +40,7 @@ Q 8.15418 13.0212 8.15418 19.1196
 L 8.15418 129.9996 
 Q 8.15418 136.098 15.1515 136.098 
 z
-" clip-path="url(#p3550eaa37f)" style="fill: #eff6ff; stroke: #1d4ed8; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#pdc98a0feaf)" style="fill: #eff6ff; stroke: #1d4ed8; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 177.3621 136.098 
@@ -53,7 +53,7 @@ Q 170.36478 13.0212 170.36478 19.1196
 L 170.36478 129.9996 
 Q 170.36478 136.098 177.3621 136.098 
 z
-" clip-path="url(#p3550eaa37f)" style="fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#pdc98a0feaf)" style="fill: #f0fdfa; stroke: #0f766e; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 342.7533 136.098 
@@ -66,7 +66,7 @@ Q 335.75598 13.0212 335.75598 19.1196
 L 335.75598 129.9996 
 Q 335.75598 136.098 342.7533 136.098 
 z
-" clip-path="url(#p3550eaa37f)" style="fill: #fffbeb; stroke: #b45309; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#pdc98a0feaf)" style="fill: #fffbeb; stroke: #b45309; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 506.23614 136.098 
@@ -79,7 +79,7 @@ Q 499.23882 13.0212 499.23882 19.1196
 L 499.23882 129.9996 
 Q 499.23882 136.098 506.23614 136.098 
 z
-" clip-path="url(#p3550eaa37f)" style="fill: #f5f3ff; stroke: #6d28d9; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#pdc98a0feaf)" style="fill: #f5f3ff; stroke: #6d28d9; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 14.51538 205.9524 
@@ -92,7 +92,7 @@ Q 8.15418 152.1756 8.15418 157.7196
 L 8.15418 200.4084 
 Q 8.15418 205.9524 14.51538 205.9524 
 z
-" clip-path="url(#p3550eaa37f)" style="fill: #f0fdf4; stroke: #15803d; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#pdc98a0feaf)" style="fill: #f0fdf4; stroke: #15803d; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 176.72598 205.9524 
@@ -105,47 +105,47 @@ Q 170.36478 152.1756 170.36478 157.7196
 L 170.36478 200.4084 
 Q 170.36478 205.9524 176.72598 205.9524 
 z
-" clip-path="url(#p3550eaa37f)" style="fill: #f8fafc; stroke-dasharray: 4.81,2.08; stroke-dashoffset: 0; stroke: #475569; stroke-width: 1.3; stroke-linejoin: miter"/>
+" clip-path="url(#pdc98a0feaf)" style="fill: #f8fafc; stroke-dasharray: 4.81,2.08; stroke-dashoffset: 0; stroke: #475569; stroke-width: 1.3; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
-    <text style="fill: #1d4ed8; font: 700 10.8px 'DejaVu Sans'; text-anchor: middle" x="81.30798" y="34.255912" transform="rotate(-0 81.30798 34.255912)">1. Dual Extraction</text>
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1d4ed8" x="81.30798" y="34.255912" transform="rotate(-0 81.30798 34.255912)">1. Dual Extraction</text>
    </g>
    <g id="text_2">
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(31.558066 65.271385)">Plain text, HTML, PDF</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(38.719066 76.604002)">Voice-aware prose</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(36.111433 87.936619)">Filtered unit outline</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(33.080214 99.269235)">35 indexed concepts</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(33.872894 110.601852)">+ open-vocab terms</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(31.558066 63.625111)">Plain text, HTML, PDF</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(38.715433 75.567619)">Voice-aware prose</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(36.110707 88.837556)">Filtered unit outline</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(33.078035 100.305619)">35 indexed concepts</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(33.8758 112.674619)">+ open-vocab terms</text>
    </g>
    <g id="text_3">
-    <text style="fill: #0f766e; font: 700 10.8px 'DejaVu Sans'; text-anchor: middle" x="245.10888" y="34.255912" transform="rotate(-0 245.10888 34.255912)">2. 3-Mode Guard</text>
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0f766e" x="245.10888" y="34.255912" transform="rotate(-0 245.10888 34.255912)">2. 3-Mode Guard</text>
    </g>
    <g id="text_4">
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(189.709216 65.271385)">Domain-Aware (default)</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(186.505075 76.604002)">Strict Global (tau=0.354)</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(194.973161 87.936619)">Structural-Only mode</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(185.671708 99.269235)">SCC cycle + burst + taint</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(186.685989 110.601852)">Curated &amp; order conflicts</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(189.707036 63.552455)">Domain-Aware (default)</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(186.505075 75.921455)">Strict Global (tau=0.354)</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(194.971708 87.936619)">Structural-Only mode</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(185.671708 100.305619)">SCC cycle + burst + taint</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(186.685989 113.575556)">Curated &amp; order conflicts</text>
    </g>
    <g id="text_5">
-    <text style="fill: #b45309; font: 700 10.8px 'DejaVu Sans'; text-anchor: middle" x="409.5459" y="34.255912" transform="rotate(-0 409.5459 34.255912)">3. Honest States</text>
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b45309" x="409.5459" y="34.255069" transform="rotate(-0 409.5459 34.255069)">3. Honest States</text>
    </g>
    <g id="text_6">
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(365.239392 64.542643)">SCREENED_ACTIVE</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(350.782252 76.133916)">NEEDS_CURATOR_CHECK</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(362.067947 87.725189)">CONTESTED_ACTIVE</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(345.213877 99.316462)">REVERSIBLY_QUARANTINED</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(356.342634 110.907735)">CURATOR_REINSTATED</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(365.239392 62.987189)">SCREENED_ACTIVE</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(350.785158 75.356189)">NEEDS_CURATOR_CHECK</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(362.067947 87.725189)">CONTESTED_ACTIVE</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(345.217509 100.094189)">REVERSIBLY_QUARANTINED</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(356.346994 112.463189)">CURATOR_REINSTATED</text>
    </g>
    <g id="text_7">
-    <text style="fill: #6d28d9; font: 700 10.8px 'DejaVu Sans'; text-anchor: middle" x="570.80232" y="34.255912" transform="rotate(-0 570.80232 34.255912)">4. Session Gate</text>
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #6d28d9" x="570.80232" y="34.255912" transform="rotate(-0 570.80232 34.255912)">4. Session Gate</text>
    </g>
    <g id="text_8">
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(509.002367 65.271385)">1-click Quarantine/Restore</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(525.527304 76.604002)">Session Rev #N log</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(507.212843 87.936619)">Coupled GraphRAG context</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(512.251554 99.269235)">CPU sufficiency pre-flight</text>
-    <text style="fill: #0f172a; font: 9.3px 'DejaVu Sans'" transform="translate(516.921898 110.601852)">0 LLM tokens (~26 ms)</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(508.999461 63.566259)">1-click Quarantine/Restore</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(525.526578 75.567619)">Session Rev #N log</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(507.215023 87.936619)">Coupled GraphRAG context</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(512.319125 100.305619)">CPU sufficiency pre-flight</text>
+    <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(516.918992 113.028455)">0 LLM tokens (~26 ms)</text>
    </g>
    <g id="patch_8">
     <path d="M 156.781382 74.8368 
@@ -154,7 +154,6 @@ Q 162.41494 74.8368 166.587736 74.8368
     <path d="M 161.087736 71.2368 
 L 166.587736 74.8368 
 L 161.087736 78.4368 
-L 161.087736 71.2368 
 z
 " style="fill: #475569; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
@@ -165,7 +164,6 @@ Q 327.80614 74.8368 331.978936 74.8368
     <path d="M 326.478936 71.2368 
 L 331.978936 74.8368 
 L 326.478936 78.4368 
-L 326.478936 71.2368 
 z
 " style="fill: #475569; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
@@ -176,22 +174,21 @@ Q 491.28898 74.8368 495.461776 74.8368
     <path d="M 489.961776 71.2368 
 L 495.461776 74.8368 
 L 489.961776 78.4368 
-L 489.961776 71.2368 
 z
 " style="fill: #475569; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
    <g id="text_9">
-    <text style="fill: #15803d; font: 700 9.8px 'DejaVu Sans'; text-anchor: middle" x="81.30798" y="172.343388" transform="rotate(-0 81.30798 172.343388)">Upstream CPU Gate</text>
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15803d" x="81.30798" y="172.184903" transform="rotate(-0 81.30798 172.184903)">Upstream CPU Gate</text>
    </g>
    <g id="text_10">
-    <text style="fill: #0f172a; font: 8.6px 'DejaVu Sans'" transform="translate(27.720574 188.818803)">0 LLM tokens · Local CPU</text>
-    <text style="fill: #0f172a; font: 8.6px 'DejaVu Sans'" transform="translate(30.074824 198.448922)">Audit before generation</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(27.717886 188.333945)">0 LLM tokens · Local CPU</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(30.072808 198.656296)">Audit before generation</text>
    </g>
    <g id="text_11">
-    <text style="fill: #0f172a; font: 700 9.8px 'DejaVu Sans'; text-anchor: middle" x="406.3653" y="172.305106" transform="rotate(-0 406.3653 172.305106)">Read-Only Frozen Reference Snapshot (Never Mutated by Live Sessions)</text>
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0f172a" x="406.3653" y="172.185286" transform="rotate(-0 406.3653 172.185286)">Read-Only Frozen Reference Snapshot (Never Mutated by Live Sessions)</text>
    </g>
    <g id="text_12">
-    <text style="fill: #475569; font: 8px 'DejaVu Sans'; text-anchor: middle" x="406.3653" y="193.37455" transform="rotate(-0 406.3653 193.37455)">192-D Centroids (34/35 concepts, tau=0.354)  |  13 Curated Ref. Edges  |  Frozen Sufficiency Policy</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #475569" x="406.3653" y="193.356738" transform="rotate(-0 406.3653 193.356738)">192-D Centroids (34/35 concepts, tau=0.354)  |  13 Curated Ref. Edges  |  Frozen Sufficiency Policy</text>
    </g>
    <g id="patch_11">
     <path d="M 245.10888 149.901152 
@@ -200,7 +197,6 @@ Q 245.10888 144.137102 245.10888 139.833814
     <path d="M 241.50888 145.333814 
 L 245.10888 139.833814 
 L 248.70888 145.333814 
-L 241.50888 145.333814 
 z
 " style="fill: #475569; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
@@ -211,7 +207,6 @@ Q 409.22784 144.137102 409.22784 139.833814
     <path d="M 405.62784 145.333814 
 L 409.22784 139.833814 
 L 412.82784 145.333814 
-L 405.62784 145.333814 
 z
 " style="fill: #475569; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
@@ -222,14 +217,13 @@ Q 570.80232 144.137102 570.80232 139.833814
     <path d="M 567.20232 145.333814 
 L 570.80232 139.833814 
 L 574.40232 145.333814 
-L 567.20232 145.333814 
 z
 " style="fill: #475569; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p3550eaa37f">
+  <clipPath id="pdc98a0feaf">
    <rect x="7.2" y="7.2" width="636.12" height="202.356"/>
   </clipPath>
  </defs>

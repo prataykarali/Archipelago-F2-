@@ -226,24 +226,38 @@ def build_fig2_walkthrough_and_tradeoff(screenshots_dir: Path | None = None) -> 
     has_b = shot_b is not None and shot_b.exists()
 
     if has_a and has_b:
-        fig = plt.figure(figsize=(13.0, 4.90))
-        gs = fig.add_gridspec(2, 2, width_ratios=[1.62, 1.0], height_ratios=[1.22, 0.92], wspace=0.24, hspace=0.24)
+        img_a_raw = mpimg.imread(str(shot_a))
+        img_b = mpimg.imread(str(shot_b))
+        # Pure rectangular viewport crop below edge card #3 (keeps controls, 4 KPI tiles, and all 3 state badges)
+        if img_a_raw.shape[0] > 1400 and img_a_raw.shape[1] >= 2000:
+            img_a = img_a_raw[:1368, :, :]
+        else:
+            img_a = img_a_raw
+
+        h_ratio = img_a.shape[0] / float(img_b.shape[0])
+        fig = plt.figure(figsize=(12.0, 6.75))
+        gs = fig.add_gridspec(
+            2, 2,
+            width_ratios=[1.55, 1.0],
+            height_ratios=[h_ratio, 1.0],
+            wspace=0.14,
+            hspace=0.13,
+        )
         ax_top = fig.add_subplot(gs[0, 0])
         ax_bot = fig.add_subplot(gs[1, 0])
         ax_bar = fig.add_subplot(gs[:, 1])
 
-        for ax_s, fp, ttl in [
-            (ax_top, shot_a, "(A1) Live /v2 Capture: Step 1 Screening (DB Preset, Domain-Aware)"),
-            (ax_bot, shot_b, "(A2) Live /v2 Capture: Step 2 Coupled Context (Rev #2)"),
+        for ax_s, img_arr, ttl in [
+            (ax_top, img_a, "(A1) Live /v2 Step 1: Screening (DB Preset, Domain-Aware)"),
+            (ax_bot, img_b, "(A2) Live /v2 Step 2: Coupled Context Post-Quarantine (Rev #2)"),
         ]:
-            img = mpimg.imread(str(fp))
-            ax_s.imshow(img)
+            ax_s.imshow(img_arr, aspect="equal")
             ax_s.set_xticks([])
             ax_s.set_yticks([])
             for sp in ax_s.spines.values():
                 sp.set_edgecolor(BORDER)
-                sp.set_linewidth(1.2)
-            ax_s.set_title(ttl, fontsize=9.6, fontweight="bold", pad=5)
+                sp.set_linewidth(1.3)
+            ax_s.set_title(ttl, fontsize=10.3, fontweight="bold", pad=5)
     else:
         fig, (ax_a, ax_bar) = plt.subplots(
             1, 2, figsize=(12.2, 4.65),
@@ -430,7 +444,13 @@ def build_fig3_unseen_and_sufficiency() -> None:
     ax1.set_xlim(0, 78)
     ax1.set_xticks([0, 15, 30, 45, 60])
     ax1.tick_params(axis="x", labelsize=9.0)
-    ax1.set_xlabel("Extracted Candidate Edges (All Audited in NEEDS_CURATOR_CHECK)", fontsize=8.9, fontweight="bold")
+    blind_json_p = ARCH / "results" / "v5_blind_30_audit_user_raw_summary.json"
+    if blind_json_p.exists():
+        b30 = json.loads(blind_json_p.read_text(encoding="utf-8"))["counts"]
+        xlabel_a = f"Extracted Edges (Blind-30: {b30['VALID']} VALID, {b30['AMBIGUOUS']} AMBIG., {b30['WRONG']} WRONG)"
+    else:
+        xlabel_a = "Extracted Candidate Edges (All Audited in NEEDS_CURATOR_CHECK)"
+    ax1.set_xlabel(xlabel_a, fontsize=8.6, fontweight="bold")
     ax1.grid(axis="x", linestyle=":", alpha=0.55)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
