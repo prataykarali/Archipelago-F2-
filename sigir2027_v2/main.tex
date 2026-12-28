@@ -48,6 +48,7 @@
 \emergencystretch=1.6em
 
 \setcopyright{none}
+\settopmatter{printacmref=false}
 \acmConference[SIGIR '27]{the 50th International ACM SIGIR Conference on Research and Development in Information Retrieval}{July 19--24, 2027}{San Jose, CA, USA}
 \acmYear{2027}
 \acmDOI{}
@@ -115,7 +116,7 @@ Academic search and study assistants increasingly pair passage Retrieval-Augment
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.77\textwidth]{figures/fig1_v5_architecture.png}
+  \includegraphics[width=0.90\textwidth]{figures/fig1_v5_architecture.png}
   \caption{Archipelago F2 four-stage upstream CPU pipeline (0 LLM tokens, $26.1\text{ ms}$ median local CPU). Live syllabus edits, study-order diffs, and retrieval updates run per session without mutating the read-only frozen reference snapshot below.}
   \label{fig:arch}
 \end{figure*}
@@ -170,7 +171,7 @@ Two conflict checks escalate high-cosine in-domain errors to \texttt{CONTESTED\_
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.71\textwidth]{figures/fig2_v5_walkthrough_and_tradeoff.png}
+  \includegraphics[width=0.77\textwidth]{figures/fig2_v5_walkthrough_and_tradeoff.png}
   \caption{Tightly cropped live captures from \url{https://archipelago-sigir.vercel.app/v2} (0 LLM tokens). \textbf{(A)} Step~1 audit queue on \emph{Database Internals} under author-written attack in \emph{Domain-Aware Hybrid} ($4/4$ non-injected kept, $4/4$ blocked), showing edge states, quotes, and \emph{Quarantine}/\emph{Reinstate} controls. \textbf{(B)} Step~1b \emph{Proposed Study Order} for \emph{Query Optimization}: reinstating \emph{Raft $\to$ B-Tree} shifts target $\#3{\to}\#4$; \emph{Quarantine} ($0.06\text{ ms}$) snaps back ($\#4{\to}\#3$) with the honesty notice.}
   \label{fig:worked}
 \end{figure*}
@@ -180,7 +181,7 @@ Between extraction and querying, Step~1b runs a deterministic Kahn topological s
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.63\textwidth]{figures/fig3_v5_unseen_and_sufficiency.png}
+  \includegraphics[width=0.80\textwidth]{figures/fig3_v5_unseen_and_sufficiency.png}
   \caption{Unseen syllabi and sufficiency boundaries (0 LLM tokens). \textbf{(A)} Across 6 unmodified university syllabi, closed-catalog prose-only yields 0 edges, naive rows emit 139 ($37.4\%$ admin/exam), and filtered dual-channel recovers 83 candidates across $6/6$ files (80 outline on $5/6$; 3 course-code prose / 0 outline on CS186; blind-30: $2/30$ \texttt{VALID}, $25/30$ \texttt{AMBIGUOUS} [$25/28$ outline], $3/30$ \texttt{WRONG}). \textbf{(B)} On 60 zero-cue queries, first-word drops to $66.7\%$ vs.\ $86.7\%$--$93.3\%$ for lexical coverage.}
   \label{fig:bounds}
 \end{figure*}
