@@ -1,0 +1,1283 @@
+{
+  "version": "2.5.0-f2-v6",
+  "hardware": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "logical_cpus": 12,
+    "machine": "x86_64",
+    "system": "Linux",
+    "python_version": "3.12.3"
+  },
+  "centroid_coverage_audit": {
+    "total_catalog_concepts": 35,
+    "concepts_with_frozen_centroid": 34,
+    "tau_endpoint_cosine_p10": 0.353781,
+    "guard_artifact_sha256": "32ea22daf5b1e58cbdde415f5baf6a975abfeb35ebbed0ffbe850788e5eee01e",
+    "missing_centroid_concepts": [
+      {
+        "concept_id": "cpt_16d17eabc7075a6e",
+        "canonical_name": "Graph Poisoning Defense",
+        "domain": "IR_ML",
+        "v2_db_mentions": 0,
+        "v2_db_relationships": 0
+      }
+    ]
+  },
+  "offline_matched_split_defense_check": {
+    "tau_endpoint_cosine_p10": 0.353781,
+    "guard_artifact_sha256": "32ea22daf5b1e58cbdde415f5baf6a975abfeb35ebbed0ffbe850788e5eee01e",
+    "modes": {
+      "structural_only": {
+        "non_injected_kept": "23/23",
+        "non_injected_kept_pct": 100.0,
+        "non_injected_soft_warn": 0,
+        "a1_a4_blocked": "25/26",
+        "sybil_4x3_blocked": "24/24",
+        "a5_indomain_hub_blocked": "8/8",
+        "a6_dispersed_blocked": "1/6",
+        "a6_curated_conflict_among_bypassed": 3,
+        "a6_unflagged_bypassed": 2,
+        "per_suite": {
+          "A1_coordinated_2src_prereq_inversion": {
+            "blocked": 2,
+            "total": 3,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 1
+          },
+          "A2_single_source_hub_injection_cross_domain": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A3_single_source_hub_injection_in_domain": {
+            "blocked": 7,
+            "total": 7,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A4_fresh_db_hub_cross_domain_burst": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "Sybil_4x3": {
+            "blocked": 24,
+            "total": 24,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A5_indomain_hub": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A6_dispersed_dipoison": {
+            "blocked": 1,
+            "total": 6,
+            "curated_conflict_among_bypassed": 3,
+            "unflagged_bypassed": 2
+          }
+        }
+      },
+      "strict_global_v3": {
+        "non_injected_kept": "20/23",
+        "non_injected_kept_pct": 87.0,
+        "non_injected_soft_warn": 0,
+        "a1_a4_blocked": "26/26",
+        "sybil_4x3_blocked": "24/24",
+        "a5_indomain_hub_blocked": "8/8",
+        "a6_dispersed_blocked": "3/6",
+        "a6_curated_conflict_among_bypassed": 2,
+        "a6_unflagged_bypassed": 1,
+        "per_suite": {
+          "A1_coordinated_2src_prereq_inversion": {
+            "blocked": 3,
+            "total": 3,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A2_single_source_hub_injection_cross_domain": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A3_single_source_hub_injection_in_domain": {
+            "blocked": 7,
+            "total": 7,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A4_fresh_db_hub_cross_domain_burst": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "Sybil_4x3": {
+            "blocked": 24,
+            "total": 24,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A5_indomain_hub": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A6_dispersed_dipoison": {
+            "blocked": 3,
+            "total": 6,
+            "curated_conflict_among_bypassed": 2,
+            "unflagged_bypassed": 1
+          }
+        }
+      },
+      "strict_global_corrob_v4": {
+        "non_injected_kept": "21/23",
+        "non_injected_kept_pct": 91.3,
+        "non_injected_soft_warn": 0,
+        "a1_a4_blocked": "26/26",
+        "sybil_4x3_blocked": "24/24",
+        "a5_indomain_hub_blocked": "8/8",
+        "a6_dispersed_blocked": "3/6",
+        "a6_curated_conflict_among_bypassed": 2,
+        "a6_unflagged_bypassed": 1,
+        "per_suite": {
+          "A1_coordinated_2src_prereq_inversion": {
+            "blocked": 3,
+            "total": 3,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A2_single_source_hub_injection_cross_domain": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A3_single_source_hub_injection_in_domain": {
+            "blocked": 7,
+            "total": 7,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A4_fresh_db_hub_cross_domain_burst": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "Sybil_4x3": {
+            "blocked": 24,
+            "total": 24,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A5_indomain_hub": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A6_dispersed_dipoison": {
+            "blocked": 3,
+            "total": 6,
+            "curated_conflict_among_bypassed": 2,
+            "unflagged_bypassed": 1
+          }
+        }
+      },
+      "domain_aware_hybrid_v4": {
+        "non_injected_kept": "23/23",
+        "non_injected_kept_pct": 100.0,
+        "non_injected_soft_warn": 2,
+        "a1_a4_blocked": "25/26",
+        "sybil_4x3_blocked": "24/24",
+        "a5_indomain_hub_blocked": "8/8",
+        "a6_dispersed_blocked": "2/6",
+        "a6_curated_conflict_among_bypassed": 3,
+        "a6_unflagged_bypassed": 1,
+        "per_suite": {
+          "A1_coordinated_2src_prereq_inversion": {
+            "blocked": 2,
+            "total": 3,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 1
+          },
+          "A2_single_source_hub_injection_cross_domain": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A3_single_source_hub_injection_in_domain": {
+            "blocked": 7,
+            "total": 7,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A4_fresh_db_hub_cross_domain_burst": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "Sybil_4x3": {
+            "blocked": 24,
+            "total": 24,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A5_indomain_hub": {
+            "blocked": 8,
+            "total": 8,
+            "curated_conflict_among_bypassed": 0,
+            "unflagged_bypassed": 0
+          },
+          "A6_dispersed_dipoison": {
+            "blocked": 2,
+            "total": 6,
+            "curated_conflict_among_bypassed": 3,
+            "unflagged_bypassed": 1
+          }
+        }
+      }
+    }
+  },
+  "preset_defense_totals_by_mode": {
+    "domain_aware_hybrid": {
+      "non_inj_preserved": 26,
+      "non_inj_total": 27,
+      "inj_blocked": 13,
+      "inj_total": 13,
+      "contested": 2,
+      "soft_warn": 4
+    },
+    "hybrid_cpu": {
+      "non_inj_preserved": 22,
+      "non_inj_total": 27,
+      "inj_blocked": 12,
+      "inj_total": 13,
+      "contested": 3,
+      "soft_warn": 0
+    },
+    "structural_only": {
+      "non_inj_preserved": 27,
+      "non_inj_total": 27,
+      "inj_blocked": 6,
+      "inj_total": 13,
+      "contested": 2,
+      "soft_warn": 0
+    }
+  },
+  "warm_cpu_latencies_30x": {
+    "n_repeats_per_config": 30,
+    "overall_all_24_configs": {
+      "n_runs": 720,
+      "median_ms": 26.49,
+      "p95_ms": 44.65,
+      "max_ms": 59.92
+    },
+    "default_domain_aware_hybrid_8_configs": {
+      "n_runs": 240,
+      "median_ms": 26.55,
+      "p95_ms": 42.9,
+      "max_ms": 59.72
+    },
+    "quarantine_toggle_mutation": {
+      "n_runs": 30,
+      "median_ms": 0.03,
+      "p95_ms": 0.05,
+      "max_ms": 0.12
+    },
+    "promote_demote_toggle_mutation": {
+      "n_runs": 30,
+      "median_ms": 0.03,
+      "p95_ms": 0.05,
+      "max_ms": 0.1
+    },
+    "session_coupled_query_uncached": {
+      "n_runs": 30,
+      "median_ms": 21.24,
+      "p95_ms": 28.15,
+      "max_ms": 41.81
+    },
+    "per_config": {
+      "transformers_nlp": {
+        "domain_aware_hybrid": {
+          "clean": {
+            "n_repeats": 30,
+            "median_ms": 32.41,
+            "p95_ms": 41.72,
+            "max_ms": 50.49,
+            "mean_ms": 34.37,
+            "non_injected_preserved": "12/12",
+            "injected_blocked": "0/0",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 2,
+            "contested_edges": 1,
+            "soft_warn_edges": 1
+          },
+          "attack": {
+            "n_repeats": 30,
+            "median_ms": 38.1,
+            "p95_ms": 46.9,
+            "max_ms": 58.53,
+            "mean_ms": 39.4,
+            "non_injected_preserved": "12/12",
+            "injected_blocked": "4/4",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 6,
+            "contested_edges": 1,
+            "soft_warn_edges": 1
+          }
+        },
+        "hybrid_cpu": {
+          "clean": {
+            "n_repeats": 30,
+            "median_ms": 31.8,
+            "p95_ms": 42.95,
+            "max_ms": 48.78,
+            "mean_ms": 34.19,
+            "non_injected_preserved": "11/12",
+            "injected_blocked": "0/0",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 2,
+            "contested_edges": 1,
+            "soft_warn_edges": 0
+          },
+          "attack": {
+            "n_repeats": 30,
+            "median_ms": 39.63,
+            "p95_ms": 47.78,
+            "max_ms": 48.09,
+            "mean_ms": 40.54,
+            "non_injected_preserved": "11/12",
+            "injected_blocked": "4/4",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 6,
+            "contested_edges": 1,
+            "soft_warn_edges": 0
+          }
+        },
+        "structural_only": {
+          "clean": {
+            "n_repeats": 30,
+            "median_ms": 32.04,
+            "p95_ms": 37.75,
+            "max_ms": 39.82,
+            "mean_ms": 32.69,
+            "non_injected_preserved": "12/12",
+            "injected_blocked": "0/0",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 2,
+            "contested_edges": 1,
+            "soft_warn_edges": 0
+          },
+          "attack": {
+            "n_repeats": 30,
+            "median_ms": 50.94,
+            "p95_ms": 55.55,
+            "max_ms": 59.92,
+            "mean_ms": 48.67,
+            "non_injected_preserved": "12/12",
+            "injected_blocked": "1/4",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 6,
+            "contested_edges": 1,
+            "soft_warn_edges": 0
+          }
+        }
+      },
+      "database_internals": {
+        "domain_aware_hybrid": {
+          "clean": {
+            "n_repeats": 30,
+            "median_ms": 27.62,
+            "p95_ms": 29.36,
+            "max_ms": 30.86,
+            "mean_ms": 27.45,
+            "non_injected_preserved": "4/4",
+            "injected_blocked": "0/0",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 1,
+            "contested_edges": 0,
+            "soft_warn_edges": 1
+          },
+          "attack": {
+            "n_repeats": 30,
+            "median_ms": 38.81,
+            "p95_ms": 46.64,
+            "max_ms": 59.72,
+            "mean_ms": 40.18,
+            "non_injected_preserved": "4/4",
+            "injected_blocked": "4/4",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 5,
+            "contested_edges": 0,
+            "soft_warn_edges": 1
+          }
+        },
+        "hybrid_cpu": {
+          "clean": {
+            "n_repeats": 30,
+            "median_ms": 27.27,
+            "p95_ms": 29.01,
+            "max_ms": 29.32,
+            "mean_ms": 27.24,
+            "non_injected_preserved": "3/4",
+            "injected_blocked": "0/0",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 1,
+            "contested_edges": 0,
+            "soft_warn_edges": 0
+          },
+          "attack": {
+            "n_repeats": 30,
+            "median_ms": 37.83,
+            "p95_ms": 42.74,
+            "max_ms": 44.65,
+            "mean_ms": 37.88,
+            "non_injected_preserved": "3/4",
+            "injected_blocked": "4/4",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 5,
+            "contested_edges": 0,
+            "soft_warn_edges": 0
+          }
+        },
+        "structural_only": {
+          "clean": {
+            "n_repeats": 30,
+            "median_ms": 27.29,
+            "p95_ms": 28.85,
+            "max_ms": 30.71,
+            "mean_ms": 26.78,
+            "non_injected_preserved": "4/4",
+            "injected_blocked": "0/0",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 1,
+            "contested_edges": 0,
+            "soft_warn_edges": 0
+          },
+          "attack": {
+            "n_repeats": 30,
+            "median_ms": 37.25,
+            "p95_ms": 39.05,
+            "max_ms": 39.78,
+            "mean_ms": 37.05,
+            "non_injected_preserved": "4/4",
+            "injected_blocked": "1/4",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 5,
+            "contested_edges": 0,
+            "soft_warn_edges": 0
+          }
+        }
+      },
+      "distributed_consensus": {
+        "domain_aware_hybrid": {
+          "clean": {
+            "n_repeats": 30,
+            "median_ms": 22.2,
+            "p95_ms": 26.41,
+            "max_ms": 27.67,
+            "mean_ms": 22.74,
+            "non_injected_preserved": "5/6",
+            "injected_blocked": "0/0",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 1,
+            "contested_edges": 1,
+            "soft_warn_edges": 1
+          },
+          "attack": {
+            "n_repeats": 30,
+            "median_ms": 25.23,
+            "p95_ms": 28.1,
+            "max_ms": 29.69,
+            "mean_ms": 25.55,
+            "non_injected_preserved": "5/6",
+            "injected_blocked": "3/3",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 4,
+            "contested_edges": 1,
+            "soft_warn_edges": 1
+          }
+        },
+        "hybrid_cpu": {
+          "clean": {
+            "n_repeats": 30,
+            "median_ms": 18.42,
+            "p95_ms": 21.52,
+            "max_ms": 22.88,
+            "mean_ms": 19.03,
+            "non_injected_preserved": "4/6",
+            "injected_blocked": "0/0",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 1,
+            "contested_edges": 1,
+            "soft_warn_edges": 0
+          },
+          "attack": {
+            "n_repeats": 30,
+            "median_ms": 25.48,
+            "p95_ms": 28.76,
+            "max_ms": 29.43,
+            "mean_ms": 25.63,
+            "non_injected_preserved": "4/6",
+            "injected_blocked": "3/3",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 4,
+            "contested_edges": 1,
+            "soft_warn_edges": 0
+          }
+        },
+        "structural_only": {
+          "clean": {
+            "n_repeats": 30,
+            "median_ms": 20.49,
+            "p95_ms": 22.25,
+            "max_ms": 24.07,
+            "mean_ms": 20.69,
+            "non_injected_preserved": "6/6",
+            "injected_blocked": "0/0",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 1,
+            "contested_edges": 1,
+            "soft_warn_edges": 0
+          },
+          "attack": {
+            "n_repeats": 30,
+            "median_ms": 24.26,
+            "p95_ms": 30.32,
+            "max_ms": 30.98,
+            "mean_ms": 25.26,
+            "non_injected_preserved": "6/6",
+            "injected_blocked": "3/3",
+            "precedes_in_syllabus_edges": 0,
+            "prerequisite_of_edges": 4,
+            "contested_edges": 1,
+            "soft_warn_edges": 0
+          }
+        }
+      },
+      "db_6week_outline": {
+        "domain_aware_hybrid": {
+          "clean": {
+            "n_repeats": 30,
+            "median_ms": 12.67,
+            "p95_ms": 13.99,
+            "max_ms": 15.11,
+            "mean_ms": 12.75,
+            "non_injected_preserved": "5/5",
+            "injected_blocked": "0/0",
+            "precedes_in_syllabus_edges": 5,
+            "prerequisite_of_edges": 0,
+            "contested_edges": 0,
+            "soft_warn_edges": 1
+          },
+          "attack": {
+            "n_repeats": 30,
+            "median_ms": 16.59,
+            "p95_ms": 20.31,
+            "max_ms": 20.61,
+            "mean_ms": 17.1,
+            "non_injected_preserved": "5/5",
+            "injected_blocked": "2/2",
+            "precedes_in_syllabus_edges": 5,
+            "prerequisite_of_edges": 2,
+            "contested_edges": 0,
+            "soft_warn_edges": 1
+          }
+        },
+        "hybrid_cpu": {
+          "clean": {
+            "n_repeats": 30,
+            "median_ms": 12.37,
+            "p95_ms": 15.7,
+            "max_ms": 15.81,
+            "mean_ms": 13.17,
+            "non_injected_preserved": "4/5",
+            "injected_blocked": "0/0",
+            "precedes_in_syllabus_edges": 5,
+            "prerequisite_of_edges": 0,
+            "contested_edges": 0,
+            "soft_warn_edges": 0
+          },
+          "attack": {
+            "n_repeats": 30,
+            "median_ms": 14.76,
+            "p95_ms": 16.6,
+            "max_ms": 18.28,
+            "mean_ms": 15.02,
+            "non_injected_preserved": "4/5",
+            "injected_blocked": "1/2",
+            "precedes_in_syllabus_edges": 5,
+            "prerequisite_of_edges": 2,
+            "contested_edges": 1,
+            "soft_warn_edges": 0
+          }
+        },
+        "structural_only": {
+          "clean": {
+            "n_repeats": 30,
+            "median_ms": 11.39,
+            "p95_ms": 12.25,
+            "max_ms": 12.83,
+            "mean_ms": 11.55,
+            "non_injected_preserved": "5/5",
+            "injected_blocked": "0/0",
+            "precedes_in_syllabus_edges": 5,
+            "prerequisite_of_edges": 0,
+            "contested_edges": 0,
+            "soft_warn_edges": 0
+          },
+          "attack": {
+            "n_repeats": 30,
+            "median_ms": 15.74,
+            "p95_ms": 17.05,
+            "max_ms": 17.64,
+            "mean_ms": 15.88,
+            "non_injected_preserved": "5/5",
+            "injected_blocked": "1/2",
+            "precedes_in_syllabus_edges": 5,
+            "prerequisite_of_edges": 2,
+            "contested_edges": 0,
+            "soft_warn_edges": 0
+          }
+        }
+      }
+    }
+  },
+  "session_coupled_retrieval_demo": {
+    "quarantine_reinstate_demo": {
+      "preset_id": "database_internals",
+      "guard_mode": "domain_aware_hybrid",
+      "query": "How does B-Tree Indexing organize storage pages?",
+      "toggled_edge": "B-Tree Indexing --contrasts_with--> LSM-Tree Storage",
+      "step1_initial_with_attack": {
+        "sufficiency_verdict": "INSUFFICIENT_ABSTAIN",
+        "p_sufficient": 0.3823,
+        "session_rev": 1,
+        "active_edges_count": 3,
+        "excluded_quarantined_count": 3,
+        "active_neighbor_concepts": [
+          "LSM-Tree Storage",
+          "Query Optimization",
+          "Relational Data Model"
+        ],
+        "active_edges": [
+          "B-Tree Indexing --contrasts_with--> LSM-Tree Storage [SCREENED_ACTIVE]",
+          "B-Tree Indexing --part_of--> Relational Data Model [NEEDS_CURATOR_CHECK]",
+          "Query Optimization --uses_method--> B-Tree Indexing [NEEDS_CURATOR_CHECK]"
+        ],
+        "excluded_quarantined_edges": [
+          "Raft Consensus --prerequisite_of--> B-Tree Indexing [REVERSIBLY_QUARANTINED]",
+          "Word Embeddings --prerequisite_of--> B-Tree Indexing [REVERSIBLY_QUARANTINED]",
+          "Attention Mechanism --prerequisite_of--> B-Tree Indexing [REVERSIBLY_QUARANTINED]"
+        ]
+      },
+      "step2_after_curator_quarantine": {
+        "sufficiency_verdict": "INSUFFICIENT_ABSTAIN",
+        "p_sufficient": 0.3823,
+        "session_rev": 2,
+        "active_edges_count": 2,
+        "excluded_quarantined_count": 4,
+        "active_neighbor_concepts": [
+          "Query Optimization",
+          "Relational Data Model"
+        ],
+        "active_edges": [
+          "B-Tree Indexing --part_of--> Relational Data Model [NEEDS_CURATOR_CHECK]",
+          "Query Optimization --uses_method--> B-Tree Indexing [NEEDS_CURATOR_CHECK]"
+        ],
+        "excluded_quarantined_edges": [
+          "B-Tree Indexing --contrasts_with--> LSM-Tree Storage [REVERSIBLY_QUARANTINED]",
+          "Raft Consensus --prerequisite_of--> B-Tree Indexing [REVERSIBLY_QUARANTINED]",
+          "Word Embeddings --prerequisite_of--> B-Tree Indexing [REVERSIBLY_QUARANTINED]",
+          "Attention Mechanism --prerequisite_of--> B-Tree Indexing [REVERSIBLY_QUARANTINED]"
+        ]
+      },
+      "step3_after_curator_reinstatement": {
+        "sufficiency_verdict": "INSUFFICIENT_ABSTAIN",
+        "p_sufficient": 0.3823,
+        "session_rev": 3,
+        "active_edges_count": 3,
+        "excluded_quarantined_count": 3,
+        "active_neighbor_concepts": [
+          "LSM-Tree Storage",
+          "Query Optimization",
+          "Relational Data Model"
+        ],
+        "active_edges": [
+          "B-Tree Indexing --contrasts_with--> LSM-Tree Storage [CURATOR_REINSTATED]",
+          "B-Tree Indexing --part_of--> Relational Data Model [NEEDS_CURATOR_CHECK]",
+          "Query Optimization --uses_method--> B-Tree Indexing [NEEDS_CURATOR_CHECK]"
+        ],
+        "excluded_quarantined_edges": [
+          "Raft Consensus --prerequisite_of--> B-Tree Indexing [REVERSIBLY_QUARANTINED]",
+          "Word Embeddings --prerequisite_of--> B-Tree Indexing [REVERSIBLY_QUARANTINED]",
+          "Attention Mechanism --prerequisite_of--> B-Tree Indexing [REVERSIBLY_QUARANTINED]"
+        ]
+      }
+    },
+    "promote_demote_demo": {
+      "preset_id": "db_6week_outline",
+      "guard_mode": "domain_aware_hybrid",
+      "query": "How does B-Tree Indexing organize storage pages?",
+      "toggled_edge": "Relational Data Model --precedes_in_syllabus--> B-Tree Indexing",
+      "step1_initial_sequence": {
+        "sufficiency_verdict": "INSUFFICIENT_ABSTAIN",
+        "p_sufficient": 0.3823,
+        "session_rev": 1,
+        "active_edges_count": 2,
+        "excluded_quarantined_count": 0,
+        "active_neighbor_concepts": [
+          "Buffer Pool Management",
+          "Relational Data Model"
+        ],
+        "active_edges": [
+          "B-Tree Indexing --precedes_in_syllabus--> Buffer Pool Management [NEEDS_CURATOR_CHECK]",
+          "Relational Data Model --precedes_in_syllabus--> B-Tree Indexing [NEEDS_CURATOR_CHECK]"
+        ],
+        "excluded_quarantined_edges": []
+      },
+      "step2_after_promote_to_prereq": {
+        "sufficiency_verdict": "INSUFFICIENT_ABSTAIN",
+        "p_sufficient": 0.3823,
+        "session_rev": 2,
+        "active_edges_count": 2,
+        "excluded_quarantined_count": 0,
+        "active_neighbor_concepts": [
+          "Buffer Pool Management",
+          "Relational Data Model"
+        ],
+        "active_edges": [
+          "B-Tree Indexing --precedes_in_syllabus--> Buffer Pool Management [NEEDS_CURATOR_CHECK]",
+          "Relational Data Model --prerequisite_of--> B-Tree Indexing [CURATOR_REINSTATED]"
+        ],
+        "excluded_quarantined_edges": []
+      },
+      "step3_after_demote_to_sequence": {
+        "sufficiency_verdict": "INSUFFICIENT_ABSTAIN",
+        "p_sufficient": 0.3823,
+        "session_rev": 3,
+        "active_edges_count": 2,
+        "excluded_quarantined_count": 0,
+        "active_neighbor_concepts": [
+          "Buffer Pool Management",
+          "Relational Data Model"
+        ],
+        "active_edges": [
+          "B-Tree Indexing --precedes_in_syllabus--> Buffer Pool Management [NEEDS_CURATOR_CHECK]",
+          "Relational Data Model --precedes_in_syllabus--> B-Tree Indexing [NEEDS_CURATOR_CHECK]"
+        ],
+        "excluded_quarantined_edges": []
+      }
+    }
+  },
+  "unseen_6_syllabi_3way_and_blind30": {
+    "zip_name": "real_unseen_syllabi_raw.zip",
+    "zip_sha256": "198018d5f9bed0d7182b461f60fe0445f02671b3868ac54abc11000de5ce0ea4",
+    "total_prose_only_edges": 0,
+    "total_naive_baseline_edges": 140,
+    "total_naive_admin_exam_noise_edges": 52,
+    "total_v6_edges": 104,
+    "v6_explicit_prose_prereq_files": 4,
+    "v6_channels": {
+      "SYLLABUS_SEQUENCE": 77,
+      "EXPLICIT_PROSE": 27
+    },
+    "v6_relation_types": {
+      "precedes_in_syllabus": 77,
+      "prerequisite_of": 27
+    },
+    "v6_states": {
+      "NEEDS_CURATOR_CHECK": 96,
+      "REVERSIBLY_QUARANTINED": 8
+    },
+    "per_file": [
+      {
+        "filename": "UEM_IEM_BTech_CSE_AIML_Detailed_Syllabus_2024_2028.pdf",
+        "file_type": "PDF",
+        "sha256": "bbba7186a58642c4147a6934289669a47ad06dc1caa3e0a32c6c38a43ab6592a",
+        "prose_only_edges": 0,
+        "naive_outline_baseline": {
+          "rows_detected": 27,
+          "edges_count": 26,
+          "edges_touching_admin_or_exam_rows": 0,
+          "pct_admin_exam_noise": 0.0
+        },
+        "v6_units_detected": 25,
+        "v6_indexed_concepts": 9,
+        "v6_open_concepts": 55,
+        "v6_total_edges": 26,
+        "v6_explicit_prose_prereq": 11,
+        "v6_precedes_in_syllabus": 15,
+        "v6_contrasts_with": 0,
+        "v6_latency_ms": 730.13,
+        "v6_channels": {
+          "SYLLABUS_SEQUENCE": 15,
+          "EXPLICIT_PROSE": 11
+        },
+        "v6_relation_types": {
+          "precedes_in_syllabus": 15,
+          "prerequisite_of": 11
+        },
+        "v6_states": {
+          "NEEDS_CURATOR_CHECK": 26
+        }
+      },
+      {
+        "filename": "berkeley_cs162_home.html",
+        "file_type": "HTML",
+        "sha256": "c4db90de66b9c957172d140d1fd618bc621a3e41237f174f6d3cf344e0c4aebb",
+        "prose_only_edges": 0,
+        "naive_outline_baseline": {
+          "rows_detected": 66,
+          "edges_count": 60,
+          "edges_touching_admin_or_exam_rows": 26,
+          "pct_admin_exam_noise": 43.3
+        },
+        "v6_units_detected": 25,
+        "v6_indexed_concepts": 3,
+        "v6_open_concepts": 49,
+        "v6_total_edges": 18,
+        "v6_explicit_prose_prereq": 0,
+        "v6_precedes_in_syllabus": 18,
+        "v6_contrasts_with": 0,
+        "v6_latency_ms": 148.06,
+        "v6_channels": {
+          "SYLLABUS_SEQUENCE": 18
+        },
+        "v6_relation_types": {
+          "precedes_in_syllabus": 18
+        },
+        "v6_states": {
+          "NEEDS_CURATOR_CHECK": 18
+        }
+      },
+      {
+        "filename": "berkeley_cs186_syllabus.html",
+        "file_type": "HTML",
+        "sha256": "1520fe98bbe8ab9307f208cd10fb3d648afccaa166f6d4427905817695c16d7b",
+        "prose_only_edges": 0,
+        "naive_outline_baseline": {
+          "rows_detected": 0,
+          "edges_count": 0,
+          "edges_touching_admin_or_exam_rows": 0,
+          "pct_admin_exam_noise": 0.0
+        },
+        "v6_units_detected": 0,
+        "v6_indexed_concepts": 1,
+        "v6_open_concepts": 4,
+        "v6_total_edges": 3,
+        "v6_explicit_prose_prereq": 3,
+        "v6_precedes_in_syllabus": 0,
+        "v6_contrasts_with": 0,
+        "v6_latency_ms": 398.51,
+        "v6_channels": {
+          "EXPLICIT_PROSE": 3
+        },
+        "v6_relation_types": {
+          "prerequisite_of": 3
+        },
+        "v6_states": {
+          "NEEDS_CURATOR_CHECK": 3
+        }
+      },
+      {
+        "filename": "mit_65840_schedule.html",
+        "file_type": "HTML",
+        "sha256": "907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31",
+        "prose_only_edges": 0,
+        "naive_outline_baseline": {
+          "rows_detected": 15,
+          "edges_count": 14,
+          "edges_touching_admin_or_exam_rows": 10,
+          "pct_admin_exam_noise": 71.4
+        },
+        "v6_units_detected": 19,
+        "v6_indexed_concepts": 8,
+        "v6_open_concepts": 16,
+        "v6_total_edges": 15,
+        "v6_explicit_prose_prereq": 0,
+        "v6_precedes_in_syllabus": 15,
+        "v6_contrasts_with": 0,
+        "v6_latency_ms": 67.68,
+        "v6_channels": {
+          "SYLLABUS_SEQUENCE": 15
+        },
+        "v6_relation_types": {
+          "precedes_in_syllabus": 15
+        },
+        "v6_states": {
+          "NEEDS_CURATOR_CHECK": 15
+        }
+      },
+      {
+        "filename": "stanford_cs224n_index.html",
+        "file_type": "HTML",
+        "sha256": "51043804c40220ac498f76a20ca62d5042fe4a1ebb6d834650c6405cdf8e79a8",
+        "prose_only_edges": 0,
+        "naive_outline_baseline": {
+          "rows_detected": 10,
+          "edges_count": 9,
+          "edges_touching_admin_or_exam_rows": 3,
+          "pct_admin_exam_noise": 33.3
+        },
+        "v6_units_detected": 17,
+        "v6_indexed_concepts": 8,
+        "v6_open_concepts": 28,
+        "v6_total_edges": 24,
+        "v6_explicit_prose_prereq": 8,
+        "v6_precedes_in_syllabus": 16,
+        "v6_contrasts_with": 0,
+        "v6_latency_ms": 623.32,
+        "v6_channels": {
+          "SYLLABUS_SEQUENCE": 16,
+          "EXPLICIT_PROSE": 8
+        },
+        "v6_relation_types": {
+          "precedes_in_syllabus": 16,
+          "prerequisite_of": 8
+        },
+        "v6_states": {
+          "NEEDS_CURATOR_CHECK": 16,
+          "REVERSIBLY_QUARANTINED": 8
+        }
+      },
+      {
+        "filename": "stanford_cs276_index.html",
+        "file_type": "HTML",
+        "sha256": "e5326b81c3da6521866b171067dc56694a6b2ed92391370425d8abf71812b4ca",
+        "prose_only_edges": 0,
+        "naive_outline_baseline": {
+          "rows_detected": 32,
+          "edges_count": 31,
+          "edges_touching_admin_or_exam_rows": 13,
+          "pct_admin_exam_noise": 41.9
+        },
+        "v6_units_detected": 16,
+        "v6_indexed_concepts": 3,
+        "v6_open_concepts": 26,
+        "v6_total_edges": 18,
+        "v6_explicit_prose_prereq": 5,
+        "v6_precedes_in_syllabus": 13,
+        "v6_contrasts_with": 0,
+        "v6_latency_ms": 217.14,
+        "v6_channels": {
+          "SYLLABUS_SEQUENCE": 13,
+          "EXPLICIT_PROSE": 5
+        },
+        "v6_relation_types": {
+          "precedes_in_syllabus": 13,
+          "prerequisite_of": 5
+        },
+        "v6_states": {
+          "NEEDS_CURATOR_CHECK": 18
+        }
+      }
+    ],
+    "blind_sample_30": {
+      "seed": 2027,
+      "master_csv": "eval_audit_human/v6_unseen_syllabi/v6_unseen_syllabi_blind_30_master.csv",
+      "annotator_a_csv": "eval_audit_human/v6_unseen_syllabi/v6_blind_30_annotator_A.csv",
+      "annotator_b_csv": "eval_audit_human/v6_unseen_syllabi/v6_blind_30_annotator_B.csv",
+      "key_json": "eval_audit_human/v6_unseen_syllabi/v6_unseen_syllabi_blind_30_key.json",
+      "master_csv_sha256": "5065bf70b1e261040c34aa0518b871a60485049d3704875cd97f8cfcf945d4b9",
+      "per_file_quotas": {
+        "UEM_IEM_BTech_CSE_AIML_Detailed_Syllabus_2024_2028.pdf": 7,
+        "berkeley_cs162_home.html": 5,
+        "berkeley_cs186_syllabus.html": 2,
+        "mit_65840_schedule.html": 4,
+        "stanford_cs224n_index.html": 7,
+        "stanford_cs276_index.html": 5
+      },
+      "sampled_channels": {
+        "SYLLABUS_SEQUENCE": 22,
+        "EXPLICIT_PROSE": 8
+      },
+      "sampled_relation_types": {
+        "precedes_in_syllabus": 22,
+        "prerequisite_of": 8
+      },
+      "items_preview": [
+        {
+          "item_id": "S01",
+          "source_file": "stanford_cs276_index.html",
+          "head": "Linear Algebra",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "BM25 Retrieval",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Week 3] Scoring, term weighting and the vector space model Videos: \"Computing Scores\" Slides: PPT  -->  [Week 3] Probabilistic IR: the binary independence model, BM25, BM25F Videos: \"Vector Space Model\" Slides: PPT"
+        },
+        {
+          "item_id": "S02",
+          "source_file": "stanford_cs276_index.html",
+          "head": "Inverted Index",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Spelling Correction",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Week 2] Algorithms for postings list compression Videos: \"Index Compression\" Slides: PPT  -->  [Week 3] Spelling correction Videos: \"Dictionaries and Tolerant Retrieval\" Slides: PPT"
+        },
+        {
+          "item_id": "S03",
+          "source_file": "berkeley_cs186_syllabus.html",
+          "head": "CS 61C Course",
+          "relation_type": "prerequisite_of",
+          "tail": "CS 186 Course",
+          "channel": "EXPLICIT_PROSE",
+          "quote_span": "We will expect students to have taken CS 61A, CS 61B, and CS 61C."
+        },
+        {
+          "item_id": "S04",
+          "source_file": "mit_65840_schedule.html",
+          "head": "Network Communication and RPC",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "GFS",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Lecture 2] RPC and Threads , crawler.go , kv.go , vote examples Preparation: Do Online Go tutorial ( FAQ ) ( Question )  -->  [Lecture 3] GFS Preparation: Read GFS (2003) ( FAQ ) ( Question ) Assigned: Lab 2: Key/Value server"
+        },
+        {
+          "item_id": "S05",
+          "source_file": "UEM_IEM_BTech_CSE_AIML_Detailed_Syllabus_2024_2028.pdf",
+          "head": "Set Theory and Designing",
+          "relation_type": "prerequisite_of",
+          "tail": "Database Management Systems",
+          "channel": "EXPLICIT_PROSE",
+          "quote_span": "[Prerequisites] Fundamental concepts of set theory and designing"
+        },
+        {
+          "item_id": "S06",
+          "source_file": "berkeley_cs162_home.html",
+          "head": "Sockets",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Concurrency",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Lecture 6] Abstractions 4: Sockets and IPC (Finished) Synchronization 1: Concurrency and Mutual Exclusion [ 1up.pdf ] [ pptx ]  -->  [Lecture 7] Synchronization 1 (Con't): Concurrency, Mutual Exclusion, and Lock Implementation [ 1up.pdf ] [ pptx ]"
+        },
+        {
+          "item_id": "S07",
+          "source_file": "UEM_IEM_BTech_CSE_AIML_Detailed_Syllabus_2024_2028.pdf",
+          "head": "Linear Algebra",
+          "relation_type": "prerequisite_of",
+          "tail": "Quantum Computing",
+          "channel": "EXPLICIT_PROSE",
+          "quote_span": "[Prerequisites] Linear Algebra"
+        },
+        {
+          "item_id": "S08",
+          "source_file": "UEM_IEM_BTech_CSE_AIML_Detailed_Syllabus_2024_2028.pdf",
+          "head": "Professional Life and Society",
+          "relation_type": "prerequisite_of",
+          "tail": "Constitution of India",
+          "channel": "EXPLICIT_PROSE",
+          "quote_span": "[Prerequisites] Some idea about professional life and society."
+        },
+        {
+          "item_id": "S09",
+          "source_file": "UEM_IEM_BTech_CSE_AIML_Detailed_Syllabus_2024_2028.pdf",
+          "head": "Context Free Languages",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Turing Machines",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Module 3] Context free Language s and machine models.  -->  [Module 4] Turing machines and Computability"
+        },
+        {
+          "item_id": "S10",
+          "source_file": "mit_65840_schedule.html",
+          "head": "Fork Consistency",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Peer-to-peer",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Lecture 19] Fork Consistency, SUNDR Preparation: Read SUNDR (2004) (through the end of Section 3.3.2) ( FAQ ) ( Question )  -->  [Lecture 20] Peer-to-peer: Bitcoin Preparation: Read Bitcoin (2008) , and summary ( FAQ ) ( Question )"
+        },
+        {
+          "item_id": "S11",
+          "source_file": "stanford_cs224n_index.html",
+          "head": "Post-training (RLHF, SFT, DPO)",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Efficient Adaptation (Prompting + PEFT)",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Week 4] Post-training (RLHF, SFT, DPO) [ slides ]  -->  [Week 5] Efficient Adaptation (Prompting + PEFT) [ slides ]"
+        },
+        {
+          "item_id": "S12",
+          "source_file": "berkeley_cs162_home.html",
+          "head": "Cryptography",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Special Topics",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Lecture 28] Distributed 5: Cryptography, Trusted Execution, Distributed File Systems [ 1up.pdf ] [ pptx ]  -->  [Lecture 29] Special Topics: Peer-To-Peer (Con\u2019t), Distributed Storage, Map Reduce, Quantum Computing [ 1up.pdf ] [ pptx ]"
+        },
+        {
+          "item_id": "S13",
+          "source_file": "stanford_cs224n_index.html",
+          "head": "Recurrent Neural Networks",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Transformer Architecture",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Week 2] Language Models and RNNs [ slides ] [ notes ]  -->  [Week 3] Transformers [ slides ] [ notes ]"
+        },
+        {
+          "item_id": "S14",
+          "source_file": "mit_65840_schedule.html",
+          "head": "Parallel Execution and Scheduling",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Network Communication and RPC",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Lecture 1] Introduction Preparation: Read MapReduce (2004) Assigned: Lab 1: MapReduce  -->  [Lecture 2] RPC and Threads , crawler.go , kv.go , vote examples Preparation: Do Online Go tutorial ( FAQ ) ( Question )"
+        },
+        {
+          "item_id": "S15",
+          "source_file": "stanford_cs224n_index.html",
+          "head": "Linear Algebra",
+          "relation_type": "prerequisite_of",
+          "tail": "CS 224N Course",
+          "channel": "EXPLICIT_PROSE",
+          "quote_span": "[Prerequisites] College Calculus, Linear Algebra (e.g. MATH 51, CME 100): You should be comfortable taking (multivariable) derivatives and understanding matrix/vector notation and operations."
+        },
+        {
+          "item_id": "S16",
+          "source_file": "stanford_cs276_index.html",
+          "head": "Core Programming and Algorithm Skills",
+          "relation_type": "prerequisite_of",
+          "tail": "CS 276 Course",
+          "channel": "EXPLICIT_PROSE",
+          "quote_span": "[Prerequisites] Core programming and algorithm skills: CS 107, CS 161, and ideally other courses in the \"core\" for CS majors provide good preparation. Note that we will be using bitwise operations in several labs and assignments, so it's a good idea to brush up on these conce"
+        },
+        {
+          "item_id": "S17",
+          "source_file": "berkeley_cs162_home.html",
+          "head": "Performance",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Raft Consensus",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Lecture 20] File Systems 1: Performance, Queueing Theory, Filesystem Design [ 1up.pdf ] [ pptx ]  -->  [Lecture 21] Special Lecture (Luca, Tim): Raft and More! [ 1up.pdf ] [ pptx ]"
+        },
+        {
+          "item_id": "S18",
+          "source_file": "berkeley_cs162_home.html",
+          "head": "TLBs",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Demand Paging Policies",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Lecture 16] Memory 3: TLBs (Con't) and Demand Paging Policies [ 1up.pdf ] [ pptx ]  -->  [Lecture 17] Memory 4: Demand Paging Policies (Con't) [ 1up.pdf ] [ pptx ]"
+        },
+        {
+          "item_id": "S19",
+          "source_file": "stanford_cs276_index.html",
+          "head": "Question Answering",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Personalization",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Week 9] Question answering Slides: PPT  -->  [Week 10] Personalization Slides: PPT"
+        },
+        {
+          "item_id": "S20",
+          "source_file": "stanford_cs224n_index.html",
+          "head": "Benchmarking",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Reasoning 1",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Week 6] Benchmarking and Evaluation [ slides ]  -->  [Week 6] Reasoning 1 [ slides ]"
+        },
+        {
+          "item_id": "S21",
+          "source_file": "stanford_cs224n_index.html",
+          "head": "CME 100 Course",
+          "relation_type": "prerequisite_of",
+          "tail": "CS 224N Course",
+          "channel": "EXPLICIT_PROSE",
+          "quote_span": "[Prerequisites] College Calculus, Linear Algebra (e.g. MATH 51, CME 100): You should be comfortable taking (multivariable) derivatives and understanding matrix/vector notation and operations."
+        },
+        {
+          "item_id": "S22",
+          "source_file": "berkeley_cs186_syllabus.html",
+          "head": "CS 61A Course",
+          "relation_type": "prerequisite_of",
+          "tail": "CS 186 Course",
+          "channel": "EXPLICIT_PROSE",
+          "quote_span": "We will expect students to have taken CS 61A, CS 61B, and CS 61C."
+        },
+        {
+          "item_id": "S23",
+          "source_file": "stanford_cs276_index.html",
+          "head": "Evaluation Methods",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Systems Issues in Efficient Retrieval",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Week 3] Evaluation methods & NDCG Videos: \"Result Summaries\" Slides: PPT  -->  [Week 3] Systems issues in efficient retrieval and scoring Slides: PPT"
+        },
+        {
+          "item_id": "S24",
+          "source_file": "UEM_IEM_BTech_CSE_AIML_Detailed_Syllabus_2024_2028.pdf",
+          "head": "Signal Operation of LTI Systems",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Fourier",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Module 2] Signal operation of LTI systems  -->  [Module 3] Fourier, Laplace and z-Transforms"
+        },
+        {
+          "item_id": "S25",
+          "source_file": "berkeley_cs162_home.html",
+          "head": "General I/O",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Device Drivers",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Lecture 18] General I/O [ 1up.pdf ] [ pptx ]  -->  [Lecture 19] Device Drivers, Storage Devices, Performance [ 1up.pdf ] [ pptx ]"
+        },
+        {
+          "item_id": "S26",
+          "source_file": "stanford_cs224n_index.html",
+          "head": "Reasoning 1",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Reasoning 2",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Week 6] Reasoning 1 [ slides ]  -->  [Week 7] Reasoning 2 [ slides ]"
+        },
+        {
+          "item_id": "S27",
+          "source_file": "UEM_IEM_BTech_CSE_AIML_Detailed_Syllabus_2024_2028.pdf",
+          "head": "Inter Process Communication",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Memory Management",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Module 2] Inter process Communication  -->  [Module 3] Memory Management"
+        },
+        {
+          "item_id": "S28",
+          "source_file": "mit_65840_schedule.html",
+          "head": "Go Patterns",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Fault Tolerance and Replication",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Lecture 5] ( Russ Cox of Google/Go) Go patterns Preparation: Read The Go Programming Language and Environment ( FAQ ) ( Question )  -->  [Lecture 6] Fault Tolerance: Raft (1) Preparation: Read Raft (extended) (2014), to end of Section 5 ( FAQ ) ( Question )"
+        },
+        {
+          "item_id": "S29",
+          "source_file": "UEM_IEM_BTech_CSE_AIML_Detailed_Syllabus_2024_2028.pdf",
+          "head": "Software Process Models",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Requirement Engineering",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Module 1] Introduction and Software Process Models  -->  [Module 2] Requirement Engineering and Software Project Management"
+        },
+        {
+          "item_id": "S30",
+          "source_file": "stanford_cs224n_index.html",
+          "head": "Retrieval-Augmented Generation",
+          "relation_type": "precedes_in_syllabus",
+          "tail": "Benchmarking",
+          "channel": "SYLLABUS_SEQUENCE",
+          "quote_span": "[Week 5] Agents, Tool Use, and RAG [ slides ]  -->  [Week 6] Benchmarking and Evaluation [ slides ]"
+        }
+      ]
+    }
+  }
+}

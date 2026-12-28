@@ -176,7 +176,7 @@ CREATE TABLE IF NOT EXISTS relationships (
     head_concept_id TEXT NOT NULL REFERENCES concepts(concept_id),
     tail_concept_id TEXT NOT NULL REFERENCES concepts(concept_id),
     relation_type TEXT NOT NULL CHECK (relation_type IN (
-        'prerequisite_of', 'extends', 'contrasts_with', 'part_of', 'evaluates_on', 'uses_method', 'implements'
+        'prerequisite_of', 'precedes_in_syllabus', 'extends', 'contrasts_with', 'part_of', 'evaluates_on', 'uses_method', 'implements'
     )),
     direction_type TEXT NOT NULL DEFAULT 'DIRECTED_ACYCLIC' CHECK (direction_type IN (
         'DIRECTED_ACYCLIC', 'LEGITIMATE_BIDIRECTIONAL', 'MALFORMED_PREREQ_CYCLE'

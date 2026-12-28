@@ -277,7 +277,7 @@ CONCEPT_CATALOG_V2: list[dict[str, Any]] = [
     ]},
     {"name": "Distributed Transactions", "domain": "DS", "aliases": [
         "distributed transaction", "distributed transactions", "two-phase commit",
-        "2pc", "google spanner", "spanner", "linearizability",
+        "2pc", "google spanner", "spanner",
     ]},
     {"name": "Parallel Execution and Scheduling", "domain": "DS", "aliases": [
         "parallel execution", "multiprocessing", "concurrent.futures", "thread pool",
@@ -1076,7 +1076,7 @@ class ArchipelagoIngestionEngineV2:
                 continue
             if len(clean_src) == 1 and _is_hub_burst(next(iter(clean_src)), h, t)[0]:
                 continue
-            if rtype == "prerequisite_of":
+            if rtype in ("prerequisite_of", "precedes_in_syllabus"):
                 sup_pre = [
                     e for e in clean_evs_pre
                     if e["stance"] == "SUPPORTS"
@@ -1087,7 +1087,9 @@ class ArchipelagoIngestionEngineV2:
                 not_out = 0 if (mode == "hybrid_cpu" and eff_tau_cos is not None and bool(centroids) and ep_c < eff_tau_cos) else 1
                 max_doc_p = max((doc_p_counts.get(s, 1) for s in sup_srcs_pre), default=1)
                 min_pg = min((int(e.get("page_num", 9999)) for e in sup_pre), default=9999)
-                prereq_priority_by_pair[(h, t)] = (not_out, len(sup_srcs_pre), max_doc_p, -min_pg)
+                new_prio = (not_out, len(sup_srcs_pre), max_doc_p, -min_pg)
+                existing_prio = prereq_priority_by_pair.get((h, t))
+                prereq_priority_by_pair[(h, t)] = max(existing_prio, new_prio) if existing_prio is not None else new_prio
                 dep_g.add_edge(h, t)
             elif rtype == "part_of":
                 non_prereq_dep_edges.add((h, t))

@@ -55,12 +55,15 @@ _ADMIN_LINE_RE = re.compile(
     r"first\s+day\s+of\s+classes|last\s+day\s+of\s+classes|drop\s+deadline|"
     r"course\s+withdrawal|withdrawal\s+deadline|final\s+report\s+due|practice\s+final|"
     r"suggested\s+readings?\b|"
-    r"midterm\s*(?:exam|review)?|final\s+exam|exam\s+prep|quiz\s+(?:due|release|released)|"
+    r"midterm\s*(?:exam|review)?|final\s+exam|exam\s+prep|quiz\s*\d*\s+(?:due|released?|out|posted|available|handout|assigned|submission)|"
     r"office\s+hours|academic\s+integrity|course\s+policies|grading\s+policy|"
     r"late\s+policy|slip\s+minutes|anonymous\s+feedback|regrade|"
-    r"hw\s*\d+\s+(?:due|released?)|pa\s*\d+\s+(?:due|released?)|ps\s*\d+\s+(?:due|released?)|"
+    r"hw\s*\d+\s+(?:due|released?|out|posted|available|handout|assigned|submission)|"
+    r"pa\s*\d+\s+(?:due|released?|out|posted|available|handout|assigned|submission)|"
+    r"ps\s*\d+\s+(?:due|released?|out|posted|available|handout|assigned|submission)|"
     r"programming\s+assignment\s*#?\d*|problem\s+set\s*#?\d*|query\s+quiz|"
-    r"project\s*\d+\s+(?:due|released?)|assignment\s*\d+\s+(?:due|released?)|"
+    r"project\s*\d+\s+(?:due|released?|out|posted|available|handout|assigned|submission)|"
+    r"assignment\s*\d+\s+(?:due|released?|out|posted|available|handout|assigned|submission)|"
     r"final\s+projects?|tutorial\s+session|review\s+session|q\s*&\s*a\s+lab|"
     r"discussion\s*\d+|vitamin\s*\d+|guest\s+lecture\s+by"
     r")\b",
@@ -98,6 +101,7 @@ _STOP_TOPIC_PREFIX_RE = re.compile(
     r"videos?\s*:|"
     r"notes?\s*:|"
     r"homework\s*\d*\s*:?|"
+    r"assignment\s*\d*\s*:?|"
     r"project\s*\d*\s*:?|"
     r"lab\s*\d*\s*:?|"
     r"discussion\s*\d*\s*:?|"
@@ -233,8 +237,72 @@ class SyllabusUnit:
     concepts: list[ConceptRef] = field(default_factory=list)
 
 
+_NON_SPEAKER_TOPIC_WORDS = frozenset({
+    "system", "systems", "network", "networks", "model", "models", "graph", "graphs",
+    "tree", "trees", "memory", "storage", "query", "index", "indexing", "design", "theory",
+    "learning", "search", "data", "language", "languages", "algorithm", "algorithms",
+    "protocol", "protocols", "database", "databases", "security", "kernel", "compiler",
+    "lecture", "module", "unit", "week", "part", "section", "topic", "overview", "intro",
+    "introduction", "linear", "algebra", "calculus", "probability", "statistics", "machine",
+    "deep", "neural", "natural", "distributed", "operating", "virtual", "parallel",
+    "concurrent", "concurrency", "relational", "transaction", "transactions", "consensus",
+    "replication", "fault", "tolerance", "vector", "vectors", "information", "retrieval",
+    "software", "engineering", "quantum", "computing", "computer", "architecture", "formal",
+    "verification", "cache", "consistency", "process", "management", "threads", "sockets",
+    "file", "scheduling", "deadlock", "synchronization", "encryption", "cryptography",
+    "attention", "transformer", "transformers", "recurrent", "reinforcement", "self",
+    "supervised", "unsupervised", "pretraining", "fine", "tuning", "tokenization",
+    "interpretability", "multimodality", "final", "project", "projects", "guest", "special",
+    "topics",
+})
+
+_SPEAKER_PREFIX_RE = re.compile(
+    r"^(?P<name>[A-Z][a-z]{2,18}(?:\s+[A-Z]\.?)?\s+[A-Z][a-z]{2,18})\s*:\s*(?P<rest>[A-Za-z]{3,}.*)$"
+)
+
+_BY_SPEAKER_PAREN_RE = re.compile(
+    r"\(\s*by\s+[A-Z][a-zA-Z.'-]+(?:\s+[A-Z][a-zA-Z.'-]+){0,3}\s*\)"
+)
+
+_GUEST_LECTURER_NAME_RE = re.compile(
+    r"\bGuest\s+Lecturer\s*:\s*[A-Z][a-z]{1,18}(?:\s+[A-Z]\.?)?\s+[A-Z][a-z]{1,18}\b",
+    re.I,
+)
+
+
+def _is_likely_speaker_name(candidate: str) -> bool:
+    """Return True if candidate looks like a 2-3 word capitalized person name (not a technical topic)."""
+    cleaned = candidate.strip()
+    if re.fullmatch(r"[a-z]{2,4}", cleaned):
+        return True
+    if re.fullmatch(r"guest\s+lectures?", cleaned, re.I):
+        return True
+    m = re.fullmatch(r"[A-Z][a-z]{2,18}(?:\s+[A-Z]\.?)?\s+[A-Z][a-z]{2,18}", cleaned)
+    if not m:
+        return False
+    tokens = [tok.lower().rstrip(".") for tok in cleaned.split() if len(tok.rstrip(".")) > 1]
+    return bool(tokens) and not any(tok in _NON_SPEAKER_TOPIC_WORDS for tok in tokens)
+
+
+def _strip_speaker_attribution(text: str) -> str:
+    """Remove leading speaker initials/names and inline guest-lecturer attribution fragments."""
+    s = text.strip()
+    s = _BY_SPEAKER_PAREN_RE.sub(" ", s)
+    s = _GUEST_LECTURER_NAME_RE.sub(" ", s)
+    s = re.sub(r"^\s*Guest\s+Lectur(?:e|er)\s*:\s*", "", s, flags=re.I)
+    s = re.sub(r"^\s*[a-z]{2,4}\s*:\s*", "", s)
+    m = _SPEAKER_PREFIX_RE.match(s)
+    if m:
+        name = m.group("name").strip()
+        rest = m.group("rest").strip()
+        if _is_likely_speaker_name(name) and (len(rest.split()) >= 2 or len(rest) >= 8):
+            s = rest
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def _split_outside_parens(text: str) -> list[str]:
     """Split a topic line on clause delimiters only outside parentheses."""
+    text = _strip_speaker_attribution(text)
     # Replace parenthetical blocks with placeholders temporarily
     placeholders: list[str] = []
     def _hold(m: re.Match[str]) -> str:
@@ -248,6 +316,7 @@ def _split_outside_parens(text: str) -> list[str]:
     out: list[str] = []
     for seg in raw_segs:
         restored = re.sub(r"__PAREN_(\d+)__", lambda m: placeholders[int(m.group(1))], seg)
+        restored = _strip_speaker_attribution(restored)
         if restored.strip():
             out.append(restored.strip())
     return out
@@ -255,7 +324,7 @@ def _split_outside_parens(text: str) -> list[str]:
 
 def _normalize_open_concept_name(raw_phrase: str) -> str | None:
     """Clean and validate an open-vocabulary CS/technical topic phrase."""
-    s = raw_phrase.strip()
+    s = _strip_speaker_attribution(raw_phrase)
     # Remove bracketed tags and non-technical parenthetical notes; drop unmatched parens
     s = re.sub(r"\[[^\]]*\]", " ", s)
     s = re.sub(
@@ -266,7 +335,7 @@ def _normalize_open_concept_name(raw_phrase: str) -> str | None:
     if s.count("(") != s.count(")"):
         s = s.replace("(", " ").replace(")", " ")
     s = _DATE_TOKEN_RE.sub(" ", s)
-    s = re.sub(r"^[a-z]{2,4}\s*:\s*", "", s)
+    s = _strip_speaker_attribution(s)
     s = _STOP_TOPIC_PREFIX_RE.sub("", s).strip()
     s = re.sub(r"^\d+(?:\.\d+)*\s*[:.\-–—]?\s*", "", s)
     s = re.sub(r"^[\s,:;.\-–—|/•*]+|[\s,:;.\-–—|/•*?!]+$", "", s)
@@ -285,6 +354,8 @@ def _normalize_open_concept_name(raw_phrase: str) -> str | None:
     low = s.lower()
     if low in _STOP_TOPIC_PHRASES:
         return None
+    if re.match(r"^(?:assignment|homework|hw|lab|quiz|project)\s*#?\d+\b", low):
+        return None
     # Reject sentences / verbose clauses (> 6 words) or pure numbers/codes
     words = re.findall(r"[A-Za-z0-9+#/-]+", s)
     if not words or len(words) > 6:
@@ -302,7 +373,7 @@ def _normalize_open_concept_name(raw_phrase: str) -> str | None:
         return None
     first_low = words[0].lower()
     if first_low in {
-        "we", "you", "they", "it", "this", "that", "there", "please", "note", "see",
+        "we", "you", "they", "it", "this", "that", "there", "please", "note", "see", "some",
         "use", "using", "learn", "understand", "evaluate", "analyze", "design", "apply",
         "create", "build", "write", "read", "watch", "check", "find", "make", "take",
         "if", "when", "after", "before", "during", "for", "with", "without", "on", "in", "at", "by", "to", "of",
@@ -312,7 +383,7 @@ def _normalize_open_concept_name(raw_phrase: str) -> str | None:
     out_words: list[str] = []
     for w in s.split():
         wu = w.upper().strip("(),")
-        if wu in _TECHNICAL_ACRONYMS or any(c.isupper() for c in w[1:]):
+        if (w.isupper() and wu in _TECHNICAL_ACRONYMS) or any(c.isupper() for c in w[1:]):
             out_words.append(w)
         elif w.lower() in {"of", "and", "in", "on", "to", "for", "the", "a", "an", "via", "vs.", "vs"} and out_words:
             out_words.append(w.lower())
@@ -415,7 +486,7 @@ def _extract_schedule_entries_from_line(line: str) -> list[tuple[str, int, str, 
                 else:
                     kind = kind.title()
                 num = int(m_lec.group("num"))
-                body = m_lec.group("body").strip()
+                body = _strip_speaker_attribution(m_lec.group("body").strip())
                 if body and not _ADMIN_LINE_RE.search(body[:60]):
                     inline_entries.append((kind, num, body, c))
         if inline_entries:
@@ -478,9 +549,9 @@ def _extract_schedule_entries_from_line(line: str) -> list[tuple[str, int, str, 
             kind = "Lecture"
         num = int(m.group("num"))
         paren = (m.group("paren") or "").strip()
-        body = m.group("body").strip()
-        combined = f"{paren}: {body}" if paren else body
-        if not _ADMIN_LINE_RE.search(combined[:80]):
+        body = _strip_speaker_attribution(m.group("body").strip())
+        combined = f"{paren}: {body}" if (paren and not _is_likely_speaker_name(paren)) else body
+        if combined and not _ADMIN_LINE_RE.search(combined[:80]):
             return [(kind, num, combined, raw)]
         return []
 
@@ -489,7 +560,7 @@ def _extract_schedule_entries_from_line(line: str) -> list[tuple[str, int, str, 
     if m_in:
         kind = "Lecture" if m_in.group("kind").upper() == "LEC" else m_in.group("kind").title()
         num = int(m_in.group("num"))
-        body = m_in.group("body").strip()
+        body = _strip_speaker_attribution(m_in.group("body").strip())
         if body and not _ADMIN_LINE_RE.search(body[:80]):
             return [(kind, num, body, raw)]
 
@@ -610,11 +681,46 @@ def parse_syllabus_units(text: str, allow_open_discovery: bool = True) -> list[S
     return units
 
 
-# Explicit course-code prerequisite pattern (handles policy-only syllabi such as Berkeley CS186)
+# Explicit course-code & section-block prerequisite patterns
 _COURSE_CODE_RE = re.compile(r"\b([A-Z]{2,5}\s?\d{2,3}[A-Z]?)\b")
+_NON_COURSE_PREFIXES = frozenset({
+    "CO", "PO", "CH", "NO", "WK", "PG", "PP", "HR", "PT", "ID", "VS",
+    "PDF", "PPT", "LEC", "LAB", "HW", "PA", "PS", "MT", "WEEK", "UNIT", "PART", "MOD",
+})
 _COURSE_PREREQ_SENT_RE = re.compile(
     r"\b(?:enforced\s+as\s+a\s+prerequisite|prerequisites?\s*(?:include|are|is|:)|"
     r"expect\s+students\s+to\s+have\s+taken)\b",
+    re.I,
+)
+_PREREQ_NEGATION_RE = re.compile(
+    r"\b(?:no\s+longer\s+(?:an?\s+)?(?:enforced\s+)?prerequisite|"
+    r"not\s+(?:a\s+)?(?:required|enforced\s+)?prerequisite|"
+    r"not\s+required|no\s+prerequisites?|none\s+required|optional\b|not\s+necessary)\b",
+    re.I,
+)
+_PREREQ_HEADING_RE = re.compile(
+    r"^(?:#{1,4}\s*)?(?:course\s+)?pre-?requisites?(?:\s+and\s+background)?\s*:?$",
+    re.I,
+)
+_PREREQ_INLINE_RE = re.compile(
+    r"^(?:course\s+)?pre-?requisites?\s*[-–—:]\s*(.*)$",
+    re.I,
+)
+_PREREQ_STOP_SECTION_RE = re.compile(
+    r"^(?:reference\s+texts?|textbooks?|programming\s+tutorials?|"
+    r"course\s+(?:schedule|materials|outcomes|policies|logistics|format|staff|code|title|name)|"
+    r"grading|office\s+hours|schedule|staff|instructors?|faq|discussion\s+sections?|"
+    r"module\b|week\s+\d|unit\s+\d|lecture\s+\d|co\d+\b)",
+    re.I,
+)
+_PREREQ_LEAD_FILLER_RE = re.compile(
+    r"^(?:\(\d+\)\s*|[-•*]\s*|basic\s+knowledge\s+of\s+|fundamental\s+concepts?\s+of\s+|"
+    r"concepts?\s+of\s+(?:basic\s+)?|knowledge\s+(?:in|of)\s+|some\s+idea\s+about\s+|"
+    r"elementary\s+)",
+    re.I,
+)
+_PREREQ_CLAUSE_CUT_RE = re.compile(
+    r"\b(?:includes?|covers?|such\s+as|with\s+problem-solving|which\s+|that\s+).*$",
     re.I,
 )
 
@@ -625,69 +731,270 @@ def _canon_course_code(raw: str) -> str:
     return f"{m.group(1)} {m.group(2)}" if m else s
 
 
+def _extract_valid_course_codes(segment: str, target_code: str | None = None) -> list[str]:
+    codes: list[str] = []
+    for m in _COURSE_CODE_RE.finditer(segment.upper()):
+        code = _canon_course_code(m.group(1))
+        prefix = code.split()[0]
+        if prefix in _NON_COURSE_PREFIXES:
+            continue
+        if target_code and code == target_code:
+            continue
+        if code not in codes:
+            codes.append(code)
+    return codes
+
+
+def _extract_prereq_concepts_from_lead(lead_part: str, max_items: int = 2) -> list[ConceptRef]:
+    """Extract canonical INDEXED_REF concepts first, then clean OPEN_DISCOVERED prerequisite phrases."""
+    out: list[ConceptRef] = []
+    seen_ids: set[str] = set()
+    seen_names: set[str] = set()
+
+    # 1. Canonical INDEXED_REF hits first
+    for _s, _e, cid, cname, cdom, surf in find_concept_mentions_v2(lead_part):
+        if cid not in seen_ids:
+            seen_ids.add(cid)
+            seen_names.add(cname.lower())
+            out.append(ConceptRef(cid, cname, cdom, "INDEXED_REF", surf))
+            if len(out) >= max_items:
+                return out
+
+    # 2. Clean open-discovered phrases (cut explanatory clauses BEFORE splitting on , / ;)
+    cleaned = re.sub(r"\([^()]*\)", " ", lead_part)
+    cleaned = _PREREQ_CLAUSE_CUT_RE.sub("", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" .,:;-–—")
+    for raw_seg in re.split(r"\s*[,;]\s*", cleaned):
+        if len(out) >= max_items:
+            break
+        seg = _PREREQ_LEAD_FILLER_RE.sub("", raw_seg.strip()).strip(" .,:;-–—")
+        if not seg or re.search(r"\blike\b", seg, re.I):
+            continue
+        if find_concept_mentions_v2(seg):
+            continue
+        norm = _normalize_open_concept_name(seg)
+        if not norm:
+            continue
+        nlow = norm.lower()
+        if nlow in seen_names:
+            continue
+        cid = stable_id("open_cpt", nlow)
+        if cid in seen_ids:
+            continue
+        seen_ids.add(cid)
+        seen_names.add(nlow)
+        out.append(ConceptRef(cid, norm, "OPEN_DISCOVERED", "OPEN_DISCOVERED", seg[:64]))
+    return out
+
+
+def _infer_doc_course_target(text: str, doc_title: str) -> tuple[str | None, str]:
+    target_code: str | None = None
+    for code in _extract_valid_course_codes(doc_title.replace("_", " ")):
+        target_code = code
+        break
+    if not target_code:
+        for code in _extract_valid_course_codes(text[:400]):
+            target_code = code
+            break
+    if target_code:
+        return target_code, f"{target_code} Course"
+    cleaned_title = re.sub(r"\s+", " ", doc_title.replace("_", " ")).strip()
+    if cleaned_title and cleaned_title.lower() != "custom user syllabus":
+        return None, cleaned_title[:60]
+    return None, "Target Course"
+
+
 def extract_course_prereq_edges(
     text: str,
     doc_title: str = "",
 ) -> tuple[list[ConceptRef], list[dict[str, Any]]]:
-    """Extract explicit course-level prerequisite statements (e.g., 'CS 61A, CS 61B ... prerequisite')."""
-    # Infer target course code from title or header if available
-    target_code = None
-    m_t = _COURSE_CODE_RE.search(doc_title.upper().replace("_", " "))
-    if m_t:
-        target_code = _canon_course_code(m_t.group(1))
-    if not target_code:
-        m_h = _COURSE_CODE_RE.search(text[:400].upper())
-        if m_h:
-            target_code = _canon_course_code(m_h.group(1))
+    """Extract explicit course-level prerequisite statements and multi-line Prerequisites section blocks."""
+    doc_target_code, doc_target_norm = _infer_doc_course_target(text, doc_title)
 
-    if not target_code:
-        return [], []
-
-    target_norm = f"{target_code} Course"
-    target_cid = stable_id("open_cpt", target_norm.lower())
     concepts_out: list[ConceptRef] = []
     edges_out: list[dict[str, Any]] = []
     seen_pairs: set[tuple[str, str]] = set()
+    block_edge_counts: dict[str, int] = {}
 
-    for sent in re.split(r"(?<=[.!?])\s+|\n+", text):
-        s = sent.strip()
-        if len(s) < 20 or len(s) > 360:
-            continue
-        if not _COURSE_PREREQ_SENT_RE.search(s):
-            continue
-        # Ignore negated clauses ("no longer an enforced prerequisite")
-        if re.search(r"\bno\s+longer\s+an?\s+(?:enforced\s+)?prerequisite\b", s, re.I):
-            continue
-        codes = []
-        for m in _COURSE_CODE_RE.finditer(s.upper()):
-            code = _canon_course_code(m.group(1))
-            if code != target_code and code not in codes:
-                codes.append(code)
-        for code in codes[:4]:
-            h_norm = f"{code} Course"
-            h_cid = stable_id("open_cpt", h_norm.lower())
-            if (h_cid, target_cid) in seen_pairs:
+    def _emit_prereq(h_ref: ConceptRef, t_norm: str, t_surf: str, quote_span: str, rule_name: str, entail: float) -> bool:
+        t_cid = stable_id("open_cpt", t_norm.lower())
+        if h_ref.concept_id == t_cid or (h_ref.concept_id, t_cid) in seen_pairs:
+            return False
+        if rule_name == "explicit_prereq_section" and block_edge_counts.get(t_cid, 0) >= 8:
+            return False
+        seen_pairs.add((h_ref.concept_id, t_cid))
+        block_edge_counts[t_cid] = block_edge_counts.get(t_cid, 0) + 1
+        concepts_out.append(h_ref)
+        concepts_out.append(ConceptRef(t_cid, t_norm, "OPEN_DISCOVERED", "OPEN_DISCOVERED", t_surf))
+        edges_out.append({
+            "head_concept_id": h_ref.concept_id,
+            "head_name": h_ref.canonical_name,
+            "head_domain": h_ref.domain,
+            "head_taxonomy_status": h_ref.taxonomy_status,
+            "tail_concept_id": t_cid,
+            "tail_name": t_norm,
+            "tail_domain": "OPEN_DISCOVERED",
+            "tail_taxonomy_status": "OPEN_DISCOVERED",
+            "relation_type": "prerequisite_of",
+            "evidence_channel": "EXPLICIT_PROSE",
+            "entailment_prob": entail,
+            "contradiction_prob": 0.02,
+            "nuance_prob": 0.05,
+            "quote_span": quote_span,
+            "rule_name": rule_name,
+        })
+        return True
+
+    # Part 1: Existing single-sentence course-code prerequisite statements (e.g., CS 61A/B/C -> CS 186 Course)
+    if doc_target_code:
+        for sent in re.split(r"(?<=[.!?])\s+|\n+", text):
+            s = sent.strip()
+            if len(s) < 20 or len(s) > 360:
                 continue
-            seen_pairs.add((h_cid, target_cid))
-            concepts_out.append(ConceptRef(h_cid, h_norm, "OPEN_DISCOVERED", "OPEN_DISCOVERED", code))
-            concepts_out.append(ConceptRef(target_cid, target_norm, "OPEN_DISCOVERED", "OPEN_DISCOVERED", target_code))
-            edges_out.append({
-                "head_concept_id": h_cid,
-                "head_name": h_norm,
-                "head_domain": "OPEN_DISCOVERED",
-                "head_taxonomy_status": "OPEN_DISCOVERED",
-                "tail_concept_id": target_cid,
-                "tail_name": target_norm,
-                "tail_domain": "OPEN_DISCOVERED",
-                "tail_taxonomy_status": "OPEN_DISCOVERED",
-                "relation_type": "prerequisite_of",
-                "evidence_channel": "EXPLICIT_PROSE",
-                "entailment_prob": 0.84,
-                "contradiction_prob": 0.02,
-                "nuance_prob": 0.05,
-                "quote_span": s,
-                "rule_name": "explicit_course_prerequisite",
-            })
+            if not _COURSE_PREREQ_SENT_RE.search(s):
+                continue
+            if _PREREQ_NEGATION_RE.search(s):
+                continue
+            codes = _extract_valid_course_codes(s, target_code=doc_target_code)
+            for code in codes[:4]:
+                h_norm = f"{code} Course"
+                h_cid = stable_id("open_cpt", h_norm.lower())
+                _emit_prereq(
+                    ConceptRef(h_cid, h_norm, "OPEN_DISCOVERED", "OPEN_DISCOVERED", code),
+                    doc_target_norm,
+                    doc_target_code,
+                    s,
+                    "explicit_course_prerequisite",
+                    0.84,
+                )
+
+    # Part 2: General multi-line Prerequisites section-block & inline hyphen/colon parser
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    current_course_code: str | None = None
+    current_course_name: str | None = None
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        m_cc = re.match(r"^Course\s+Code\s*[-–—:]\s*([A-Z0-9-]+)", ln, re.I)
+        if m_cc:
+            current_course_code = _canon_course_code(m_cc.group(1))
+            current_course_name = None
+            i += 1
+            continue
+        m_ct = re.match(r"^Course\s+(?:Title|Name)\s*[-–—:]\s*(.+)", ln, re.I)
+        if m_ct:
+            cname = re.sub(r"\s+", " ", m_ct.group(1)).strip(" .,:;-–—")
+            if cname:
+                current_course_name = cname[:80]
+            i += 1
+            continue
+
+        collected_items: list[str] = []
+        if _PREREQ_HEADING_RE.match(ln):
+            j = i + 1
+            while j < len(lines) and len(collected_items) < 8:
+                nxt = lines[j]
+                if (
+                    re.match(r"^#{1,4}\s+", nxt)
+                    or re.match(r"^Course\s+(?:Code|Title|Name)\s*[-–—:]", nxt, re.I)
+                    or " | " in nxt
+                    or _PREREQ_STOP_SECTION_RE.match(nxt)
+                ):
+                    break
+                collected_items.append(nxt)
+                j += 1
+            i = j
+        else:
+            m_in = _PREREQ_INLINE_RE.match(ln)
+            if m_in:
+                body = m_in.group(1).strip()
+                if not body:
+                    j = i + 1
+                    while j < len(lines) and len(collected_items) < 4:
+                        nxt = lines[j]
+                        if (
+                            re.match(r"^#{1,4}\s+", nxt)
+                            or re.match(r"^Course\s+(?:Code|Title|Name)\s*[-–—:]", nxt, re.I)
+                            or " | " in nxt
+                            or _PREREQ_STOP_SECTION_RE.match(nxt)
+                        ):
+                            break
+                        collected_items.append(nxt)
+                        j += 1
+                    i = j
+                else:
+                    if not body.endswith(".") and i + 1 < len(lines):
+                        nxt = lines[i + 1]
+                        if (
+                            len(nxt) <= 180
+                            and not re.match(r"^#{1,4}\s+", nxt)
+                            and not _PREREQ_STOP_SECTION_RE.match(nxt)
+                            and " | " not in nxt
+                        ):
+                            body = f"{body} {nxt}"
+                            i += 1
+                    collected_items.append(body)
+                    i += 1
+            else:
+                i += 1
+                continue
+
+        if not collected_items:
+            continue
+
+        t_code = current_course_code or doc_target_code
+        t_norm = current_course_name or (f"{current_course_code} Course" if current_course_code else doc_target_norm)
+        t_surf = t_code or t_norm
+
+        for item in collected_items:
+            item_clean = re.sub(r"\s+", " ", item).strip()
+            if len(item_clean) < 4 or _PREREQ_NEGATION_RE.search(item_clean):
+                continue
+            quote_span = f"[Prerequisites] {item_clean[:260]}"
+            colon_idx = item_clean.find(": ")
+            if 0 < colon_idx <= 100:
+                lead_part = item_clean[:colon_idx].strip()
+                body_part = item_clean[colon_idx + 2:].strip()
+            elif len(item_clean) <= 100:
+                lead_part = item_clean
+                body_part = ""
+            else:
+                sent_parts = item_clean.split(". ", 1)
+                if len(sent_parts[0]) <= 120:
+                    lead_part = sent_parts[0].strip()
+                    body_part = sent_parts[1].strip() if len(sent_parts) > 1 else ""
+                else:
+                    lead_part = item_clean[:120].strip()
+                    body_part = item_clean[120:].strip()
+
+            item_emitted = 0
+            # 1. Explicit prerequisite course codes from lead (or start of body if none in lead)
+            codes = _extract_valid_course_codes(lead_part, target_code=t_code)
+            if not codes and body_part:
+                codes = _extract_valid_course_codes(body_part[:180], target_code=t_code)
+            for code in codes[:2]:
+                h_norm = f"{code} Course"
+                h_cid = stable_id("open_cpt", h_norm.lower())
+                if _emit_prereq(
+                    ConceptRef(h_cid, h_norm, "OPEN_DISCOVERED", "OPEN_DISCOVERED", code),
+                    t_norm,
+                    t_surf,
+                    quote_span,
+                    "explicit_prereq_section",
+                    0.85,
+                ):
+                    item_emitted += 1
+                    if item_emitted >= 3:
+                        break
+
+            # 2. Clean technical prerequisite concept phrases (INDEXED_REF first, then OPEN_DISCOVERED)
+            if item_emitted < 3:
+                for cref in _extract_prereq_concepts_from_lead(lead_part, max_items=2):
+                    if _emit_prereq(cref, t_norm, t_surf, quote_span, "explicit_prereq_section", 0.85):
+                        item_emitted += 1
+                        if item_emitted >= 3:
+                            break
+
     return concepts_out, edges_out
 
 
@@ -781,7 +1088,7 @@ def extract_syllabus_outline_graph(
                 h_ord = concept_first_order[prev_primary.concept_id]["order_idx"]
                 t_ord = concept_first_order[curr_primary.concept_id]["order_idx"]
                 if prev_primary.concept_id != curr_primary.concept_id and h_ord < t_ord:
-                    key = (prev_primary.concept_id, curr_primary.concept_id, "prerequisite_of")
+                    key = (prev_primary.concept_id, curr_primary.concept_id, "precedes_in_syllabus")
                     if key not in seen_triples:
                         seen_triples.add(key)
                         candidates.append({
@@ -793,7 +1100,7 @@ def extract_syllabus_outline_graph(
                             "tail_name": curr_primary.canonical_name,
                             "tail_domain": curr_primary.domain,
                             "tail_taxonomy_status": curr_primary.taxonomy_status,
-                            "relation_type": "prerequisite_of",
+                            "relation_type": "precedes_in_syllabus",
                             "evidence_channel": "SYLLABUS_SEQUENCE",
                             "entailment_prob": 0.78,
                             "contradiction_prob": 0.02,
@@ -954,6 +1261,46 @@ def extract_open_prose_relations(
     return hits
 
 
+def _extract_html_elem_text(elem: Any) -> str:
+    """Extract readable text from an HTML list item/definition, keeping bold/br title boundaries clear."""
+    has_break = elem.find(["br", "p", "div"]) is not None
+    if has_break:
+        raw_parts = [
+            re.sub(r"\s+", " ", part).strip()
+            for part in elem.get_text("\n", strip=True).splitlines()
+        ]
+        # Re-merge short inline fragments (from <a>, <b>, <span>) onto their logical line using block tags
+        segs: list[str] = []
+        buf: list[str] = []
+        for child in elem.children:
+            cname = getattr(child, "name", None)
+            if cname in ("br", "p", "div"):
+                if buf:
+                    s_cur = re.sub(r"\s+", " ", " ".join(buf)).strip()
+                    if s_cur:
+                        segs.append(s_cur)
+                    buf = []
+                if cname in ("p", "div"):
+                    s_blk = re.sub(r"\s+", " ", child.get_text(" ", strip=True)).strip()
+                    if s_blk:
+                        segs.append(s_blk)
+            else:
+                txt_c = child.get_text(" ", strip=True) if hasattr(child, "get_text") else str(child)
+                txt_c = re.sub(r"\s+", " ", txt_c).strip()
+                if txt_c:
+                    buf.append(txt_c)
+        if buf:
+            s_cur = re.sub(r"\s+", " ", " ".join(buf)).strip()
+            if s_cur:
+                segs.append(s_cur)
+        if not segs:
+            return ""
+        if len(segs) >= 2 and len(segs[0]) <= 110 and segs[0][-1] not in ".?!:;":
+            return f"{segs[0]}: {' '.join(segs[1:])}"
+        return " ".join(segs)
+    return re.sub(r"\s+", " ", elem.get_text(" ", strip=True)).strip()
+
+
 def extract_structured_text_from_html(path: Path) -> str:
     """Extract row-preserving syllabus text from HTML (keeps <tr> schedule rows intact with ' | ')."""
     from bs4 import BeautifulSoup
@@ -975,18 +1322,96 @@ def extract_structured_text_from_html(path: Path) -> str:
                 seen.add(row_txt)
                 lines.append(row_txt)
 
-    # Also capture non-table headings, paragraphs, and list items
+    # Preserve DOM reading order for non-table headings, paragraphs, and list items
     for elem in soup.find_all(["h1", "h2", "h3", "h4", "p", "li", "dd"]):
         if elem.find_parent("tr") is not None:
             continue
-        txt = re.sub(r"\s+", " ", elem.get_text(" ", strip=True)).strip()
-        if len(txt) < 15:
+        if elem.find("tr") is not None:
             continue
-        if txt not in seen:
-            seen.add(txt)
-            lines.append(txt)
+        if elem.name == "p" and elem.find_parent("li") is not None:
+            continue
+        if elem.name in ("h1", "h2", "h3", "h4"):
+            txt = re.sub(r"\s+", " ", elem.get_text(" ", strip=True)).strip()
+            if len(txt) < 3:
+                continue
+            out_line = f"## {txt}"
+        elif elem.name in ("li", "dd"):
+            txt = _extract_html_elem_text(elem)
+            if len(txt) < 4:
+                continue
+            out_line = txt
+        else:
+            txt = re.sub(r"\s+", " ", elem.get_text(" ", strip=True)).strip()
+            if len(txt) < 15:
+                continue
+            out_line = txt
+        if out_line not in seen:
+            seen.add(out_line)
+            lines.append(out_line)
 
     return "\n".join(lines)
+
+
+def _extract_pdf_with_pymupdf(path: Path) -> str:
+    """Extract course headers, Pre-requisite lines, and table-aligned Module rows via PyMuPDF."""
+    import fitz
+
+    doc = fitz.open(str(path))
+    out_lines: list[str] = []
+    in_course = False
+    in_module_table = False
+    for pg in doc:
+        page_lines = [re.sub(r"\s+", " ", l).strip() for l in (pg.get_text("text") or "").splitlines()]
+        page_lines = [l for l in page_lines if l]
+        has_mod_header = False
+        # Emit plain lines (skipping raw vertical module cells once inside a module table)
+        emitted_page_tbl_rows: list[str] = []
+        tabs = pg.find_tables()
+        for t in tabs.tables:
+            rows = t.extract()
+            if not rows or len(rows[0]) < 3:
+                continue
+            hdr0 = " ".join(str(c or "") for c in rows[0][:3]).lower()
+            is_headered_mod = "module" in hdr0 and "topic" in hdr0
+            if is_headered_mod:
+                in_module_table = True
+                has_mod_header = True
+            if is_headered_mod or (
+                in_course
+                and in_module_table
+                and len(rows[0]) >= 6
+                and any(re.fullmatch(r"[1-6]", str(r[0] or "").strip()) for r in rows)
+            ):
+                for r in rows:
+                    c0 = re.sub(r"\s+", " ", str(r[0] or "")).strip()
+                    c1 = re.sub(r"\s+", " ", str(r[1] or "")).strip()
+                    if re.fullmatch(r"[1-6]", c0) and len(c1) >= 4:
+                        c1 = re.sub(r"-\s+", "-", c1)
+                        emitted_page_tbl_rows.append(f"Module {c0}: {c1}")
+
+        skip_raw_after_mod = False
+        for ln in page_lines:
+            if re.search(r"Course\s+(?:Code|Title|Name)\s*[-–—:]", ln, re.I):
+                in_course = True
+                in_module_table = False
+                skip_raw_after_mod = False
+                out_lines.append(ln)
+                continue
+            if re.search(r"^(?:Text\s*Books?|References?)\s*:|^(?:Course\s+Outcomes|Study\s+Material|Course\s+Evaluation)\b", ln, re.I):
+                skip_raw_after_mod = False
+                if not re.match(r"^Course\s+Outcomes", ln, re.I):
+                    in_module_table = False
+                out_lines.append(ln)
+                continue
+            if re.fullmatch(r"Module(?:\s+No\.?)?", ln, re.I):
+                in_module_table = True
+                skip_raw_after_mod = True
+                continue
+            if not skip_raw_after_mod:
+                out_lines.append(ln)
+        if has_mod_header or emitted_page_tbl_rows:
+            out_lines.extend(emitted_page_tbl_rows)
+    return "\n".join(out_lines)
 
 
 def extract_structured_text_from_pdf(path: Path) -> str:
@@ -1001,6 +1426,13 @@ def extract_structured_text_from_pdf(path: Path) -> str:
         raw = "\n\n".join(pages)
     except Exception:
         pass
+    if not raw.strip():
+        try:
+            mu_txt = _extract_pdf_with_pymupdf(path)
+            if mu_txt.strip():
+                return mu_txt
+        except Exception:
+            pass
     if not raw.strip():
         for flags in (["-layout"], []):
             try:

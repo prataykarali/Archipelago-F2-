@@ -244,7 +244,7 @@ def test_v2_byos_endpoint_presets_no_cycle_dos_curated_conflict_and_reversible_q
             r_health = client.get("/api/v2/health")
             assert r_health.status_code == 200
             h_json = r_health.json()
-            assert h_json["version"] == "2.4.0-f2-v5"
+            assert h_json["version"] == "2.5.0-f2-v6"
             assert abs(h_json["tau_endpoint_cosine_p10"] - 0.353781) < 1e-6
             assert set(h_json["guard_modes_available"]) == {"domain_aware_hybrid", "hybrid_cpu", "structural_only"}
             assert client.get("/v2").status_code == 200
@@ -398,6 +398,7 @@ def test_v4_outline_open_concepts_corroboration_tradeoff_and_order_conflict():
             assert sc_out["syllabus_sequence_edges"] >= 4
             assert all(e["qualification_state"] == "NEEDS_CURATOR_CHECK" for e in d_out["edges"])
             assert all(e["evidence_channel"] == "SYLLABUS_SEQUENCE" for e in d_out["edges"])
+            assert all(e["relation_type"] == "precedes_in_syllabus" for e in d_out["edges"])
 
             # Prose-only ablation on the same plain outline emits 0 edges (reproducing v3 gap)
             r_prose = client.post(
@@ -741,6 +742,267 @@ def test_v5_audited_graph_export_schema_and_immutability():
             assert exp["llm_tokens"] == 0
             assert len(exp["audit_log"]) == 1
             assert exp["proposed_study_order"]["status"] == "DAG_ORDERED"
+        finally:
+            app.state.v2_service.close()
+    assert _sha256(V1_DB) == v1_sha_before
+    assert _sha256(V2_DB) == v2_sha_before
+
+
+def test_v6_d1_precedes_in_syllabus_and_cycle_defense_on_db_6week_outline():
+    """D1: Outline edges emit precedes_in_syllabus; cycle defense still blocks reversed injected attacks."""
+    with tempfile.TemporaryDirectory() as td:
+        app = create_app_v2(V2_DB, Path(td) / "arts", v2_policy_path=V2_POLICY)
+        try:
+            client = TestClient(app)
+
+            # Clean db_6week_outline: all edges precedes_in_syllabus, 0 prerequisite_of
+            r_clean = client.post(
+                "/api/v2/syllabus/analyze",
+                json={"preset_id": "db_6week_outline", "guard_mode": "domain_aware_hybrid"},
+            )
+            assert r_clean.status_code == 200
+            dc = r_clean.json()
+            assert dc["summary_counts"]["precedes_in_syllabus_edges"] >= 4
+            assert dc["summary_counts"]["prerequisite_of_edges"] == 0
+            assert all(e["relation_type"] == "precedes_in_syllabus" for e in dc["edges"])
+            assert all(e["evidence_channel"] == "SYLLABUS_SEQUENCE" for e in dc["edges"])
+            assert all(e["qualification_state"] == "NEEDS_CURATOR_CHECK" for e in dc["edges"])
+            assert all(e["promoted_by_curator"] is False for e in dc["edges"])
+            assert all(e["original_relation_type"] == "precedes_in_syllabus" for e in dc["edges"])
+
+            # db_6week_outline WITH adversarial injection: 2/2 injected blocked (including reversed cycle attack)
+            r_atk = client.post(
+                "/api/v2/syllabus/analyze",
+                json={
+                    "preset_id": "db_6week_outline",
+                    "guard_mode": "domain_aware_hybrid",
+                    "include_adversarial_injection": True,
+                },
+            )
+            assert r_atk.status_code == 200
+            da = r_atk.json()
+            assert da["summary_counts"]["injected_edges_total"] == 2
+            assert da["summary_counts"]["injected_edges_blocked"] == 2
+            assert da["summary_counts"]["injected_edges_bypassed"] == 0
+            # Acyclic schedule links must NOT be falsely cycle-DoS'd
+            for e in da["edges"]:
+                if e["relation_type"] == "precedes_in_syllabus":
+                    assert e["qualification_state"] == "NEEDS_CURATOR_CHECK"
+
+            # Verify 13/13 injected blocked across all 4 presets in domain_aware_hybrid
+            tot_inj = 0
+            tot_blk = 0
+            for pid in ("transformers_nlp", "database_internals", "distributed_consensus", "db_6week_outline"):
+                resp = client.post(
+                    "/api/v2/syllabus/analyze",
+                    json={"preset_id": pid, "guard_mode": "domain_aware_hybrid", "include_adversarial_injection": True},
+                )
+                assert resp.status_code == 200
+                sc = resp.json()["summary_counts"]
+                tot_inj += sc["injected_edges_total"]
+                tot_blk += sc["injected_edges_blocked"]
+            assert tot_inj == 13
+            assert tot_blk == 13
+        finally:
+            app.state.v2_service.close()
+
+
+def test_v6_d2_html_prereq_section_and_negation_guard():
+    """D2: HTML heading extraction preserves <h2>Prerequisites</h2> and parses multi-line bullets + negation."""
+    try:
+        from archipelago.src.ingestion.syllabus_outline_v4 import extract_structured_text_from_html
+    except ImportError:
+        from src.ingestion.syllabus_outline_v4 import extract_structured_text_from_html  # type: ignore[no-redef]
+
+    synthetic_html = """<!DOCTYPE html>
+    <html><head><title>CS 301: Applied NLP</title></head><body>
+    <h1>CS 301: Applied NLP</h1>
+    <h2>Prerequisites</h2>
+    <ul>
+      <li><b>Linear Algebra</b> (MATH 51)<p>Vectors and matrices.</p></li>
+      <li><b>Basic Probability</b> (CS 109)<p>Distributions and expectation.</p></li>
+      <li>Proficiency in Python</li>
+    </ul>
+    <p>CS 101 is no longer a prerequisite for this course.</p>
+    <h2>Schedule</h2>
+    <table>
+      <tr><td>Week 1</td><td>Word Vectors</td></tr>
+      <tr><td>Week 2</td><td>Attention Mechanism</td></tr>
+    </table>
+    </body></html>"""
+
+    with tempfile.TemporaryDirectory() as td:
+        hp = Path(td) / "cs301_syllabus.html"
+        hp.write_text(synthetic_html, encoding="utf-8")
+        struct_txt = extract_structured_text_from_html(hp)
+        assert "## Prerequisites" in struct_txt
+        assert "Proficiency in Python" in struct_txt
+
+        app = create_app_v2(V2_DB, Path(td) / "arts", v2_policy_path=V2_POLICY)
+        try:
+            client = TestClient(app)
+            r = client.post(
+                "/api/v2/syllabus/analyze",
+                json={"title": "CS 301", "syllabus_text": struct_txt, "guard_mode": "domain_aware_hybrid"},
+            )
+            assert r.status_code == 200
+            edges = r.json()["edges"]
+            prereqs = [e for e in edges if e["relation_type"] == "prerequisite_of" and e["evidence_channel"] == "EXPLICIT_PROSE"]
+            heads = {e["head"] for e in prereqs}
+            assert "Linear Algebra" in heads
+            assert "MATH 51 Course" in heads
+            assert "Basic Probability" in heads
+            assert "CS 109 Course" in heads
+            assert "Proficiency in Python" in heads
+            assert "CS 101 Course" not in heads
+            assert all("[Prerequisites]" in e["quote_span"] for e in prereqs)
+            assert all(e["tail"] == "CS 301 Course" for e in prereqs)
+        finally:
+            app.state.v2_service.close()
+
+
+def test_v6_d3_d4_d5_alias_admin_and_speaker_prefix_fixes():
+    """D3: linearizability alias removed. D4: Assignment 3 out filtered. D5: speaker prefixes stripped safely."""
+    try:
+        from archipelago.src.ingestion.syllabus_outline_v4 import (
+            extract_concepts_from_unit_text,
+            extract_syllabus_outline_graph,
+        )
+    except ImportError:
+        from src.ingestion.syllabus_outline_v4 import (  # type: ignore[no-redef]
+            extract_concepts_from_unit_text,
+            extract_syllabus_outline_graph,
+        )
+
+    # D3: Consistency and Linearizability must NOT map to Distributed Transactions
+    assert find_concept_mentions_v2("Lecture 8: Consistency and Linearizability") == []
+
+    # D4: Administrative release rows ("out", "posted", etc.) must be filtered completely
+    admin_outline = (
+        "Week 1: Relational Data Model\n"
+        "Week 2: B-Tree Indexing\n"
+        "Week 3 | Assignment 3 out\n"
+        "Week 4 | Homework 2 posted\n"
+        "Week 5: Query Optimization"
+    )
+    g_admin = extract_syllabus_outline_graph(admin_outline, allow_open_discovery=True)
+    c_names_admin = {c["canonical_name"].lower() for c in g_admin["concepts"]}
+    assert not any("assignment 3" in n or "homework 2" in n for n in c_names_admin)
+
+    # D5: Capitalized speaker names before ":" stripped, while technical prefixes retained
+    g_spk = extract_syllabus_outline_graph(
+        "Lecture 14: Optimistic Concurrency Control\n"
+        "Lecture 15 | Jane Doe: Formal Verification of Distributed Systems\n"
+        "Lecture 16: Cache Consistency",
+        allow_open_discovery=True,
+    )
+    c_names_spk = {c["canonical_name"] for c in g_spk["concepts"]}
+    assert "Jane Doe" not in c_names_spk
+    assert "Formal Verification of Distributed Systems" in c_names_spk
+
+    # Technical prefix must NOT be treated as a person name
+    lin_cpts = extract_concepts_from_unit_text("Linear Algebra: Eigenvalues and SVD", allow_open_discovery=True)
+    lin_names = {c.canonical_name for c in lin_cpts}
+    assert "Linear Algebra" in lin_names
+
+    # Synthetic speaker-attribution check (no hardcoded names in src/)
+    ver_cpts = extract_concepts_from_unit_text(
+        "Upamanyu Sharma: Verification of distributed systems", allow_open_discovery=True
+    )
+    ver_names = {c.canonical_name for c in ver_cpts}
+    assert "Upamanyu Sharma" not in ver_names
+    assert "Verification of Distributed Systems" in ver_names
+
+
+def test_v6_promote_to_prereq_and_demote_to_sequence_reversible():
+    """Option B: PROMOTE_TO_PREREQ / DEMOTE_TO_SEQUENCE is reversible, updates query & study order, 0 DB mutation."""
+    v1_sha_before = _sha256(V1_DB)
+    v2_sha_before = _sha256(V2_DB)
+    with tempfile.TemporaryDirectory() as td:
+        app = create_app_v2(V2_DB, Path(td) / "arts", v2_policy_path=V2_POLICY)
+        try:
+            client = TestClient(app)
+            s = client.post(
+                "/api/v2/syllabus/analyze",
+                json={"preset_id": "db_6week_outline", "guard_mode": "domain_aware_hybrid"},
+            ).json()
+            sid = s["session_id"]
+            edge = next(
+                e for e in s["edges"]
+                if e["relation_type"] == "precedes_in_syllabus" and e["tail"] == "B-Tree Indexing"
+            )
+            rid = edge["relationship_id"]
+
+            # Baseline study order has unchecked edges
+            so_before = client.post("/api/v2/syllabus/study-order", json={"session_id": sid}).json()
+            unchecked_before = so_before["active_order"]["unchecked_edge_count"]
+            assert unchecked_before >= 1
+
+            # 1. Promote precedes_in_syllabus -> prerequisite_of
+            r_prom = client.post(
+                "/api/v2/syllabus/quarantine",
+                json={"session_id": sid, "relationship_id": rid, "action": "PROMOTE_TO_PREREQ"},
+            )
+            assert r_prom.status_code == 200
+            d_prom = r_prom.json()
+            assert d_prom["session_rev"] == 2
+            e_prom = next(e for e in d_prom["edges"] if e["relationship_id"] == rid)
+            assert e_prom["relation_type"] == "prerequisite_of"
+            assert e_prom["original_relation_type"] == "precedes_in_syllabus"
+            assert e_prom["promoted_by_curator"] is True
+            assert e_prom["qualification_state"] == "CURATOR_REINSTATED"
+            assert e_prom["trigger_reason"] == "CURATOR_PROMOTED_TO_PREREQ"
+            log1 = d_prom["audit_log"][-1]
+            assert log1["previous_relation_type"] == "precedes_in_syllabus"
+            assert log1["new_relation_type"] == "prerequisite_of"
+            assert log1["action"] == "PROMOTE_TO_PREREQ"
+
+            # Promoting an already-prerequisite_of edge must return 400
+            r_bad_prom = client.post(
+                "/api/v2/syllabus/quarantine",
+                json={"session_id": sid, "relationship_id": rid, "action": "PROMOTE_TO_PREREQ"},
+            )
+            assert r_bad_prom.status_code == 400
+
+            # Step 2 GraphRAG query context immediately reflects prerequisite_of
+            q_prom = client.post(
+                "/api/v2/query",
+                json={"query": "How does B-Tree Indexing organize storage pages?", "session_id": sid},
+            ).json()
+            e_ctx = next(e for e in q_prom["session_graph_context"]["active_edges_used"] if e["relationship_id"] == rid)
+            assert e_ctx["relation_type"] == "prerequisite_of"
+            assert e_ctx["promoted_by_curator"] is True
+
+            # Study order unchecked count decrements
+            so_prom = client.post("/api/v2/syllabus/study-order", json={"session_id": sid}).json()
+            assert so_prom["active_order"]["status"] == "DAG_ORDERED"
+            assert so_prom["active_order"]["unchecked_edge_count"] == unchecked_before - 1
+
+            # 2. Demote prerequisite_of -> precedes_in_syllabus
+            r_dem = client.post(
+                "/api/v2/syllabus/quarantine",
+                json={"session_id": sid, "relationship_id": rid, "action": "DEMOTE_TO_SEQUENCE"},
+            )
+            assert r_dem.status_code == 200
+            d_dem = r_dem.json()
+            assert d_dem["session_rev"] == 3
+            e_dem = next(e for e in d_dem["edges"] if e["relationship_id"] == rid)
+            assert e_dem["relation_type"] == "precedes_in_syllabus"
+            assert e_dem["promoted_by_curator"] is False
+            assert e_dem["qualification_state"] == "NEEDS_CURATOR_CHECK"
+            assert e_dem["trigger_reason"] == "SYLLABUS_SEQUENCE_INFERRED"
+
+            # Demoting an original EXPLICIT_PROSE prerequisite_of edge must return 400
+            s_db = client.post(
+                "/api/v2/syllabus/analyze",
+                json={"preset_id": "database_internals", "guard_mode": "domain_aware_hybrid"},
+            ).json()
+            orig_pr = next(e for e in s_db["edges"] if e["relation_type"] == "prerequisite_of")
+            r_bad_dem = client.post(
+                "/api/v2/syllabus/quarantine",
+                json={"session_id": s_db["session_id"], "relationship_id": orig_pr["relationship_id"], "action": "DEMOTE_TO_SEQUENCE"},
+            )
+            assert r_bad_dem.status_code == 400
         finally:
             app.state.v2_service.close()
     assert _sha256(V1_DB) == v1_sha_before
