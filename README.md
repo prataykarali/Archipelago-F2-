@@ -2,7 +2,7 @@
 
 [![SIGIR 2027 Demo](https://img.shields.io/badge/Target-ACM%20SIGIR%202027%20Demos-1e3a8a)](sigir2027_v2/main.pdf)
 [![Zero LLM Tokens](https://img.shields.io/badge/Live%20CPU%20Demo-0%20LLM%20Tokens-0f766e)](https://archipelago-sigir.vercel.app/)
-[![Demo Video](https://img.shields.io/badge/Video-v4.0%20(2%3A26%2C%201080p)-6d28d9)](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027)
+[![Demo Video](https://img.shields.io/badge/Video-v4.0%20(2%3A17%2C%201080p)-6d28d9)](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027)
 [![Tests](https://img.shields.io/badge/Pytest-20%2F20%20Passed-166534)](tests/test_archipelago_f2_v2.py)
 
 **Archipelago F2** is a CPU-only upstream graph auditing, reversible quarantine, **Proposed Study Order** diff, and session-coupled sufficiency pre-flight workbench for academic GraphRAG (`0` LLM tokens, no answer generation, `26.1 ms` median / `44.5 ms` p95 local CPU across 720 runs). Visitors paste any course syllabus (outline or prose), inspect verbatim source-grounded links with honest review states, toggle screening modes, reverse any edge decision in one click, inspect how the **Proposed Study Order** and retrieved GraphRAG context update live, and export the audited graph JSON—without mutating the read-only canonical snapshot.
@@ -14,7 +14,7 @@
 | **Live Site Entry** | <https://archipelago-sigir.vercel.app/> | Main landing page → `Enter the chat →` → `/chat` (`Base #3`, `SCREENED` badges) |
 | **Live Syllabus Workbench (`/v2`)** | <https://archipelago-sigir.vercel.app/v2> | Light-theme BYOS screening, **Proposed Study Order** diff + JSON export, Step 2 coupled context |
 | **Live Knowledge Graph** | <https://archipelago-sigir.vercel.app/graph?mode=f2> | Interactive `Transformer Architecture` hub (active green vs. red-dashed quarantined), snapshot switcher |
-| **Narrated Demo Video (`v4.0-sigir2027`)** | <https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027> | 2:26 (`1920×1080 @ 30fps`), single-site walkthrough, male neural voice, ducked BGM, burned-in subtitles |
+| **Narrated Demo Video (`v4.0-sigir2027`)** | <https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027> | 2:17 (`137.24s`, `1920×1080 @ 30fps`), single-site walkthrough, male neural voice, ducked BGM, burned-in subtitles |
 | **Paper PDF (5 pages)** | [`sigir2027_v2/main.pdf`](sigir2027_v2/main.pdf) | Strict 4-page body + Page 5 References |
 | **EasyChair Abstract (1 page)** | [`sigir2027_v2/easychair_abstract.pdf`](sigir2027_v2/easychair_abstract.pdf) | Submission abstract (`main.tex` synced) |
 | **Technical Appendix** | [`docs/TECHNICAL_APPENDIX.md`](docs/TECHNICAL_APPENDIX.md) | Frozen thresholds, sensitivity sweeps, API endpoints, and provenance notes |
@@ -23,11 +23,11 @@
 
 ## Visual Walkthrough
 
-### Figure 1 — CPU-Only Pipeline & Live Interactive Knowledge Graph (`/graph?mode=f2`)
-![Archipelago F2 Architecture and Live Knowledge Graph](sigir2027_v2/figures/fig1_v5_architecture.png)
+### Figure 1 — CPU-Only Four-Stage Upstream Pipeline (`0` LLM Tokens)
+![Archipelago F2 Four-Stage CPU Pipeline](sigir2027_v2/figures/fig1_v5_architecture.png)
 
-### Figure 2 — Live Light-Theme `/v2` Walkthrough, Proposed Study Order Diff & 3-Mode Trade-Off
-![Live /v2 Walkthrough and 3-Mode Screening Trade-Off](sigir2027_v2/figures/fig2_v5_walkthrough_and_tradeoff.png)
+### Figure 2 — Live `/v2` Audit Queue & Proposed Study Order Snap-Back Diff
+![Live /v2 Audit Queue and Proposed Study Order Diff](sigir2027_v2/figures/fig2_v5_walkthrough_and_tradeoff.png)
 
 ### Figure 3 — Unseen Real Syllabi Generalization & Pre-Flight Sufficiency Boundary
 ![Unseen Syllabi and Pre-Flight Sufficiency Boundary](sigir2027_v2/figures/fig3_v5_unseen_and_sufficiency.png)
@@ -74,7 +74,7 @@
 
 ### 2. Unseen University Syllabi & Verbatim Blind-30 Human Audit
 
-- **6 unmodified public CS syllabi** (Stanford CS224N/CS276, Berkeley CS162/CS186, MIT 6.5840, UEM/IEM B.Tech PDF; zero URL/hash overlap): prose-only yields **`0`** edges (`0/6`), naive adjacent-row yields **`139`** (`52/139 = 37.4%` admin/exam noise), and filtered dual-channel recovers **`83`** auditable edges across `6/6` files (`80` outline-sequence, `3` CS186 course-code links).
+- **6 unmodified public CS syllabi** (Stanford CS224N/CS276, Berkeley CS162/CS186, MIT 6.5840, UEM/IEM B.Tech PDF; zero URL/hash overlap): the closed-catalog prose-only ablation (35 indexed concepts, no outline parser or open discovery) yields **`0`** edges (`0/6`, since five syllabi use tabular schedules and Berkeley CS186 uses out-of-catalog course codes), naive adjacent-row yields **`139`** (`52/139 = 37.4%` admin/exam noise), and filtered dual-channel with open discovery recovers **`83`** auditable candidates across `6/6` files (`80` outline-sequence across `5/6` files and `0` outline + `3` open-vocabulary course-code prose links on Berkeley CS186).
 - **Verbatim Blind-30 Human Audit** ([`v5_unseen_syllabi_blind_30_user_raw.csv`](eval_audit_human/v5_unseen_syllabi_blind_30_user_raw.csv), [`v5_blind_30_audit_user_raw_summary.json`](results/v5_blind_30_audit_user_raw_summary.json), `seed=2027`):
   - **`VALID`**: `2/30` (`6.7%`, 95% Wilson CI `[1.8%, 21.3%]` — `2/2` `EXPLICIT_PROSE`, `0/28` `SYLLABUS_SEQUENCE`)
   - **`AMBIGUOUS`**: `25/30` (`83.3%`, CI `[66.4%, 92.7%]` — `25/28 = 89.3%` of outline rows)
@@ -83,7 +83,7 @@
 
 ### 3. Reference Audit Provenance (Separate Protocols Reported Explicitly)
 
-- **Legacy Heuristic v1 Audit (Zero-AI Human Dual Audit, `n=142` non-poison):** `8/142` (`5.6%`) valid, `72/105` (`68.6%`) of active edges wrong, dual-overlap `n=50` `κ = 0.271` (binary `κ = 0.432`).
+- **Legacy Heuristic v1 Audit (`n=142` non-poison):** Zero-AI human dual adjudication (`eval_audit_human/round6_dual_audit/`): `8/142` (`5.6%`) valid, `72/105` (`68.6%`) of active edges wrong, dual-overlap `n=50` `κ = 0.271` (binary `κ = 0.432`); initial single-author pass (`eval_audit_human/HUMAN_AUDIT_SUMMARY_142.md`): `13/105` (`12.4%`) active valid, `50/105` (`47.6%`) active wrong.
 - **65-Item Pool (Human-Reviewed AI-Assisted Dual Audit, 100% human-adjudicated):** pooled `κ = 0.7581`; sentence-scoped v2 `13/23` (`56.5%`) valid; canonical Qwen2.5-7B-Instruct `10/42` (`23.8%`) valid (`10/242 = 4.1%` raw yield after `64` neither-canonical, `105` one-canonical, `15` self-loops).
 
 ### 4. Matched-Phrasing-60 Pre-Flight Sufficiency Boundary (0 Cue Bias)
