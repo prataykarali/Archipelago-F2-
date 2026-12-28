@@ -2,7 +2,7 @@
 
 [![SIGIR 2027 Demo](https://img.shields.io/badge/Target-ACM%20SIGIR%202027%20Demos-1e3a8a)](sigir2027_v2/main.pdf)
 [![Zero LLM Tokens](https://img.shields.io/badge/Live%20%2Fv2%20Demo-0%20LLM%20Tokens-0f766e)](https://archipelago-sigir.vercel.app/v2)
-[![Demo Video](https://img.shields.io/badge/Video-v4.0%20(1%3A51%2C%201080p)-6d28d9)](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027)
+[![Demo Video](https://img.shields.io/badge/Video-v4.0%20(1%3A42%2C%201080p%2C%20%2Fv2--only)-0f766e)](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027)
 [![Tests](https://img.shields.io/badge/Pytest-25%2F25%20Passed-166534)](tests/test_archipelago_f2_v2.py)
 
 **Archipelago F2** (`2.5.0-f2-v6`, manuscript **v7.0**) is a CPU-only upstream graph auditing, reversible quarantine, one-click **Promote → Prerequisite / Demote → Sequence**, **Proposed Study Order** diff, and session-coupled sufficiency pre-flight workbench for academic GraphRAG (`0` LLM tokens, **no answer generation**, `27.4 ms` median / `42.1 ms` p95 local CPU across 720 runs). The live **`/v2`** workbench is the zero-LLM-token SIGIR 2027 demonstration: visitors paste any course syllabus (outline or prose), inspect verbatim source-grounded links with honest review states, toggle screening modes, reverse any edge decision in one click, inspect how both the **Proposed Study Order** and GraphRAG retrieval context update live, and export the audited graph JSON (`schema_version: "archipelago-f2-audited-graph-v1"`)—without mutating the read-only canonical snapshot.
@@ -12,7 +12,7 @@
 | Resource | Link | What to Inspect |
 |---|---|---|
 | **Live Zero-LLM Workbench (`/v2`)** | <https://archipelago-sigir.vercel.app/v2> | Primary SIGIR 2027 demo: BYOS screening, **Promote/Demote**, **Proposed Study Order** diff + JSON export (`schema v1`), Step 2 coupled context (`SUPPORTED` / `INSUFFICIENT_ABSTAIN` / `CORPUS_GAP`) |
-| **Narrated Demo Video (`v4.0-sigir2027`)** | <https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027> | 1:51 (`111.16s`, `1920×1080 @ 30fps`, `h264`/`aac`) **`/v2`-only** zero-LLM-token walkthrough with synced Piper voiceover & burned-in captions |
+| **Narrated Demo Video (`v4.0-sigir2027`)** | <https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027> | 1:42 (`102.30s`, `1920×1080 @ 30fps`, `h264`/`aac`) **`/v2`-only** zero-LLM-token walkthrough with clean male neural narration (Kokoro `am_michael`, no BGM) & synced captions |
 | **Paper PDF (5 pages)** | [`sigir2027_v2/main.pdf`](sigir2027_v2/main.pdf) | Strict 4-page body + Page 5 References (synced with `manuscript/main.pdf`) |
 | **EasyChair Abstract (1 page)** | [`sigir2027_v2/easychair_abstract.pdf`](sigir2027_v2/easychair_abstract.pdf) | Submission abstract (`main.tex` synced) |
 | **Downstream Consumer Demo** | [`examples/graphrag_consumer_demo.py`](examples/graphrag_consumer_demo.py) | Standalone NetworkX GraphRAG context builder consuming exported JSON (`Rev #2` poisoned → `Rev #3` audited) |
@@ -28,22 +28,17 @@
 ### Figure 2 — Live `/v2` Audit Queue & Proposed Study Order Snap-Back Diff
 ![Live /v2 Audit Queue and Proposed Study Order Diff](sigir2027_v2/figures/fig2_v5_walkthrough_and_tradeoff.png)
 
-### Figure 3 — Unseen Real Syllabi Generalization (v6) & Pre-Flight Sufficiency Boundary
-![Unseen Syllabi and Pre-Flight Sufficiency Boundary](sigir2027_v2/figures/fig3_v6_unseen_and_sufficiency.png)
-
-### Direct Links to Full-Resolution Live Website Screenshots
-- Live Chat & Base #3 Snapshot (`/chat`, `Transformer Architecture`, `SCREENED` badge): [`fig_live_chat_f2.png`](sigir2027_v2/screenshots/fig_live_chat_f2.png)
+### Direct Links to Full-Resolution Live `/v2` Workbench Screenshots
 - Step 1 Screening (`Database Internals`, attack ON, `Domain-Aware Hybrid`): [`fig2a_db_attack_domain_aware.png`](sigir2027_v2/screenshots/fig2a_db_attack_domain_aware.png)
 - Step 1b **Proposed Study Order** (poisoned: `Raft Consensus` reinstated, `Query Optimization` `#3 → #4`): [`fig2_roadmap_poisoned.png`](sigir2027_v2/screenshots/fig2_roadmap_poisoned.png)
 - Step 1b **Proposed Study Order** (snapped back: `Raft Consensus` quarantined, `Query Optimization` `#4 → #3`): [`fig2_roadmap_snapped_back.png`](sigir2027_v2/screenshots/fig2_roadmap_snapped_back.png)
 - Step 2 Session-Coupled GraphRAG Context (`Rev #2` after quarantining `B-Tree ↔ LSM-Tree`): [`fig2b_db_after_quarantine.png`](sigir2027_v2/screenshots/fig2b_db_after_quarantine.png)
-- Live Knowledge Graph Explorer (`/graph?mode=f2`, `Transformer Architecture` hub): [`fig_live_graph_f2.png`](sigir2027_v2/screenshots/fig_live_graph_f2.png)
 
 ---
 
 ## Key Capabilities & Honest Review Semantics
 
-1. **Dual-Channel Extraction + Open Concepts:** Separates `EXPLICIT_PROSE` (`prerequisite_of`, voice-aware typed relations, multi-line `Prerequisites` sections, and course-code declarations) from `SYLLABUS_SEQUENCE` (`precedes_in_syllabus`, filtered weekly/module/lecture outlines) across 35 `INDEXED_REF` concepts plus `OPEN_DISCOVERED` phrase discovery. All `104/104` unseen-syllabus edges cleanly enter `NEEDS_CURATOR_CHECK` (`0` false hub-burst quarantines).
+1. **Dual-Channel Extraction + Open Concepts:** Separates `EXPLICIT_PROSE` (`prerequisite_of`, voice-aware typed relations, multi-line `Prerequisites` sections, and course-code declarations) from `SYLLABUS_SEQUENCE` (`precedes_in_syllabus`, filtered weekly/module/lecture outlines) across 35 `INDEXED_REF` concepts plus `OPEN_DISCOVERED` phrase discovery. Evaluated on **6 development syllabi** (`104/104` edges, blind-30 dual-peer fidelity **`28/30 = 93.3% VALID`**: `8/8` prose prerequisites, `20/22` schedule links) and **4 fresh frozen held-out university syllabi** (`25/25` edges across `4/4` files, `0` false quarantines; blind packet in [`eval_audit_human/v6_heldout_syllabi/`](eval_audit_human/v6_heldout_syllabi/)), plus a standalone NetworkX downstream consumer proof ([`examples/graphrag_consumer_demo.py`](examples/graphrag_consumer_demo.py)).
 2. **Honest Automated States (Never Auto-Stamped `VERIFIED`):**
    - Single-source automated and `SYLLABUS_SEQUENCE` (`precedes_in_syllabus`) edges → `NEEDS_CURATOR_CHECK` (reversible one-click **Promote → Prerequisite / Demote → Sequence**)
    - Exact matches to the 13 curated reference edges → `SCREENED_ACTIVE` (`CURATED_CORROBORATED`)
@@ -121,9 +116,6 @@ PYTHONPATH=.. pytest -q tests/test_archipelago_f2.py tests/test_archipelago_f2_v
 
 # 3. Run standalone downstream GraphRAG consumer proof (0 LLM tokens)
 python3 examples/graphrag_consumer_demo.py
-
-# 4. Rebuild Figure 3 (v6) from verified JSON outputs
-PYTHONNOUSERSITE=1 python3 scripts/generate_v6_fig3.py
 ```
 
 ## Immutable Protected Snapshot Checksums
@@ -131,5 +123,3 @@ PYTHONNOUSERSITE=1 python3 scripts/generate_v6_fig3.py
 - `data/db/archipelago_f2_canonical.sqlite`: `25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50`
 - `data/db/archipelago_f2_v2.sqlite`: `a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c`
 - `data/db/v2_endpoint_guard_artifact.json`: `32ea22daf5b1e58cbdde415f5baf6a975abfeb35ebbed0ffbe850788e5eee01e`
-
-*Demo video BGM credit:* Music: Sascha Ende, `ende.app` (CC BY 4.0).
