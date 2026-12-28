@@ -3,9 +3,9 @@
 [![SIGIR 2027 Demo](https://img.shields.io/badge/Target-ACM%20SIGIR%202027%20Demos-1e3a8a)](sigir2027_v2/main.pdf)
 [![Zero LLM Tokens](https://img.shields.io/badge/Live%20CPU%20Demo-0%20LLM%20Tokens-0f766e)](https://archipelago-sigir.vercel.app/)
 [![Demo Video](https://img.shields.io/badge/Video-v4.0%20(2%3A17%2C%201080p)-6d28d9)](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027)
-[![Tests](https://img.shields.io/badge/Pytest-20%2F20%20Passed-166534)](tests/test_archipelago_f2_v2.py)
+[![Tests](https://img.shields.io/badge/Pytest-24%2F24%20Passed-166534)](tests/test_archipelago_f2_v2.py)
 
-**Archipelago F2** is a CPU-only upstream graph auditing, reversible quarantine, **Proposed Study Order** diff, and session-coupled sufficiency pre-flight workbench for academic GraphRAG (`0` LLM tokens, no answer generation, `26.1 ms` median / `44.5 ms` p95 local CPU across 720 runs). Visitors paste any course syllabus (outline or prose), inspect verbatim source-grounded links with honest review states, toggle screening modes, reverse any edge decision in one click, inspect how the **Proposed Study Order** and retrieved GraphRAG context update live, and export the audited graph JSON—without mutating the read-only canonical snapshot.
+**Archipelago F2** (`2.5.0-f2-v6`) is a CPU-only upstream graph auditing, reversible quarantine, one-click **Promote → Prerequisite / Demote → Sequence**, **Proposed Study Order** diff, and session-coupled sufficiency pre-flight workbench for academic GraphRAG (`0` LLM tokens, no answer generation, `26.5 ms` median / `44.7 ms` p95 local CPU across 720 runs). Visitors paste any course syllabus (outline or prose), inspect verbatim source-grounded links with honest review states, toggle screening modes, reverse any edge decision in one click, inspect how the **Proposed Study Order** and retrieved GraphRAG context update live, and export the audited graph JSON—without mutating the read-only canonical snapshot.
 
 ## Reviewer Quick-Review Links (No Login or API Keys)
 
@@ -29,8 +29,8 @@
 ### Figure 2 — Live `/v2` Audit Queue & Proposed Study Order Snap-Back Diff
 ![Live /v2 Audit Queue and Proposed Study Order Diff](sigir2027_v2/figures/fig2_v5_walkthrough_and_tradeoff.png)
 
-### Figure 3 — Unseen Real Syllabi Generalization & Pre-Flight Sufficiency Boundary
-![Unseen Syllabi and Pre-Flight Sufficiency Boundary](sigir2027_v2/figures/fig3_v5_unseen_and_sufficiency.png)
+### Figure 3 — Unseen Real Syllabi Generalization (v6) & Pre-Flight Sufficiency Boundary
+![Unseen Syllabi and Pre-Flight Sufficiency Boundary](sigir2027_v2/figures/fig3_v6_unseen_and_sufficiency.png)
 
 ### Direct Links to Full-Resolution Live Website Screenshots
 - Live Chat & Base #3 Snapshot (`/chat`, `Transformer Architecture`, `SCREENED` badge): [`fig_live_chat_f2.png`](sigir2027_v2/screenshots/fig_live_chat_f2.png)
@@ -67,19 +67,18 @@
 |---|---:|---:|---:|---:|---:|---:|
 | Structural-Only | 27/27 (100%) | 6/13 (46%) | 25/26 | 8/8 | 1/6 (+3*) | 23/23 (100%) |
 | Strict Global (no corrob.) | — | — | 26/26 | 8/8 | 3/6 (+2*) | 20/23 (87%) |
-| Strict Global + Corrob. | 21/27 (78%) | 12/13 (92%) | **26/26** | 8/8 | **3/6 (+2*)** | 21/23 (91%) |
+| Strict Global + Corrob. | 22/27 (81%) | 12/13 (92%) | **26/26** | 8/8 | **3/6 (+2*)** | 21/23 (91%) |
 | **Domain-Aware Hybrid (Default)** | **26/27 (96%)** | **13/13 (100%)** | 25/26 | 8/8 | 2/6 (+3*) | **23/23 (100%)**† |
 
 *All modes block `24/24` Sybil `4×3` edges via passage-normalized burst gating. \*Bypassed dispersed edges flagged `CONTESTED_ACTIVE` (1 unflagged in hybrid/strict). †Includes 2 same-domain soft warnings.*
 
-### 2. Unseen University Syllabi & Verbatim Blind-30 Human Audit
+### 2. Unseen University Syllabi & v5 → v6 Blind-30 Human Audits
 
-- **6 unmodified public CS syllabi** (Stanford CS224N/CS276, Berkeley CS162/CS186, MIT 6.5840, UEM/IEM B.Tech PDF; zero URL/hash overlap): the closed-catalog prose-only ablation (35 indexed concepts, no outline parser or open discovery) yields **`0`** edges (`0/6`, since five syllabi use tabular schedules and Berkeley CS186 uses out-of-catalog course codes), naive adjacent-row yields **`139`** (`52/139 = 37.4%` admin/exam noise), and filtered dual-channel with open discovery recovers **`83`** auditable candidates across `6/6` files (`80` outline-sequence across `5/6` files and `0` outline + `3` open-vocabulary course-code prose links on Berkeley CS186).
-- **Verbatim Blind-30 Human Audit** ([`v5_unseen_syllabi_blind_30_user_raw.csv`](eval_audit_human/v5_unseen_syllabi_blind_30_user_raw.csv), [`v5_blind_30_audit_user_raw_summary.json`](results/v5_blind_30_audit_user_raw_summary.json), `seed=2027`):
-  - **`VALID`**: `2/30` (`6.7%`, 95% Wilson CI `[1.8%, 21.3%]` — `2/2` `EXPLICIT_PROSE`, `0/28` `SYLLABUS_SEQUENCE`)
-  - **`AMBIGUOUS`**: `25/30` (`83.3%`, CI `[66.4%, 92.7%]` — `25/28 = 89.3%` of outline rows)
-  - **`WRONG`**: `3/30` (`10.0%`, CI `[3.5%, 25.6%]` — `S05` alias mismatch, `S06` `Assignment 3 Out`, `S29` lecturer `Upamanyu Sharma`)
-  - **Non-wrong (`VALID + AMBIGUOUS`)**: `27/30` (`90.0%`, CI `[74.4%, 96.5%]`)
+- **6 unmodified public CS syllabi** (Stanford CS224N/CS276, Berkeley CS162/CS186, MIT 6.5840, UEM/IEM B.Tech PDF; zero URL/hash overlap): closed-catalog prose-only yields **`0`** edges (`0/6`), naive adjacent-row yields **`140`** (`52/140 = 37.1%` admin/exam noise), and **v6** dual-channel extraction recovers **`104`** auditable edges across `6/6` files (`77` `precedes_in_syllabus` on `5/6` files + `27` `EXPLICIT_PROSE` `prerequisite_of` on **`4/6` files**: CS186, CS224N, CS276, UEM/IEM PDF).
+- **v6 Dual-Annotator Blind-30 Audit** ([`v6_blind_30_adjudicated.csv`](eval_audit_human/v6_unseen_syllabi/v6_blind_30_adjudicated.csv), [`v6_blind_30_audit_summary.json`](results/v6_blind_30_audit_summary.json), `seed=2027`):
+  - **Pre-adjudication agreement**: `26/30` (**86.7%**), 3-class Cohen's `κ = 0.4444`, binary `κ = 0.4286` (Annotator A: `27/30` VALID; Annotator B: `25/30` VALID).
+  - **Final adjudicated**: **`28/30` (`93.3%`, CI `[78.7%, 98.2%]`) `VALID`** (`8/8` `EXPLICIT_PROSE`, `20/22` `SYLLABUS_SEQUENCE`), **`1/30` (`3.3%`) `AMBIGUOUS`** (`S02`), **`1/30` (`3.3%`) `WRONG`** (`S01`: *vector space model* alias mismatch → *Linear Algebra*).
+- **Pre-fix v5 Blind-30 Baseline** ([`v5_unseen_syllabi_blind_30_user_raw.csv`](eval_audit_human/v5_unseen_syllabi_blind_30_user_raw.csv), preserved untouched): `83` edges (`80` outline, `3` course-code prose); `2/30` (`6.7%`) `VALID`, `25/30` (`83.3%`) `AMBIGUOUS`, `3/30` (`10.0%`) `WRONG` (`S05`, `S06`, `S29`).
 
 ### 3. Reference Audit Provenance (Separate Protocols Reported Explicitly)
 
