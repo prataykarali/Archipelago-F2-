@@ -10,7 +10,7 @@
 
 \begin{document}
 \begin{center}
-  {\Large\bfseries Archipelago F2: Interactive Syllabus Graph Auditing, Reversible CPU Quarantine, and Session-Coupled Sufficiency Gating for Academic GraphRAG}\\[6pt]
+  {\Large\bfseries Archipelago F2: Interactive Syllabus Graph Auditing and Reversible CPU Quarantine for Academic GraphRAG}\\[6pt]
   {\normalsize Pratay Karali}\\
   {\small Institute of Engineering and Management (IEM), New Town, Kolkata, West Bengal, India}\\
   {\small \texttt{pratay.karali2005@gmail.com}}\\[4pt]
@@ -21,10 +21,10 @@
 \hrule
 \vspace{10pt}
 
-\noindent\textbf{Archipelago F2} is a CPU-only upstream graph auditing, reversible curation, and session-coupled pre-flight workbench for academic Graph-based Retrieval-Augmented Generation (GraphRAG) (zero LLM tokens, no answer generation, $27.4\text{ ms}$ median local CPU). Existing GraphRAG assistants present unreviewed extracted links as authoritative curriculum structure, leaving instructors unable to audit noisy syllabus triples, catch cycles, or see how edits alter retrieval. Built around one workflow---\emph{paste a syllabus or notes, inspect verbatim quotes with honest audit states, quarantine, reinstate, or promote any sequence link to a prerequisite in one click, and watch both a student's topological Proposed Study Order and GraphRAG retrieval context update live}---Archipelago F2 separates explicit prerequisites (\texttt{prerequisite\_of}) from filtered schedules (\texttt{precedes\_in\_syllabus}) with open-concept discovery and three live triage modes without mutating the read-only snapshot. Across six unmodified university syllabi (prose-only: 0 edges), dual-channel extraction recovers 104 auditable edges (77 \texttt{precedes\_in\_syllabus} on 5/6; 27 \texttt{EXPLICIT\_PROSE} \texttt{prerequisite\_of} on 4/6). In a blind 30-edge dual-human audit (86.7\% agree, $\kappa{=}0.4444$), adjudication yields \textbf{28/30 (93.3\%) \texttt{VALID}} (8/8 prose, 20/22 sequence), 1/30 \texttt{AMBIGUOUS}, and 1/30 \texttt{WRONG}---up from 2/30 \texttt{VALID}, 25/30 \texttt{AMBIGUOUS}, 3/30 \texttt{WRONG} in pre-fix v5.
+\noindent\textbf{Archipelago F2} (Framework v2) is a CPU-only upstream graph auditing and reversible curation workbench for academic Graph-based Retrieval-Augmented Generation (GraphRAG) (zero LLM tokens, no answer generation, $27.4\text{ ms}$ median local CPU). Existing GraphRAG assistants index unreviewed syllabus triples as authoritative curriculum structure, leaving instructors unable to catch noisy schedule links, resolve prerequisite cycles, or preview how graph edits change retrieval. Built around one interactive loop---\emph{paste a syllabus or notes, inspect verbatim quotes with honest review states, quarantine, reinstate, or promote any schedule link in one click, and watch both a student's topological Proposed Study Order and GraphRAG retrieval context update live}---Archipelago F2 separates explicit prerequisites (\texttt{prerequisite\_of}) from filtered schedule order (\texttt{precedes\_in\_syllabus}) with open-concept discovery and three live triage modes without mutating its read-only reference snapshot. Across six development university syllabi (prose-only baseline: 0 edges), dual-channel extraction recovers 104 auditable edges (77 schedule-order links on 5/6 files; 27 explicit prose prerequisites on 4/6). In a blind 30-edge audit by two independent CS peers (86.7\% raw agreement, $\kappa{=}0.4444$, jointly adjudicated without the author), extraction fidelity reaches \textbf{28/30 (93.3\%) \texttt{VALID}} (8/8 explicit prerequisites, 20/22 schedule links), 1/30 \texttt{AMBIGUOUS}, and 1/30 \texttt{WRONG}. Frozen on four fresh held-out university syllabi, the extractor recovers 25 edges across 4/4 files with 0 false quarantines while transparently surfacing HTML calendar parsing noise for curator review.
 
 \vspace{8pt}
-\noindent\textbf{Keywords:} Interactive GraphRAG Auditing; Syllabus Graph Extraction; Reversible Quarantine; Pre-Flight Query Sufficiency; Academic Search Demonstrations.
+\noindent\textbf{Keywords:} Interactive GraphRAG Auditing; Syllabus Graph Extraction; Reversible Quarantine; Academic Search Demonstrations.
 
 \vspace{8pt}
 \noindent\textbf{Public Demonstration Links:}

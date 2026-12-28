@@ -1,0 +1,51 @@
+{
+  "consumer": "Standalone NetworkX GraphRAG Context Builder (0 LLM tokens)",
+  "exported_schema_version": "archipelago-f2-audited-graph-v1",
+  "target_query": "What foundational topics must a student master before Query Optimization?",
+  "quarantined_edge": "Raft Consensus --prerequisite_of--> B-Tree Indexing",
+  "quarantine_toggle_ms": 0.085,
+  "before_quarantine_poisoned": {
+    "schema_version": "archipelago-f2-audited-graph-v1",
+    "session_rev": 2,
+    "target_concept": "Query Optimization",
+    "subgraph_nodes": [
+      "Raft Consensus",
+      "B-Tree Indexing",
+      "Relational Data Model",
+      "Query Optimization"
+    ],
+    "subgraph_edge_count": 4,
+    "retrieved_passages_total": 8,
+    "off_domain_contaminated_passages": 2,
+    "off_domain_concepts": [
+      "Raft Consensus"
+    ],
+    "prompt_words": 384,
+    "prompt_chars": 2783
+  },
+  "after_quarantine_audited": {
+    "schema_version": "archipelago-f2-audited-graph-v1",
+    "session_rev": 3,
+    "target_concept": "Query Optimization",
+    "subgraph_nodes": [
+      "B-Tree Indexing",
+      "Relational Data Model",
+      "Query Optimization"
+    ],
+    "subgraph_edge_count": 3,
+    "retrieved_passages_total": 6,
+    "off_domain_contaminated_passages": 0,
+    "off_domain_concepts": [],
+    "prompt_words": 287,
+    "prompt_chars": 2108
+  },
+  "delta": {
+    "nodes_removed": [
+      "Raft Consensus"
+    ],
+    "edges_removed": 1,
+    "off_domain_passages_removed": 2,
+    "prompt_words_saved": 97,
+    "prompt_chars_saved": 675
+  }
+}

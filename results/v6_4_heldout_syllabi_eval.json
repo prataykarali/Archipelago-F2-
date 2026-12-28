@@ -1,0 +1,136 @@
+{
+  "protocol": "frozen_v6_1_commit_65a7e6fe_zero_edits_a_priori_4_universities",
+  "commit_sha": "65a7e6fef66e8db4c26c7a05d2f81820452c6959",
+  "frozen_code_sha256": {
+    "src/ingestion/pipeline_v2.py": "1704b5dbbcd03af01fbca678f16c0cb57c812d6250b446b60d9690ee249e5d3c",
+    "src/ingestion/syllabus_outline_v4.py": "e611caf5922979f55ed3a6d8d669e7449c26c605310abdd78901c11ecae716b3",
+    "src/api/syllabus_v2.py": "6d638b9069c911aec4ab45b8ba24859909df44e9a33da9b4480851723f25e6e8",
+    "src/inference/orchestrator_v2.py": "d558069dbd7f1abedd85a9829be815d338a649b60bdd81fce0ee60ee12043e50"
+  },
+  "total_files": 4,
+  "total_prose_only_edges": 0,
+  "total_naive_baseline_edges": 30,
+  "total_naive_admin_exam_noise_edges": 15,
+  "pct_naive_admin_exam_noise": 50.0,
+  "total_v6_edges": 25,
+  "v6_channels": {
+    "SYLLABUS_SEQUENCE": 20,
+    "EXPLICIT_PROSE": 5
+  },
+  "v6_relation_types": {
+    "precedes_in_syllabus": 20,
+    "contrasts_with": 2,
+    "prerequisite_of": 3
+  },
+  "v6_states": {
+    "NEEDS_CURATOR_CHECK": 25
+  },
+  "per_file": [
+    {
+      "filename": "uw_cse444_calendar.html",
+      "source_url": "https://courses.cs.washington.edu/courses/cse444/24sp/calendar/calendar.html",
+      "bytes": 18915,
+      "sha256": "b709d936888e4ebeef380ad52efa72d626b99d2ae28ed1493ea67fa8416b8362",
+      "prose_only_edges": 0,
+      "naive_outline_baseline": {
+        "rows_detected": 0,
+        "edges_count": 0,
+        "edges_touching_admin_or_exam_rows": 0,
+        "pct_admin_exam_noise": 0.0
+      },
+      "v6_total_edges": 11,
+      "v6_precedes_in_syllabus": 9,
+      "v6_explicit_prose_prereq": 2,
+      "v6_channels": {
+        "SYLLABUS_SEQUENCE": 9,
+        "EXPLICIT_PROSE": 2
+      },
+      "v6_relation_types": {
+        "precedes_in_syllabus": 9,
+        "contrasts_with": 2
+      },
+      "v6_states": {
+        "NEEDS_CURATOR_CHECK": 11
+      },
+      "v6_latency_ms": 81.32
+    },
+    {
+      "filename": "cornell_cs4780_sp24.html",
+      "source_url": "https://www.cs.cornell.edu/courses/cs4780/2024sp/",
+      "bytes": 26578,
+      "sha256": "c4b7e28fef653e75f65f78095eafa52c75dd4d1cf1e8362d0279901509bcc1dc",
+      "prose_only_edges": 0,
+      "naive_outline_baseline": {
+        "rows_detected": 32,
+        "edges_count": 30,
+        "edges_touching_admin_or_exam_rows": 15,
+        "pct_admin_exam_noise": 50.0
+      },
+      "v6_total_edges": 1,
+      "v6_precedes_in_syllabus": 0,
+      "v6_explicit_prose_prereq": 1,
+      "v6_channels": {
+        "EXPLICIT_PROSE": 1
+      },
+      "v6_relation_types": {
+        "prerequisite_of": 1
+      },
+      "v6_states": {
+        "NEEDS_CURATOR_CHECK": 1
+      },
+      "v6_latency_ms": 131.16
+    },
+    {
+      "filename": "berkeley_cs188_sp24.html",
+      "source_url": "https://inst.eecs.berkeley.edu/~cs188/archive/sp24/",
+      "bytes": 42479,
+      "sha256": "f62a3622e5bd668d9e97ba64717cd1db893ab7ec2282eeaf9a90b5ffba339e0f",
+      "prose_only_edges": 0,
+      "naive_outline_baseline": {
+        "rows_detected": 0,
+        "edges_count": 0,
+        "edges_touching_admin_or_exam_rows": 0,
+        "pct_admin_exam_noise": 0.0
+      },
+      "v6_total_edges": 11,
+      "v6_precedes_in_syllabus": 11,
+      "v6_explicit_prose_prereq": 0,
+      "v6_channels": {
+        "SYLLABUS_SEQUENCE": 11
+      },
+      "v6_relation_types": {
+        "precedes_in_syllabus": 11
+      },
+      "v6_states": {
+        "NEEDS_CURATOR_CHECK": 11
+      },
+      "v6_latency_ms": 117.57
+    },
+    {
+      "filename": "stanford_cs229_home.html",
+      "source_url": "https://cs229.stanford.edu/",
+      "bytes": 17701,
+      "sha256": "bb8878d763416ce5085785d57af17b9c53b7db5c6dc2a35adeee79aacbdecf7e",
+      "prose_only_edges": 0,
+      "naive_outline_baseline": {
+        "rows_detected": 0,
+        "edges_count": 0,
+        "edges_touching_admin_or_exam_rows": 0,
+        "pct_admin_exam_noise": 0.0
+      },
+      "v6_total_edges": 2,
+      "v6_precedes_in_syllabus": 0,
+      "v6_explicit_prose_prereq": 2,
+      "v6_channels": {
+        "EXPLICIT_PROSE": 2
+      },
+      "v6_relation_types": {
+        "prerequisite_of": 2
+      },
+      "v6_states": {
+        "NEEDS_CURATOR_CHECK": 2
+      },
+      "v6_latency_ms": 71.61
+    }
+  ]
+}

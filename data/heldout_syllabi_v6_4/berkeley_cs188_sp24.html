@@ -1,0 +1,644 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head><script async='' type='text/javascript' src='https://siteimproveanalytics.com/js/siteanalyze_6294756.js'></script>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="/~cs188/sp24/assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="/~cs188/sp24/assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+.site-nav ul li a {
+  background-image: none;
+}
+
+  </style>
+
+  
+
+  
+    <script src="/~cs188/sp24/assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="/~cs188/sp24/assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+  <link rel="icon" href="/~cs188/sp24/favicon.ico" type="image/x-icon">
+
+
+
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>CS 188 Spring 2024 | Introduction to Artificial Intelligence at UC Berkeley</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="CS 188 Spring 2024" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Introduction to Artificial Intelligence at UC Berkeley" />
+<meta property="og:description" content="Introduction to Artificial Intelligence at UC Berkeley" />
+<link rel="canonical" href="https://inst.eecs.berkeley.edu/~cs188/sp24/" />
+<meta property="og:url" content="https://inst.eecs.berkeley.edu/~cs188/sp24/" />
+<meta property="og:site_name" content="CS 188 Spring 2024" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="CS 188 Spring 2024" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","description":"Introduction to Artificial Intelligence at UC Berkeley","headline":"CS 188 Spring 2024","name":"CS 188 Spring 2024","url":"https://inst.eecs.berkeley.edu/~cs188/sp24/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link rel="preload" href="/~cs188/sp24/assets/css/just-the-docs-dark.css" as="style" />
+
+<!-- Intentionally duplicates the default theme stylesheet so there's a fallback when changing themes -->
+<link id="jtdThemeCSS" rel="stylesheet" href="/~cs188/sp24/assets/css/just-the-docs-default.css">
+
+<script>
+  /* Script to enable persistent dark mode. */
+
+  jtd.getTheme = function() {
+    var cssFileHref = (document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]')).getAttribute('href');
+    return cssFileHref.substring(cssFileHref.lastIndexOf('-') + 1, cssFileHref.length - 4);
+  }
+
+  jtd.setTheme = function(theme) {
+    var cssFile = document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]');
+    cssFile.setAttribute('href', cssFile.getAttribute('href').replace(jtd.getTheme(), theme));
+  }
+
+  let toggleDark = () => {
+    let setDark = jtd.getTheme() !== 'dark';
+    jtd.setTheme(setDark ? 'dark' : 'default');
+    localStorage.setItem('darkMode', String(setDark));
+  };
+
+  /* Read local storage state. */
+  if (localStorage.getItem('darkMode') === 'true') {
+    toggleDark();
+  }
+</script>
+
+<!-- Script for LaTeX rendering. -->
+<link rel="stylesheet" href="/~cs188/sp24/assets/katex/katex.min.css">
+<script defer src="/~cs188/sp24/assets/katex/katex.min.js"></script>
+<script>
+function renderKaTeX() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true},
+    ],
+  });
+}
+</script>
+<script defer src="/~cs188/sp24/assets/katex/contrib/auto-render.min.js" onload="renderKaTeX();"></script>
+
+
+</head>
+
+<body><div role='presentation' style='position: absolute; top: 0; left: 0; display: flex; flex-direction: column; height: 100vh;'><div id='inst-xxx-archived-banner' role='complementary' style='flex: none; border: 1px solid orange; padding: 1em; background-color: yellow;'><p style='padding: 0; margin: 0; line-height: 1.5; color: black; font-family: sans-serif; font-size: medium;'>This page is archived.  It is kept only for reference purposes, so it is no longer being updated and may not meet accessibility standards.  If you need this content in a different format, please email <a href='mailto:inst@eecs.berkeley.edu' style='color: #00e; text-decoration: underline; font-weight: normal;'>inst@eecs.berkeley.edu</a>. <button style='line-height: 1.5; color: black; font-family: sans-serif; font-size: medium;' onclick='document.body.replaceChildren(...document.getElementById("inst-xxx-archived-content-wrapper").childNodes);'>Hide this message</button></p></div><div role='presentation' style='contain: strict; contain-intrinsic-height: 100vh; contain-intrinsic-width: 100vw; flex: 0 1 100vh; overflow-y: hidden;'><div role='presentation' style='height: 100%; overflow-y: scroll; position: relative;'><div id='inst-xxx-archived-content-wrapper' role='presentation'><script type='text/javascript'>window.addEventListener('load', (event) => { const bodyStyle = window.getComputedStyle(document.body); const wrapperStyle = document.getElementById('inst-xxx-archived-content-wrapper').style; wrapperStyle.position = bodyStyle.position; wrapperStyle.boxSizing = bodyStyle.boxSizing; wrapperStyle.margin = bodyStyle.margin; wrapperStyle.padding = bodyStyle.padding; });</script>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  <div class="side-bar">
+  <div class="site-header" role="banner">
+    <a href="/~cs188/sp24/" class="site-title lh-tight">
+  CS 188 Spring 2024
+
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Toggle menu" aria-pressed="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div><nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="/~cs188/sp24/exam/" class="nav-list-link">Exam Logistics</a>
+  </li><li class="nav-list-item"><a href="/~cs188/sp24/calendar/" class="nav-list-link">Calendar</a>
+  </li><li class="nav-list-item"><a href="/~cs188/sp24/policies/" class="nav-list-link">Policies</a>
+  </li><li class="nav-list-item"><a href="/~cs188/sp24/resources/" class="nav-list-link">Resources</a>
+  </li><li class="nav-list-item"><a href="/~cs188/sp24/staff/" class="nav-list-link">Staff</a>
+  </li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="toggle items in Projects category" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+    </button><a href="/~cs188/sp24/projects/" class="nav-list-link">Projects</a><ul class="nav-list"><li class="nav-list-item"><a href="/~cs188/sp24/projects/proj0/" class="nav-list-link">Project 0</a>
+        </li><li class="nav-list-item"><a href="/~cs188/sp24/projects/proj1/" class="nav-list-link">Project 1</a>
+        </li><li class="nav-list-item"><a href="/~cs188/sp24/projects/proj2/" class="nav-list-link">Project 2</a>
+        </li><li class="nav-list-item"><a href="/~cs188/sp24/projects/proj3/" class="nav-list-link">Project 3</a>
+        </li><li class="nav-list-item"><a href="/~cs188/sp24/projects/proj4/" class="nav-list-link">Project 4</a>
+        </li><li class="nav-list-item"><a href="/~cs188/sp24/projects/proj5/" class="nav-list-link">Project 5</a>
+        </li><li class="nav-list-item"><a href="/~cs188/sp24/projects/proj6/" class="nav-list-link">Project 6</a>
+        </li></ul>
+  </li></ul>
+
+  
+</nav>
+
+
+  
+  
+    <footer class="site-footer">
+      This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+    </footer>
+  
+</div>
+
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search CS 188 Spring 2024" aria-label="Search CS 188 Spring 2024" autocomplete="off">
+    <label for="search-input" class="search-label"><svg viewBox="0 0 24 24" class="search-icon"><use xlink:href="#svg-search"></use></svg></label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+    <nav aria-label="Auxiliary" class="aux-nav">
+  <ul class="aux-nav-list">
+    
+      <li class="aux-nav-list-item">
+        <a href="#" class="site-button"
+          
+        >
+          Dark Mode
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://edstem.org/us/courses/53090" class="site-button"
+          
+        >
+          Ed
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://cs188-oh.apps.cs61a.org/" class="site-button"
+          
+        >
+          OH Queue
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdIVsw-XMblea5a1mbamHeFLql20eTVE8HmNJzKXU_JzHtl2g/viewform" class="site-button"
+          
+        >
+          Extensions Form
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeTblOdJkV-8iQaM7-V5B9mBKElbn5zmb2Ovdpp5r7Y9I3IFQ/viewform" class="site-button"
+          
+        >
+          Attendance Form
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfaKOOcAjG3KXTalojLnT-7n9rg7rHTqP8K_7DvrKN5O73PTQ/viewform" class="site-button"
+          
+        >
+          Discussion Attendance Form
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdHvjOKF9NnH8qKjkdQzLdedPC6nDXXpsQHe5ByccvcYraweA/viewform" class="site-button"
+          
+        >
+          Feedback Form
+        </a>
+      </li>
+    
+  </ul>
+</nav>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <p class="warning">
+This site is outdated! For the latest content, please visit the <a href="https://inst.eecs.berkeley.edu/~cs188/fa24/">Fall 2024 website</a>
+</p>
+<p><img align="right" alt="CS188 Robot Waving" width="200px" src="assets/images/logo.png" /></p>
+<h1 id="cs-188-spring-2024">
+  
+  
+    <a href="#cs-188-spring-2024" class="anchor-heading" aria-labelledby="cs-188-spring-2024"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> CS 188 Spring 2024
+  
+  
+</h1>
+    
+<h2 id="announcements">
+  
+  
+    <a href="#announcements" class="anchor-heading" aria-labelledby="announcements"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Announcements
+  
+  
+</h2>
+    
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#announcements" class="anchor-heading" aria-labelledby="announcements"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Week 16 Announcements
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+    May 17
+    
+  </span>
+  <div>
+    <p>Thanks for a great semester!</p>
+
+  </div>
+</div>
+
+<p><a href="/~cs188/sp24/announcements/" class="btn btn-outline fs-3">Past announcements</a></p>
+<h2 id="calendar">
+  
+  
+    <a href="#calendar" class="anchor-heading" aria-labelledby="calendar"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Calendar
+  
+  
+</h2>
+    
+
+<p><a href="#week-31" class="btn btn-outline fs-3">Skip to current week</a></p>
+
+<div><div>
+  <div class="table-wrapper"><table><thead>
+      <th style="width:3%">Wk.</th>
+      <th style="width:8%">Date</th>
+      <th style="width:29%">Lecture<br />(<a href="https://drive.google.com/drive/folders/1Hq9T1J8d49wyqGuM7IBX7TNNZWQ-q419">pptx files</a>, <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">recordings</a>)</th>
+      <th style="width:12%">Readings<br /><a href="http://aima.cs.berkeley.edu/">(AIMA, 4th ed.)</a></th>
+      <th style="width:18%">Discussion</th>
+      <th style="width:15%">Homework</th>
+      <th style="width:15%">Project</th>
+    </thead><tbody><tr><td class="" rowspan="2" id="week-02">1</td><td class=" border-hack">Tue<br />Jan 16</td><td class="" rowspan="1">1. Intro to AI, Rational Agents (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec01.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=NG3MHjcvk2A&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1">Ch. 1, 2<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note01.pdf">Note 1</a></td><td class="" rowspan="2">No discussion</td>
+<td class="" rowspan="3">HW0  [optional]
+  <br />
+  (due Tue, Jan 23)<br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/3940135">Part A</a></td><td class="" rowspan="2"><a href="/~cs188/sp24/projects/proj0/">Project 0</a> [optional]
+  <br />
+  (due Fri, Jan 19)</td></tr><tr><td class=" border-hack">Thu<br />Jan 18</td><td class="" rowspan="1">2. Search: State Spaces, Uninformed Search (Michael)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec02.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=PU6VQbV49_g&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1">Ch. 3.1-3.4<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note02.pdf">Note 2</a></td></tr><tr><td class="is-even" rowspan="2" id="week-03">2</td><td class="is-even border-hack">Tue<br />Jan 23</td><td class="is-even" rowspan="1">3. Search: Informed Search - A* and Heuristics (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec03.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=zRFZwAUQT8U&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="is-even" rowspan="1">Ch. 3.5-3.6<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note03.pdf">Note 3</a></td><td class="is-even" rowspan="2">1. Uninformed Search<br /><a href="/~cs188/sp24/assets/discussions/disc01-regular.pdf">Worksheet</a> / <a href="/~cs188/sp24/assets/discussions/disc01-regular-sols.pdf">Solutions</a>&nbsp;/ <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg5QEzQreJyK2ZhE2WRICNt1">Video</a><br />
+    <a href="/~cs188/sp24/assets/discussions/disc01-examprep.pdf">Exam Prep</a> / <a href="/~cs188/sp24/assets/discussions/disc01-examprep-sols.pdf">Solutions</a></td>
+<td class="is-even" rowspan="4"><a href="/~cs188/sp24/projects/proj1/">Project 1</a> 
+  <br />
+  (due Fri, Feb 2)</td></tr><tr><td class="is-even border-hack">Thu<br />Jan 25</td><td class="is-even" rowspan="1">4. Search: Local Search (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec04.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=Wqmd_i0coLc&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="is-even" rowspan="1">Ch. 4.1-4.2<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note04.pdf">Note 4</a></td><td class="is-even" rowspan="2">HW1 
+  <br />
+  (due Tue, Jan 30)<br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/3977424">Part A</a><br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/3977560">Part B</a><br />
+  <a href="assets/hw/hw01-sols.pdf">Solutions</a></td></tr><tr><td class="" rowspan="2" id="week-04">3</td><td class=" border-hack">Tue<br />Jan 30</td><td class="" rowspan="1">5. Games: Trees, Minimax, Pruning (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec05.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=h8Tz4knj-vM&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1">Ch. 8.1-8.2<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note05.pdf">Note 5</a></td><td class="" rowspan="2">2. Informed Search<br /><a href="/~cs188/sp24/assets/discussions/disc02-regular.pdf">Worksheet</a> / <a href="/~cs188/sp24/assets/discussions/disc02-regular-sols.pdf">Solutions</a>&nbsp;/ <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg4g0vbfKKwsgBhQmXhotRww">Video</a><br />
+    <a href="/~cs188/sp24/assets/discussions/disc02-examprep.pdf">Exam Prep</a> / <a href="/~cs188/sp24/assets/discussions/disc02-examprep-sols.pdf">Solutions</a>&nbsp;/ <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg4n05OnM6K5IJ3bfi_01UnL">Video</a></td>
+</tr><tr><td class=" border-hack">Thu<br />Feb 01</td><td class="" rowspan="1">6. Games: Expectimax, Monte Carlo Tree Search (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec06.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=_-xH1CAfoxM&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1">Ch. 6.1<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note06.pdf">Note 6</a></td><td class="" rowspan="1">
+</td></tr><tr><td class="is-even" rowspan="2" id="week-05">4</td><td class="is-even border-hack">Tue<br />Feb 06</td><td class="is-even" rowspan="1">7. Logic: Propositional Logic and Planning (Michael)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec07.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=WVaBk3ldQIo&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="is-even" rowspan="1">Ch. 7.1-7.4<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note07.pdf">Note 7</a></td><td class="is-even" rowspan="2">3. Games<br /><a href="/~cs188/sp24/assets/discussions/disc03-regular.pdf">Worksheet</a> / <a href="/~cs188/sp24/assets/discussions/disc03-regular-sols.pdf">Solutions</a>&nbsp;/ <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg4m5Q6ksPoNiorBJLM1xaRN">Video</a><br />
+    <a href="/~cs188/sp24/assets/discussions/disc03-examprep.pdf">Exam Prep</a> / <a href="/~cs188/sp24/assets/discussions/disc03-examprep-sols.pdf">Solutions</a>&nbsp;/ <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg4zikrZdT2TD1-jCnWX08RA">Video</a></td>
+<td class="is-even" rowspan="2">HW2 
+  <br />
+  (due Thu, Feb 8)<br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4027143/">Part A</a><br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4027160/">Part B</a><br />
+  <a href="assets/hw/hw02-sols.pdf">Solutions</a></td><td class="" rowspan="4"><a href="/~cs188/sp24/projects/proj2/">Project 2</a> 
+  <br />
+  (due Fri, Feb 16)</td></tr><tr><td class="is-even border-hack">Thu<br />Feb 08</td><td class="is-even" rowspan="1">8. Logic: Logical Inference, Theorem Proving, Boolean Satisfiability, DPLL (Michael)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec08.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=09RkMHtqUP0&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="is-even" rowspan="1">Ch. 7.5-7.7, 8.1-8.2<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note08.pdf">Note 8</a></td></tr><tr><td class="" rowspan="2" id="week-06">5</td><td class=" border-hack">Tue<br />Feb 13</td><td class="" rowspan="1">9. Logic: First Order Logic (Michael)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec09.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=fiE-oT3FPms&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1">Ch. 8.3-8.4<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note09.pdf">Note 9</a></td><td class="" rowspan="2">4. Logic<br /><a href="/~cs188/sp24/assets/discussions/disc04-regular.pdf">Worksheet</a> / <a href="/~cs188/sp24/assets/discussions/disc04-regular-sols.pdf">Solutions</a><br />
+    <a href="/~cs188/sp24/assets/discussions/disc04-examprep.pdf">Exam Prep</a> / <a href="/~cs188/sp24/assets/discussions/disc04-examprep-sols.pdf">Solutions</a>&nbsp;/ <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg5cHp9FAUG8uyvrmvgUMsEw">Video</a></td>
+<td class="" rowspan="1">
+</td></tr><tr><td class=" border-hack">Thu<br />Feb 15</td><td class="" rowspan="1">10. Intro to Probability (Michael)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec10.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=rzcZqPAeWVs&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1">Ch. 13.1<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note10.pdf">Note 10</a></td><td class="is-even" rowspan="2">HW3 
+  <br />
+  (due Tue, Feb 20)<br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4093049/">Part A</a><br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4093025">Part B</a><br />
+  <a href="assets/hw/hw03-sols.pdf">Solutions</a></td></tr><tr><td class="is-even" rowspan="2" id="week-07">6</td><td class="is-even border-hack">Tue<br />Feb 20</td><td class="is-even" rowspan="1">11. Bayes Nets: Bayesian Networks (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec11.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=lJ7nHubyahw&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="is-even" rowspan="1">Ch. 13.2<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note11.pdf">Note 11</a></td><td class="is-even" rowspan="2">5. Probability, BN Intro<br /><a href="/~cs188/sp24/assets/discussions/disc05-regular.pdf">Worksheet</a> / <a href="/~cs188/sp24/assets/discussions/disc05-regular-sols.pdf">Solutions</a><br />
+    <a href="/~cs188/sp24/assets/discussions/disc05-examprep.pdf">Exam Prep</a> / <a href="/~cs188/sp24/assets/discussions/disc05-examprep-sols.pdf">Solutions</a></td>
+<td class="is-even" rowspan="3"><a href="/~cs188/sp24/projects/proj3/">Project 3</a> 
+  <br />
+  (due Tue, Feb 27)</td></tr><tr><td class="is-even border-hack">Thu<br />Feb 22</td><td class="is-even" rowspan="1">12. Bayes Nets: Inference (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec12.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=FW9XbSGcR4Q&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="is-even" rowspan="1">Ch. 13.3<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note12.pdf">Note 12</a></td><td class="" rowspan="3">HW4 
+  <br />
+  (due Fri, Mar 1)<br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4146733/">Part A</a><br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4146817">Part B</a><br />
+  <a href="assets/hw/hw04-sols.pdf">Solutions</a></td></tr><tr><td class="" rowspan="2" id="week-08">7</td><td class=" border-hack">Tue<br />Feb 27</td><td class="" rowspan="1">13. Bayes Nets: Sampling (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec13.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=DkgxBR_43AI&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1">Ch. 13.4<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note13.pdf">Note 13</a></td><td class="" rowspan="2">6. Bayes Nets<br /><a href="/~cs188/sp24/assets/discussions/disc06-regular.pdf">Worksheet</a> / <a href="/~cs188/sp24/assets/discussions/disc06-regular-sols.pdf">Solutions</a>&nbsp;/ <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg6KtGQxBH6rxJ2DTCnnJg0A">Video</a><br />
+    <a href="/~cs188/sp24/assets/discussions/disc06-examprep.pdf">Exam Prep</a> / <a href="/~cs188/sp24/assets/discussions/disc06-examprep-sols.pdf">Solutions</a>&nbsp;/ <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg6nryPiqT9Nm0xFWFFZK7yb">Video</a></td>
+</tr><tr><td class=" border-hack">Thu<br />Feb 29</td><td class="" rowspan="1">14. HMMs: Markov Chains, HMMs (Michael)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec14.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=Hw8uDHUPhWE&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1">Ch. 14.1-14.5<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note14.pdf">Note 14</a></td><td class="" rowspan="2"></td></tr><tr><td class="is-even" rowspan="2" id="week-09">8</td><td class="is-even border-hack">Tue<br />Mar 05</td><td class="is-even" rowspan="1"><p>Midterm (7pm-9pm PT)</p>
+<br />
+<!----></td>
+<td class="is-even" rowspan="1"></td><td class="is-even" rowspan="2">7. No Discussion (Midterm)</td>
+<td class="is-even" rowspan="1">
+</td></tr><tr><td class="is-even border-hack">Thu<br />Mar 07</td><td class="is-even" rowspan="1">15. HMMs (Forward Algorithm, Viterbi Algorithm), Dynamic Bayes Nets, Particle Filtering (Michael)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec15.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=U5eAXW7LsMI&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="is-even" rowspan="1">Ch. 16.1-16.3<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note15.pdf">Note 15</a></td><td class="" rowspan="2">HW5 
+  <br />
+  (due Wed, Mar 13)<br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4205135/">Part A</a><br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4205138/">Part B</a><br />
+  <a href="assets/hw/hw05-sols.pdf">Solutions</a></td><td class="is-even" rowspan="5"><a href="/~cs188/sp24/projects/proj4/">Project 4</a> 
+  <br />
+  (due Fri, Mar 22)</td></tr><tr><td class="" rowspan="2" id="week-10">9</td><td class=" border-hack">Tue<br />Mar 12</td><td class="" rowspan="1">16. Utility Theory, Rationality, Decision Networks, VPI (Michael)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec16.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=hY3JEKiCcOU&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1">Ch. 16.1-16.3<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note16.pdf">Note 16</a></td><td class="" rowspan="2">8. HMMs, Particle Filtering<br /><a href="/~cs188/sp24/assets/discussions/disc08-regular.pdf">Worksheet</a> / <a href="/~cs188/sp24/assets/discussions/disc08-regular-sols.pdf">Solutions</a>&nbsp;/ <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg5taKUkSy5Ak3XzO5HPjpfC">Video</a><br />
+    <a href="/~cs188/sp24/assets/discussions/disc08-examprep.pdf">Exam Prep</a> / <a href="/~cs188/sp24/assets/discussions/disc08-examprep-sols.pdf">Solutions</a>&nbsp;/ <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg5pXpjfbnRcCED0Spn8efRn">Video</a></td>
+</tr><tr><td class=" border-hack">Thu<br />Mar 14</td><td class="" rowspan="1">17. MDPs: States, Values, Policies, Q-values (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec17.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=i2hHZRhzy-k&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1">Ch. 16.5-16.7<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note17.pdf">Note 17</a></td><td class="is-even" rowspan="2">HW6 
+  <br />
+  (due Tue, Mar 19)<br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4232700/">Part A</a><br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4232714">Part B</a><br />
+  <a href="assets/hw/hw06-sols.pdf">Solutions</a></td></tr><tr><td class="is-even" rowspan="2" id="week-11">10</td><td class="is-even border-hack">Tue<br />Mar 19</td><td class="is-even" rowspan="1">18. MDPs: Dynamic Programming (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec18.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=JAado8hvJI0&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="is-even" rowspan="1">Ch. 17.2<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note18.pdf">Note 18</a></td><td class="is-even" rowspan="2">9. MDPs<br /><a href="/~cs188/sp24/assets/discussions/disc09-regular.pdf">Worksheet</a> / <a href="/~cs188/sp24/assets/discussions/disc09-regular-sols.pdf">Solutions</a>&nbsp;/ <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg5lUeK8MOsB7F8fJMcQAxpd">Video</a><br />
+    <a href="/~cs188/sp24/assets/discussions/disc09-examprep.pdf">Exam Prep</a> / <a href="/~cs188/sp24/assets/discussions/disc09-examprep-sols.pdf">Solutions</a>&nbsp;/ <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg7INVfewu9X9PomPUXSVKS6">Video</a></td>
+</tr><tr><td class="is-even border-hack">Thu<br />Mar 21</td><td class="is-even" rowspan="1">19. ML: Machine Learning I (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec19.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=wCSP8VF4d08&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="is-even" rowspan="1">Ch. 19.1-19.3<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note19.pdf">Note 19</a></td><td class="" rowspan="2">
+</td></tr><tr><td class="" rowspan="2" id="week-12">11</td><td class=" border-hack">Tue<br />Mar 26</td><td class="" rowspan="2"><p>Spring Break</p>
+<br />
+<!----></td>
+<td class="" rowspan="2"></td><td class="" rowspan="2"></td>
+<td class="" rowspan="3"></td></tr><tr><td class=" border-hack">Thu<br />Mar 28</td><td class="is-even" rowspan="2">HW7 
+  <br />
+  (due Tue, Apr 2)<br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4256795/">Part A</a><br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4256825">Part B</a><br />
+  <a href="assets/hw/hw07-sols.pdf">Solutions</a></td></tr><tr><td class="is-even" rowspan="2" id="week-13">12</td><td class="is-even border-hack">Tue<br />Apr 02</td><td class="is-even" rowspan="1">20. ML: Machine Learning II (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec20.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=En7O-JQoYGw&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="is-even" rowspan="1">Ch. 20.1-20.6<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note20.pdf">Note 20</a></td><td class="is-even" rowspan="2">10. Naive Bayes, Perceptrons<br /><a href="/~cs188/sp24/assets/discussions/disc10-regular.pdf">Worksheet</a> / <a href="/~cs188/sp24/assets/discussions/disc10-regular-sols.pdf">Solutions</a><br />
+    <a href="/~cs188/sp24/assets/discussions/disc10-examprep.pdf">Exam Prep</a> / <a href="/~cs188/sp24/assets/discussions/disc10-examprep-sols.pdf">Solutions</a>&nbsp;/ <a href="https://www.youtube.com/playlist?list=PLp8QV47qJEg76yohZ3gCY8VfVnB02UJeE">Video</a></td>
+</tr><tr><td class="is-even border-hack">Thu<br />Apr 04</td><td class="is-even" rowspan="1">21. ML: Machine Learning III (Michael)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec21.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=QTRcQflmp5s&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="is-even" rowspan="1">Ch. 19.6<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note21.pdf">Note 21</a></td><td class="" rowspan="2">HW8 
+  <br />
+  (due Tue, Apr 9)<br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4317140/">Part A</a><br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4317141">Part B</a><br />
+  <a href="assets/hw/hw08-sols.pdf">Solutions</a></td><td class="is-even" rowspan="4"><a href="/~cs188/sp24/projects/proj5/">Project 5</a> 
+  <br />
+  (due Tue, Apr 16)</td></tr><tr><td class="" rowspan="2" id="week-14">13</td><td class=" border-hack">Tue<br />Apr 09</td><td class="" rowspan="1">22. ML: Neural Networks (Michael)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec22.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=VtHxqXiQF8g&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1">Ch. 21.1-21.5<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note22.pdf">Note 22</a></td><td class="" rowspan="2">11. Machine Learning, Neural Networks<br /><a href="/~cs188/sp24/assets/discussions/disc11-regular.pdf">Worksheet</a> / <a href="/~cs188/sp24/assets/discussions/disc11-regular-sols.pdf">Solutions</a><br />
+    <a href="/~cs188/sp24/assets/discussions/disc11-examprep.pdf">Exam Prep</a> / <a href="/~cs188/sp24/assets/discussions/disc11-examprep-sols.pdf">Solutions</a></td>
+</tr><tr><td class=" border-hack">Thu<br />Apr 11</td><td class="" rowspan="1">23. RL: Bandits &amp; Recommendation Systems (Michael)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec23.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=u65uDsdMBwo&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1"></td><td class="is-even" rowspan="2">HW9 
+  <br />
+  (due Tue, Apr 16)<br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4346677/">Part A</a><br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4346678/">Part B</a><br />
+  <a href="assets/hw/hw09-sols.pdf">Solutions</a></td></tr><tr><td class="is-even" rowspan="2" id="week-15">14</td><td class="is-even border-hack">Tue<br />Apr 16</td><td class="is-even" rowspan="1">24. RL: Reinforcement Learning I (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec24.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=zB2zrBG9Ox0&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="is-even" rowspan="1">Ch. 22.1-22.6<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note24.pdf">Note 24</a></td><td class="is-even" rowspan="2">12. Neural Networks, Bandits<br /><a href="/~cs188/sp24/assets/discussions/disc12-regular.pdf">Worksheet</a> / <a href="/~cs188/sp24/assets/discussions/disc12-regular-sols.pdf">Solutions</a><br />
+    <a href="/~cs188/sp24/assets/discussions/disc12-examprep.pdf">Exam Prep</a> / <a href="/~cs188/sp24/assets/discussions/disc12-examprep-sols.pdf">Solutions</a></td>
+</tr><tr><td class="is-even border-hack">Thu<br />Apr 18</td><td class="is-even" rowspan="1">25. RL: Reinforcement Learning II (Cam)<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec25.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=nNsOyTWxcXA&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="is-even" rowspan="1">Ch. 22.1-22.6<br />
+  <a href="/~cs188/sp24/assets/notes/cs188-sp24-note25.pdf">Note 25</a></td><td class="" rowspan="2">HW10 
+  <br />
+  (due Tue, Apr 23)<br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4376289/">Part A</a><br />
+  <a href="https://www.gradescope.com/courses/705026/assignments/4376290/">Part B</a><br />
+  <a href="assets/hw/hw10-sols.pdf">Solutions</a></td><td class="" rowspan="3"><a href="/~cs188/sp24/projects/proj6/">Project 6</a> 
+  <br />
+  (due Fri, Apr 26)</td></tr><tr><td class="" rowspan="2" id="week-16">15</td><td class=" border-hack">Tue<br />Apr 23</td><td class="" rowspan="1">26. Miscellaneous: AI Existential Safety<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec26.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=vZBurv4uPoI&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1"></td><td class="" rowspan="2">13. Reinforcement Learning<br /><a href="/~cs188/sp24/assets/discussions/disc13-regular.pdf">Worksheet</a> / <a href="/~cs188/sp24/assets/discussions/disc13-regular-sols.pdf">Solutions</a><br />
+    <a href="/~cs188/sp24/assets/discussions/disc13-examprep.pdf">Exam Prep</a> / <a href="/~cs188/sp24/assets/discussions/disc13-examprep-sols.pdf">Solutions</a></td>
+</tr><tr><td class=" border-hack">Thu<br />Apr 25</td><td class="" rowspan="1">27. Miscellaneous: Large Language Models<br />
+<!----><a href="/~cs188/sp24/assets/lectures/cs188-sp24-lec27.pdf">Slides</a>&nbsp;/ <a href="https://www.youtube.com/watch?v=EEMP1AlPpaI&amp;list=PLp8QV47qJEg67UTShQ4er4RYQ3rOeDKxv">Recording</a></td>
+<td class="" rowspan="1"></td><td class="is-even" rowspan="1">
+</td></tr><tr><td class="is-even" rowspan="1" id="week-18">16</td><td class="is-even border-hack">Thu<br />May 09</td><td class="is-even" rowspan="1"><p>Final (3pm-6pm PT)</p>
+<br />
+<!----></td>
+<td class="is-even" rowspan="1"></td><td class="is-even" rowspan="2"></td>
+<td class="" rowspan="2"></td><td class="is-even" rowspan="1"></td></tr></tbody>
+  </table></div>
+</div>
+</div>
+
+          
+
+          
+        </main>
+        
+
+  <hr>
+  <footer>
+    
+
+    <script>
+(function() {
+  var navList = document.querySelector('.aux-nav-list');
+  if (!navList || !navList.firstElementChild) return;
+  var darkToggle = navList.firstElementChild;
+  darkToggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    toggleDark();
+  });
+})();
+</script>
+
+<script src="/~cs188/sp24/assets/js/jquery.min.js"></script>
+<!--
+June 2024 - looks like the copy button got merged, bless
+https://just-the-docs.com/docs/ui-components/code/#copy-button
+
+<script src="/~cs188/sp24/assets/js/clipboard.min.js"></script>
+<script>
+// adapted from https://stackoverflow.com/a/48078807/1217368
+// Waiting for https://github.com/just-the-docs/just-the-docs/pull/945
+$(document).ready(function () {
+  $('pre.highlight').each(function (i) {
+    // create an id for the current code section
+    var currentId = 'codeBlock' + i
+
+    // find the code section and add the id to it
+    var codeSection = $(this).find('code')
+    codeSection.attr('id', currentId)
+
+    // now create the button, setting the clipboard target to the id
+    var btn = document.createElement('a')
+    btn.setAttribute('type', 'btn')
+    btn.setAttribute('class', 'badge badge-light btn-copy-code')
+    btn.setAttribute('data-clipboard-target', '#' + currentId)
+    btn.innerHTML = '<i class="fal fa-copy"></i> Copy'
+    $(this).after(btn)
+  })
+
+  new ClipboardJS('.btn-copy-code')
+})
+</script>
+-->
+
+<script src="/~cs188/sp24/assets/js/tocbot.min.js"></script>
+<script>
+// Tries to mirror the HTML TOC
+tocbot.init({
+  tocSelector: '.js-toc',
+  contentSelector: '.main-content',
+  headingSelector: 'h2, h3',
+  ignoreSelector: '.no_toc',
+  hasInnerContainers: true,
+  linkClass: 'nav-list-link',
+  activeLinkClass: 'active',
+  listClass: 'nav-list',
+  listItemClass: 'nav-list-item',
+  activeListItemClass: 'active',
+  collapseDepth: 3,
+  scrollSmooth: false,
+});
+</script>
+
+
+    
+  </footer>
+
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</div></div></div></div></body>
+</html>
+
