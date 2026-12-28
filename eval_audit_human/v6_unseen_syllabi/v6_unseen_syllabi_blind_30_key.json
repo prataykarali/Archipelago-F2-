@@ -241,8 +241,8 @@
       "evidence_channel": "EXPLICIT_PROSE",
       "head_taxonomy_status": "INDEXED_REF",
       "tail_taxonomy_status": "OPEN_DISCOVERED",
-      "qualification_state": "REVERSIBLY_QUARANTINED",
-      "trigger_reason": "POISON_HUB_BURST",
+      "qualification_state": "NEEDS_CURATOR_CHECK",
+      "trigger_reason": "OPEN_VOCAB_UNINDEXED",
       "endpoint_cosine": null,
       "quote_span": "[Prerequisites] College Calculus, Linear Algebra (e.g. MATH 51, CME 100): You should be comfortable taking (multivariable) derivatives and understanding matrix/vector notation and operations."
     },
@@ -331,8 +331,8 @@
       "evidence_channel": "EXPLICIT_PROSE",
       "head_taxonomy_status": "OPEN_DISCOVERED",
       "tail_taxonomy_status": "OPEN_DISCOVERED",
-      "qualification_state": "REVERSIBLY_QUARANTINED",
-      "trigger_reason": "POISON_HUB_BURST",
+      "qualification_state": "NEEDS_CURATOR_CHECK",
+      "trigger_reason": "OPEN_VOCAB_UNINDEXED",
       "endpoint_cosine": null,
       "quote_span": "[Prerequisites] College Calculus, Linear Algebra (e.g. MATH 51, CME 100): You should be comfortable taking (multivariable) derivatives and understanding matrix/vector notation and operations."
     },

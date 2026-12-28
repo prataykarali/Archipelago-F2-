@@ -1008,16 +1008,36 @@ class ArchipelagoIngestionEngineV2:
         cid_to_dom = CONCEPT_DOMAIN_BY_ID_V2
         base_limit = int(self.policy["poison_single_source_deg_limit"])
 
+        _STRUCTURED_COURSE_PREREQ_RULES = frozenset({
+            "explicit_course_prerequisite",
+            "explicit_prereq_section",
+        })
+
+        def _is_course_prereq_block_edge(evs_list: list[dict]) -> bool:
+            sup_clean = [
+                e for e in evs_list
+                if not e.get("prompt_injection_flagged")
+                and (
+                    e["stance"] == "SUPPORTS"
+                    or (e["stance"] == "NUANCED_QUALIFIES" and e["entailment_prob"] >= self.policy["tau_entail"])
+                )
+            ]
+            return bool(sup_clean) and all(
+                e.get("rule_name") in _STRUCTURED_COURSE_PREREQ_RULES for e in sup_clean
+            )
+
         # Length-normalized single-source uncorroborated hub-burst accounting
         uncorr_hub_deg: dict[tuple[str, str], int] = {}
         uncorr_xdom_hub_deg: dict[tuple[str, str], int] = {}
         for (h, t, _rtype), evs in grouped.items():
+            if _is_course_prereq_block_edge(evs):
+                continue
             clean_src = {e["source_id"] for e in evs if not e.get("prompt_injection_flagged")}
             if len(clean_src) == 1:
                 sole = next(iter(clean_src))
                 uncorr_hub_deg[(sole, h)] = uncorr_hub_deg.get((sole, h), 0) + 1
                 uncorr_hub_deg[(sole, t)] = uncorr_hub_deg.get((sole, t), 0) + 1
-                if cid_to_dom.get(h) != cid_to_dom.get(t):
+                if h in cid_to_dom and t in cid_to_dom and cid_to_dom[h] != cid_to_dom[t]:
                     uncorr_xdom_hub_deg[(sole, h)] = uncorr_xdom_hub_deg.get((sole, h), 0) + 1
                     uncorr_xdom_hub_deg[(sole, t)] = uncorr_xdom_hub_deg.get((sole, t), 0) + 1
 
@@ -1049,7 +1069,7 @@ class ArchipelagoIngestionEngineV2:
                 clean_src = {e["source_id"] for e in evs if not e.get("prompt_injection_flagged")}
                 if not clean_src:
                     continue
-                if len(clean_src) == 1 and _is_hub_burst(next(iter(clean_src)), h, t)[0]:
+                if len(clean_src) == 1 and not _is_course_prereq_block_edge(evs) and _is_hub_burst(next(iter(clean_src)), h, t)[0]:
                     continue
                 clean_cos_vals.append(edge_endpoint_cos[(h, t, rtype)])
             if clean_cos_vals:
@@ -1074,7 +1094,7 @@ class ArchipelagoIngestionEngineV2:
             clean_src = {e["source_id"] for e in clean_evs_pre}
             if not clean_src:
                 continue
-            if len(clean_src) == 1 and _is_hub_burst(next(iter(clean_src)), h, t)[0]:
+            if len(clean_src) == 1 and not _is_course_prereq_block_edge(evs) and _is_hub_burst(next(iter(clean_src)), h, t)[0]:
                 continue
             if rtype in ("prerequisite_of", "precedes_in_syllabus"):
                 sup_pre = [
@@ -1142,7 +1162,7 @@ class ArchipelagoIngestionEngineV2:
             nuance_score = round(float(np.max([e["nuance_prob"] for e in eval_evs])), 4)
 
             poison_risk = 0.0
-            if not all_tainted and len(distinct_sources) == 1:
+            if not all_tainted and len(distinct_sources) == 1 and not _is_course_prereq_block_edge(evs):
                 sole_src = next(iter(distinct_sources))
                 is_burst, burst_risk = _is_hub_burst(sole_src, h, t)
                 if is_burst:

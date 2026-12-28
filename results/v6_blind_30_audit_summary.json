@@ -3,7 +3,7 @@
   "seed": 2027,
   "n_labeled": 30,
   "total_v6_unseen_edges": 104,
-  "key_sha256": "903be53f5c4c31437628772277ea82101a29f55d2d8b6027baf3f9518dd400ea",
+  "key_sha256": "4095cc3ebf0f15efca6f996ce80e8cde8e35c2a2502719eb509c677f1f7cb7bf",
   "annotator_a_csv": "eval_audit_human/v6_unseen_syllabi/v6_blind_30_annotator_A.csv",
   "annotator_a_sha256": "3dd4fd6a018104cd2261a7d100cdad7eb4d11609452aad8a5c8c3087f4349b24",
   "annotator_a_summary": {

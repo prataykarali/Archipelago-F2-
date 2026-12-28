@@ -1009,4 +1009,54 @@ def test_v6_promote_to_prereq_and_demote_to_sequence_reversible():
     assert _sha256(V2_DB) == v2_sha_before
 
 
+def test_v6_1_course_prereq_section_no_false_hub_burst():
+    """v6.1: A declared Prerequisites section listing 8+ items must NOT trigger false POISON_HUB_BURST."""
+    try:
+        from archipelago.src.ingestion.syllabus_outline_v4 import extract_structured_text_from_html
+    except ImportError:
+        from src.ingestion.syllabus_outline_v4 import extract_structured_text_from_html  # type: ignore[no-redef]
+
+    synthetic_html = """<!DOCTYPE html>
+    <html><head><title>CS 999: Advanced Systems</title></head><body>
+    <h1>CS 999: Advanced Systems</h1>
+    <h2>Prerequisites</h2>
+    <ul>
+      <li><b>Linear Algebra</b> (MATH 51)</li>
+      <li><b>Basic Probability</b> (CS 109)</li>
+      <li><b>Algorithms</b> (CS 161)</li>
+      <li><b>Computer Systems</b> (CS 107)</li>
+      <li><b>Operating Systems</b> (CS 140)</li>
+      <li>Proficiency in Python</li>
+      <li>Proficiency in C++</li>
+      <li><b>Discrete Mathematics</b> (CS 103)</li>
+    </ul>
+    </body></html>"""
+
+    with tempfile.TemporaryDirectory() as td:
+        hp = Path(td) / "cs999.html"
+        hp.write_text(synthetic_html, encoding="utf-8")
+        txt = extract_structured_text_from_html(hp)
+
+        app = create_app_v2(V2_DB, Path(td) / "arts", v2_policy_path=V2_POLICY)
+        try:
+            client = TestClient(app)
+            r = client.post(
+                "/api/v2/syllabus/analyze",
+                json={"title": "CS 999", "syllabus_text": txt, "guard_mode": "domain_aware_hybrid"},
+            )
+            assert r.status_code == 200
+            edges = r.json()["edges"]
+            prereqs = [
+                e for e in edges
+                if e["relation_type"] == "prerequisite_of"
+                and e["evidence_channel"] == "EXPLICIT_PROSE"
+                and e["tail"] == "CS 999 Course"
+            ]
+            assert len(prereqs) >= 8, f"Expected >=8 prereqs, got {len(prereqs)}: {prereqs}"
+            assert all(e["qualification_state"] == "NEEDS_CURATOR_CHECK" for e in prereqs), prereqs
+            assert all(e["trigger_reason"] != "POISON_HUB_BURST" for e in prereqs), prereqs
+        finally:
+            app.state.v2_service.close()
+
+
 

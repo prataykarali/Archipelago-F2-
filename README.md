@@ -3,9 +3,9 @@
 [![SIGIR 2027 Demo](https://img.shields.io/badge/Target-ACM%20SIGIR%202027%20Demos-1e3a8a)](sigir2027_v2/main.pdf)
 [![Zero LLM Tokens](https://img.shields.io/badge/Live%20CPU%20Demo-0%20LLM%20Tokens-0f766e)](https://archipelago-sigir.vercel.app/)
 [![Demo Video](https://img.shields.io/badge/Video-v4.0%20(2%3A17%2C%201080p)-6d28d9)](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027)
-[![Tests](https://img.shields.io/badge/Pytest-24%2F24%20Passed-166534)](tests/test_archipelago_f2_v2.py)
+[![Tests](https://img.shields.io/badge/Pytest-25%2F25%20Passed-166534)](tests/test_archipelago_f2_v2.py)
 
-**Archipelago F2** (`2.5.0-f2-v6`) is a CPU-only upstream graph auditing, reversible quarantine, one-click **Promote → Prerequisite / Demote → Sequence**, **Proposed Study Order** diff, and session-coupled sufficiency pre-flight workbench for academic GraphRAG (`0` LLM tokens, no answer generation, `26.5 ms` median / `44.7 ms` p95 local CPU across 720 runs). Visitors paste any course syllabus (outline or prose), inspect verbatim source-grounded links with honest review states, toggle screening modes, reverse any edge decision in one click, inspect how the **Proposed Study Order** and retrieved GraphRAG context update live, and export the audited graph JSON—without mutating the read-only canonical snapshot.
+**Archipelago F2** (`2.5.0-f2-v6`) is a CPU-only upstream graph auditing, reversible quarantine, one-click **Promote → Prerequisite / Demote → Sequence**, **Proposed Study Order** diff, and session-coupled sufficiency pre-flight workbench for academic GraphRAG (`0` LLM tokens, no answer generation, `27.4 ms` median / `42.1 ms` p95 local CPU across 720 runs). Visitors paste any course syllabus (outline or prose), inspect verbatim source-grounded links with honest review states, toggle screening modes, reverse any edge decision in one click, inspect how the **Proposed Study Order** and retrieved GraphRAG context update live, and export the audited graph JSON—without mutating the read-only canonical snapshot.
 
 ## Reviewer Quick-Review Links (No Login or API Keys)
 
@@ -44,14 +44,14 @@
 
 ## Key Capabilities & Honest Review Semantics
 
-1. **Dual-Channel Extraction + Open Concepts:** Separates `EXPLICIT_PROSE` (voice-aware typed relations + course-code prerequisites) from `SYLLABUS_SEQUENCE` (filtered weekly/module/lecture outlines) across 35 `INDEXED_REF` concepts plus `OPEN_DISCOVERED` phrase discovery.
+1. **Dual-Channel Extraction + Open Concepts:** Separates `EXPLICIT_PROSE` (`prerequisite_of`, voice-aware typed relations, multi-line `Prerequisites` sections, and course-code declarations) from `SYLLABUS_SEQUENCE` (`precedes_in_syllabus`, filtered weekly/module/lecture outlines) across 35 `INDEXED_REF` concepts plus `OPEN_DISCOVERED` phrase discovery. All `104/104` unseen-syllabus edges cleanly enter `NEEDS_CURATOR_CHECK` (`0` false hub-burst quarantines).
 2. **Honest Automated States (Never Auto-Stamped `VERIFIED`):**
-   - Single-source automated and `SYLLABUS_SEQUENCE` edges → `NEEDS_CURATOR_CHECK`
+   - Single-source automated and `SYLLABUS_SEQUENCE` (`precedes_in_syllabus`) edges → `NEEDS_CURATOR_CHECK` (reversible one-click **Promote → Prerequisite / Demote → Sequence**)
    - Exact matches to the 13 curated reference edges → `SCREENED_ACTIVE` (`CURATED_CORROBORATED`)
    - Curated contradictions or intra-syllabus order reversals → `CONTESTED_ACTIVE`
    - Blocked anomalies → `REVERSIBLY_QUARANTINED` (one-click restorable as `CURATOR_REINSTATED`)
 3. **Panel 1b — Proposed Study Order Diff & Audited Graph Export (0 LLM Tokens):**
-   - Deterministic Kahn topological sort over active oriented dependency edges (`prerequisite_of` / `part_of` forward; `uses_method` / `implements` / `extends` reversed; symmetric `contrasts_with` ignored), with Tarjan SCC `CYCLE_CORRUPTED` detection.
+   - Deterministic Kahn topological sort over active oriented dependency edges (`prerequisite_of` / `precedes_in_syllabus` / `part_of` forward; `uses_method` / `implements` / `extends` reversed; symmetric `contrasts_with` ignored), with Tarjan SCC `CYCLE_CORRUPTED` detection.
    - Displays exact `ADDED`, `REMOVED`, `MOVED (#prev → #curr)`, and `UNCHANGED` step diffs against either the previous revision or the unscreened graph.
    - Explicitly displays the honesty notice: *"Proposed study order derived by deterministic topological sort (not a verified learning path). Steps marked SYLLABUS_SEQUENCE / NEEDS_CURATOR_CHECK reflect raw syllabus adjacency awaiting curator review."*
    - One-click JSON export (`schema_version: "archipelago-f2-audited-graph-v1"`) with `canonical_db_mutated: false` and `llm_tokens: 0`.
@@ -98,11 +98,12 @@
 
 ---
 
-## Hardware-Timed CPU Latency (`x86_64` Intel, 4 Cores, Python 3.12)
+## Hardware-Timed CPU Latency (13th Gen Intel Core i5-13420H, 12 Logical CPUs, Python 3.12)
 
-- Syllabus analysis (`24` preset×mode×clean/attack configs × 30 warm repeats, `n=720`): **`26.1 ms` median**, **`44.5 ms` p95**, `54.9 ms` max (`25.4 ms` median default mode)
-- Reversible quarantine toggle: **`0.06 ms` median** (`0.10 ms` p95)
-- Uncached session-coupled `/api/v2/query`: **`22.0 ms` median** (`34.9 ms` p95, `62.2 ms` max)
+- Syllabus analysis (`24` preset×mode×clean/attack configs × 30 warm repeats, `n=720`): **`27.4 ms` median**, **`42.1 ms` p95**, `56.6 ms` max (`27.8 ms` med / `42.4 ms` p95 default mode)
+- Reversible quarantine toggle (`n=30`): **`0.04 ms` median** (`0.06 ms` p95)
+- Reversible promote/demote toggle (`n=30`): **`0.03 ms` median** (`0.05 ms` p95)
+- Uncached session-coupled `/api/v2/query`: **`24.0 ms` median** (`27.4 ms` p95, `55.6 ms` max)
 
 ---
 
@@ -112,11 +113,11 @@
 # 1. Verify all 15 locked SHA-256 artifact hashes + live BYOS smoke check (~5-10s)
 python3 -u benchmark_v2/run_all_v2_benchmarks.py --verify-only
 
-# 2. Run full test suite (20/20 passing, incl. Proposed Study Order diff, cycle check & export)
+# 2. Run full test suite (25/25 passing, incl. v6.1 multi-prereq hub-burst regression & promote/demote)
 PYTHONPATH=.. pytest -q tests/test_archipelago_f2.py tests/test_archipelago_f2_v2.py
 
-# 3. Rebuild all 3 publication figures (Liberation Sans + live screenshots)
-python3 -s scripts/generate_v5_figures.py --screenshots-dir sigir2027_v2/screenshots
+# 3. Rebuild Figure 3 (v6) from verified JSON outputs
+PYTHONNOUSERSITE=1 python3 scripts/generate_v6_fig3.py
 ```
 
 ## Immutable Protected Snapshot Checksums

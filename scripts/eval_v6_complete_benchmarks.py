@@ -669,8 +669,11 @@ def evaluate_unseen_syllabi_v6_and_export_dual_blind_30(service: SyllabusAnalyze
             ])
             key_rows.append({"item_id": iid, **e})
 
-    shutil.copyfile(master_csv, ann_a_csv)
-    shutil.copyfile(master_csv, ann_b_csv)
+    # Never overwrite completed human annotation CSVs if they already exist
+    if not ann_a_csv.exists():
+        shutil.copyfile(master_csv, ann_a_csv)
+    if not ann_b_csv.exists():
+        shutil.copyfile(master_csv, ann_b_csv)
 
     key_json.write_text(json.dumps({
         "version": VERSION,

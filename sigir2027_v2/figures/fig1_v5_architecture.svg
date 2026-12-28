@@ -113,7 +113,7 @@ z
    <g id="text_2">
     <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(26.583479 50.344009)">Plain text, HTML, PDF</text>
     <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(12.534261 63.026587)">Voice-aware prose + codes</text>
-    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(10.724323 76.158587)">Filtered outline (topic prog.)</text>
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0f172a" x="79.00812" y="76.158587">Filtered outline (precedes_in_syllabus)</text>
     <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(10.026073 89.290587)">35 catalog + open concepts</text>
     <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(20.749417 102.422587)">Verbatim source quotes</text>
    </g>
@@ -141,11 +141,11 @@ z
     <text style="font-weight: 700; font-size: 11.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #6d28d9" x="577.09008" y="25.845019" transform="rotate(-0 577.09008 25.845019)">4. Live Diff &amp; Gate</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(511.964486 50.281994)">1-click Quarantine/Restore</text>
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0f172a" x="577.09008" y="50.281994">1-click Quarantine/Restore/Promote</text>
     <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(513.921424 63.026587)">Live Study-Order DAG diff</text>
     <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(510.084111 76.158587)">Coupled GraphRAG context</text>
     <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(515.462627 89.290587)">CPU sufficiency pre-flight</text>
-    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(519.872627 102.460869)">Audited JSON (~26 ms)</text>
+    <text style="font-size: 9.8px; font-family: 'DejaVu Sans'; fill: #0f172a" transform="translate(519.872627 102.460869)">Audited JSON (~27 ms)</text>
    </g>
    <g id="patch_8">
     <path d="M 155.76769 63.4752 

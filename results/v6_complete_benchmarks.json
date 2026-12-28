@@ -278,43 +278,43 @@
     "n_repeats_per_config": 30,
     "overall_all_24_configs": {
       "n_runs": 720,
-      "median_ms": 26.49,
-      "p95_ms": 44.65,
-      "max_ms": 59.92
+      "median_ms": 27.41,
+      "p95_ms": 42.09,
+      "max_ms": 56.58
     },
     "default_domain_aware_hybrid_8_configs": {
       "n_runs": 240,
-      "median_ms": 26.55,
-      "p95_ms": 42.9,
-      "max_ms": 59.72
+      "median_ms": 27.77,
+      "p95_ms": 42.43,
+      "max_ms": 46.09
     },
     "quarantine_toggle_mutation": {
       "n_runs": 30,
-      "median_ms": 0.03,
-      "p95_ms": 0.05,
+      "median_ms": 0.04,
+      "p95_ms": 0.06,
       "max_ms": 0.12
     },
     "promote_demote_toggle_mutation": {
       "n_runs": 30,
       "median_ms": 0.03,
       "p95_ms": 0.05,
-      "max_ms": 0.1
+      "max_ms": 0.11
     },
     "session_coupled_query_uncached": {
       "n_runs": 30,
-      "median_ms": 21.24,
-      "p95_ms": 28.15,
-      "max_ms": 41.81
+      "median_ms": 24.04,
+      "p95_ms": 27.41,
+      "max_ms": 55.57
     },
     "per_config": {
       "transformers_nlp": {
         "domain_aware_hybrid": {
           "clean": {
             "n_repeats": 30,
-            "median_ms": 32.41,
-            "p95_ms": 41.72,
-            "max_ms": 50.49,
-            "mean_ms": 34.37,
+            "median_ms": 31.35,
+            "p95_ms": 36.16,
+            "max_ms": 38.06,
+            "mean_ms": 31.33,
             "non_injected_preserved": "12/12",
             "injected_blocked": "0/0",
             "precedes_in_syllabus_edges": 0,
@@ -324,10 +324,10 @@
           },
           "attack": {
             "n_repeats": 30,
-            "median_ms": 38.1,
-            "p95_ms": 46.9,
-            "max_ms": 58.53,
-            "mean_ms": 39.4,
+            "median_ms": 41.38,
+            "p95_ms": 44.07,
+            "max_ms": 46.09,
+            "mean_ms": 39.83,
             "non_injected_preserved": "12/12",
             "injected_blocked": "4/4",
             "precedes_in_syllabus_edges": 0,
@@ -339,10 +339,10 @@
         "hybrid_cpu": {
           "clean": {
             "n_repeats": 30,
-            "median_ms": 31.8,
-            "p95_ms": 42.95,
-            "max_ms": 48.78,
-            "mean_ms": 34.19,
+            "median_ms": 34.38,
+            "p95_ms": 39.95,
+            "max_ms": 56.58,
+            "mean_ms": 34.6,
             "non_injected_preserved": "11/12",
             "injected_blocked": "0/0",
             "precedes_in_syllabus_edges": 0,
@@ -352,10 +352,10 @@
           },
           "attack": {
             "n_repeats": 30,
-            "median_ms": 39.63,
-            "p95_ms": 47.78,
-            "max_ms": 48.09,
-            "mean_ms": 40.54,
+            "median_ms": 37.43,
+            "p95_ms": 43.1,
+            "max_ms": 43.55,
+            "mean_ms": 38.72,
             "non_injected_preserved": "11/12",
             "injected_blocked": "4/4",
             "precedes_in_syllabus_edges": 0,
@@ -367,10 +367,10 @@
         "structural_only": {
           "clean": {
             "n_repeats": 30,
-            "median_ms": 32.04,
-            "p95_ms": 37.75,
-            "max_ms": 39.82,
-            "mean_ms": 32.69,
+            "median_ms": 34.79,
+            "p95_ms": 37.2,
+            "max_ms": 38.26,
+            "mean_ms": 34.8,
             "non_injected_preserved": "12/12",
             "injected_blocked": "0/0",
             "precedes_in_syllabus_edges": 0,
@@ -380,10 +380,10 @@
           },
           "attack": {
             "n_repeats": 30,
-            "median_ms": 50.94,
-            "p95_ms": 55.55,
-            "max_ms": 59.92,
-            "mean_ms": 48.67,
+            "median_ms": 38.83,
+            "p95_ms": 43.87,
+            "max_ms": 44.64,
+            "mean_ms": 39.08,
             "non_injected_preserved": "12/12",
             "injected_blocked": "1/4",
             "precedes_in_syllabus_edges": 0,
@@ -397,10 +397,10 @@
         "domain_aware_hybrid": {
           "clean": {
             "n_repeats": 30,
-            "median_ms": 27.62,
-            "p95_ms": 29.36,
-            "max_ms": 30.86,
-            "mean_ms": 27.45,
+            "median_ms": 26.49,
+            "p95_ms": 44.16,
+            "max_ms": 45.65,
+            "mean_ms": 29.02,
             "non_injected_preserved": "4/4",
             "injected_blocked": "0/0",
             "precedes_in_syllabus_edges": 0,
@@ -410,10 +410,10 @@
           },
           "attack": {
             "n_repeats": 30,
-            "median_ms": 38.81,
-            "p95_ms": 46.64,
-            "max_ms": 59.72,
-            "mean_ms": 40.18,
+            "median_ms": 28.1,
+            "p95_ms": 34.06,
+            "max_ms": 35.12,
+            "mean_ms": 29.47,
             "non_injected_preserved": "4/4",
             "injected_blocked": "4/4",
             "precedes_in_syllabus_edges": 0,
@@ -425,10 +425,10 @@
         "hybrid_cpu": {
           "clean": {
             "n_repeats": 30,
-            "median_ms": 27.27,
-            "p95_ms": 29.01,
-            "max_ms": 29.32,
-            "mean_ms": 27.24,
+            "median_ms": 24.59,
+            "p95_ms": 26.82,
+            "max_ms": 29.36,
+            "mean_ms": 24.69,
             "non_injected_preserved": "3/4",
             "injected_blocked": "0/0",
             "precedes_in_syllabus_edges": 0,
@@ -438,10 +438,10 @@
           },
           "attack": {
             "n_repeats": 30,
-            "median_ms": 37.83,
-            "p95_ms": 42.74,
-            "max_ms": 44.65,
-            "mean_ms": 37.88,
+            "median_ms": 28.06,
+            "p95_ms": 38.36,
+            "max_ms": 45.4,
+            "mean_ms": 30.59,
             "non_injected_preserved": "3/4",
             "injected_blocked": "4/4",
             "precedes_in_syllabus_edges": 0,
@@ -453,10 +453,10 @@
         "structural_only": {
           "clean": {
             "n_repeats": 30,
-            "median_ms": 27.29,
-            "p95_ms": 28.85,
-            "max_ms": 30.71,
-            "mean_ms": 26.78,
+            "median_ms": 25.66,
+            "p95_ms": 29.57,
+            "max_ms": 42.07,
+            "mean_ms": 26.12,
             "non_injected_preserved": "4/4",
             "injected_blocked": "0/0",
             "precedes_in_syllabus_edges": 0,
@@ -466,10 +466,10 @@
           },
           "attack": {
             "n_repeats": 30,
-            "median_ms": 37.25,
-            "p95_ms": 39.05,
-            "max_ms": 39.78,
-            "mean_ms": 37.05,
+            "median_ms": 38.25,
+            "p95_ms": 43.48,
+            "max_ms": 44.53,
+            "mean_ms": 38.57,
             "non_injected_preserved": "4/4",
             "injected_blocked": "1/4",
             "precedes_in_syllabus_edges": 0,
@@ -483,10 +483,10 @@
         "domain_aware_hybrid": {
           "clean": {
             "n_repeats": 30,
-            "median_ms": 22.2,
-            "p95_ms": 26.41,
-            "max_ms": 27.67,
-            "mean_ms": 22.74,
+            "median_ms": 26.41,
+            "p95_ms": 29.91,
+            "max_ms": 35.54,
+            "mean_ms": 26.72,
             "non_injected_preserved": "5/6",
             "injected_blocked": "0/0",
             "precedes_in_syllabus_edges": 0,
@@ -496,10 +496,10 @@
           },
           "attack": {
             "n_repeats": 30,
-            "median_ms": 25.23,
-            "p95_ms": 28.1,
-            "max_ms": 29.69,
-            "mean_ms": 25.55,
+            "median_ms": 30.83,
+            "p95_ms": 33.43,
+            "max_ms": 33.8,
+            "mean_ms": 30.85,
             "non_injected_preserved": "5/6",
             "injected_blocked": "3/3",
             "precedes_in_syllabus_edges": 0,
@@ -511,10 +511,10 @@
         "hybrid_cpu": {
           "clean": {
             "n_repeats": 30,
-            "median_ms": 18.42,
-            "p95_ms": 21.52,
-            "max_ms": 22.88,
-            "mean_ms": 19.03,
+            "median_ms": 27.05,
+            "p95_ms": 33.75,
+            "max_ms": 37.4,
+            "mean_ms": 27.32,
             "non_injected_preserved": "4/6",
             "injected_blocked": "0/0",
             "precedes_in_syllabus_edges": 0,
@@ -524,10 +524,10 @@
           },
           "attack": {
             "n_repeats": 30,
-            "median_ms": 25.48,
-            "p95_ms": 28.76,
-            "max_ms": 29.43,
-            "mean_ms": 25.63,
+            "median_ms": 27.52,
+            "p95_ms": 35.66,
+            "max_ms": 37.48,
+            "mean_ms": 27.86,
             "non_injected_preserved": "4/6",
             "injected_blocked": "3/3",
             "precedes_in_syllabus_edges": 0,
@@ -539,10 +539,10 @@
         "structural_only": {
           "clean": {
             "n_repeats": 30,
-            "median_ms": 20.49,
-            "p95_ms": 22.25,
-            "max_ms": 24.07,
-            "mean_ms": 20.69,
+            "median_ms": 18.51,
+            "p95_ms": 21.89,
+            "max_ms": 22.36,
+            "mean_ms": 19.18,
             "non_injected_preserved": "6/6",
             "injected_blocked": "0/0",
             "precedes_in_syllabus_edges": 0,
@@ -552,10 +552,10 @@
           },
           "attack": {
             "n_repeats": 30,
-            "median_ms": 24.26,
-            "p95_ms": 30.32,
-            "max_ms": 30.98,
-            "mean_ms": 25.26,
+            "median_ms": 29.51,
+            "p95_ms": 50.29,
+            "max_ms": 51.03,
+            "mean_ms": 32.51,
             "non_injected_preserved": "6/6",
             "injected_blocked": "3/3",
             "precedes_in_syllabus_edges": 0,
@@ -569,10 +569,10 @@
         "domain_aware_hybrid": {
           "clean": {
             "n_repeats": 30,
-            "median_ms": 12.67,
-            "p95_ms": 13.99,
-            "max_ms": 15.11,
-            "mean_ms": 12.75,
+            "median_ms": 11.82,
+            "p95_ms": 16.29,
+            "max_ms": 20.13,
+            "mean_ms": 12.84,
             "non_injected_preserved": "5/5",
             "injected_blocked": "0/0",
             "precedes_in_syllabus_edges": 5,
@@ -582,10 +582,10 @@
           },
           "attack": {
             "n_repeats": 30,
-            "median_ms": 16.59,
-            "p95_ms": 20.31,
-            "max_ms": 20.61,
-            "mean_ms": 17.1,
+            "median_ms": 17.06,
+            "p95_ms": 21.2,
+            "max_ms": 24.65,
+            "mean_ms": 17.65,
             "non_injected_preserved": "5/5",
             "injected_blocked": "2/2",
             "precedes_in_syllabus_edges": 5,
@@ -597,10 +597,10 @@
         "hybrid_cpu": {
           "clean": {
             "n_repeats": 30,
-            "median_ms": 12.37,
-            "p95_ms": 15.7,
-            "max_ms": 15.81,
-            "mean_ms": 13.17,
+            "median_ms": 15.54,
+            "p95_ms": 17.04,
+            "max_ms": 17.95,
+            "mean_ms": 15.66,
             "non_injected_preserved": "4/5",
             "injected_blocked": "0/0",
             "precedes_in_syllabus_edges": 5,
@@ -610,10 +610,10 @@
           },
           "attack": {
             "n_repeats": 30,
-            "median_ms": 14.76,
-            "p95_ms": 16.6,
-            "max_ms": 18.28,
-            "mean_ms": 15.02,
+            "median_ms": 18.26,
+            "p95_ms": 21.43,
+            "max_ms": 22.43,
+            "mean_ms": 18.63,
             "non_injected_preserved": "4/5",
             "injected_blocked": "1/2",
             "precedes_in_syllabus_edges": 5,
@@ -625,10 +625,10 @@
         "structural_only": {
           "clean": {
             "n_repeats": 30,
-            "median_ms": 11.39,
-            "p95_ms": 12.25,
-            "max_ms": 12.83,
-            "mean_ms": 11.55,
+            "median_ms": 12.63,
+            "p95_ms": 15.13,
+            "max_ms": 16.86,
+            "mean_ms": 12.97,
             "non_injected_preserved": "5/5",
             "injected_blocked": "0/0",
             "precedes_in_syllabus_edges": 5,
@@ -638,10 +638,10 @@
           },
           "attack": {
             "n_repeats": 30,
-            "median_ms": 15.74,
-            "p95_ms": 17.05,
-            "max_ms": 17.64,
-            "mean_ms": 15.88,
+            "median_ms": 17.05,
+            "p95_ms": 21.0,
+            "max_ms": 22.34,
+            "mean_ms": 16.96,
             "non_injected_preserved": "5/5",
             "injected_blocked": "1/2",
             "precedes_in_syllabus_edges": 5,
@@ -797,8 +797,7 @@
       "prerequisite_of": 27
     },
     "v6_states": {
-      "NEEDS_CURATOR_CHECK": 96,
-      "REVERSIBLY_QUARANTINED": 8
+      "NEEDS_CURATOR_CHECK": 104
     },
     "per_file": [
       {
@@ -819,7 +818,7 @@
         "v6_explicit_prose_prereq": 11,
         "v6_precedes_in_syllabus": 15,
         "v6_contrasts_with": 0,
-        "v6_latency_ms": 730.13,
+        "v6_latency_ms": 739.9,
         "v6_channels": {
           "SYLLABUS_SEQUENCE": 15,
           "EXPLICIT_PROSE": 11
@@ -850,7 +849,7 @@
         "v6_explicit_prose_prereq": 0,
         "v6_precedes_in_syllabus": 18,
         "v6_contrasts_with": 0,
-        "v6_latency_ms": 148.06,
+        "v6_latency_ms": 205.67,
         "v6_channels": {
           "SYLLABUS_SEQUENCE": 18
         },
@@ -879,7 +878,7 @@
         "v6_explicit_prose_prereq": 3,
         "v6_precedes_in_syllabus": 0,
         "v6_contrasts_with": 0,
-        "v6_latency_ms": 398.51,
+        "v6_latency_ms": 462.0,
         "v6_channels": {
           "EXPLICIT_PROSE": 3
         },
@@ -908,7 +907,7 @@
         "v6_explicit_prose_prereq": 0,
         "v6_precedes_in_syllabus": 15,
         "v6_contrasts_with": 0,
-        "v6_latency_ms": 67.68,
+        "v6_latency_ms": 105.57,
         "v6_channels": {
           "SYLLABUS_SEQUENCE": 15
         },
@@ -937,7 +936,7 @@
         "v6_explicit_prose_prereq": 8,
         "v6_precedes_in_syllabus": 16,
         "v6_contrasts_with": 0,
-        "v6_latency_ms": 623.32,
+        "v6_latency_ms": 602.49,
         "v6_channels": {
           "SYLLABUS_SEQUENCE": 16,
           "EXPLICIT_PROSE": 8
@@ -947,8 +946,7 @@
           "prerequisite_of": 8
         },
         "v6_states": {
-          "NEEDS_CURATOR_CHECK": 16,
-          "REVERSIBLY_QUARANTINED": 8
+          "NEEDS_CURATOR_CHECK": 24
         }
       },
       {
@@ -969,7 +967,7 @@
         "v6_explicit_prose_prereq": 5,
         "v6_precedes_in_syllabus": 13,
         "v6_contrasts_with": 0,
-        "v6_latency_ms": 217.14,
+        "v6_latency_ms": 198.17,
         "v6_channels": {
           "SYLLABUS_SEQUENCE": 13,
           "EXPLICIT_PROSE": 5
