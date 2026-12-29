@@ -1,0 +1,11 @@
+participant_id,role,status,condition,task_id,order_idx,time_sec,injected_caught,injected_total,clean_preserved,clean_total,study_order_correct,confidence_1_to_5,usefulness_1_to_5,would_use_before_indexing,notes
+TA_01,TA,PENDING,archipelago_v2,task_a_db_internals,1,,0,4,0,4,,,,,
+TA_01,TA,PENDING,manual_text,task_b_6week_outline,2,,0,2,0,5,,,,,
+TA_02,TA,PENDING,manual_text,task_a_db_internals,1,,0,4,0,4,,,,,
+TA_02,TA,PENDING,archipelago_v2,task_b_6week_outline,2,,0,2,0,5,,,,,
+TA_03,CS_Grad,PENDING,archipelago_v2,task_b_6week_outline,1,,0,2,0,5,,,,,
+TA_03,CS_Grad,PENDING,manual_text,task_a_db_internals,2,,0,4,0,4,,,,,
+TA_04,Instructor,PENDING,manual_text,task_b_6week_outline,1,,0,2,0,5,,,,,
+TA_04,Instructor,PENDING,archipelago_v2,task_a_db_internals,2,,0,4,0,4,,,,,
+TA_05,TA,PENDING,archipelago_v2,task_a_db_internals,1,,0,4,0,4,,,,,
+TA_05,TA,PENDING,manual_text,task_b_6week_outline,2,,0,2,0,5,,,,,

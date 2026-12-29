@@ -1,0 +1,1219 @@
+{
+  "parser_version": "v8.2_frozen",
+  "parser_sha256": "e792e011096371e5873d08e64aeaba305bf188061834176c11c55ef4c2f6c91f",
+  "seed": 2027,
+  "census_mode": "100pct_full_census",
+  "num_heldout_files": 6,
+  "n_audited_edges": 73,
+  "total_extracted_edges_across_files": 73,
+  "key_sha256": "f228cb14bb9f176595f5559115534a5ad6c055bfa7b29e713c1b065740bd4144",
+  "annotator_a_csv": "/home/sandbox/workspace/archipelago/eval_audit_human/v8_2_heldout/v8_2_heldout_annotator_A.csv",
+  "annotator_a_sha256": "1b9f64469f71856485eecd1a5f4bc82bc11938fc2032a8fe02dd005a80cacdd8",
+  "annotator_a_summary": {
+    "overall": {
+      "n": 73,
+      "counts": {
+        "VALID": 72,
+        "AMBIGUOUS": 1,
+        "WRONG": 0
+      },
+      "VALID": {
+        "fraction": "72/73",
+        "pct": 98.6,
+        "wilson_ci95_pct": [
+          92.6,
+          99.8
+        ]
+      },
+      "AMBIGUOUS": {
+        "fraction": "1/73",
+        "pct": 1.4,
+        "wilson_ci95_pct": [
+          0.2,
+          7.4
+        ]
+      },
+      "WRONG": {
+        "fraction": "0/73",
+        "pct": 0.0,
+        "wilson_ci95_pct": [
+          0.0,
+          5.0
+        ]
+      }
+    },
+    "full_schedule_adjacency": {
+      "n_sequence_edges": 71,
+      "YES": 68,
+      "NO": 3,
+      "NA_or_blank": 0,
+      "adjacent_pct_of_checked": 95.8
+    },
+    "per_evidence_channel": {
+      "EXPLICIT_PROSE": {
+        "n": 2,
+        "counts": {
+          "VALID": 2,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "2/2",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            34.2,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/2",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            65.8
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/2",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            65.8
+          ]
+        }
+      },
+      "SYLLABUS_SEQUENCE": {
+        "n": 71,
+        "counts": {
+          "VALID": 70,
+          "AMBIGUOUS": 1,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "70/71",
+          "pct": 98.6,
+          "wilson_ci95_pct": [
+            92.4,
+            99.8
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "1/71",
+          "pct": 1.4,
+          "wilson_ci95_pct": [
+            0.2,
+            7.6
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/71",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            5.1
+          ]
+        }
+      }
+    },
+    "per_format": {
+      "HTML": {
+        "n": 32,
+        "counts": {
+          "VALID": 32,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "32/32",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            89.3,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/32",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            10.7
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/32",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            10.7
+          ]
+        }
+      },
+      "PDF": {
+        "n": 41,
+        "counts": {
+          "VALID": 40,
+          "AMBIGUOUS": 1,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "40/41",
+          "pct": 97.6,
+          "wilson_ci95_pct": [
+            87.4,
+            99.6
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "1/41",
+          "pct": 2.4,
+          "wilson_ci95_pct": [
+            0.4,
+            12.6
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/41",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            8.6
+          ]
+        }
+      }
+    },
+    "per_source_file": {
+      "uconn_me2120.html": {
+        "n": 2,
+        "counts": {
+          "VALID": 2,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "2/2",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            34.2,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/2",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            65.8
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/2",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            65.8
+          ]
+        },
+        "total_extracted_in_file": 2,
+        "ground_truth_valid_edges": 6,
+        "true_positives": 2.0,
+        "recall_pct": 33.3
+      },
+      "itu_copenhagen_tid.html": {
+        "n": 0,
+        "counts": {
+          "VALID": 0,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "0/0",
+          "pct": null,
+          "wilson_ci95_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "total_extracted_in_file": 0,
+        "ground_truth_valid_edges": 12,
+        "true_positives": 0.0,
+        "recall_pct": 0.0
+      },
+      "mcmaster_stats3ds3.html": {
+        "n": 30,
+        "counts": {
+          "VALID": 30,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "30/30",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            88.6,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/30",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            11.4
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/30",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            11.4
+          ]
+        },
+        "total_extracted_in_file": 30,
+        "ground_truth_valid_edges": 33,
+        "true_positives": 30.0,
+        "recall_pct": 90.9
+      },
+      "dtu_co327_ml.pdf": {
+        "n": 30,
+        "counts": {
+          "VALID": 30,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "30/30",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            88.6,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/30",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            11.4
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/30",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            11.4
+          ]
+        },
+        "total_extracted_in_file": 30,
+        "ground_truth_valid_edges": 35,
+        "true_positives": 30.0,
+        "recall_pct": 85.7
+      },
+      "iuj_dcc5230_methods.pdf": {
+        "n": 9,
+        "counts": {
+          "VALID": 9,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "9/9",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            70.1,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/9",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            29.9
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/9",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            29.9
+          ]
+        },
+        "total_extracted_in_file": 9,
+        "ground_truth_valid_edges": 9,
+        "true_positives": 9.0,
+        "recall_pct": 100.0
+      },
+      "brandeis_econ2a.pdf": {
+        "n": 2,
+        "counts": {
+          "VALID": 1,
+          "AMBIGUOUS": 1,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "1/2",
+          "pct": 50.0,
+          "wilson_ci95_pct": [
+            9.5,
+            90.5
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "1/2",
+          "pct": 50.0,
+          "wilson_ci95_pct": [
+            9.5,
+            90.5
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/2",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            65.8
+          ]
+        },
+        "total_extracted_in_file": 2,
+        "ground_truth_valid_edges": 10,
+        "true_positives": 1.0,
+        "recall_pct": 10.0
+      }
+    },
+    "error_categories_non_valid": {
+      "SOURCE_QUOTE_TRUNCATED": 1
+    },
+    "recall_aggregate": {
+      "num_files_with_gt": 6,
+      "total_ground_truth_valid_edges": 105,
+      "total_true_positives": 72.0,
+      "micro_recall_pct": 68.6,
+      "macro_recall_pct_across_all_files": 53.3
+    }
+  },
+  "annotator_b_csv": "/home/sandbox/workspace/archipelago/eval_audit_human/v8_2_heldout/v8_2_heldout_annotator_B.csv",
+  "annotator_b_sha256": "d664807b9f7e9b6dd319aca69f3ac1676728e7e5b60dd3e23a02df71e3279a22",
+  "annotator_b_summary": {
+    "overall": {
+      "n": 73,
+      "counts": {
+        "VALID": 72,
+        "AMBIGUOUS": 1,
+        "WRONG": 0
+      },
+      "VALID": {
+        "fraction": "72/73",
+        "pct": 98.6,
+        "wilson_ci95_pct": [
+          92.6,
+          99.8
+        ]
+      },
+      "AMBIGUOUS": {
+        "fraction": "1/73",
+        "pct": 1.4,
+        "wilson_ci95_pct": [
+          0.2,
+          7.4
+        ]
+      },
+      "WRONG": {
+        "fraction": "0/73",
+        "pct": 0.0,
+        "wilson_ci95_pct": [
+          0.0,
+          5.0
+        ]
+      }
+    },
+    "full_schedule_adjacency": {
+      "n_sequence_edges": 71,
+      "YES": 60,
+      "NO": 11,
+      "NA_or_blank": 0,
+      "adjacent_pct_of_checked": 84.5
+    },
+    "per_evidence_channel": {
+      "EXPLICIT_PROSE": {
+        "n": 2,
+        "counts": {
+          "VALID": 1,
+          "AMBIGUOUS": 1,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "1/2",
+          "pct": 50.0,
+          "wilson_ci95_pct": [
+            9.5,
+            90.5
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "1/2",
+          "pct": 50.0,
+          "wilson_ci95_pct": [
+            9.5,
+            90.5
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/2",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            65.8
+          ]
+        }
+      },
+      "SYLLABUS_SEQUENCE": {
+        "n": 71,
+        "counts": {
+          "VALID": 71,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "71/71",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            94.9,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/71",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            5.1
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/71",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            5.1
+          ]
+        }
+      }
+    },
+    "per_format": {
+      "HTML": {
+        "n": 32,
+        "counts": {
+          "VALID": 31,
+          "AMBIGUOUS": 1,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "31/32",
+          "pct": 96.9,
+          "wilson_ci95_pct": [
+            84.3,
+            99.4
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "1/32",
+          "pct": 3.1,
+          "wilson_ci95_pct": [
+            0.6,
+            15.7
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/32",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            10.7
+          ]
+        }
+      },
+      "PDF": {
+        "n": 41,
+        "counts": {
+          "VALID": 41,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "41/41",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            91.4,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/41",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            8.6
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/41",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            8.6
+          ]
+        }
+      }
+    },
+    "per_source_file": {
+      "uconn_me2120.html": {
+        "n": 2,
+        "counts": {
+          "VALID": 1,
+          "AMBIGUOUS": 1,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "1/2",
+          "pct": 50.0,
+          "wilson_ci95_pct": [
+            9.5,
+            90.5
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "1/2",
+          "pct": 50.0,
+          "wilson_ci95_pct": [
+            9.5,
+            90.5
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/2",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            65.8
+          ]
+        },
+        "total_extracted_in_file": 2,
+        "ground_truth_valid_edges": 6,
+        "true_positives": 1.0,
+        "recall_pct": 16.7
+      },
+      "itu_copenhagen_tid.html": {
+        "n": 0,
+        "counts": {
+          "VALID": 0,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "0/0",
+          "pct": null,
+          "wilson_ci95_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "total_extracted_in_file": 0,
+        "ground_truth_valid_edges": 12,
+        "true_positives": 0.0,
+        "recall_pct": 0.0
+      },
+      "mcmaster_stats3ds3.html": {
+        "n": 30,
+        "counts": {
+          "VALID": 30,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "30/30",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            88.6,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/30",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            11.4
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/30",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            11.4
+          ]
+        },
+        "total_extracted_in_file": 30,
+        "ground_truth_valid_edges": 33,
+        "true_positives": 30.0,
+        "recall_pct": 90.9
+      },
+      "dtu_co327_ml.pdf": {
+        "n": 30,
+        "counts": {
+          "VALID": 30,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "30/30",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            88.6,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/30",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            11.4
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/30",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            11.4
+          ]
+        },
+        "total_extracted_in_file": 30,
+        "ground_truth_valid_edges": 35,
+        "true_positives": 30.0,
+        "recall_pct": 85.7
+      },
+      "iuj_dcc5230_methods.pdf": {
+        "n": 9,
+        "counts": {
+          "VALID": 9,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "9/9",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            70.1,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/9",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            29.9
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/9",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            29.9
+          ]
+        },
+        "total_extracted_in_file": 9,
+        "ground_truth_valid_edges": 9,
+        "true_positives": 9.0,
+        "recall_pct": 100.0
+      },
+      "brandeis_econ2a.pdf": {
+        "n": 2,
+        "counts": {
+          "VALID": 2,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "2/2",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            34.2,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/2",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            65.8
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/2",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            65.8
+          ]
+        },
+        "total_extracted_in_file": 2,
+        "ground_truth_valid_edges": 10,
+        "true_positives": 2.0,
+        "recall_pct": 20.0
+      }
+    },
+    "error_categories_non_valid": {
+      "DISJUNCTIVE_PREREQUISITE": 1
+    },
+    "recall_aggregate": {
+      "num_files_with_gt": 6,
+      "total_ground_truth_valid_edges": 105,
+      "total_true_positives": 72.0,
+      "micro_recall_pct": 68.6,
+      "macro_recall_pct_across_all_files": 52.2
+    }
+  },
+  "inter_annotator_agreement": {
+    "three_class_VALID_AMBIGUOUS_WRONG": {
+      "n": 73,
+      "agree_count": 71,
+      "percent_agreement": 97.3,
+      "expected_agreement": 97.3,
+      "cohens_kappa": -0.0139,
+      "confusion_matrix_A_rows_B_cols": {
+        "VALID": {
+          "VALID": 71,
+          "AMBIGUOUS": 1,
+          "WRONG": 0
+        },
+        "AMBIGUOUS": {
+          "VALID": 1,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "WRONG": {
+          "VALID": 0,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        }
+      }
+    },
+    "binary_VALID_vs_NON_VALID": {
+      "n": 73,
+      "agree_count": 71,
+      "percent_agreement": 97.3,
+      "expected_agreement": 97.3,
+      "cohens_kappa": -0.0139,
+      "confusion_matrix_A_rows_B_cols": {
+        "VALID": {
+          "VALID": 71,
+          "NON_VALID": 1
+        },
+        "NON_VALID": {
+          "VALID": 1,
+          "NON_VALID": 0
+        }
+      }
+    },
+    "disagreement_count": 2,
+    "disagreement_blind_ids": [
+      "V82_20",
+      "V82_70"
+    ]
+  },
+  "adjudicated_csv": "/home/sandbox/workspace/archipelago/eval_audit_human/v8_2_heldout/v8_2_heldout_adjudicated.csv",
+  "adjudicated_sha256": "93cc1301d97150c4b72077bc5103c4b7e305621673140c7230066785f9051396",
+  "final_adjudicated_summary": {
+    "overall": {
+      "n": 73,
+      "counts": {
+        "VALID": 72,
+        "AMBIGUOUS": 1,
+        "WRONG": 0
+      },
+      "VALID": {
+        "fraction": "72/73",
+        "pct": 98.6,
+        "wilson_ci95_pct": [
+          92.6,
+          99.8
+        ]
+      },
+      "AMBIGUOUS": {
+        "fraction": "1/73",
+        "pct": 1.4,
+        "wilson_ci95_pct": [
+          0.2,
+          7.4
+        ]
+      },
+      "WRONG": {
+        "fraction": "0/73",
+        "pct": 0.0,
+        "wilson_ci95_pct": [
+          0.0,
+          5.0
+        ]
+      }
+    },
+    "full_schedule_adjacency": {
+      "n_sequence_edges": 71,
+      "YES": 68,
+      "NO": 3,
+      "NA_or_blank": 0,
+      "adjacent_pct_of_checked": 95.8
+    },
+    "per_evidence_channel": {
+      "EXPLICIT_PROSE": {
+        "n": 2,
+        "counts": {
+          "VALID": 1,
+          "AMBIGUOUS": 1,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "1/2",
+          "pct": 50.0,
+          "wilson_ci95_pct": [
+            9.5,
+            90.5
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "1/2",
+          "pct": 50.0,
+          "wilson_ci95_pct": [
+            9.5,
+            90.5
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/2",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            65.8
+          ]
+        }
+      },
+      "SYLLABUS_SEQUENCE": {
+        "n": 71,
+        "counts": {
+          "VALID": 71,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "71/71",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            94.9,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/71",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            5.1
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/71",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            5.1
+          ]
+        }
+      }
+    },
+    "per_format": {
+      "HTML": {
+        "n": 32,
+        "counts": {
+          "VALID": 31,
+          "AMBIGUOUS": 1,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "31/32",
+          "pct": 96.9,
+          "wilson_ci95_pct": [
+            84.3,
+            99.4
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "1/32",
+          "pct": 3.1,
+          "wilson_ci95_pct": [
+            0.6,
+            15.7
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/32",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            10.7
+          ]
+        }
+      },
+      "PDF": {
+        "n": 41,
+        "counts": {
+          "VALID": 41,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "41/41",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            91.4,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/41",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            8.6
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/41",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            8.6
+          ]
+        }
+      }
+    },
+    "per_source_file": {
+      "uconn_me2120.html": {
+        "n": 2,
+        "counts": {
+          "VALID": 1,
+          "AMBIGUOUS": 1,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "1/2",
+          "pct": 50.0,
+          "wilson_ci95_pct": [
+            9.5,
+            90.5
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "1/2",
+          "pct": 50.0,
+          "wilson_ci95_pct": [
+            9.5,
+            90.5
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/2",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            65.8
+          ]
+        },
+        "total_extracted_in_file": 2,
+        "ground_truth_valid_edges": 6,
+        "true_positives": 1.0,
+        "recall_pct": 16.7
+      },
+      "itu_copenhagen_tid.html": {
+        "n": 0,
+        "counts": {
+          "VALID": 0,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "0/0",
+          "pct": null,
+          "wilson_ci95_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "total_extracted_in_file": 0,
+        "ground_truth_valid_edges": 12,
+        "true_positives": 0.0,
+        "recall_pct": 0.0
+      },
+      "mcmaster_stats3ds3.html": {
+        "n": 30,
+        "counts": {
+          "VALID": 30,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "30/30",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            88.6,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/30",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            11.4
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/30",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            11.4
+          ]
+        },
+        "total_extracted_in_file": 30,
+        "ground_truth_valid_edges": 33,
+        "true_positives": 30.0,
+        "recall_pct": 90.9
+      },
+      "dtu_co327_ml.pdf": {
+        "n": 30,
+        "counts": {
+          "VALID": 30,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "30/30",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            88.6,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/30",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            11.4
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/30",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            11.4
+          ]
+        },
+        "total_extracted_in_file": 30,
+        "ground_truth_valid_edges": 35,
+        "true_positives": 30.0,
+        "recall_pct": 85.7
+      },
+      "iuj_dcc5230_methods.pdf": {
+        "n": 9,
+        "counts": {
+          "VALID": 9,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "9/9",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            70.1,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/9",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            29.9
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/9",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            29.9
+          ]
+        },
+        "total_extracted_in_file": 9,
+        "ground_truth_valid_edges": 9,
+        "true_positives": 9.0,
+        "recall_pct": 100.0
+      },
+      "brandeis_econ2a.pdf": {
+        "n": 2,
+        "counts": {
+          "VALID": 2,
+          "AMBIGUOUS": 0,
+          "WRONG": 0
+        },
+        "VALID": {
+          "fraction": "2/2",
+          "pct": 100.0,
+          "wilson_ci95_pct": [
+            34.2,
+            100.0
+          ]
+        },
+        "AMBIGUOUS": {
+          "fraction": "0/2",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            65.8
+          ]
+        },
+        "WRONG": {
+          "fraction": "0/2",
+          "pct": 0.0,
+          "wilson_ci95_pct": [
+            0.0,
+            65.8
+          ]
+        },
+        "total_extracted_in_file": 2,
+        "ground_truth_valid_edges": 10,
+        "true_positives": 2.0,
+        "recall_pct": 20.0
+      }
+    },
+    "error_categories_non_valid": {
+      "DISJUNCTIVE_PREREQUISITE": 1
+    },
+    "recall_aggregate": {
+      "num_files_with_gt": 6,
+      "total_ground_truth_valid_edges": 105,
+      "total_true_positives": 72.0,
+      "micro_recall_pct": 68.6,
+      "macro_recall_pct_across_all_files": 52.2
+    }
+  }
+}

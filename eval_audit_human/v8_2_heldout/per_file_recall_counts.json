@@ -1,0 +1,9 @@
+{
+  "_audit_provenance": "Author-audited exhaustive line-by-line ground-truth counts from raw HTML/PDF schedules (see v8_2_recall_ground_truth_audit.md); dtu_co327_ml.pdf is structurally capped at max_candidates=30 of 35 transitions.",
+  "uconn_me2120.html": 6,
+  "itu_copenhagen_tid.html": 12,
+  "mcmaster_stats3ds3.html": 33,
+  "dtu_co327_ml.pdf": 35,
+  "iuj_dcc5230_methods.pdf": 9,
+  "brandeis_econ2a.pdf": 10
+}

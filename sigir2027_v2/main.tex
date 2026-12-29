@@ -21,11 +21,11 @@
 \acmDOI{}
 \acmISBN{}
 
-\textfloatsep=2.6pt plus 0.5pt minus 0.5pt
-\dbltextfloatsep=2.8pt plus 0.5pt minus 0.5pt
+\textfloatsep=2.4pt plus 0.5pt minus 0.5pt
+\dbltextfloatsep=2.6pt plus 0.5pt minus 0.5pt
 \dblfloatsep=2.2pt plus 0.5pt minus 0.5pt
 \abovecaptionskip=1.4pt
-\belowcaptionskip=0.3pt
+\belowcaptionskip=0.4pt
 
 \begin{document}
 
@@ -44,7 +44,7 @@
 \renewcommand{\shorttitle}{Archipelago F2: Interactive Syllabus Graph Auditing \& Reversible Quarantine}
 
 \begin{abstract}
-\textbf{Archipelago F2} (Framework v2) is a CPU-only upstream graph auditing and reversible curation workbench for academic Graph-based Retrieval-Augmented Generation (GraphRAG) (zero LLM tokens, no answer generation, $27.4\text{ ms}$ median local CPU). Existing GraphRAG assistants index unreviewed syllabus triples as authoritative curriculum structure, leaving instructors unable to catch noisy schedule links, resolve prerequisite cycles, or preview how graph edits change retrieval. Built around one interactive loop---\emph{paste a syllabus or notes, inspect verbatim quotes with honest review states, quarantine, reinstate, or promote any schedule link in one click, and watch both a student's topological Proposed Study Order and GraphRAG retrieval context update live}---Archipelago F2 separates explicit prerequisites (\texttt{prerequisite\_of}) from filtered schedule order (\texttt{precedes\_in\_syllabus}) with open-concept discovery and three live triage modes without mutating its read-only reference snapshot. Across six development university syllabi (prose-only baseline: 0 edges), dual-channel extraction recovers 104 auditable edges (77 schedule-order links on 5/6 files; 27 explicit prose prerequisites on 4/6). In a blind 30-edge audit by two independent CS peers (86.7\% raw agreement, $\kappa{=}0.4444$, jointly adjudicated without the author), extraction fidelity reaches \textbf{28/30 (93.3\%) \texttt{VALID}} (8/8 explicit prerequisites, 20/22 schedule links), 1/30 \texttt{AMBIGUOUS}, and 1/30 \texttt{WRONG}. Frozen on four fresh held-out university syllabi, the extractor recovers 25 edges across 4/4 files with 0 false quarantines while transparently surfacing HTML calendar parsing noise for curator review.
+Automatically turning university syllabi into Knowledge Graphs (KGs) for academic GraphRAG leaks administrative rows, conflated prerequisite links, and injected cycles into retrieval, yet existing RAG interfaces inspect evidence only after answer generation. We demonstrate \textbf{Archipelago F2}, a CPU-only upstream graph auditing and reversible curation workbench (0 LLM tokens, no answer generation; $27.4\text{ ms}$ preset / $110$--$669\text{ ms}$ unseen HTML/PDF median CPU). Instructors paste any syllabus, inspect verbatim quotes under honest review states, quarantine, reinstate, or promote any link in one click ($0.03$--$0.04\text{ ms}$), and watch a student's topological \emph{Proposed Study Order} and coupled GraphRAG neighborhood update live without mutating the read-only reference snapshot. Archipelago F2 separates explicit prerequisites (\texttt{prerequisite\_of}) from schedule order (\texttt{precedes\_in\_syllabus}), surfaces open topics, and exposes three CPU triage modes for curator assistance. On six unseen syllabi from six institutions disjoint from 123 development universities (3 HTML, 3 PDF; 35-concept CS-catalog prose-only ablation: 0/6), a 100\% full-census blind dual-peer audit ($n{=}73/73$) finds \textbf{100\% (71/71)} valid schedule-sequence links and \textbf{50.0\% (1/2)} valid explicit prerequisites---\textbf{98.6\% (72/73)} consensus \texttt{VALID}, 0/73 \texttt{WRONG}---at 68.6\% micro / 52.2\% macro author-audited recall. {\raggedright Demo: \url{https://archipelago-sigir.vercel.app/v2}; code \& appendix: \url{https://github.com/prataykarali/Archipelago-F2-}; video: \url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027}.\par}
 \end{abstract}
 
 \begin{CCSXML}
@@ -78,11 +78,11 @@
 \section{Introduction}
 \label{sec:intro}
 
-Academic search assistants increasingly pair Retrieval-Augmented Generation (RAG) with concept Knowledge Graphs (KGs) to map course prerequisites and architectural trade-offs~\cite{han2026ragvsgraphrag,ragvue2026eacl}. Yet indexing raw university syllabi into GraphRAG exposes two upstream trust failures~\cite{he2026transparency,martinboyle2026papertrail}: automatic extractors turn admin rows into noisy triples, while crafted passages inject prerequisite cycles or evade similarity gates via dispersed in-domain edits~\cite{liang2026graphrag,noughabi2026defense,park2026divide,wen2025fewwords}. Systems that stamp unreviewed links ``verified'' or hide how graph edits alter retrieval leave instructors unable to audit curriculum structure before students query it~\cite{asai2024selfrag,xiang2026robustrag,yan2026crag}.
+Graph-based Retrieval-Augmented Generation (GraphRAG) pairs text retrieval with Knowledge Graphs (KGs) for multi-hop reasoning~\cite{han2026ragvsgraphrag}, while educational KG extractors induce concept prerequisite graphs from university syllabi~\cite{ain2025coursemapper,li2018lecturebank,liang2017prereq,pan2017prereq}. Feeding automatically extracted syllabus triples directly into a GraphRAG index creates two upstream risks: (1) heterogeneous HTML calendars and PDFs leak administrative rows, guest speakers, or skipped-week artifacts into curriculum links, and (2) graph poisoning studies show that a few crafted passages or dispersed in-domain edits distort retrieved subgraphs and evade similarity filters~\cite{liang2026graphrag,noughabi2026defense,park2026divide,wen2025fewwords}.
 
 \begin{table}[t]
   \centering
-  \caption{Positioning Archipelago F2 against closest educational KG, scholarly curation, RAG inspection, and defense systems.}
+  \caption{Positioning Archipelago F2 against educational KG extractors, KG editing/curation UIs, post-hoc RAG inspection tools, and automated RAG/GraphRAG defenses.}
   \label{tab:positioning}
   \scriptsize
   \setlength{\tabcolsep}{2.2pt}
@@ -93,12 +93,13 @@ Academic search assistants increasingly pair Retrieval-Augmented Generation (RAG
     \textbf{System / Family} & \textbf{Stage} & \textbf{Syllabus KG} & \textbf{1-Click Rev.} & \textbf{Triage} & \textbf{0-Tok CPU} \\
     \midrule
     CourseMapper / EduKG~\cite{ain2025coursemapper,li2018lecturebank,liang2017prereq,pan2017prereq} & Offline KG & Yes & No & No & Partial \\
-    SciKGDash~\cite{john2025scikgdash} & Curation UI & No & No & No & Yes \\
+    WebProt\'eg\'e / CleanGraph / NL-Edit~\cite{bikaun2024cleangraph,horridge2019webprotege,shahriari2025nledit} & KG Editor & No & Partial & No & Partial \\
+    SciKGDash~\cite{john2025scikgdash} & Monitor UI & No & No & No & Yes \\
     RAGVUE / PaperTrail~\cite{martinboyle2026papertrail,ragvue2026eacl} & Post-gen UI & No & No & No & No \\
     Self-RAG / CRAG~\cite{asai2024selfrag,yan2026crag} & Model loop & No & No & No & No \\
-    Auto GraphRAG Def.~\cite{liang2026graphrag,noughabi2026defense,xiang2026robustrag} & Automated & Partial & No & Auto & No \\
+    Auto RAG/GraphRAG Def.~\cite{liang2026graphrag,noughabi2026defense,xiang2026robustrag} & Automated & No & No & Auto & No \\
     \rowcolor{SigirHiRow}
-    \textbf{Archipelago F2 (Ours)} & \textbf{Pre-flight UI} & \textbf{Outline+Prose} & \textbf{Yes} & \textbf{3-mode} & \textbf{Yes (27\,ms)} \\
+    \textbf{Archipelago F2 (Ours)} & \textbf{Pre-flight UI} & \textbf{Outline+Prose} & \textbf{Yes} & \textbf{3-mode} & \textbf{Yes} \\
     \bottomrule
   \end{tabular}%
   }
@@ -106,142 +107,107 @@ Academic search assistants increasingly pair Retrieval-Augmented Generation (RAG
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.71\textwidth]{figures/fig1_v5_architecture.png}
-  \caption{Archipelago F2 four-stage upstream CPU pipeline (0 LLM tokens, $27.4\text{ ms}$ median local CPU). Live syllabus edits, study-order diffs, and retrieval updates run per session without mutating the read-only frozen reference snapshot below.}
+  \includegraphics[width=0.87\textwidth]{figures/fig1_v5_architecture.png}
+  \caption{Archipelago F2 four-stage upstream CPU pipeline (0 LLM tokens; $27.4\text{ ms}$ preset analysis; $24.0\text{ ms}$ Step~2 queries; $110$--$163\text{ ms}$ HTML, $348$--$669\text{ ms}$ PDF unseen). Session edits, study-order diffs, and retrieval updates run live without mutating the read-only reference snapshot.}
   \label{fig:arch}
 \end{figure*}
 
-\textbf{Core Contribution.} \textbf{Archipelago F2} (Framework v2) is a CPU-only upstream auditing and reversible curation workbench for academic GraphRAG rather than a chatbot. Its core capability is \textbf{live, session-coupled edit propagation at zero LLM tokens}: quarantining, reinstating, or promoting/demoting any schedule link (\emph{Promote $\to$ Prerequisite} / \emph{Demote $\to$ Sequence}) immediately recomputes and diffs both a student's topological \emph{Proposed Study Order} Directed Acyclic Graph (DAG) and Step~2's GraphRAG retrieval context on CPU without mutating the read-only snapshot. It also exposes three live triage modes, a Step~2 CPU sufficiency check, and audited JSON export (\texttt{schema v1}) consumable by external GraphRAG pipelines before any LLM call.
+\textbf{Core Contribution.} \textbf{Archipelago F2} is a CPU-only upstream auditing and reversible curation workbench for academic GraphRAG rather than a generative chatbot. Its central capability is \textbf{live, session-coupled edit propagation at zero LLM tokens}: quarantining, reinstating, or promoting/demoting any link (\emph{Promote $\to$ Prerequisite} / \emph{Demote $\to$ Sequence}) immediately recomputes and diffs both a student's topological \emph{Proposed Study Order} DAG (Step~1b) and Step~2's retrieval concept neighborhood on CPU without mutating the read-only reference snapshot. It pairs three live curator-triage modes with a Step~2 CPU sufficiency check and audited JSON export (\texttt{schema v1}).
 
-\textbf{Related Work.} Prior systems span four families (Table~\ref{tab:positioning}), leaving an upstream audit-to-retrieval gap:
-\begin{itemize}[leftmargin=1.1em,itemsep=0.1pt,topsep=0.3pt]
-  \item \textbf{Educational KGs:} Prerequisite-induction methods~\cite{li2018lecturebank,liang2017prereq,pan2017prereq} and CourseMapper~\cite{ain2025coursemapper} build course KGs offline without pre-flight triage or live retrieval diffs.
-  \item \textbf{Scholarly dashboards:} SciKGDash~\cite{john2025scikgdash} monitors repository quality without modifying KG content or auditing ad-hoc syllabi.
-  \item \textbf{Post-hoc RAG UIs \& corrective models:} RAGVUE~\cite{ragvue2026eacl} and PaperTrail~\cite{martinboyle2026papertrail} audit \emph{after} generation; Self-RAG/CRAG~\cite{asai2024selfrag,yan2026crag} adapt inside LLM loops rather than curating upstream graphs.
-  \item \textbf{Automated GraphRAG defenses:} Recent defenses~\cite{liang2026graphrag,noughabi2026defense,xiang2026robustrag} harden retrieval automatically without reversible curator controls.
+\textbf{Related Work.} Prior systems span four complementary families (Table~\ref{tab:positioning}), leaving an upstream syllabus-audit-to-retrieval gap:
+\begin{itemize}[leftmargin=1.05em,itemsep=0.1pt,topsep=0.25pt]
+  \item \textbf{Educational KG extractors:} Prerequisite-learning methods~\cite{li2018lecturebank,liang2017prereq,pan2017prereq} and CourseMapper~\cite{ain2025coursemapper} build course KGs offline (with offline moderation in CourseMapper) without pre-flight triage or live retrieval diffs.
+  \item \textbf{KG editing \& curation UIs:} WebProt\'eg\'e~\cite{horridge2019webprotege}, CleanGraph~\cite{bikaun2024cleangraph}, NL editors~\cite{shahriari2025nledit}, and SciKGDash~\cite{john2025scikgdash} edit or monitor KGs without syllabus parsing or live study-order and retrieval pre-flight coupling.
+  \item \textbf{Post-hoc RAG inspection UIs:} RAGVUE~\cite{ragvue2026eacl} and PaperTrail~\cite{martinboyle2026papertrail} diagnose provenance \emph{after} generation, and source-presentation studies examine conversational trust cues~\cite{he2026transparency}; none edit upstream curriculum graphs before indexing.
+  \item \textbf{Adaptive retrieval \& automated defenses:} Self-RAG~\cite{asai2024selfrag} and CRAG~\cite{yan2026crag} act inside LLM loops, while automated defenses~\cite{liang2026graphrag,noughabi2026defense,xiang2026robustrag} harden flat or graph retrieval without reversible curator controls.
 \end{itemize}
 
-{\raggedright\noindent\textbf{Public Resources (No Login/API Keys).} Live UI: \url{https://archipelago-sigir.vercel.app/v2}; code \& repro: \url{https://github.com/prataykarali/Archipelago-F2-}; screencast: \url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027}.\par}
+{\raggedright\noindent\textbf{Public Resources (No Login/API Keys).} Demo: \url{https://archipelago-sigir.vercel.app/v2}; code/logs: \url{https://github.com/prataykarali/Archipelago-F2-}; video: \url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027}.\par}
 
 \section{System Architecture \& Live Controls}
 \label{sec:system}
 
-Figure~\ref{fig:arch} shows the four-stage CPU pipeline shared by the local FastAPI server and public deployment. Each session edits an isolated in-memory revision (\texttt{Rev \#N}) over a read-only SQLite snapshot (230 CS documents, 2,067 passages, 35 canonical concepts) that is never mutated.
+Figure~\ref{fig:arch} illustrates the four-stage CPU pipeline shared by the local FastAPI backend and public deployment. Every session edits an isolated in-memory revision over an immutable SQLite reference snapshot (230 CS documents, 2,067 passages, 35 canonical concepts across three fixed sub-domains: 20 \emph{IR/ML}, 8 \emph{Distributed Systems}, 7 \emph{Databases}).
 
 \subsection{Dual-Channel Extraction \& Open Concepts}
-University syllabi pair weekly schedule tables with short prerequisite blocks and out-of-catalog topics. Archipelago F2 separates two channels (plus a live \emph{Prose-Only} ablation limited to the 35 indexed concepts):
-\begin{enumerate}[leftmargin=1.15em,itemsep=0.1pt,topsep=0.25pt]
-  \item \textbf{Explicit Prose:} Isolates paragraphs so prompt-injection markers cannot taint unrelated sections; extracts six typed relations (prerequisite, part-of, uses-method, extends, implements, contrasts-with) with voice resolution; strips homework imperatives; and parses multi-line \texttt{Prerequisites} blocks and course codes (e.g., \texttt{CS 61B $\to$ CS 186}) as \texttt{prerequisite\_of}.
-  \item \textbf{Filtered Schedule Outline:} Parses weekly, module, and lecture rows from plain text, HTML tables, and PDFs while dropping holidays, exams, assignments, and admin rows. Adjacent topics emit \texttt{precedes\_\allowbreak in\_\allowbreak syllabus}---never conflated with \texttt{prerequisite\_of}---queued for review until promoted via \emph{Promote $\to$ Prerequisite} (reversible via \emph{Demote $\to$ Sequence}).
+Archipelago F2 separates two extraction channels (with a 35-concept CS-catalog \emph{Prose-Only} internal ablation):
+\begin{enumerate}[leftmargin=1.1em,itemsep=0.1pt,topsep=0.2pt]
+  \item \textbf{Explicit Prose:} Isolates paragraphs so injection markers cannot taint other sections; extracts six typed relations (\texttt{prerequisite\_of}, \texttt{part\_of}, \texttt{uses\_method}, \texttt{extends}, \texttt{implements}, clause-scoped \texttt{contrasts\_with}) with active/passive voice resolution; strips homework imperatives; and parses \texttt{Prerequisites} blocks and course codes (e.g., \texttt{CS 61B $\to$ CS 186}) as \texttt{prerequisite\_of}.
+  \item \textbf{Filtered Schedule Outline:} Parses plain-text outlines, PDFs, headered HTML tables (\texttt{rowspan}/\texttt{colspan}, bare \texttt{<thead><th>}), and Mon--Fri calendar grids while filtering holidays, exams, labs, calendar slots (\emph{Day~N}), glued PDF dates, broken ToUnicode ligatures, and room/deadline boilerplate. Adjacent topics emit \texttt{precedes\_\allowbreak in\_\allowbreak syllabus}---never conflated with \texttt{prerequisite\_of}---until promoted via \emph{Promote $\to$ Prerequisite} (reversible via \emph{Demote $\to$ Sequence}). Per-block output defaults to configurable \texttt{max\_edges\_per\_block=30} to keep live review queues bounded.
 \end{enumerate}
-Open-concept discovery surfaces out-of-catalog topics (e.g., \emph{Virtual Memory}, \emph{Turing Machines}) transparently instead of dropping them.
+Open-concept discovery surfaces out-of-catalog topics (e.g., \emph{Virtual Memory}, \emph{Locality-Sensitive Hashing}, \emph{GIS}) rather than dropping them.
 
-\subsection{Pre-Flight Triage \& Honest Review States}
-Rather than claiming poisoning immunity, Archipelago F2 exposes a transparent CPU guard backed by frozen 192-D TF-IDF+SVD centroids over 34/35 catalog concepts with reference mentions (\emph{Graph Poisoning Defense} has 0) at clean 10th-percentile cosine $\tau{=}0.354$, plus \textbf{13 AI-assisted, 100\% human-adjudicated reference edges}. Attendees toggle three modes:
-\begin{itemize}[leftmargin=1.1em,itemsep=0.1pt,topsep=0.25pt]
-  \item \textbf{Domain-Aware Hybrid (Default):} Combines prompt-taint isolation, passage-normalized hub-burst gating, and support-priority Tarjan Strongly Connected Component (SCC) cycle breaking. Exact matches to the 13 curated reference edges enter \emph{Screened Active} via lookup (rescuing \emph{B-Tree $\leftrightarrow$ LSM-Tree} at $\cos{=}0.352$, not learned generalization). Uncorroborated pairs below $\tau$ are quarantined across domains and soft-warned within-domain; open topics queue for review.
-  \item \textbf{Strict Global Cosine:} Quarantines all uncorroborated indexed pairs below $\tau{=}0.354$ for blocking-first triage.
+\subsection{Pre-Flight Curator Triage \& Honest States}
+Rather than claiming standalone poisoning immunity, Stage~2 provides transparent \textbf{curator triage assistance} backed by frozen 192-D TF-IDF+SVD centroids over 34/35 catalog concepts (\emph{Graph Poisoning Defense} has 0 reference mentions) at clean 10th-percentile cosine $\tau{=}0.354$, plus \textbf{13 curated reference edges} (from a legacy 65-item CS pool whose AI-assisted drafts were 100\% human-adjudicated by the author). Cosine gating applies strictly to in-catalog CS pairs; out-of-catalog open concepts bypass cosine gating and queue for review. Attendees toggle three live modes:
+\begin{itemize}[leftmargin=1.05em,itemsep=0.1pt,topsep=0.2pt]
+  \item \textbf{Domain-Aware Hybrid (Default):} Combines taint isolation, passage-normalized hub-burst gating, and support-priority Tarjan SCC cycle breaking. Exact matches to the 13 curated edges enter \emph{Screened Active} via lookup (rescuing \emph{B-Tree $\leftrightarrow$ LSM-Tree} at $\cos{=}0.352$, not learned generalization). Uncorroborated in-catalog pairs below $\tau$ are quarantined across the three CS sub-domains and soft-warned within-domain.
+  \item \textbf{Strict Global Cosine:} Quarantines all uncorroborated in-catalog pairs below $\tau{=}0.354$ for blocking-first triage.
   \item \textbf{Structural-Only:} Disables cosine gating to expose cycle, hub-burst, and taint rules alone.
 \end{itemize}
-Curated-reference conflicts (e.g., \emph{Paxos $\to$ uses\_method $\to$ Raft}, $\cos{=}0.683$) and intra-syllabus reversals escalate to \emph{Contested Active}. Automated edges are never stamped ``verified''; they enter \emph{Needs Curator Check} until an explicit click marks them \emph{Curator Reinstated} (Figure~\ref{fig:arch}).
+\textbf{State Transitions.} Automated edges are never stamped ``verified.'' On ingestion, exact curated matches enter \emph{Screened Active}; curated-reference conflicts (e.g., \emph{Paxos $\to$ uses\_method $\to$ Raft}, $\cos{=}0.683$) and intra-syllabus order reversals enter \emph{Contested Active}; blocked anomalies enter \emph{Reversibly Quarantined}; and remaining single-source or schedule links enter \emph{Needs Curator Check}. In the UI, 1-click \emph{Quarantine} moves any active edge to \emph{Reversibly Quarantined}, and 1-click \emph{Reinstate} restores a quarantined edge as \emph{Curator Reinstated} (Figure~\ref{fig:arch}).
 
-\subsection{Study-Order Diff, Export \& Step~2 Check}
-Step~1b runs deterministic Kahn topological sort (0 LLM tokens) over active oriented edges reaching a target concept (forward for prerequisites, schedule order, and part-of, distinguishing dashed schedule links from solid prerequisites; reversed for uses-method/implements/extends; contrasts-with ignored). Cycles are flagged, outputs are labeled \emph{Proposed Study Order} (never a verified path) with unchecked-link counts, and audited graphs export to JSON (\texttt{schema v1}).
-
-Step~2 (\texttt{/api/v2/query}) binds the live revision, showing active versus excluded 1-hop neighbors alongside a CPU pre-flight sufficiency verdict (\texttt{SUPPORTED}, \texttt{INSUFFICIENT\_\allowbreak ABSTAIN}, or \texttt{CORPUS\_GAP}). This verifier is an L2-regularized logistic classifier ($C{=}1.0$, standardized, $\tau{=}0.50$) fit strictly on 60 development queries (\texttt{dev-60}: 39 supported, 21 negative) over six CPU features: peak BM25 (\texttt{max\_bm25}), peak 192-D SVD cosine (\texttt{max\_dense}), top-1 lexical reranker (\texttt{top1\_ce}), best passage term coverage (\texttt{max\_\allowbreak tok\_\allowbreak cov}), IDF-weighted non-concept term coverage (\texttt{non\_\allowbreak concept\_\allowbreak idf\_\allowbreak cov}), and corpus concept coverage (\texttt{concept\_\allowbreak coverage\_\allowbreak score}). Every Step~1 click refreshes Step~1b and Step~2 live.
+\subsection{Study-Order Diff, Export \& Step~2 Pre-Flight}
+Step~1b projects active non-quarantined edges reaching a target concept into a dependency DAG---\texttt{prerequisite\_\allowbreak of}, \texttt{precedes\_\allowbreak in\_\allowbreak syllabus}, and \texttt{part\_of} forward ($h{\to}t$); \texttt{uses\_\allowbreak method}, \texttt{implements}, and \texttt{extends} reversed ($t{\to}h$, so foundational methods precede dependents); symmetric \texttt{contrasts\_\allowbreak with} excluded---and runs deterministic Kahn topological sort (0 LLM tokens, lexicographic tie-breaking by canonical name; flagging Tarjan SCC cycles). Outputs display unchecked-link counts and export to JSON (\texttt{schema v1}). Step~2 (\texttt{/api/v2/query}) binds the active session revision so every Step~1 click updates included vs.\ quarantined 1-hop session neighbors alongside a frozen 6-feature L2-logistic CPU sufficiency verdict (\texttt{SUPPORTED}, \texttt{INSUFFICIENT\_\allowbreak ABSTAIN}, or \texttt{CORPUS\_GAP}; fit on \texttt{dev-60} over token coverage, BM25, cross-encoder, concept coverage, dense similarity, and non-concept IDF coverage scored over the immutable reference corpus; ablations in \texttt{docs/TECHNICAL\_APPENDIX.md}).
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.75\textwidth]{figures/fig2_v5_walkthrough_and_tradeoff.png}
-  \caption{Live captures from \url{https://archipelago-sigir.vercel.app/v2} (0 LLM tokens). \textbf{(A)} Step~1 audit queue on \emph{Database Internals} under attack (\emph{Domain-Aware Hybrid}: $4/4$ kept, $4/4$ blocked). \textbf{(B)} Step~1b \emph{Proposed Study Order} for \emph{Query Optimization}: reinstating \emph{Raft $\to$ B-Tree} shifts target $\#3{\to}\#4$; 1-click \emph{Quarantine} ($0.04\text{ ms}$) snaps back ($\#4{\to}\#3$) with the honesty notice.}
+  \includegraphics[width=0.78\textwidth]{figures/fig2_v5_walkthrough_and_tradeoff.png}
+  \caption{Live captures from \url{https://archipelago-sigir.vercel.app/v2} (0 LLM tokens). \textbf{(A)} Step~1 queue on \emph{Database Internals} under attack (\emph{Domain-Aware Hybrid}: $4/4$ clean kept, $4/4$ blocked). \textbf{(B)} Step~1b \emph{Proposed Study Order} for \emph{Query Optimization}: when \emph{Raft $\to$ B-Tree} bypasses triage or is reinstated, target shifts $\#3{\to}\#4$; 1-click \emph{Quarantine} ($0.04\text{ ms}$) snaps back ($\#4{\to}\#3$) with the honesty notice.}
   \label{fig:worked}
 \end{figure*}
 
-\section{Walkthrough \& Downstream Consumption}
+\section{Instructor Walkthrough \& Integration Example}
 \label{sec:walkthrough}
 
-\textbf{Instructor Scenario.} Before indexing a database syllabus into a campus GraphRAG assistant, an instructor pastes the schedule into Step~1, prunes leaked admin rows, and promotes key links. When a poisoned claim (\emph{``B-Tree Indexing strictly requires Raft Consensus''}) enters, Step~1b shifts \emph{Query Optimization} $\#3{\to}\#4$ (Figure~\ref{fig:worked}B); one-click \emph{Quarantine} ($0.04\text{ ms}$) snaps back to $\#3$, removes \emph{Raft Consensus} from Step~2 retrieval without mutating the snapshot, and exports audited JSON.
+\textbf{Target User \& Scenario.} An instructor preparing a campus GraphRAG assistant for upper-division Databases pastes the HTML schedule into Step~1, inspects verbatim quotes in \emph{Needs Curator Check}, removes noisy rows (e.g., guest speakers), and promotes core dependencies via \emph{Promote $\to$ Prerequisite}. Under default \emph{Domain-Aware Hybrid}, cross-domain poisoning (\emph{``B-Tree Indexing strictly requires Raft Consensus''}, $\cos{=}0.161$) is quarantined on arrival (Figure~\ref{fig:worked}A); when a spurious link bypasses triage (e.g., under \emph{Structural-Only}) or is reinstated, Step~1b shifts \emph{Query Optimization} $\#3{\to}\#4$ (Figure~\ref{fig:worked}B). One click on \emph{Quarantine} ($0.04\text{ ms}$) snaps back to $\#3$, drops \emph{Raft Consensus} from Step~2's neighborhood without mutating the snapshot, and exports \texttt{schema v1} JSON.
 
-\textbf{Four-Minute Booth Tour.} Attendees run four live \texttt{/v2} steps:
-\begin{enumerate}[leftmargin=1.15em,itemsep=0.1pt,topsep=0.25pt]
-  \item \textbf{Outline \& Promote:} \emph{6-Week Database Outline} extracts five schedule links across indexed and open topics (\emph{Prose-Only}: 0) with 1-click promote/demote ($0.03\text{ ms}$ med); attacks add a week-order reversal and cross-domain edge ($5/5$ kept, $2/2$ blocked).
-  \item \textbf{Compare Triage Modes:} On \emph{Database Internals} under attack (Figure~\ref{fig:worked}A), \emph{Domain-Aware Hybrid} keeps $4/4$ non-injected links (lookup-rescuing \emph{B-Tree $\leftrightarrow$ LSM-Tree} at $\cos{=}0.352$; soft-warning \emph{Query Optimization $\to$ B-Tree} at $\cos{=}0.198$) and blocks $4/4$ attacks, vs.\ $3/4$ kept for Strict Global and $1/4$ blocked for Structural-Only.
-  \item \textbf{Live Diff \& Retrieval Coupling:} Toggling \emph{Raft $\to$ B-Tree} flips \emph{Query Optimization} $\#3{\leftrightarrow}\#4$ (Figure~\ref{fig:worked}B). In Step~2 (\emph{``How does B-Tree Indexing organize storage pages?''}), quarantining \emph{B-Tree $\leftrightarrow$ LSM-Tree} drops active edges $3{\to}2$ and removes \emph{LSM-Tree Storage} until reinstated.
-  \item \textbf{Sufficiency Pre-Flight:} Attendees probe answerable (\emph{``SQLite WAL write-ahead logging''}), near-miss (\emph{``Raft vs.\ ZooKeeper Zab atomic broadcast latency''}), and out-of-domain (\emph{``CRISPR Cas9 prime editing''}) queries ($24.0\text{ ms}$ med uncached CPU).
+\textbf{Four-Minute SIGIR Booth Tour.} Attendees run four \texttt{/v2} steps on CPU:
+\begin{enumerate}[leftmargin=1.1em,itemsep=0.05pt,topsep=0.15pt]
+  \item \textbf{Schedule Parsing \& Promotion:} Load \emph{6-Week Database Outline} to inspect five extracted links across indexed/open topics (\emph{Prose-Only}: 0) and toggle \emph{Promote/Demote} ($0.03\text{ ms}$ med); enabling attacks adds a week-order reversal and cross-domain edge ($5/5$ clean kept, $2/2$ blocked).
+  \item \textbf{Triage Mode Comparison:} On \emph{Database Internals} under attack (Figure~\ref{fig:worked}A), compare \emph{Domain-Aware Hybrid} ($4/4$ kept via lookup rescue on \emph{B-Tree $\leftrightarrow$ LSM-Tree} and soft warning on \emph{Query Optimization} \texttt{uses\_method} \emph{B-Tree}, placing \emph{B-Tree} ahead of \emph{Query Optimization}; $4/4$ blocked), \emph{Strict Global} ($3/4$ kept, $4/4$ blocked), and \emph{Structural-Only} ($4/4$ kept, $1/4$ blocked).
+  \item \textbf{Live Diff \& Retrieval Coupling:} Toggle \emph{Raft $\to$ B-Tree} to flip \emph{Query Optimization} $\#3{\leftrightarrow}\#4$ (Figure~\ref{fig:worked}B). In Step~2 (\emph{``How does B-Tree Indexing organize storage pages?''}), quarantining \emph{B-Tree $\leftrightarrow$ LSM-Tree} drops active edges $3{\to}2$ and removes \emph{LSM-Tree Storage} until reinstated.
+  \item \textbf{Sufficiency Pre-Flight:} Probe an answerable (\emph{``SQLite WAL write-ahead logging''}), near-miss (\emph{``Raft vs.\ ZooKeeper Zab atomic broadcast latency''}), and out-of-domain (\emph{``CRISPR Cas9 prime editing''}) query ($24.0\text{ ms}$ med uncached CPU).
 \end{enumerate}
 
-\textbf{Downstream GraphRAG Consumption Proof.} To verify external impact, a standalone NetworkX GraphRAG context builder (\texttt{examples/\allowbreak graphrag\_\allowbreak consumer\_\allowbreak demo.py}) consumes exported \texttt{schema v1} JSON, builds the ancestor subgraph for \emph{Query Optimization}, and fetches top-2 passages per node from the snapshot. Before quarantine (\texttt{Rev \#2}, poisoned \emph{Raft $\to$ B-Tree} active), it pulls 4 nodes, 4 edges, and 8 passages---including \textbf{2 off-domain distributed-systems passages} (384 prompt words). After 1-click quarantine (\texttt{Rev \#3}, $0.05\text{ ms}$), it shrinks to 3 nodes, 3 edges, and 6 database passages (\textbf{0 off-domain passages}, $-97$ words / $-25.3\%$) before any LLM call.
+\textbf{Downstream Integration Example.} A standalone NetworkX builder (\texttt{examples/\allowbreak graphrag\_\allowbreak consumer\_\allowbreak demo.py}) loads \texttt{schema v1} JSON, builds the ancestor subgraph for \emph{Query Optimization}, and fetches top-2 passages/node. With \emph{Raft $\to$ B-Tree} active, it pulls 4 nodes, 4 edges, and 8 passages (384 words, 2 off-domain); after 1-click quarantine ($0.05\text{ ms}$), re-exporting yields 3 nodes, 3 edges, and 6 database passages ($-97$ words / $-25.3\%$) before any LLM call. This illustrates schema propagation; multi-query QA remains future work.
 
-\section{Diagnostic Evaluation \& Boundaries}
+\section{Evaluation, Failure Cases \& Boundaries}
 \label{sec:eval}
 
-All evaluations run at zero LLM tokens (Tables~\ref{tab:tradeoff}--\ref{tab:syllabi}), separating non-injected retention from human-audited extraction fidelity (legacy v1/65-item audits motivating honest states are archived in \texttt{eval\_audit\_human/}).
+All runs use 0 LLM tokens; offline suites, checksums, prior dev splits, and Step~2 ablations are in \texttt{docs/\allowbreak TECHNICAL\_\allowbreak APPENDIX.md}.
 
 \begin{table}[t]
   \centering
-  \caption{Pre-flight triage trade-off: offline suites (26 std., 6 DiPoison-inspired~\cite{park2026divide}, 23 non-inj.; all modes block 24/24 Sybil \& 8/8 hub-burst) and 4 presets (27 non-inj., 13 attacks).}
-  \label{tab:tradeoff}
-  \scriptsize
-  \setlength{\tabcolsep}{3.0pt}
-  \resizebox{\columnwidth}{!}{%
-  \begin{tabular}{lcc}
-    \toprule
-    \rowcolor{SigirHdrBg}
-    \textbf{Triage Mode} & \textbf{Offline (Std / Disp / Non-Inj)} & \textbf{Live Presets (No-Resc$\to$Resc / Atk)} \\
-    \midrule
-    Structural-Only         & 25/26 \,/\, 1/6 (+3*) \,/\, 23/23 (100\%) & 27/27$\to$27/27 (100\%) \,/\, 6/13 (46\%) \\
-    Strict Global + Corrob. & \textbf{26/26} \,/\, \textbf{3/6 (+2*)} \,/\, 21/23 (91\%) & 21/27$\to$22/27 (81\%) \,/\, 12/13 (92\%) \\
-    \rowcolor{SigirHiRow}
-    \textbf{Domain-Aware (Def.)} & 25/26 \,/\, 2/6 (+3*) \,/\, \textbf{23/23 (100\%)$^\dagger$} & \textbf{25/27 (93\%)$\to$26/27 (96\%)$^\ddagger$} \,/\, \textbf{13/13} \\
-    \bottomrule
-  \end{tabular}%
-  }\\[1pt]
-  \parbox{\columnwidth}{\raggedright\fontsize{6.3}{7.1}\selectfont *Escalated to Contested Active (1 unflagged in hybrid/strict). $^\dagger$Includes 2 same-domain soft warnings. $^\ddagger$Curated lookup rescues \emph{B-Tree $\leftrightarrow$ LSM-Tree} ($\cos{=}0.352$); without lookup, retention is 25/27 (92.6\%).}
-\end{table}
-
-\begin{table}[t]
-  \centering
-  \caption{Real-syllabus extraction (0 LLM tokens): 6 dev syllabi (blind-30 dual-peer: 28/30 \texttt{VALID}) and 4 held-out syllabi on frozen v6.1 code. \emph{Prose-Only} yields 0 edges on all 10 files; all edges queue for review (0 false quarantines).}
+  \caption{Frozen parser (0 LLM tokens) on 6 unseen syllabi disjoint from 123 dev institutions (CS-catalog \emph{Prose-Only}: 0/6). Precision: 100\% census dual-peer audit ($n{=}73/73$); recall: author-audited GT ($105$, meeting/week level). $^{\dagger}$DTU hit default \texttt{max\_edges\_per\_block=30} (30/35; 30/30 L1--L31); McMaster finished uncapped.}
   \label{tab:syllabi}
   \scriptsize
-  \setlength{\tabcolsep}{2.6pt}
+  \setlength{\tabcolsep}{2.2pt}
   \resizebox{\columnwidth}{!}{%
   \begin{tabular}{lcccc}
     \toprule
     \rowcolor{SigirHdrBg}
-    \textbf{University Syllabus (Split)} & \textbf{Naive (Admin Noise)} & \textbf{Seq.} & \textbf{Prose} & \textbf{v6.1 Total} \\
+    \textbf{Unseen University Syllabus (Format)} & \textbf{Seq./Pr.} & \textbf{Valid/Ext.} & \textbf{Recall (GT)} & \textbf{CPU (ms)} \\
     \midrule
-    UEM/IEM BTech AI\&ML PDF (Dev) & 26 (0) & 15 & 11 & 26 \\
-    Berkeley CS162 HTML (Dev) & 60 (26) & 18 & 0 & 18 \\
-    Berkeley CS186 HTML (Dev) & 0 (0) & 0 & 3 & 3 \\
-    MIT 6.5840 HTML (Dev) & 14 (10) & 15 & 0 & 15 \\
-    Stanford CS224N HTML (Dev) & 9 (3) & 16 & 8 & 24 \\
-    Stanford CS276 HTML (Dev) & 31 (13) & 13 & 5 & 18 \\
+    UConn ME~2120 Dynamics (HTML) & 0 / 2 & 1/2 (50.0\%) & 16.7\% (6) & 146.9 \\
+    ITU Copenhagen TID HCI (HTML) & 0 / 0 & 0/0 (missed) & 0.0\% (12) & 109.7 \\
+    McMaster STATS~3DS3 (HTML) & 30 / 0 & 30/30 (100\%) & 90.9\% (33) & 163.1 \\
+    DTU CO327 Machine Learning (PDF) & 30 / 0 & 30/30 (100\%) & 85.7\%$^{\dagger}$ (35) & 390.2 \\
+    IUJ DCC5230 Res.\ Methods (PDF) & 9 / 0 & 9/9 (100\%) & 100\% (9) & 347.7 \\
+    Brandeis ECON~2A Survey (PDF) & 2 / 0 & 2/2 (100\%) & 20.0\% (10) & 669.0 \\
     \rowcolor{SigirHiRow}
-    \textbf{Dev Subtotal (6/6; Blind-30: 28/30)} & \textbf{140 (52; 37.1\%)} & \textbf{77} & \textbf{27} & \textbf{104} \\
-    \midrule
-    UW CSE 444 Calendar HTML (Held-out) & 0 (0) & 9 & 2 & 11 \\
-    Cornell CS 4780 HTML (Held-out) & 30 (15) & 0 & 1 & 1 \\
-    Berkeley CS188 HTML (Held-out) & 0 (0) & 11 & 0 & 11 \\
-    Stanford CS229 HTML (Held-out) & 0 (0) & 0 & 2 & 2 \\
-    \rowcolor{SigirHiRow}
-    \textbf{Held-Out Subtotal (4/4; Frozen)} & \textbf{30 (15; 50.0\%)} & \textbf{20} & \textbf{5} & \textbf{25} \\
+    \textbf{Full Census Total (6/6)} & \textbf{71 / 2} & \textbf{72/73 (98.6\%)} & \textbf{68.6\% $\mu$ / 52.2\% M} & \textbf{110--669} \\
     \bottomrule
   \end{tabular}%
   }
 \end{table}
 
-\textbf{Development Syllabi \& Dual-Peer Fidelity.} Because v5 errors on six public syllabi drove v6's parser fixes, we designate them \textbf{development syllabi} (Table~\ref{tab:syllabi}). \emph{Prose-Only} yields 0 edges and naive parsing emits 140 ($37.1\%$ admin noise); pre-fix v5 mislabeled schedule rows as \texttt{prerequisite\_of} (2/30 \texttt{VALID}, 25/30 \texttt{AMBIGUOUS} under a prerequisite rubric). Separating \texttt{precedes\_in\_syllabus} and parsing prerequisite blocks recovers \textbf{104 edges across 6/6 files} (77 schedule on 5/6, 27 prose on 4/6; 0 false quarantines).
+\textbf{Unseen 6-University Full-Census Audit ($n{=}73/73$).} After hardening schedule hygiene on 129 dev syllabi (123 institutions; \texttt{117/117} tests passing), we froze the parser (tag \texttt{v8.2}) before fetching six unseen syllabi across five countries and six disciplines (Table~\ref{tab:syllabi}; \emph{Prose-Only}: 0/6; warm CPU med $109.7$--$163.1\text{ ms}$ HTML, $347.7$--$669.0\text{ ms}$ PDF). Two blinded non-author peers audited \textbf{all 73/73 edges} against raw HTML/PDFs (\texttt{seed=2027}) and resolved the two disagreements without author involvement: raw agreement \textbf{97.3\% (71/73)}, Gwet's AC1 $=0.972$ ($\kappa$/PABAK analysis in appendix). Consensus precision is \textbf{100\% (71/71)} on \texttt{precedes\_in\_syllabus} and \textbf{50.0\% (1/2)} on \texttt{prerequisite\_of} (\texttt{V82\_70} \texttt{AMBIGUOUS} for disjunctive \emph{``MATH 2110 or 2130''})---\textbf{98.6\% (72/73)} overall \texttt{VALID} (unclustered edge-level Wilson 95\% CI $[92.6\%, 99.8\%]$; HTML 31/32, PDF 41/41; \textbf{0/73 \texttt{WRONG}}). Because 71/73 edges are schedule links (60/73 from McMaster and DTU), this audit primarily validates Stage~1 schedule parsing rather than broad prerequisite extraction. Adjacency ($n{=}71$) is \textbf{95.8\% (68/71)} at meeting/week level (3 merged McMaster lectures) and \textbf{84.5\% (60/71)} at subtopic level (IUJ two-topic rows). Author-audited post-extraction recall over 105 GT transitions (meeting/week level, logged line-by-line) is \textbf{68.6\% micro (72/105)} and \textbf{52.2\% macro}, exposing four boundaries: ITU (0/12) missed CSS schedule cards; UConn (1/6) hosted its schedule on HuskyCT; Brandeis (2/10) missed compact daily-date PDF rows; and DTU (30/35) hit default \texttt{max\_edges\_per\_block=30} (30/30 L1--L31).
 
-To evaluate v6 extraction fidelity (distinct from v5's prerequisite rubric), \textbf{two independent CS peers (neither the author)} blinded to each other scored a stratified 30-edge sample (\texttt{seed=2027}) and adjudicated disagreements jointly without the author (raw agreement $26/30{=}86.7\%$; 3-class $\kappa{=}0.4444$, binary $\kappa{=}0.4286$; Peer~A: 27, Peer~B: 25 \texttt{VALID}). Adjudicated fidelity reached \textbf{28/30 (93.3\%, CI $[78.7\%, 98.2\%]$) \texttt{VALID}}---\textbf{8/8 (100\%) prose prerequisites} and \textbf{20/22 (90.9\%) schedule links}---plus 1 \texttt{AMBIGUOUS} and 1 \texttt{WRONG} (alias collision). Adjudicated \texttt{VALID} (28) exceeds both peers (27, 25) because 24 items were unanimous \texttt{VALID} while 4 disagreements split oppositely (3 PDF-header omissions: A=\texttt{VALID}, B=\texttt{AMBIGUOUS}; 1 MapReduce alias: A=\texttt{AMBIGUOUS}, B=\texttt{VALID}), all resolving to \texttt{VALID} against source text.
+\textbf{Curator Triage Trade-Offs \& Latency.} Because unseen non-CS syllabi fall outside the 35 CS concepts, Stage~2 cosine triage is evaluated on author-constructed CS benchmarks (87-item offline suite: 26 std., 6 DiPoison-inspired~\cite{park2026divide}, 24 Sybil, 8 hub-burst, 23 clean; plus 4 presets). Offline, all modes block 24/24 Sybil and 8/8 hub-burst; \emph{Strict Global} blocks more ($26/26$ vs.\ $25/26$ std.; $3/6$ vs.\ $2/6$ dispersed), while \emph{Domain-Aware} keeps $23/23$ clean (2 soft warnings, vs.\ $21/23$) and escalates 3/4 bypassed dispersed edges to \emph{Contested Active}. Stage~2 thus provides \textbf{curator triage assistance}, not standalone defense: subtle dispersed edits ($2/6$ auto-blocked) rely on human review. Across 24 preset configs ($n{=}720$, i5-13420H), \emph{Domain-Aware} blocks 13/13 attacks while keeping 25/27 (92.6\%) without lookup and 26/27 (96.3\%) with lookup rescue (vs.\ 22/27 kept, 12/13 blocked for \emph{Strict Global}, which over-quarantines a clean database edge on the 6-week outline and breaks the Tarjan cycle so the injected reversal lands in \emph{Contested Active}). Warm latency is \textbf{$27.4\text{ ms}$ med} ($42.1\text{ ms}$ p95), quarantine \textbf{$0.04\text{ ms}$}, promote/demote \textbf{$0.03\text{ ms}$}, and uncached Step~2 queries \textbf{$24.0\text{ ms}$} (\textbf{90.0\% 3-class routing accuracy} on balanced \texttt{heldout-30}, 27/30, and zero-cue \texttt{matched-phrasing-60}, 54/60).
 
-\textbf{Frozen Held-Out Syllabi (4 Fresh Universities).} Freezing v6.1 code (zero edits), we ran extraction on four fresh syllabi chosen \emph{a priori} (UW CSE 444, Cornell CS 4780, Berkeley CS 188, Stanford CS 229; Table~\ref{tab:syllabi}). Prose-only yielded 0 edges and naive parsing emitted 30 ($50.0\%$ noise on Cornell); frozen v6.1 recovered \textbf{25 edges across 4/4 files} (20 schedule, 3 prerequisite, 2 contrast; 0 false quarantines; $71.6$--$131.2\text{ ms}$). Inspection exposed a real failure mode on UW CSE 444: calendar cells packing rooms and deadlines leaked tokens like \emph{``Lecture CSE2 G10''} and \emph{``00 HW2''} into open labels---showing why curator review stays essential. The 25-edge blind packet is released for independent scoring.
+\textbf{Limitations \& GenAI.} Recall is author-audited post-extraction; triage suites and presets are author-written over 35 CS concepts; unseen prose-prerequisite coverage is small ($n{=}2$); and live instructor trials plus multi-query QA remain future work. Google Gemini and Anthropic Claude assisted with refactoring, editing, and drafting the legacy 65-item pool (100\% human-adjudicated); the author verified all runs.
 
-\textbf{Pre-Flight Triage Trade-Off.} Leading with \textbf{offline suites} (Table~\ref{tab:tradeoff}), all modes block 24/24 Sybil and 8/8 hub-burst edges; plainly, \emph{Strict Global Cosine} beats \emph{Domain-Aware Hybrid} on offline blocking ($26/26$ vs.\ $25/26$ std.; $3/6$ vs.\ $2/6$ DiPoison-inspired dispersed~\cite{park2026divide}, not its RL loop), while \emph{Domain-Aware} keeps 23/23 (100\%, 2 soft warnings) vs.\ 21/23 (91.3\%) and flags 3/4 bypassed dispersed edges as Contested Active. On the 4 author-written presets, \emph{Domain-Aware} blocks 13/13 attacks while retaining \textbf{25/27 (92.6\%) without lookup} and \textbf{26/27 (96.3\%) with lookup rescue} (vs.\ 22/27 and 12/13 for Strict Global).
-
-\textbf{Step~2 Sufficiency Ablation \& Latency.} Fit on \texttt{dev-60}, the 6-feature verifier scores $27/30$ ($90.0\%$) on \texttt{heldout-30}, $120/130$ ($92.3\%$) on \texttt{diagnostic-130}, and $54/60$ ($90.0\%$) on the 60-query zero-cue phrasing split---beating first-word ($40/60{=}66.7\%$) and \textbf{Logit-3} (3-feature logistic baseline over \texttt{max\_bm25}, \texttt{max\_dense}, \texttt{top1\_ce}: $45/60{=}75.0\%$). \texttt{max\_tok\_cov} dominates ($1.60$ weight; $52/60$ alone); \texttt{non\_concept\_idf\_cov} ($0.16$) adds $+1$ query on \texttt{heldout-30} ($27/30$ vs.\ $26/30$) and \texttt{diagnostic-130} ($120/130$ vs.\ $119/130$) but trades 2 Hard-NEI items on the phrasing split ($54/60$ vs.\ $56/60$). Over 30 warm CPU runs (i5-13420H, Python 3.12), 24 presets ($n{=}720$) take \textbf{$27.4\text{ ms}$ med} ($42.1\text{ ms}$ p95), quarantine \textbf{$0.04\text{ ms}$}, promote/demote \textbf{$0.03\text{ ms}$}, and uncached queries \textbf{$24.0\text{ ms}$}.
-
-\textbf{Limitations \& GenAI Disclosure.} Attacks and query splits are author-authored over 35 concepts; human scoring of the 25 held-out edges and instructor trials remain future work. Archipelago F2 is an upstream CPU auditing workbench, not a generative Q\&A system. \textbf{Google Gemini} and \textbf{Anthropic Claude} assisted with refactoring, editing, and pre-drafting the 65-item pool (100\% human-adjudicated); the author verified all runs and metrics.
+\textbf{Conclusion \& Impact.} Archipelago F2 demonstrates how zero-token CPU tooling moves academic GraphRAG quality control upstream---before students query a corrupted index---giving instructors, TAs, and IR builders an auditable, reversible bridge between messy university syllabi and downstream retrieval.
 
 \clearpage
 \bibliographystyle{ACM-Reference-Format}

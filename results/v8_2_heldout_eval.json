@@ -1,0 +1,3164 @@
+{
+  "split_name": "heldout_syllabi_v8_2_unseen",
+  "evaluated_at_utc": "2026-12-29T06:58:33.387711+00:00",
+  "frozen_parser_version": "v8.2",
+  "frozen_parser_sha256": "e792e011096371e5873d08e64aeaba305bf188061834176c11c55ef4c2f6c91f",
+  "totals": {
+    "files": 6,
+    "units": 87,
+    "edges": 73,
+    "html_edges": 32,
+    "pdf_edges": 41
+  },
+  "per_file": [
+    {
+      "file_id": "v82_html_01_uconn_me2120",
+      "filename": "uconn_me2120.html",
+      "format": "html",
+      "institution": "University of Connecticut",
+      "course_code": "ME 2120",
+      "course_title": "Applied Mechanics II: Engineering Dynamics",
+      "discipline": "Mechanical Engineering",
+      "extracted_text_chars": 12907,
+      "n_units": 4,
+      "n_edges": 2,
+      "units": [
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 1,
+          "label": "Lecture 4",
+          "raw_line": "Excellent | A | 4",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_6d785acc7d4ce49f",
+              "canonical_name": "Excellent",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 2,
+          "label": "Lecture 3",
+          "raw_line": "Good | B | 3",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_770e607624d68926",
+              "canonical_name": "Good",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 3,
+          "label": "Lecture 2",
+          "raw_line": "Average | C | 2",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_184df936d41b2da8",
+              "canonical_name": "Average",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 4,
+          "label": "Lecture 4",
+          "raw_line": "Failure | F | 0",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_16d34b5e7bcb341e",
+              "canonical_name": "Failure",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "head_concept_id": "open_cpt_28b10687f3847816",
+          "head_name": "CE 2110 Course",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_d4295e1b8d94a31a",
+          "tail_name": "ME2120 - Applied Mechanics II",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "prerequisite_of",
+          "evidence_channel": "EXPLICIT_PROSE",
+          "entailment_prob": 0.85,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.05,
+          "quote_span": "[Prerequisites] CE 2110 and MATH 2110 or 2130",
+          "rule_name": "explicit_prereq_section"
+        },
+        {
+          "head_concept_id": "open_cpt_4c6f2a69f89de443",
+          "head_name": "MATH 2110 Course",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_d4295e1b8d94a31a",
+          "tail_name": "ME2120 - Applied Mechanics II",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "prerequisite_of",
+          "evidence_channel": "EXPLICIT_PROSE",
+          "entailment_prob": 0.85,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.05,
+          "quote_span": "[Prerequisites] CE 2110 and MATH 2110 or 2130",
+          "rule_name": "explicit_prereq_section"
+        }
+      ]
+    },
+    {
+      "file_id": "v82_html_02_itu_copenhagen_tid",
+      "filename": "itu_copenhagen_tid.html",
+      "format": "html",
+      "institution": "IT University of Copenhagen",
+      "course_code": "TID",
+      "course_title": "Technical Interaction Design (Autumn 2026)",
+      "discipline": "Human-Computer Interaction / Interaction Design",
+      "extracted_text_chars": 7733,
+      "n_units": 1,
+      "n_edges": 0,
+      "units": [
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 1,
+          "label": "Week 6",
+          "raw_line": "A shared reference to-do , git-tagged per lecture, is the canonical good code, and it is for reading rather than for starting from. Teams build their own repo from empty in week 6. They have the wiring already \u2014 each member set up a Parse app alone in weeks 4 ",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_19380a5c16b86ce8",
+              "canonical_name": "A Personal Exercise Repo",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_7ce7350209ccf384",
+              "canonical_name": "One Folder Per Week",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_94b9bcfbb375f462",
+              "canonical_name": "Week-01/ Through Week-14",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "file_id": "v82_html_03_mcmaster_stats3ds3",
+      "filename": "mcmaster_stats3ds3.html",
+      "format": "html",
+      "institution": "McMaster University",
+      "course_code": "STATS 3DS3",
+      "course_title": "Data Science (Winter 2021)",
+      "discipline": "Statistics / Data Science",
+      "extracted_text_chars": 5716,
+      "n_units": 32,
+      "n_edges": 30,
+      "units": [
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 1,
+          "label": "Lecture 1",
+          "raw_line": "Lecture 1: Set up R, R Studio, RMarkdown example",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_6d59091801f29e3c",
+              "canonical_name": "Set Up R",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_f2238d711bc21125",
+              "canonical_name": "R Studio",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_a58550c337b0430a",
+              "canonical_name": "RMarkdown Example",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 2,
+          "label": "Lecture 3",
+          "raw_line": "Lecture 3: Data visualization I",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_bcd6f067193436cb",
+              "canonical_name": "Data Visualization I",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 3,
+          "label": "Lecture 4",
+          "raw_line": "Lecture 4: Week 1 computing in R",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_862f2a49aae86c75",
+              "canonical_name": "Week 1 Computing in R",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 4,
+          "label": "Lecture 5",
+          "raw_line": "Lecture 5: Data visualization II",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_1da0628e336f1f90",
+              "canonical_name": "Data Visualization II",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 5,
+          "label": "Lecture 7",
+          "raw_line": "Lecture 7: Week 2 computing in R",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_977a2cce2b672343",
+              "canonical_name": "Week 2 Computing in R",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 6,
+          "label": "Lecture 8",
+          "raw_line": "Lecture 8: Interactive visualization and Shiny",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_c34fdfc89509169b",
+              "canonical_name": "Interactive Visualization",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_619fd9c3e9b18b53",
+              "canonical_name": "Shiny",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 7,
+          "label": "Lecture 9",
+          "raw_line": "Lecture 9: Classification",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_9f0c8aa526579f4d",
+              "canonical_name": "Classification",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 8,
+          "label": "Lecture 10",
+          "raw_line": "Lecture 10: Week 3 computing in R",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_7f3d7c6b48e29154",
+              "canonical_name": "Week 3 Computing in R",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 9,
+          "label": "Lecture 11",
+          "raw_line": "Lecture 11: Classification tree",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_7dbf7dff39990896",
+              "canonical_name": "Classification Tree",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 10,
+          "label": "Lecture 12",
+          "raw_line": "Lecture 12: Regression tree",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_95a0c421808db0a0",
+              "canonical_name": "Regression Tree",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 11,
+          "label": "Lecture 13",
+          "raw_line": "Lecture 13: Week 4 computing in R",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_90eade071304a760",
+              "canonical_name": "Week 4 Computing in R",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 12,
+          "label": "Lecture 14",
+          "raw_line": "Lecture 14: Cross-validation",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_14fdc6d25c5cbc5b",
+              "canonical_name": "Cross-validation",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 13,
+          "label": "Lecture 15",
+          "raw_line": "Lecture 15: Bagging",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_3722c1dac3da9d15",
+              "canonical_name": "Bagging",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 14,
+          "label": "Lecture 16",
+          "raw_line": "Lecture 16: Week 5 computing in R",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_4296a5b0d3601ac1",
+              "canonical_name": "Week 5 Computing in R",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 15,
+          "label": "Lecture 17",
+          "raw_line": "Lecture 17: Random forest and boosting",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_dc25bdcdacc10587",
+              "canonical_name": "Random Forest",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_0b64f6aee680cbf2",
+              "canonical_name": "Boosting",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 16,
+          "label": "Lecture 18",
+          "raw_line": "Lecture 18: Neural network",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_4460d5ad797749c2",
+              "canonical_name": "Neural Network",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 17,
+          "label": "Lecture 19",
+          "raw_line": "Lecture 19: Week 7 computing in R",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_bbc8364c3048e8e6",
+              "canonical_name": "Week 7 Computing in R",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 18,
+          "label": "Lecture 20",
+          "raw_line": "Lecture 20: Clustering I",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_51f39e4016ea79d6",
+              "canonical_name": "Clustering",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 19,
+          "label": "Lecture 22",
+          "raw_line": "Lecture 22: Week 8 computing in R",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_485f87469ae2e737",
+              "canonical_name": "Week 8 Computing in R",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 20,
+          "label": "Lecture 23",
+          "raw_line": "Lecture 23: PCA",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_4dda90e8db4f8130",
+              "canonical_name": "PCA",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 21,
+          "label": "Lecture 24",
+          "raw_line": "Lecture 24: Discriminant analysis I",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_6b2b1425a0941659",
+              "canonical_name": "Discriminant Analysis I",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 22,
+          "label": "Lecture 25",
+          "raw_line": "Lecture 25: Week 9 computing in R",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_dcb6566621ffdc27",
+              "canonical_name": "Week 9 Computing in R",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 23,
+          "label": "Lecture 26",
+          "raw_line": "Lecture 26: Discriminant analysis II",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_af22824e39522ade",
+              "canonical_name": "Discriminant Analysis II",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 24,
+          "label": "Lecture 27",
+          "raw_line": "Lecture 27: Subset selection",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_9095d9db467103eb",
+              "canonical_name": "Subset Selection",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 25,
+          "label": "Lecture 28",
+          "raw_line": "Lecture 28: Week 10 computing in R",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_1d942df430b79a67",
+              "canonical_name": "Week 10 Computing in R",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 26,
+          "label": "Lecture 29",
+          "raw_line": "Lecture 29: Penalized regression I",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_61508a9e4713cb00",
+              "canonical_name": "Penalized Regression",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 27,
+          "label": "Lecture 31",
+          "raw_line": "Lecture 31: Week 11 computing in R",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_f647235b048779f3",
+              "canonical_name": "Week 11 Computing in R",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 28,
+          "label": "Lecture 32",
+          "raw_line": "Lecture 32: Logistic regression I",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_68c15ba43b3d4f05",
+              "canonical_name": "Logistic Regression I",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 29,
+          "label": "Lecture 33",
+          "raw_line": "Lecture 33: Week 12 computing in R",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_e0aa0803f76306fe",
+              "canonical_name": "Week 12 Computing in R",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 30,
+          "label": "Lecture 34",
+          "raw_line": "Lecture 34: Logistic regression II",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_4ba00b1cadddd62f",
+              "canonical_name": "Logistic Regression II",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 31,
+          "label": "Lecture 35",
+          "raw_line": "Lecture 35: Sensitivity and specificity",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_610ab0d04c847579",
+              "canonical_name": "Sensitivity and Specificity",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 32,
+          "label": "Lecture 36",
+          "raw_line": "Lecture 36: Week 13 computing in R",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_bf62356f44653eab",
+              "canonical_name": "Week 13 Computing in R",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "head_concept_id": "open_cpt_bcd6f067193436cb",
+          "head_name": "Data Visualization I",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_862f2a49aae86c75",
+          "tail_name": "Week 1 Computing in R",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 3] Data visualization I  -->  [Lecture 4] Week 1 computing in R",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 2,
+          "unit_order_tail": 3
+        },
+        {
+          "head_concept_id": "open_cpt_862f2a49aae86c75",
+          "head_name": "Week 1 Computing in R",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_1da0628e336f1f90",
+          "tail_name": "Data Visualization II",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 4] Week 1 computing in R  -->  [Lecture 5] Data visualization II",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 3,
+          "unit_order_tail": 4
+        },
+        {
+          "head_concept_id": "open_cpt_1da0628e336f1f90",
+          "head_name": "Data Visualization II",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_977a2cce2b672343",
+          "tail_name": "Week 2 Computing in R",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 5] Data visualization II  -->  [Lecture 7] Week 2 computing in R",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 4,
+          "unit_order_tail": 5
+        },
+        {
+          "head_concept_id": "open_cpt_977a2cce2b672343",
+          "head_name": "Week 2 Computing in R",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_c34fdfc89509169b",
+          "tail_name": "Interactive Visualization",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 7] Week 2 computing in R  -->  [Lecture 8] Interactive visualization and Shiny",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 5,
+          "unit_order_tail": 6
+        },
+        {
+          "head_concept_id": "open_cpt_c34fdfc89509169b",
+          "head_name": "Interactive Visualization",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_9f0c8aa526579f4d",
+          "tail_name": "Classification",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 8] Interactive visualization and Shiny  -->  [Lecture 9] Classification",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 6,
+          "unit_order_tail": 7
+        },
+        {
+          "head_concept_id": "open_cpt_9f0c8aa526579f4d",
+          "head_name": "Classification",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_7f3d7c6b48e29154",
+          "tail_name": "Week 3 Computing in R",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 9] Classification  -->  [Lecture 10] Week 3 computing in R",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 7,
+          "unit_order_tail": 8
+        },
+        {
+          "head_concept_id": "open_cpt_7f3d7c6b48e29154",
+          "head_name": "Week 3 Computing in R",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_7dbf7dff39990896",
+          "tail_name": "Classification Tree",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 10] Week 3 computing in R  -->  [Lecture 11] Classification tree",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 8,
+          "unit_order_tail": 9
+        },
+        {
+          "head_concept_id": "open_cpt_7dbf7dff39990896",
+          "head_name": "Classification Tree",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_95a0c421808db0a0",
+          "tail_name": "Regression Tree",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 11] Classification tree  -->  [Lecture 12] Regression tree",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 9,
+          "unit_order_tail": 10
+        },
+        {
+          "head_concept_id": "open_cpt_95a0c421808db0a0",
+          "head_name": "Regression Tree",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_90eade071304a760",
+          "tail_name": "Week 4 Computing in R",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 12] Regression tree  -->  [Lecture 13] Week 4 computing in R",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 10,
+          "unit_order_tail": 11
+        },
+        {
+          "head_concept_id": "open_cpt_90eade071304a760",
+          "head_name": "Week 4 Computing in R",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_14fdc6d25c5cbc5b",
+          "tail_name": "Cross-validation",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 13] Week 4 computing in R  -->  [Lecture 14] Cross-validation",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 11,
+          "unit_order_tail": 12
+        },
+        {
+          "head_concept_id": "open_cpt_14fdc6d25c5cbc5b",
+          "head_name": "Cross-validation",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_3722c1dac3da9d15",
+          "tail_name": "Bagging",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 14] Cross-validation  -->  [Lecture 15] Bagging",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 12,
+          "unit_order_tail": 13
+        },
+        {
+          "head_concept_id": "open_cpt_3722c1dac3da9d15",
+          "head_name": "Bagging",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_4296a5b0d3601ac1",
+          "tail_name": "Week 5 Computing in R",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 15] Bagging  -->  [Lecture 16] Week 5 computing in R",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 13,
+          "unit_order_tail": 14
+        },
+        {
+          "head_concept_id": "open_cpt_4296a5b0d3601ac1",
+          "head_name": "Week 5 Computing in R",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_dc25bdcdacc10587",
+          "tail_name": "Random Forest",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 16] Week 5 computing in R  -->  [Lecture 17] Random forest and boosting",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 14,
+          "unit_order_tail": 15
+        },
+        {
+          "head_concept_id": "open_cpt_dc25bdcdacc10587",
+          "head_name": "Random Forest",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_4460d5ad797749c2",
+          "tail_name": "Neural Network",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 17] Random forest and boosting  -->  [Lecture 18] Neural network",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 15,
+          "unit_order_tail": 16
+        },
+        {
+          "head_concept_id": "open_cpt_4460d5ad797749c2",
+          "head_name": "Neural Network",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_bbc8364c3048e8e6",
+          "tail_name": "Week 7 Computing in R",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 18] Neural network  -->  [Lecture 19] Week 7 computing in R",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 16,
+          "unit_order_tail": 17
+        },
+        {
+          "head_concept_id": "open_cpt_bbc8364c3048e8e6",
+          "head_name": "Week 7 Computing in R",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_51f39e4016ea79d6",
+          "tail_name": "Clustering",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 19] Week 7 computing in R  -->  [Lecture 20] Clustering I",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 17,
+          "unit_order_tail": 18
+        },
+        {
+          "head_concept_id": "open_cpt_51f39e4016ea79d6",
+          "head_name": "Clustering",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_485f87469ae2e737",
+          "tail_name": "Week 8 Computing in R",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 20] Clustering I  -->  [Lecture 22] Week 8 computing in R",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 18,
+          "unit_order_tail": 19
+        },
+        {
+          "head_concept_id": "open_cpt_485f87469ae2e737",
+          "head_name": "Week 8 Computing in R",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_4dda90e8db4f8130",
+          "tail_name": "PCA",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 22] Week 8 computing in R  -->  [Lecture 23] PCA",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 19,
+          "unit_order_tail": 20
+        },
+        {
+          "head_concept_id": "open_cpt_4dda90e8db4f8130",
+          "head_name": "PCA",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_6b2b1425a0941659",
+          "tail_name": "Discriminant Analysis I",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 23] PCA  -->  [Lecture 24] Discriminant analysis I",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 20,
+          "unit_order_tail": 21
+        },
+        {
+          "head_concept_id": "open_cpt_6b2b1425a0941659",
+          "head_name": "Discriminant Analysis I",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_dcb6566621ffdc27",
+          "tail_name": "Week 9 Computing in R",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 24] Discriminant analysis I  -->  [Lecture 25] Week 9 computing in R",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 21,
+          "unit_order_tail": 22
+        },
+        {
+          "head_concept_id": "open_cpt_dcb6566621ffdc27",
+          "head_name": "Week 9 Computing in R",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_af22824e39522ade",
+          "tail_name": "Discriminant Analysis II",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 25] Week 9 computing in R  -->  [Lecture 26] Discriminant analysis II",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 22,
+          "unit_order_tail": 23
+        },
+        {
+          "head_concept_id": "open_cpt_af22824e39522ade",
+          "head_name": "Discriminant Analysis II",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_9095d9db467103eb",
+          "tail_name": "Subset Selection",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 26] Discriminant analysis II  -->  [Lecture 27] Subset selection",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 23,
+          "unit_order_tail": 24
+        },
+        {
+          "head_concept_id": "open_cpt_9095d9db467103eb",
+          "head_name": "Subset Selection",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_1d942df430b79a67",
+          "tail_name": "Week 10 Computing in R",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 27] Subset selection  -->  [Lecture 28] Week 10 computing in R",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 24,
+          "unit_order_tail": 25
+        },
+        {
+          "head_concept_id": "open_cpt_1d942df430b79a67",
+          "head_name": "Week 10 Computing in R",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_61508a9e4713cb00",
+          "tail_name": "Penalized Regression",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 28] Week 10 computing in R  -->  [Lecture 29] Penalized regression I",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 25,
+          "unit_order_tail": 26
+        },
+        {
+          "head_concept_id": "open_cpt_61508a9e4713cb00",
+          "head_name": "Penalized Regression",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_f647235b048779f3",
+          "tail_name": "Week 11 Computing in R",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 29] Penalized regression I  -->  [Lecture 31] Week 11 computing in R",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 26,
+          "unit_order_tail": 27
+        },
+        {
+          "head_concept_id": "open_cpt_f647235b048779f3",
+          "head_name": "Week 11 Computing in R",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_68c15ba43b3d4f05",
+          "tail_name": "Logistic Regression I",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 31] Week 11 computing in R  -->  [Lecture 32] Logistic regression I",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 27,
+          "unit_order_tail": 28
+        },
+        {
+          "head_concept_id": "open_cpt_68c15ba43b3d4f05",
+          "head_name": "Logistic Regression I",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_e0aa0803f76306fe",
+          "tail_name": "Week 12 Computing in R",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 32] Logistic regression I  -->  [Lecture 33] Week 12 computing in R",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 28,
+          "unit_order_tail": 29
+        },
+        {
+          "head_concept_id": "open_cpt_e0aa0803f76306fe",
+          "head_name": "Week 12 Computing in R",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_4ba00b1cadddd62f",
+          "tail_name": "Logistic Regression II",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 33] Week 12 computing in R  -->  [Lecture 34] Logistic regression II",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 29,
+          "unit_order_tail": 30
+        },
+        {
+          "head_concept_id": "open_cpt_4ba00b1cadddd62f",
+          "head_name": "Logistic Regression II",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_610ab0d04c847579",
+          "tail_name": "Sensitivity and Specificity",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 34] Logistic regression II  -->  [Lecture 35] Sensitivity and specificity",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 30,
+          "unit_order_tail": 31
+        },
+        {
+          "head_concept_id": "open_cpt_610ab0d04c847579",
+          "head_name": "Sensitivity and Specificity",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_bf62356f44653eab",
+          "tail_name": "Week 13 Computing in R",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 35] Sensitivity and specificity  -->  [Lecture 36] Week 13 computing in R",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 31,
+          "unit_order_tail": 32
+        }
+      ]
+    },
+    {
+      "file_id": "v82_pdf_01_dtu_co327_ml",
+      "filename": "dtu_co327_ml.pdf",
+      "format": "pdf",
+      "institution": "Delhi Technological University",
+      "course_code": "CO327",
+      "course_title": "Machine Learning (Winter 2023-24)",
+      "discipline": "Computer Science / Machine Learning",
+      "extracted_text_chars": 4343,
+      "n_units": 36,
+      "n_edges": 30,
+      "units": [
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 1,
+          "label": "Lecture 1",
+          "raw_line": "Lecture 1: Announcement of methods of internal/class assessment and marking scheme,",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_9e714026645ecffa",
+              "canonical_name": "Announcement of Methods of Internal/class Assessment",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_d9091927cfe53c3f",
+              "canonical_name": "Marking Scheme",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 2,
+          "label": "Lecture 2",
+          "raw_line": "Lecture 2: Review of Linear Algebra: Concept of feature vector representation, Norms of the vectors, vector and matrix operations, vector space, basis vectors, linear independence, orthogonality.",
+          "concepts": [
+            {
+              "concept_id": "cpt_f45a4d7fdea5a013",
+              "canonical_name": "Linear Algebra",
+              "domain": "IR_ML",
+              "taxonomy_status": "INDEXED_REF"
+            },
+            {
+              "concept_id": "open_cpt_d2650fe3a7fb89ee",
+              "canonical_name": "Feature Vector Representation",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_11c9865aeb378339",
+              "canonical_name": "Norms of the Vectors",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 3,
+          "label": "Lecture 3",
+          "raw_line": "Lecture 3: Vector sub-spaces, projection, Eigen vectors and Eigen values, properties of symmetric matrices.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_ecb161f36da39a80",
+              "canonical_name": "Vector Sub-spaces",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_1b250ea199bec73d",
+              "canonical_name": "Projection",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_77288d5b1a9dba12",
+              "canonical_name": "Eigen Vectors",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 4,
+          "label": "Lecture 4",
+          "raw_line": "Lecture 4: Review of Probability Theory: Definitions, independent events, joint probability, marginal probability, conditional probability, sum rule, product rule, Bayes\u2019 theorem, concept of probability distribution, likelihood.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_03ac9b3a45b8de17",
+              "canonical_name": "Review of Probability Theory",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_02f086eb77504748",
+              "canonical_name": "Definitions",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_9472cd3cc1d61a11",
+              "canonical_name": "Independent Events",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 5,
+          "label": "Lecture 5",
+          "raw_line": "Lecture 5: Random process and random variable: Definitions, continuous and discrete random variables, expectation, variance, covariance.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_b69a21e55454c9d9",
+              "canonical_name": "Random Process",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_484bb48c23cdfd50",
+              "canonical_name": "Random Variable",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_02f086eb77504748",
+              "canonical_name": "Definitions",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 6,
+          "label": "Lecture 6",
+          "raw_line": "Lecture 6: Classification and Regression: curve fitting, model selection, curse of dimensionality, loss function.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_5f7d8da2d1a332bc",
+              "canonical_name": "Classification and Regression",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_d794ccdffa10858e",
+              "canonical_name": "Curve Fitting",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_026ee92c48f309f0",
+              "canonical_name": "Model Selection",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 7,
+          "label": "Lecture 7",
+          "raw_line": "Lecture 7: Evaluation of ML models: The train/test/validation split, under-fitting, overfitting, generalization, Bias vs Variance, validation curves.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_b7b46229a12a07db",
+              "canonical_name": "Evaluation of ML Models",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_1f5214a100e54595",
+              "canonical_name": "The Train/test/validation Split",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_72029c289c248a31",
+              "canonical_name": "Under-fitting",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 8,
+          "label": "Lecture 8",
+          "raw_line": "Lecture 8: Metrics: Confusion matrix, Accuracy, Precision, Recall, Specificity, F1 score",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_177a7ea3611fe6b1",
+              "canonical_name": "Metrics",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_5279a9ff3f761324",
+              "canonical_name": "Confusion Matrix",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_5879092f86c5e019",
+              "canonical_name": "Accuracy",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 9,
+          "label": "Lecture 9",
+          "raw_line": "Lecture 9: Information Theory: Concept of information, Entropy, Information gain, relative and mutual information.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_f87ad6c4fd9105ae",
+              "canonical_name": "Information Theory",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_dea7111a8406e27c",
+              "canonical_name": "Information",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_67671a2f53dd910a",
+              "canonical_name": "Entropy",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 10,
+          "label": "Lecture 10",
+          "raw_line": "Lecture 10: Classification using Decision Trees: Iterative Dichotomiser 3 (ID3), Greedy decision tree learning, selecting best feature for split, classification error, prediction with decision trees.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_b0f9ed44ac14002c",
+              "canonical_name": "Classification Using Decision Trees",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_4fa664e5e3e2d952",
+              "canonical_name": "Iterative Dichotomiser 3",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_db006d64bd2e4c72",
+              "canonical_name": "Greedy Decision Tree Learning",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 11,
+          "label": "Lecture 11",
+          "raw_line": "Lecture 11: Decision trees with real valued features, threshold split in 1-D, threshold split in 2-",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_c2f666d965562eac",
+              "canonical_name": "Decision Trees With Real Valued Features",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_43478ddcfb00939c",
+              "canonical_name": "Threshold Split in 1-D",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_6a348697f31143c1",
+              "canonical_name": "Threshold Split in 2",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 12,
+          "label": "Lecture 12",
+          "raw_line": "Lecture 12: Overfitting in decision tress: Principle of Occam\u2019s Razor, complex and simpler decision trees, early stopping, Decision tree pruning.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_dad8c38f0d9ca952",
+              "canonical_name": "Overfitting in Decision Tress",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_79b5f77d368632f0",
+              "canonical_name": "Occam\u2019s Razor",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_ea4b35e8f83279ea",
+              "canonical_name": "Complex",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 13,
+          "label": "Lecture 13",
+          "raw_line": "Lecture 13: CART, C4.5",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_1c42ddc0285b9c25",
+              "canonical_name": "CART",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 14,
+          "label": "Lecture 14",
+          "raw_line": "Lecture 14: Kn -nearest neighbor density estimation, K-nearest neighbor classifier (K-NN).",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_6b21987ff39d04d2",
+              "canonical_name": "Kn -nearest Neighbor Density Estimation",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_24cdfe8e3026e9e2",
+              "canonical_name": "K-nearest Neighbor Classifier",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 15,
+          "label": "Lecture 15",
+          "raw_line": "Lecture 15: Na\u00efve-Bayes Classifier",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_e74cced5b06bd105",
+              "canonical_name": "Na\u00efve-Bayes Classifier",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 16,
+          "label": "Lecture 16",
+          "raw_line": "Lecture 16: Linear discriminant functions, logistic discrimination, Linear separability, generalized linear discriminants.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_57230a9199cd7383",
+              "canonical_name": "Linear Discriminant Functions",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_3aff79081a6d539e",
+              "canonical_name": "Logistic Discrimination",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_7c20471cb277fe50",
+              "canonical_name": "Linear Separability",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 17,
+          "label": "Lecture 17",
+          "raw_line": "Lecture 17: Least-square techniques, gradient descent algorithms.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_3d8e6399568e2bee",
+              "canonical_name": "Least-square Techniques",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_62902ee647be2cc0",
+              "canonical_name": "Gradient Descent Algorithms",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 18,
+          "label": "Lecture 18",
+          "raw_line": "Lecture 18: Supervise Learning-Linear Regression, linear regression with one variable,",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_7ad6f290e7036e25",
+              "canonical_name": "Supervise Learning-Linear Regression",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_6796e23dc366150a",
+              "canonical_name": "Linear Regression With One Variable",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 19,
+          "label": "Lecture 19",
+          "raw_line": "Lecture 19: Logistic regression: Classification, learning parameters, cost function for logistic regression, gradient descent algorithm in logistic regression.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_262ebef964f70aae",
+              "canonical_name": "Logistic Regression",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_9f0c8aa526579f4d",
+              "canonical_name": "Classification",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_a281f2b4468c5e0f",
+              "canonical_name": "Learning Parameters",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 20,
+          "label": "Lecture 20",
+          "raw_line": "Lecture 20: Artificial Neural Network (ANN): Introduction, Perceptron model, applications of linear model.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_82fc24003930c0c6",
+              "canonical_name": "Artificial Neural Network",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_361a47d047e39519",
+              "canonical_name": "Perceptron Model",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_784a5800c0850215",
+              "canonical_name": "Applications of Linear Model",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 21,
+          "label": "Lecture 21",
+          "raw_line": "Lecture 21: Perceptron learning, perceptron convergence theorem, limitations of perceptron.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_c655b88857e62631",
+              "canonical_name": "Perceptron Learning",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_49f8cb81b9505007",
+              "canonical_name": "Perceptron Convergence Theorem",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_48ab88e5535de83a",
+              "canonical_name": "Limitations of Perceptron",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 22,
+          "label": "Lecture 22",
+          "raw_line": "Lecture 22: Fisher\u2019s linear Discriminant-Linear discriminant analysis (LDA).",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_07debf69b4301e28",
+              "canonical_name": "Fisher\u2019s Linear Discriminant-Linear Discriminant Analysis",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 23,
+          "label": "Lecture 23",
+          "raw_line": "Lecture 23: Multi-layer perceptron:",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_d124f2f965eecf31",
+              "canonical_name": "Multi-layer Perceptron",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 24,
+          "label": "Lecture 24",
+          "raw_line": "Lecture 24: Error back-propagation",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_440fa0ae169ec800",
+              "canonical_name": "Error Back-propagation",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 25,
+          "label": "Lecture 25",
+          "raw_line": "Lecture 25: Support Vector Machine (SVM)",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_9ea1cd15b7ef103a",
+              "canonical_name": "Support Vector Machine",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 26,
+          "label": "Lecture 26",
+          "raw_line": "Lecture 26: Unsupervised Learning: similarity measures, k-means clustering, k-means as coordinate descent algorithm, k-mean++",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_13a47eae1a99741e",
+              "canonical_name": "Unsupervised Learning",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_a91a6875a67c70d3",
+              "canonical_name": "Similarity Measures",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_a611f4a6074b27a5",
+              "canonical_name": "K-means Clustering",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 27,
+          "label": "Lecture 27",
+          "raw_line": "Lecture 27: Convergence of k-means algorithm, limitations: uncertainty in cluster assignment, failure modes of k-means, mixture models.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_ad7973314980e1ab",
+              "canonical_name": "Convergence of K-means Algorithm",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_d457d71a9f4665d3",
+              "canonical_name": "Limitations",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_9c9619d8097227b8",
+              "canonical_name": "Uncertainty in Cluster Assignment",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 28,
+          "label": "Lecture 28",
+          "raw_line": "Lecture 28: Gaussian mixture models (GMM), Maximum likelihood estimation (MLE),",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_55d26276031408f7",
+              "canonical_name": "Gaussian Mixture Models",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_f69f75721093e239",
+              "canonical_name": "Maximum Likelihood Estimation",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 29,
+          "label": "Lecture 29",
+          "raw_line": "Lecture 29: Hierarchal Clustering",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_9ed0ee6ebe4c1025",
+              "canonical_name": "Hierarchal Clustering",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 30,
+          "label": "Lecture 30",
+          "raw_line": "Lecture 30: Data representation and Dimension Reduction: change of basis vectors, principle component analysis (PCA).",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_e4e4a1256b2c80ca",
+              "canonical_name": "Data Representation",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_2d509c2bf5a14fe3",
+              "canonical_name": "Dimension Reduction",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_400847237b745ba1",
+              "canonical_name": "Change of Basis Vectors",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 31,
+          "label": "Lecture 31",
+          "raw_line": "Lecture 31: Factor analysis, Manifold Learning",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_3d9facbc10a94fca",
+              "canonical_name": "Factor Analysis",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_8cf1e78958d1001c",
+              "canonical_name": "Manifold Learning",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 32,
+          "label": "Lecture 32",
+          "raw_line": "Lecture 32: Reinforcement learning: Introduction, difference with supervised learning,",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_2a8bdad2e9697326",
+              "canonical_name": "Reinforcement Learning",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_5468dc0dd5d39687",
+              "canonical_name": "Difference With Supervised Learning",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 33,
+          "label": "Lecture 33",
+          "raw_line": "Lecture 33: The reinforcement learning problem: Agent-Environment interface, goals and rewards, returns, unified notation for episodic and continuing tasks, Markov property,",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_814265d68a778d24",
+              "canonical_name": "The Reinforcement Learning Problem",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_a22ee8220ff60ea7",
+              "canonical_name": "Agent-Environment Interface",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_4311202614197233",
+              "canonical_name": "Goals and Rewards",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 34,
+          "label": "Lecture 34",
+          "raw_line": "Lecture 34: Dynamic programming: policy evaluation, policy improvement, policy iteration.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_4f17182543966064",
+              "canonical_name": "Dynamic Programming",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_71b92853c775af7a",
+              "canonical_name": "Policy Evaluation",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_f7dafd6aa6f75747",
+              "canonical_name": "Policy Improvement",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 35,
+          "label": "Lecture 35",
+          "raw_line": "Lecture 35: Temporal-Difference Learning: TD prediction and advantages, Optimality of TD(0),",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_7670d1d8f2fe2c3a",
+              "canonical_name": "Temporal-Difference Learning",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_4ef8548a0936e1a5",
+              "canonical_name": "TD Prediction",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_b224524cd3b6c909",
+              "canonical_name": "Advantages",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 36,
+          "label": "Lecture 36",
+          "raw_line": "Lecture 36: Q-Learning: Off-Policy TD Control, Actor-Critic Methods.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_70077c23f1465e7e",
+              "canonical_name": "Q-Learning",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_7028aa252e186c22",
+              "canonical_name": "Off-Policy TD Control",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_cf2cda4e6e1e645d",
+              "canonical_name": "Actor-Critic Methods",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "head_concept_id": "open_cpt_9e714026645ecffa",
+          "head_name": "Announcement of Methods of Internal/class Assessment",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "cpt_f45a4d7fdea5a013",
+          "tail_name": "Linear Algebra",
+          "tail_domain": "IR_ML",
+          "tail_taxonomy_status": "INDEXED_REF",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 1] Announcement of methods of internal/class assessment and marking scheme,  -->  [Lecture 2] Review of Linear Algebra: Concept of feature vector representation, Norms of the vectors, vector and matrix operations, vector space, basis vectors, linear independence, orthogonality.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 1,
+          "unit_order_tail": 2
+        },
+        {
+          "head_concept_id": "cpt_f45a4d7fdea5a013",
+          "head_name": "Linear Algebra",
+          "head_domain": "IR_ML",
+          "head_taxonomy_status": "INDEXED_REF",
+          "tail_concept_id": "open_cpt_ecb161f36da39a80",
+          "tail_name": "Vector Sub-spaces",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 2] Review of Linear Algebra: Concept of feature vector representation, Norms of the vectors, vector and matrix operations, vector space, basis vectors, linear independence, orthogonality.  -->  [Lecture 3] Vector sub-spaces, projection, Eigen vectors and Eigen values, properties of symmetric matrices.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 2,
+          "unit_order_tail": 3
+        },
+        {
+          "head_concept_id": "open_cpt_ecb161f36da39a80",
+          "head_name": "Vector Sub-spaces",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_03ac9b3a45b8de17",
+          "tail_name": "Review of Probability Theory",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 3] Vector sub-spaces, projection, Eigen vectors and Eigen values, properties of symmetric matrices.  -->  [Lecture 4] Review of Probability Theory: Definitions, independent events, joint probability, marginal probability, conditional probability, sum rule, product rule, Bayes\u2019 theorem, concept of probability distribution, likelihood.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 3,
+          "unit_order_tail": 4
+        },
+        {
+          "head_concept_id": "open_cpt_03ac9b3a45b8de17",
+          "head_name": "Review of Probability Theory",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_b69a21e55454c9d9",
+          "tail_name": "Random Process",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 4] Review of Probability Theory: Definitions, independent events, joint probability, marginal probability, conditional probability, sum rule, product rule, Bayes\u2019 theorem, concept of probability distribution, likelihood.  -->  [Lecture 5] Random process and random variable: Definitions, continuous and discrete random variables, expectation, variance, covariance.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 4,
+          "unit_order_tail": 5
+        },
+        {
+          "head_concept_id": "open_cpt_b69a21e55454c9d9",
+          "head_name": "Random Process",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_5f7d8da2d1a332bc",
+          "tail_name": "Classification and Regression",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 5] Random process and random variable: Definitions, continuous and discrete random variables, expectation, variance, covariance.  -->  [Lecture 6] Classification and Regression: curve fitting, model selection, curse of dimensionality, loss function.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 5,
+          "unit_order_tail": 6
+        },
+        {
+          "head_concept_id": "open_cpt_5f7d8da2d1a332bc",
+          "head_name": "Classification and Regression",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_b7b46229a12a07db",
+          "tail_name": "Evaluation of ML Models",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 6] Classification and Regression: curve fitting, model selection, curse of dimensionality, loss function.  -->  [Lecture 7] Evaluation of ML models: The train/test/validation split, under-fitting, overfitting, generalization, Bias vs Variance, validation curves.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 6,
+          "unit_order_tail": 7
+        },
+        {
+          "head_concept_id": "open_cpt_b7b46229a12a07db",
+          "head_name": "Evaluation of ML Models",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_177a7ea3611fe6b1",
+          "tail_name": "Metrics",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 7] Evaluation of ML models: The train/test/validation split, under-fitting, overfitting, generalization, Bias vs Variance, validation curves.  -->  [Lecture 8] Metrics: Confusion matrix, Accuracy, Precision, Recall, Specificity, F1 score",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 7,
+          "unit_order_tail": 8
+        },
+        {
+          "head_concept_id": "open_cpt_177a7ea3611fe6b1",
+          "head_name": "Metrics",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_f87ad6c4fd9105ae",
+          "tail_name": "Information Theory",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 8] Metrics: Confusion matrix, Accuracy, Precision, Recall, Specificity, F1 score  -->  [Lecture 9] Information Theory: Concept of information, Entropy, Information gain, relative and mutual information.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 8,
+          "unit_order_tail": 9
+        },
+        {
+          "head_concept_id": "open_cpt_f87ad6c4fd9105ae",
+          "head_name": "Information Theory",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_b0f9ed44ac14002c",
+          "tail_name": "Classification Using Decision Trees",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 9] Information Theory: Concept of information, Entropy, Information gain, relative and mutual information.  -->  [Lecture 10] Classification using Decision Trees: Iterative Dichotomiser 3 (ID3), Greedy decision tree learning, selecting best feature for split, classification error, prediction with decision trees.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 9,
+          "unit_order_tail": 10
+        },
+        {
+          "head_concept_id": "open_cpt_b0f9ed44ac14002c",
+          "head_name": "Classification Using Decision Trees",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_c2f666d965562eac",
+          "tail_name": "Decision Trees With Real Valued Features",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 10] Classification using Decision Trees: Iterative Dichotomiser 3 (ID3), Greedy decision tree learning, selecting best feature for split, classification error, prediction with decision trees.  -->  [Lecture 11] Decision trees with real valued features, threshold split in 1-D, threshold split in 2-",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 10,
+          "unit_order_tail": 11
+        },
+        {
+          "head_concept_id": "open_cpt_c2f666d965562eac",
+          "head_name": "Decision Trees With Real Valued Features",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_dad8c38f0d9ca952",
+          "tail_name": "Overfitting in Decision Tress",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 11] Decision trees with real valued features, threshold split in 1-D, threshold split in 2-  -->  [Lecture 12] Overfitting in decision tress: Principle of Occam\u2019s Razor, complex and simpler decision trees, early stopping, Decision tree pruning.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 11,
+          "unit_order_tail": 12
+        },
+        {
+          "head_concept_id": "open_cpt_dad8c38f0d9ca952",
+          "head_name": "Overfitting in Decision Tress",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_1c42ddc0285b9c25",
+          "tail_name": "CART",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 12] Overfitting in decision tress: Principle of Occam\u2019s Razor, complex and simpler decision trees, early stopping, Decision tree pruning.  -->  [Lecture 13] CART, C4.5",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 12,
+          "unit_order_tail": 13
+        },
+        {
+          "head_concept_id": "open_cpt_1c42ddc0285b9c25",
+          "head_name": "CART",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_6b21987ff39d04d2",
+          "tail_name": "Kn -nearest Neighbor Density Estimation",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 13] CART, C4.5  -->  [Lecture 14] Kn -nearest neighbor density estimation, K-nearest neighbor classifier (K-NN).",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 13,
+          "unit_order_tail": 14
+        },
+        {
+          "head_concept_id": "open_cpt_6b21987ff39d04d2",
+          "head_name": "Kn -nearest Neighbor Density Estimation",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_e74cced5b06bd105",
+          "tail_name": "Na\u00efve-Bayes Classifier",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 14] Kn -nearest neighbor density estimation, K-nearest neighbor classifier (K-NN).  -->  [Lecture 15] Na\u00efve-Bayes Classifier",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 14,
+          "unit_order_tail": 15
+        },
+        {
+          "head_concept_id": "open_cpt_e74cced5b06bd105",
+          "head_name": "Na\u00efve-Bayes Classifier",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_57230a9199cd7383",
+          "tail_name": "Linear Discriminant Functions",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 15] Na\u00efve-Bayes Classifier  -->  [Lecture 16] Linear discriminant functions, logistic discrimination, Linear separability, generalized linear discriminants.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 15,
+          "unit_order_tail": 16
+        },
+        {
+          "head_concept_id": "open_cpt_57230a9199cd7383",
+          "head_name": "Linear Discriminant Functions",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_3d8e6399568e2bee",
+          "tail_name": "Least-square Techniques",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 16] Linear discriminant functions, logistic discrimination, Linear separability, generalized linear discriminants.  -->  [Lecture 17] Least-square techniques, gradient descent algorithms.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 16,
+          "unit_order_tail": 17
+        },
+        {
+          "head_concept_id": "open_cpt_3d8e6399568e2bee",
+          "head_name": "Least-square Techniques",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_7ad6f290e7036e25",
+          "tail_name": "Supervise Learning-Linear Regression",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 17] Least-square techniques, gradient descent algorithms.  -->  [Lecture 18] Supervise Learning-Linear Regression, linear regression with one variable,",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 17,
+          "unit_order_tail": 18
+        },
+        {
+          "head_concept_id": "open_cpt_7ad6f290e7036e25",
+          "head_name": "Supervise Learning-Linear Regression",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_262ebef964f70aae",
+          "tail_name": "Logistic Regression",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 18] Supervise Learning-Linear Regression, linear regression with one variable,  -->  [Lecture 19] Logistic regression: Classification, learning parameters, cost function for logistic regression, gradient descent algorithm in logistic regression.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 18,
+          "unit_order_tail": 19
+        },
+        {
+          "head_concept_id": "open_cpt_262ebef964f70aae",
+          "head_name": "Logistic Regression",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_82fc24003930c0c6",
+          "tail_name": "Artificial Neural Network",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 19] Logistic regression: Classification, learning parameters, cost function for logistic regression, gradient descent algorithm in logistic regression.  -->  [Lecture 20] Artificial Neural Network (ANN): Introduction, Perceptron model, applications of linear model.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 19,
+          "unit_order_tail": 20
+        },
+        {
+          "head_concept_id": "open_cpt_82fc24003930c0c6",
+          "head_name": "Artificial Neural Network",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_c655b88857e62631",
+          "tail_name": "Perceptron Learning",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 20] Artificial Neural Network (ANN): Introduction, Perceptron model, applications of linear model.  -->  [Lecture 21] Perceptron learning, perceptron convergence theorem, limitations of perceptron.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 20,
+          "unit_order_tail": 21
+        },
+        {
+          "head_concept_id": "open_cpt_c655b88857e62631",
+          "head_name": "Perceptron Learning",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_07debf69b4301e28",
+          "tail_name": "Fisher\u2019s Linear Discriminant-Linear Discriminant Analysis",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 21] Perceptron learning, perceptron convergence theorem, limitations of perceptron.  -->  [Lecture 22] Fisher\u2019s linear Discriminant-Linear discriminant analysis (LDA).",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 21,
+          "unit_order_tail": 22
+        },
+        {
+          "head_concept_id": "open_cpt_07debf69b4301e28",
+          "head_name": "Fisher\u2019s Linear Discriminant-Linear Discriminant Analysis",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_d124f2f965eecf31",
+          "tail_name": "Multi-layer Perceptron",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 22] Fisher\u2019s linear Discriminant-Linear discriminant analysis (LDA).  -->  [Lecture 23] Multi-layer perceptron:",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 22,
+          "unit_order_tail": 23
+        },
+        {
+          "head_concept_id": "open_cpt_d124f2f965eecf31",
+          "head_name": "Multi-layer Perceptron",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_440fa0ae169ec800",
+          "tail_name": "Error Back-propagation",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 23] Multi-layer perceptron:  -->  [Lecture 24] Error back-propagation",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 23,
+          "unit_order_tail": 24
+        },
+        {
+          "head_concept_id": "open_cpt_440fa0ae169ec800",
+          "head_name": "Error Back-propagation",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_9ea1cd15b7ef103a",
+          "tail_name": "Support Vector Machine",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 24] Error back-propagation  -->  [Lecture 25] Support Vector Machine (SVM)",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 24,
+          "unit_order_tail": 25
+        },
+        {
+          "head_concept_id": "open_cpt_9ea1cd15b7ef103a",
+          "head_name": "Support Vector Machine",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_13a47eae1a99741e",
+          "tail_name": "Unsupervised Learning",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 25] Support Vector Machine (SVM)  -->  [Lecture 26] Unsupervised Learning: similarity measures, k-means clustering, k-means as coordinate descent algorithm, k-mean++",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 25,
+          "unit_order_tail": 26
+        },
+        {
+          "head_concept_id": "open_cpt_13a47eae1a99741e",
+          "head_name": "Unsupervised Learning",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_ad7973314980e1ab",
+          "tail_name": "Convergence of K-means Algorithm",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 26] Unsupervised Learning: similarity measures, k-means clustering, k-means as coordinate descent algorithm, k-mean++  -->  [Lecture 27] Convergence of k-means algorithm, limitations: uncertainty in cluster assignment, failure modes of k-means, mixture models.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 26,
+          "unit_order_tail": 27
+        },
+        {
+          "head_concept_id": "open_cpt_ad7973314980e1ab",
+          "head_name": "Convergence of K-means Algorithm",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_55d26276031408f7",
+          "tail_name": "Gaussian Mixture Models",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 27] Convergence of k-means algorithm, limitations: uncertainty in cluster assignment, failure modes of k-means, mixture models.  -->  [Lecture 28] Gaussian mixture models (GMM), Maximum likelihood estimation (MLE),",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 27,
+          "unit_order_tail": 28
+        },
+        {
+          "head_concept_id": "open_cpt_55d26276031408f7",
+          "head_name": "Gaussian Mixture Models",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_9ed0ee6ebe4c1025",
+          "tail_name": "Hierarchal Clustering",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 28] Gaussian mixture models (GMM), Maximum likelihood estimation (MLE),  -->  [Lecture 29] Hierarchal Clustering",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 28,
+          "unit_order_tail": 29
+        },
+        {
+          "head_concept_id": "open_cpt_9ed0ee6ebe4c1025",
+          "head_name": "Hierarchal Clustering",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_e4e4a1256b2c80ca",
+          "tail_name": "Data Representation",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 29] Hierarchal Clustering  -->  [Lecture 30] Data representation and Dimension Reduction: change of basis vectors, principle component analysis (PCA).",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 29,
+          "unit_order_tail": 30
+        },
+        {
+          "head_concept_id": "open_cpt_e4e4a1256b2c80ca",
+          "head_name": "Data Representation",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_3d9facbc10a94fca",
+          "tail_name": "Factor Analysis",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Lecture 30] Data representation and Dimension Reduction: change of basis vectors, principle component analysis (PCA).  -->  [Lecture 31] Factor analysis, Manifold Learning",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 30,
+          "unit_order_tail": 31
+        }
+      ]
+    },
+    {
+      "file_id": "v82_pdf_02_iuj_dcc5230_methods",
+      "filename": "iuj_dcc5230_methods.pdf",
+      "format": "pdf",
+      "institution": "International University of Japan",
+      "course_code": "DCC5230",
+      "course_title": "Research Methodology (Spring 2017)",
+      "discipline": "Social Science / Research Methodology",
+      "extracted_text_chars": 20215,
+      "n_units": 10,
+      "n_edges": 9,
+      "units": [
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 1,
+          "label": "Week 1",
+          "raw_line": "Week 1 (Apr. 4) 1. Introduction; 2. Scientific Research in Social Sciences",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_f69094ff636d5f69",
+              "canonical_name": "Scientific Research in Social Sciences",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 2,
+          "label": "Week 3",
+          "raw_line": "Week 3 (Apr. 18) 3. Research Question; 4. Theory",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_270ab091e7eaded6",
+              "canonical_name": "Research Question",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_f4397b4805e00143",
+              "canonical_name": "Theory",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 3,
+          "label": "Week 4",
+          "raw_line": "Week 4 (Apr. 25) 5. Concepts and Operationalization; 6. Measurement and Description",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_a1f887a62224f6a9",
+              "canonical_name": "Concepts and Operationalization",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_6f786033b891646a",
+              "canonical_name": "Measurement and Description",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 4,
+          "label": "Week 5",
+          "raw_line": "Week 5 (May 2) 7. Explanation and Causality; 8. Counterfactuals and Causal Inference",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_853b40b1c201588c",
+              "canonical_name": "Explanation and Causality",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_eba51c298e2ff50c",
+              "canonical_name": "Counterfactuals and Causal Inference",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 5,
+          "label": "Week 6",
+          "raw_line": "Week 6 (May 9) 9 & 10. Experimental and Quasi-Experimental Designs",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_ffb5a4d358030558",
+              "canonical_name": "Experimental and Quasi-Experimental Designs",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 6,
+          "label": "Week 7",
+          "raw_line": "Week 7 (May 16) 11 & 12. Large-N Designs.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_302586293c53b866",
+              "canonical_name": "Large-N Designs",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 7,
+          "label": "Week 8",
+          "raw_line": "Week 8 (May 23) 13 & 14. Survey Methods.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_d3c368ba5d16cae9",
+              "canonical_name": "Survey Methods",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 8,
+          "label": "Week 9",
+          "raw_line": "Week 9 (May 30) 15 & 16. Comparative Designs.",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_2616b8285e99c855",
+              "canonical_name": "Comparative Designs",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 9,
+          "label": "Week 10",
+          "raw_line": "Week 10 (June 6) 17. Single-Case Study Designs; 18. Communicating Research",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_6c192148fe9a104b",
+              "canonical_name": "Single-Case Study Designs",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            },
+            {
+              "concept_id": "open_cpt_69b2c86c226f8e59",
+              "canonical_name": "Communicating Research",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 10,
+          "label": "Week 11",
+          "raw_line": "Week 11 (Makeup) (June 13) 19 & 20. Presentation",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_d5a5256c1cd3b0c4",
+              "canonical_name": "Makeup",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "head_concept_id": "open_cpt_f69094ff636d5f69",
+          "head_name": "Scientific Research in Social Sciences",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_270ab091e7eaded6",
+          "tail_name": "Research Question",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Week 1] Apr. 4: 1. Introduction; 2. Scientific Research in Social Sciences  -->  [Week 3] Apr. 18: 3. Research Question; 4. Theory",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 1,
+          "unit_order_tail": 2
+        },
+        {
+          "head_concept_id": "open_cpt_270ab091e7eaded6",
+          "head_name": "Research Question",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_a1f887a62224f6a9",
+          "tail_name": "Concepts and Operationalization",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Week 3] Apr. 18: 3. Research Question; 4. Theory  -->  [Week 4] Apr. 25: 5. Concepts and Operationalization; 6. Measurement and Description",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 2,
+          "unit_order_tail": 3
+        },
+        {
+          "head_concept_id": "open_cpt_a1f887a62224f6a9",
+          "head_name": "Concepts and Operationalization",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_853b40b1c201588c",
+          "tail_name": "Explanation and Causality",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Week 4] Apr. 25: 5. Concepts and Operationalization; 6. Measurement and Description  -->  [Week 5] May 2: 7. Explanation and Causality; 8. Counterfactuals and Causal Inference",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 3,
+          "unit_order_tail": 4
+        },
+        {
+          "head_concept_id": "open_cpt_853b40b1c201588c",
+          "head_name": "Explanation and Causality",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_ffb5a4d358030558",
+          "tail_name": "Experimental and Quasi-Experimental Designs",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Week 5] May 2: 7. Explanation and Causality; 8. Counterfactuals and Causal Inference  -->  [Week 6] May 9: 9 & 10. Experimental and Quasi-Experimental Designs",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 4,
+          "unit_order_tail": 5
+        },
+        {
+          "head_concept_id": "open_cpt_ffb5a4d358030558",
+          "head_name": "Experimental and Quasi-Experimental Designs",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_302586293c53b866",
+          "tail_name": "Large-N Designs",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Week 6] May 9: 9 & 10. Experimental and Quasi-Experimental Designs  -->  [Week 7] May 16: 11 & 12. Large-N Designs.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 5,
+          "unit_order_tail": 6
+        },
+        {
+          "head_concept_id": "open_cpt_302586293c53b866",
+          "head_name": "Large-N Designs",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_d3c368ba5d16cae9",
+          "tail_name": "Survey Methods",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Week 7] May 16: 11 & 12. Large-N Designs.  -->  [Week 8] May 23: 13 & 14. Survey Methods.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 6,
+          "unit_order_tail": 7
+        },
+        {
+          "head_concept_id": "open_cpt_d3c368ba5d16cae9",
+          "head_name": "Survey Methods",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_2616b8285e99c855",
+          "tail_name": "Comparative Designs",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Week 8] May 23: 13 & 14. Survey Methods.  -->  [Week 9] May 30: 15 & 16. Comparative Designs.",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 7,
+          "unit_order_tail": 8
+        },
+        {
+          "head_concept_id": "open_cpt_2616b8285e99c855",
+          "head_name": "Comparative Designs",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_6c192148fe9a104b",
+          "tail_name": "Single-Case Study Designs",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Week 9] May 30: 15 & 16. Comparative Designs.  -->  [Week 10] June 6: 17. Single-Case Study Designs; 18. Communicating Research",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 8,
+          "unit_order_tail": 9
+        },
+        {
+          "head_concept_id": "open_cpt_6c192148fe9a104b",
+          "head_name": "Single-Case Study Designs",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_d5a5256c1cd3b0c4",
+          "tail_name": "Makeup",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Week 10] June 6: 17. Single-Case Study Designs; 18. Communicating Research  -->  [Week 11] Makeup: (June 13) 19 & 20. Presentation",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 9,
+          "unit_order_tail": 10
+        }
+      ]
+    },
+    {
+      "file_id": "v82_pdf_03_brandeis_econ2a",
+      "filename": "brandeis_econ2a.pdf",
+      "format": "pdf",
+      "institution": "Brandeis University",
+      "course_code": "ECON 2A",
+      "course_title": "A Survey of Economics (Summer 2023)",
+      "discipline": "Economics",
+      "extracted_text_chars": 9877,
+      "n_units": 4,
+      "n_edges": 2,
+      "units": [
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 1,
+          "label": "Week 1",
+          "raw_line": "Week 1: Foundations of",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_3fe0057f62178ce8",
+              "canonical_name": "Foundations",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 2,
+          "label": "Week 2",
+          "raw_line": "Week 2: Analyzing",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_2b7dcc9ac6c406c5",
+              "canonical_name": "Analyzing",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 3,
+          "label": "Week 4",
+          "raw_line": "Week 4: Market Structure",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_e88ff2ad240f831a",
+              "canonical_name": "Market Structure",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        },
+        {
+          "course_block": 0,
+          "course_name": "Primary Course",
+          "order_idx": 4,
+          "label": "Week 5",
+          "raw_line": "Week 5: Macroeconomics",
+          "concepts": [
+            {
+              "concept_id": "open_cpt_8ce1b739de4cc169",
+              "canonical_name": "Macroeconomics",
+              "domain": "OPEN_DISCOVERED",
+              "taxonomy_status": "OPEN_DISCOVERED"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "head_concept_id": "open_cpt_3fe0057f62178ce8",
+          "head_name": "Foundations",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_2b7dcc9ac6c406c5",
+          "tail_name": "Analyzing",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Week 1] Foundations of  -->  [Week 2] Analyzing",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 1,
+          "unit_order_tail": 2
+        },
+        {
+          "head_concept_id": "open_cpt_e88ff2ad240f831a",
+          "head_name": "Market Structure",
+          "head_domain": "OPEN_DISCOVERED",
+          "head_taxonomy_status": "OPEN_DISCOVERED",
+          "tail_concept_id": "open_cpt_8ce1b739de4cc169",
+          "tail_name": "Macroeconomics",
+          "tail_domain": "OPEN_DISCOVERED",
+          "tail_taxonomy_status": "OPEN_DISCOVERED",
+          "relation_type": "precedes_in_syllabus",
+          "evidence_channel": "SYLLABUS_SEQUENCE",
+          "entailment_prob": 0.78,
+          "contradiction_prob": 0.02,
+          "nuance_prob": 0.12,
+          "quote_span": "[Week 4] Market Structure  -->  [Week 5] Macroeconomics",
+          "rule_name": "syllabus_outline_progression",
+          "unit_order_head": 3,
+          "unit_order_tail": 4
+        }
+      ]
+    }
+  ]
+}

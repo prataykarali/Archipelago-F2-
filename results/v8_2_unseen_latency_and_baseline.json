@@ -1,0 +1,68 @@
+{
+  "frozen_parser_sha256": "e792e011096371e5873d08e64aeaba305bf188061834176c11c55ef4c2f6c91f",
+  "html_median_ms_range": [
+    109.7,
+    163.1
+  ],
+  "pdf_median_ms_range": [
+    347.7,
+    669.0
+  ],
+  "per_file": [
+    {
+      "filename": "uconn_me2120.html",
+      "format": "html",
+      "median_ms": 146.9,
+      "min_ms": 127.5,
+      "max_ms": 212.8,
+      "v8_2_edges": 2,
+      "prose_only_edges": 0
+    },
+    {
+      "filename": "itu_copenhagen_tid.html",
+      "format": "html",
+      "median_ms": 109.7,
+      "min_ms": 106.7,
+      "max_ms": 136.5,
+      "v8_2_edges": 0,
+      "prose_only_edges": 0
+    },
+    {
+      "filename": "mcmaster_stats3ds3.html",
+      "format": "html",
+      "median_ms": 163.1,
+      "min_ms": 140.8,
+      "max_ms": 264.1,
+      "v8_2_edges": 30,
+      "prose_only_edges": 0
+    },
+    {
+      "filename": "dtu_co327_ml.pdf",
+      "format": "pdf",
+      "median_ms": 390.2,
+      "min_ms": 365.0,
+      "max_ms": 462.4,
+      "v8_2_edges": 30,
+      "prose_only_edges": 0
+    },
+    {
+      "filename": "iuj_dcc5230_methods.pdf",
+      "format": "pdf",
+      "median_ms": 347.7,
+      "min_ms": 314.3,
+      "max_ms": 436.5,
+      "v8_2_edges": 9,
+      "prose_only_edges": 0
+    },
+    {
+      "filename": "brandeis_econ2a.pdf",
+      "format": "pdf",
+      "median_ms": 669.0,
+      "min_ms": 651.0,
+      "max_ms": 704.1,
+      "v8_2_edges": 2,
+      "prose_only_edges": 0
+    }
+  ],
+  "total_prose_only_edges": 0
+}

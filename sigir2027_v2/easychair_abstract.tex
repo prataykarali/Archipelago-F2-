@@ -1,36 +1,33 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{amsmath}
-\usepackage{microtype}
-\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
-
-\pagestyle{empty}
+\usepackage{xurl}
+\usepackage{hyperref}
+\pagenumbering{gobble}
 
 \begin{document}
+
 \begin{center}
-  {\Large\bfseries Archipelago F2: Interactive Syllabus Graph Auditing and Reversible CPU Quarantine for Academic GraphRAG}\\[6pt]
+  {\Large\bfseries Archipelago F2: Interactive Syllabus Graph Auditing and Reversible CPU Quarantine for Academic GraphRAG}\\[0.6em]
   {\normalsize Pratay Karali}\\
   {\small Institute of Engineering and Management (IEM), New Town, Kolkata, West Bengal, India}\\
-  {\small \texttt{pratay.karali2005@gmail.com}}\\[4pt]
-  {\small\itshape Submitted to the 50th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR 2027 Demonstrations)}
+  {\small\texttt{pratay.karali2005@gmail.com}}
 \end{center}
 
-\vspace{6pt}
-\hrule
-\vspace{10pt}
+\vspace{0.8em}
+\noindent\textbf{Abstract.}
+Automatically turning university syllabi into Knowledge Graphs (KGs) for academic GraphRAG leaks administrative rows, conflated prerequisite links, and injected cycles into retrieval, yet existing RAG interfaces inspect evidence only after answer generation. We demonstrate \textbf{Archipelago F2}, a CPU-only upstream graph auditing and reversible curation workbench (0 LLM tokens, no answer generation; 27.4~ms preset / 110--669~ms unseen HTML/PDF median CPU). Instructors paste any syllabus, inspect verbatim quotes under honest review states, quarantine, reinstate, or promote any link in one click (0.03--0.04~ms), and watch a student's topological \emph{Proposed Study Order} and coupled GraphRAG neighborhood update live without mutating the read-only reference snapshot. Archipelago F2 separates explicit prerequisites (\texttt{prerequisite\_of}) from schedule order (\texttt{precedes\_in\_syllabus}), surfaces open topics, and exposes three CPU triage modes for curator assistance. On six unseen syllabi from six institutions disjoint from 123 development universities (3 HTML, 3 PDF; 35-concept CS-catalog prose-only ablation: 0/6), a 100\% full-census blind dual-peer audit ($n=73/73$) finds \textbf{100\% (71/71)} valid schedule-sequence links and \textbf{50.0\% (1/2)} valid explicit prerequisites---\textbf{98.6\% (72/73)} consensus \texttt{VALID}, 0/73 \texttt{WRONG}---at 68.6\% micro / 52.2\% macro author-audited recall.
 
-\noindent\textbf{Archipelago F2} (Framework v2) is a CPU-only upstream graph auditing and reversible curation workbench for academic Graph-based Retrieval-Augmented Generation (GraphRAG) (zero LLM tokens, no answer generation, $27.4\text{ ms}$ median local CPU). Existing GraphRAG assistants index unreviewed syllabus triples as authoritative curriculum structure, leaving instructors unable to catch noisy schedule links, resolve prerequisite cycles, or preview how graph edits change retrieval. Built around one interactive loop---\emph{paste a syllabus or notes, inspect verbatim quotes with honest review states, quarantine, reinstate, or promote any schedule link in one click, and watch both a student's topological Proposed Study Order and GraphRAG retrieval context update live}---Archipelago F2 separates explicit prerequisites (\texttt{prerequisite\_of}) from filtered schedule order (\texttt{precedes\_in\_syllabus}) with open-concept discovery and three live triage modes without mutating its read-only reference snapshot. Across six development university syllabi (prose-only baseline: 0 edges), dual-channel extraction recovers 104 auditable edges (77 schedule-order links on 5/6 files; 27 explicit prose prerequisites on 4/6). In a blind 30-edge audit by two independent CS peers (86.7\% raw agreement, $\kappa{=}0.4444$, jointly adjudicated without the author), extraction fidelity reaches \textbf{28/30 (93.3\%) \texttt{VALID}} (8/8 explicit prerequisites, 20/22 schedule links), 1/30 \texttt{AMBIGUOUS}, and 1/30 \texttt{WRONG}. Frozen on four fresh held-out university syllabi, the extractor recovers 25 edges across 4/4 files with 0 false quarantines while transparently surfacing HTML calendar parsing noise for curator review.
+\vspace{0.6em}
+\noindent\textbf{Public Resources (No Login or API Keys):}
+\begin{itemize}
+  \item \textbf{Live Interactive Workbench:} \url{https://archipelago-sigir.vercel.app/v2}
+  \item \textbf{Code, Audit Logs \& Technical Appendix:}\\
+        \url{https://github.com/prataykarali/Archipelago-F2-}
+  \item \textbf{Narrated Demo Video:}\\
+        \url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027}
+\end{itemize}
 
-\vspace{8pt}
+\vspace{0.4em}
 \noindent\textbf{Keywords:} Interactive GraphRAG Auditing; Syllabus Graph Extraction; Reversible Quarantine; Academic Search Demonstrations.
 
-\vspace{8pt}
-\noindent\textbf{Public Demonstration Links:}
-\begin{itemize}
-  \item Live Interactive Workbench (0 LLM tokens, no login): \url{https://archipelago-sigir.vercel.app/v2}
-  \item Open-Source Repository \& CPU Reproduction Suite: \url{https://github.com/prataykarali/Archipelago-F2-}
-  \item Screencast Walkthrough Release: \url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027}
-\end{itemize}
 \end{document}

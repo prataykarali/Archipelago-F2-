@@ -1,0 +1,9 @@
+{
+  "_instructions": "Fill each filename with the integer count of ground-truth valid adjacent instructional transitions + explicit mandatory prerequisites observed in the raw HTML/PDF syllabus file (including abstained/capped files such as itu_copenhagen_tid.html and dtu_co327_ml.pdf). Keys starting with '_' are ignored by score_v82_heldout.py.",
+  "uconn_me2120.html": null,
+  "itu_copenhagen_tid.html": null,
+  "mcmaster_stats3ds3.html": null,
+  "dtu_co327_ml.pdf": null,
+  "iuj_dcc5230_methods.pdf": null,
+  "brandeis_econ2a.pdf": null
+}

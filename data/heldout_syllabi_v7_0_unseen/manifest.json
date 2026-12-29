@@ -1,0 +1,62 @@
+{
+  "split_name": "v7_0_unseen_heldout",
+  "parser_version": "v7.0",
+  "parser_sha256": "c7447fdf97125927ff8643b6b4b8831a0beebf5c13a0e21fe93c8bc4696b61d6",
+  "n_files": 6,
+  "files": [
+    {
+      "institution": "University of North Texas",
+      "course_label": "UNT CSCE 5218 Deep Learning (Sp24)",
+      "filename": "unt_csce5218_sp24_index.html",
+      "fmt": "html",
+      "raw_url": "https://raw.githubusercontent.com/hengfan2010/hengfan2010.github.io/master/teaching/24S-5218/index.htm",
+      "bytes": 40522,
+      "sha256": "545c10206d2e2b627dc8b9931f977a7a72dbf6fb8870350281fb5dfd5633f8ad"
+    },
+    {
+      "institution": "Bocconi University",
+      "course_label": "Bocconi 30516 Theoretical Computer Science",
+      "filename": "bocconi_30516_index.html",
+      "fmt": "html",
+      "raw_url": "https://raw.githubusercontent.com/lucatrevisan/lucatrevisan.github.io/master/30516/index.html",
+      "bytes": 10988,
+      "sha256": "8ef09822a7769739a1e9ab49d25a84547639120370c74a322d881af8a82d4203"
+    },
+    {
+      "institution": "University of Nevada Reno",
+      "course_label": "UNR NRES 746 Quantitative Ecology",
+      "filename": "unr_nres746_schedule.html",
+      "fmt": "html",
+      "raw_url": "https://raw.githubusercontent.com/kevintshoemaker/NRES-746/gh-pages/schedule.html",
+      "bytes": 30036,
+      "sha256": "0d4768ba4f44e29bbc3c947c366d8a3460339d4ba4606cc85712b76f5c095288"
+    },
+    {
+      "institution": "University of Florida",
+      "course_label": "UF COP 3530 Data Structures & Algorithms (Su20)",
+      "filename": "ufl_cop3530_su20_syllabus.pdf",
+      "fmt": "pdf",
+      "raw_url": "https://raw.githubusercontent.com/kapooramanpreet/kapooramanpreet.github.io/master/documents/teaching/cop3530su20/COP3530_Syllabus_Summer2020.pdf",
+      "bytes": 361751,
+      "sha256": "39a786cd9d49b67848a3fa5dde0eaf7ed928ffeb5689aa80cf0866a6b0fe0041"
+    },
+    {
+      "institution": "University of Minnesota",
+      "course_label": "UMN CSCI 4211 Intro to Computer Networks (F20)",
+      "filename": "umn_csci4211_f20_syllabus.pdf",
+      "fmt": "pdf",
+      "raw_url": "https://raw.githubusercontent.com/feng-qian/feng-qian.github.io/master/4211_fall20.pdf",
+      "bytes": 266263,
+      "sha256": "386be9936865e36974fd71b7b8bba1adfed1628903f2c0f349ff29aaf69752c8"
+    },
+    {
+      "institution": "University of Maryland",
+      "course_label": "UMD INST 326 Object-Oriented Programming (F20)",
+      "filename": "umd_inst326_f20_syllabus.pdf",
+      "fmt": "pdf",
+      "raw_url": "https://raw.githubusercontent.com/umd-ischool-inst326/inst326-public/master/syllabus/INST326_Syllabus_Fall2020_Cruz_AUG29.pdf",
+      "bytes": 343185,
+      "sha256": "6c86afb9ccc8d4729fbda5d3f3540a7d3ef156fac5519b0d8570447134ce19e3"
+    }
+  ]
+}
