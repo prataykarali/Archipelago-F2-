@@ -1,0 +1,63 @@
+{
+  "split": "v8_2_explicit_prereq_expansion",
+  "created_at": "2026-12-29",
+  "selection_note": "Strictly institution-disjoint from EXCLUDED_INSTITUTIONS.json; parser NOT invoked during selection.",
+  "files": [
+    {
+      "filename": "edinburgh_infr10052.html",
+      "institution": "University of Edinburgh",
+      "course": "INFR10052 Algorithms and Data Structures",
+      "format": "HTML",
+      "source_url": "https://www.drps.ed.ac.uk/24-25/dpt/cxinfr10052.htm"
+    },
+    {
+      "filename": "cambridge_opsystems_2425.html",
+      "institution": "University of Cambridge",
+      "course": "Operating Systems (Part IB)",
+      "format": "HTML",
+      "source_url": "https://www.cl.cam.ac.uk/teaching/2425/OpSystems/"
+    },
+    {
+      "filename": "glasgow_compsci4016.html",
+      "institution": "University of Glasgow",
+      "course": "COMPSCI4016 Programming Languages (H)",
+      "format": "HTML",
+      "source_url": "https://www.gla.ac.uk/coursecatalogue/course/?code=COMPSCI4016"
+    },
+    {
+      "filename": "rice_comp321.html",
+      "institution": "Rice University",
+      "course": "COMP 321 Introduction to Computer Systems",
+      "format": "HTML",
+      "source_url": "https://www.clear.rice.edu/comp321/"
+    },
+    {
+      "filename": "sydney_comp5318.html",
+      "institution": "University of Sydney",
+      "course": "COMP5318 Machine Learning and Data Mining",
+      "format": "HTML",
+      "source_url": "https://www.sydney.edu.au/units/COMP5318"
+    },
+    {
+      "filename": "ucalgary_cpsc457.pdf",
+      "institution": "University of Calgary",
+      "course": "CPSC 457 Principles of Operating Systems",
+      "format": "PDF",
+      "source_url": "https://cspages.ucalgary.ca/~tjkendon/cpsc457/handouts/cpsc457sp2016_outline.pdf"
+    },
+    {
+      "filename": "ualberta_cmput304.pdf",
+      "institution": "University of Alberta",
+      "course": "CMPUT 304 Algorithms II",
+      "format": "PDF",
+      "source_url": "https://sites.ualberta.ca/~hayward/304/asn/24/syllabus.pdf"
+    },
+    {
+      "filename": "sfu_cmpt_dsa.pdf",
+      "institution": "Simon Fraser University",
+      "course": "Data Structures and Algorithms",
+      "format": "PDF",
+      "source_url": "https://www2.cs.sfu.ca/CourseCentral/307/abulatov/lectures/01h.pdf"
+    }
+  ]
+}

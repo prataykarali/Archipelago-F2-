@@ -1,0 +1,16 @@
+{
+  "seed": 2027,
+  "edges": [
+    {
+      "edge_id": "V82P_001",
+      "file": "sydney_comp5318.html",
+      "institution": "University of Sydney",
+      "format": "HTML",
+      "channel": "EXPLICIT_PROSE",
+      "relation_type": "prerequisite_of",
+      "head": "? | None",
+      "tail": "COMP 5318 Course",
+      "quote_span": "[Prerequisites] ? | None"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+edge_id,file,format,relation_type,head,tail,quote_span,label,notes
+V82P_001,sydney_comp5318.html,HTML,prerequisite_of,? | None,COMP 5318 Course,[Prerequisites] ? | None,,

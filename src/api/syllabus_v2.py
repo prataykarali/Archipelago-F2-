@@ -1649,6 +1649,11 @@ V2_BOOTH_HTML = """<!DOCTYPE html>
 <main>
   <div class="panel" id="step1Panel">
     <h2 style="margin-top:0;">1. Bring Your Own Syllabus (Outline + Prose Extraction &amp; Screening Trade-Off)</h2>
+    <div class="row" style="padding:8px 10px;border:1px solid #334155;border-radius:10px;background:rgba(30,41,59,0.55);">
+      <span class="muted" style="font-weight:700;color:#e2e8f0;">1-Click Booth Quick-Starts:</span>
+      <button id="quickPoisonDbBtn" onclick="loadPoisonedDbDemo()">1-Click: Poisoned Database Example</button>
+      <button id="quickFailureBtn" class="secondary" onclick="loadMissedScheduleDemo()">1-Click: Missed-Schedule Failure (CSS Cards)</button>
+    </div>
     <div class="row">
       <select id="presetSelect" onchange="loadPresetText()"></select>
       <select id="extractSelect">
@@ -1695,6 +1700,13 @@ let CURRENT_SESSION = null;
 let CURRENT_STUDY_DATA = null;
 let PREV_STUDY_ORDER = null;
 let LAST_QUERY_RUN = false;
+let USING_CUSTOM_DEMO = false;
+const MISSED_SCHEDULE_FAILURE_TEXT = `Course Calendar — Technical Interaction Design (Unstructured CSS Card Export)
+Introductory studio sessions run across the autumn term in workshop rooms 2A and 3C.
+Autumn Break — No scheduled studio meetings.
+Studio Q&A — Open prototyping review and project check-ins (no new material).
+Design Critique — Peer feedback on interactive prototypes and sensor sketches.
+Final Portfolio Preparation — Exam briefing and submission logistics.`;
 const PRESET_DEFAULT_QUERIES = {
   transformers_nlp: "Why is Attention Mechanism a prerequisite for Transformer Architecture?",
   database_internals: "How does B-Tree Indexing compare with LSM-Tree Storage?",
@@ -1717,12 +1729,38 @@ async function init() {
   const sel = document.getElementById('presetSelect');
   sel.innerHTML = PRESETS.map(p => `<option value="${p.preset_id}">${p.title}</option>`).join('');
   loadPresetText();
+  const params = new URLSearchParams(window.location.search);
+  const demo = (params.get('demo') || '').toLowerCase();
+  if (demo === 'poisoned-db' || demo === 'poisoned_db') {
+    await loadPoisonedDbDemo();
+  } else if (demo === 'missed-schedule' || demo === 'missed_schedule') {
+    await loadMissedScheduleDemo();
+  }
 }
 function loadPresetText() {
+  USING_CUSTOM_DEMO = false;
   const pid = document.getElementById('presetSelect').value;
   const p = PRESETS.find(x => x.preset_id === pid);
   if (p) document.getElementById('syllabusText').value = p.syllabus_text;
   if (PRESET_DEFAULT_QUERIES[pid]) document.getElementById('queryInput').value = PRESET_DEFAULT_QUERIES[pid];
+}
+async function loadPoisonedDbDemo() {
+  USING_CUSTOM_DEMO = false;
+  document.getElementById('presetSelect').value = 'database_internals';
+  document.getElementById('extractSelect').value = 'hybrid_outline_and_prose';
+  document.getElementById('guardSelect').value = 'domain_aware_hybrid';
+  document.getElementById('injectChk').checked = true;
+  loadPresetText();
+  await analyzeSyllabus();
+  await runQuery();
+}
+async function loadMissedScheduleDemo() {
+  USING_CUSTOM_DEMO = true;
+  document.getElementById('extractSelect').value = 'hybrid_outline_and_prose';
+  document.getElementById('guardSelect').value = 'domain_aware_hybrid';
+  document.getElementById('injectChk').checked = false;
+  document.getElementById('syllabusText').value = MISSED_SCHEDULE_FAILURE_TEXT;
+  await analyzeSyllabus();
 }
 function populateTargets(d, keepCurrent) {
   const sel = document.getElementById('studyTargetSelect');
@@ -1741,15 +1779,17 @@ function populateTargets(d, keepCurrent) {
 async function analyzeSyllabus() {
   PREV_STUDY_ORDER = null;
   document.getElementById('studyCompareSelect').value = 'unscreened';
+  const payload = {
+    preset_id: USING_CUSTOM_DEMO ? null : document.getElementById('presetSelect').value,
+    title: USING_CUSTOM_DEMO ? 'Missed-Schedule Failure Example (Unstructured CSS Cards)' : 'Custom User Syllabus',
+    syllabus_text: document.getElementById('syllabusText').value,
+    extraction_mode: document.getElementById('extractSelect').value,
+    guard_mode: document.getElementById('guardSelect').value,
+    include_adversarial_injection: USING_CUSTOM_DEMO ? false : document.getElementById('injectChk').checked
+  };
   const res = await fetch('/api/v2/syllabus/analyze', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      preset_id: document.getElementById('presetSelect').value,
-      syllabus_text: document.getElementById('syllabusText').value,
-      extraction_mode: document.getElementById('extractSelect').value,
-      guard_mode: document.getElementById('guardSelect').value,
-      include_adversarial_injection: document.getElementById('injectChk').checked
-    })
+    body: JSON.stringify(payload)
   });
   const d = await res.json();
   renderSession(d);
@@ -1903,6 +1943,9 @@ function renderSession(d) {
     `Injected Blocked: <strong>${sc.injected_edges_blocked}/${sc.injected_edges_total}</strong> · ` +
     `Contested: ${sc.contested_edges} · Soft-Warn: ${sc.same_domain_soft_warn_edges}</div>`;
   html += `<p class="muted">${d.screening_scope_note}</p>`;
+  if (!d.edges || d.edges.length === 0) {
+    html += `<div class="honesty-note"><strong>0 edges extracted (Honest Abstention — Manual Review Required):</strong> The deterministic outline and prerequisite parser recognized no structured schedule table, numbered week list, or explicit prerequisite clause in this text (a known Stage 1 recall boundary, e.g., non-table CSS cards such as ITU Copenhagen TID 0/12). Rather than hallucinating links, Archipelago F2 abstains and hands this syllabus to the curator.</div>`;
+  }
   for (const e of d.edges) {
     const nextAct = e.qualification_state === 'REVERSIBLY_QUARANTINED' ? 'REINSTATED' : 'QUARANTINED';
     const chanCls = e.evidence_channel === 'EXPLICIT_PROSE' ? 'CHAN_PROSE' : 'CHAN_SEQ';

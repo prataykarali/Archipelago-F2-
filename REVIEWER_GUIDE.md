@@ -7,13 +7,13 @@ All compiled submission PDFs, benchmarks, frozen `v8.2` extraction outputs, and 
 - Live Syllabus Audit Workbench (`/v2`): https://archipelago-sigir.vercel.app/v2
 - Health Endpoint (`version: "2.5.0-f2-v6"`): https://archipelago-sigir.vercel.app/api/v2/health
 - GitHub Repository: https://github.com/prataykarali/Archipelago-F2-
-- GitHub Release (Demo Video): https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027
+- GitHub Release (Demo Video): https://github.com/prataykarali/Archipelago-F2-/releases/tag/v5.0-sigir2027
 
 ## Key Artifact Specs
-- **Manuscript (`sigir2027_v2/main.pdf` & `sigir2027_v2/Archipelago_F2_v2_SIGIR2027_Demo.pdf`)**: strictly 5 pages (4-page body + Page 5 References, balanced columns, 0 overfull warnings), `4,120,415` bytes; SHA-256 `652967226bafd349771643bac046fd71a7328360b158df96c128550daf4229e1`.
-- **EasyChair Abstract (`sigir2027_v2/easychair_abstract.pdf`)**: 1 page, `105,592` bytes; SHA-256 `169302e89a9ce39faf78668f02bfea60e306577ead317aad35d0daa049aa3886` (synced word-for-word with `sigir2027_v2/easychair_abstract.txt` & `sigir2027_v2/main.tex`).
+- **Manuscript (`sigir2027_v2/main.pdf` & `sigir2027_v2/Archipelago_F2_v2_SIGIR2027_Demo.pdf`)**: strictly 5 pages (4-page body + Page 5 References, balanced columns, 0 overfull warnings), `2,969,682` bytes; SHA-256 `86a9657e220fb0ca3add0e4a89327855808a5dfb775d33c578c50c9996d62796`.
+- **EasyChair Abstract (`sigir2027_v2/easychair_abstract.pdf`)**: 1 page, `135,721` bytes; SHA-256 `370b612d2e2e77d98933473195f35d9b5cf8c2fea9fd7bdb42a5f64157a95987` (synced identically in meaning with `sigir2027_v2/easychair_abstract.txt` & `sigir2027_v2/main.tex`).
 - **Frozen `v8.2` Parser (`src/ingestion/syllabus_outline_v4.py`)**: `212,023` bytes; SHA-256 `e792e011096371e5873d08e64aeaba305bf188061834176c11c55ef4c2f6c91f`.
-- **Demo Video (`v4.0-sigir2027` release)**: 102.30s `/v2`-only narrated walkthrough (`1920x1080@30fps`, male neural voice, burned-in subtitles; closing card `s7` updated for `v8.2` release sync).
+- **Demo Video (`v5.0-sigir2027` release; `v4.0-sigir2027` preserved untouched)**: 1:59.36 (`119.36s`), `1920x1080@30fps`, Daylight `/v2`-only 5-beat walkthrough, Kokoro `am_michael` narration (`-14 LUFS`, `9,812,930` bytes, `SHA-256: 4feb14d67a1b7fdf55dee883f8f136fd26c8e8ed9de09fcc76695a9ebe43372c`).
 
 ## Frozen `v8.2` Unseen 6-University Full-Census Human Audit (`eval_audit_human/v8_2_heldout/`)
 - **100% Institution-Disjoint Unseen Split (`data/heldout_syllabi_v8_2_unseen/manifest.json`)**: 6 brand-new universities spanning 6 disciplines (zero overlap with Dev-129 / 123 institutions): 3 static HTML (`uconn_me2120.html`, `itu_copenhagen_tid.html`, `mcmaster_stats3ds3.html`) and 3 native PDF (`dtu_co327_ml.pdf`, `iuj_dcc5230_methods.pdf`, `brandeis_econ2a.pdf`).
@@ -28,15 +28,24 @@ All compiled submission PDFs, benchmarks, frozen `v8.2` extraction outputs, and 
 - **Warm CPU Latencies**:
   - Unseen `v8.2` 6-file split (5-repeat median, `results/v8_2_unseen_latency_and_baseline.json`): HTML `109.7–163.1 ms`, PDF `347.7–669.0 ms`.
   - Preset 24-config suite (`n = 720`, `results/v6_complete_benchmarks.json`, Intel i5-13420H, 12 logical CPUs, Python 3.12): `27.4 ms` med, `42.1 ms` p95, `56.6 ms` max; quarantine toggle `0.04 ms` med; promote/demote `0.03 ms` med; uncached Step 2 query `24.0 ms` med.
-- **TA / Instructor Micro-Study Kit (`eval_audit_human/ta_microstudy/`)**: Ready-to-run 15-minute counterbalanced within-subject protocol (`PROTOCOL_TA_MICROSTUDY.md`), logging template (`ta_microstudy_log_template.csv`), and deterministic scorer (`scripts/score_ta_microstudy.py`).
+- **TA / Instructor Micro-Study Kit (`eval_audit_human/ta_microstudy/`)**: Ready-to-run 15-minute counterbalanced within-subject protocol (`PROTOCOL_TA_MICROSTUDY.md`), blind participant handout (`PARTICIPANT_HANDOUT_BLIND.md`), logging template (`ta_microstudy_log_template.csv`), and deterministic scorer (`scripts/score_ta_microstudy.py`).
+- **Frozen-First Explicit-Prerequisite Boundary Check (`eval_audit_human/v8_2_explicit_prereq_expansion/`)**: Zero-leakage run of untouched `v8.2` (`scripts/run_frozen_v82_explicit_prereq_eval.py`) across 8 brand-new institution-disjoint public syllabi (5 HTML, 3 PDF; Edinburgh, Cambridge, Glasgow, Rice, Sydney, Calgary, Alberta, SFU). Honest negative finding: `0` `SYLLABUS_SEQUENCE` edges, `1` noisy `EXPLICIT_PROSE` edge (`sydney_comp5318.html`: `? | None -> COMP 5318 Course`, tooltip pipe bypasses negation guard), and `1` PDF extraction error (`sfu_cmpt_dsa.pdf`), exposing clear boundaries for future parser work without modifying frozen `v8.2` or `main.tex` metrics.
 
 ## Historical Frozen Milestones (Preserved Untouched)
 - **`v6.3` Frozen Held-Out Blind-50 (`results/v6_3_heldout_audit_summary.json`)**: `79` edges across 6 files; dual-human audit `44/50` (`88.0%`, CI `[76.2%, 94.4%]`) `VALID`, `4/50` (`8.0%`) `AMBIGUOUS`, `2/50` (`4.0%`) `WRONG`, `50/50` agreement.
 - **`v6.1` Dev-6 Blind-30 (`results/v6_blind_30_audit_summary.json`)**: `104` edges across 6 CS syllabi; `28/30` (`93.3%`, CI `[78.7%, 98.2%]`) `VALID`, `1/30` `AMBIGUOUS`, `1/30` `WRONG` (`26/30` pre-adjudication, $\kappa = 0.4444$).
 - **`v5` Pre-Fix Ablation (`eval_audit_human/v5_unseen_syllabi_blind_30_user_raw.csv`)**: `83` edges; `2/30` `VALID`, `25/30` `AMBIGUOUS`, `3/30` `WRONG`.
 
-## Immutable Protected Snapshot Checksums & Verification
+## Immutable Protected Snapshot Checksums & One-Block Verification
 - `data/db/archipelago_f2_canonical.sqlite`: `25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50`
 - `data/db/archipelago_f2_v2.sqlite`: `a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c`
 - `data/db/v2_endpoint_guard_artifact.json`: `32ea22daf5b1e58cbdde415f5baf6a975abfeb35ebbed0ffbe850788e5eee01e`
-- **Regression Suite**: `117/117` pytest passed (`tests/test_archipelago_f2_v2.py`); deterministic v8.2 audit scorer (`scripts/score_v82_heldout.py`).
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate && \
+  pip install -q -r requirements.txt && \
+  python3 -u benchmark_v2/run_all_v2_benchmarks.py --verify-only && \
+  PYTHONPATH=.. pytest -q tests/test_archipelago_f2_v2.py && \
+  python3 scripts/score_v82_heldout.py && \
+  python3 examples/graphrag_consumer_demo.py
+```

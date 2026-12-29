@@ -1,0 +1,109 @@
+{
+  "frozen_parser_sha256": "e792e011096371e5873d08e64aeaba305bf188061834176c11c55ef4c2f6c91f",
+  "seed": 2027,
+  "files_evaluated": 8,
+  "total_edges": 1,
+  "total_syllabus_sequence": 0,
+  "total_explicit_prose": 1,
+  "blind_csv_sha256": "9e623f5010631f99836afcc3ff2122e4d49356cc625c1888fa86c48203fcb5f7",
+  "key_json_sha256": "c62ea37ad9ea279b5fad2f6df014de9f1bc5d337913fcd28136c84030a927f91",
+  "per_file": [
+    {
+      "filename": "edinburgh_infr10052.html",
+      "institution": "University of Edinburgh",
+      "format": "HTML",
+      "file_sha256": "f81d42e77c60bd7851d56c74bcf50e742cfd57de27564117855df35a100e2d66",
+      "units_extracted": 1,
+      "syllabus_sequence_edges": 0,
+      "explicit_prose_edges": 0,
+      "total_edges": 0,
+      "prose_only_35_baseline_edges": 0,
+      "median_cpu_ms": 10.29
+    },
+    {
+      "filename": "cambridge_opsystems_2425.html",
+      "institution": "University of Cambridge",
+      "format": "HTML",
+      "file_sha256": "57b987ccda02cbf29297101d655e9af1cdc8bb455df438c2cf76ca5d08456c75",
+      "units_extracted": 0,
+      "syllabus_sequence_edges": 0,
+      "explicit_prose_edges": 0,
+      "total_edges": 0,
+      "prose_only_35_baseline_edges": 0,
+      "median_cpu_ms": 9.28
+    },
+    {
+      "filename": "glasgow_compsci4016.html",
+      "institution": "University of Glasgow",
+      "format": "HTML",
+      "file_sha256": "6584c707ed4f63de475d1dc2b3f074bdb85e48d303f1233178683d3bbbbdaf9c",
+      "units_extracted": 0,
+      "syllabus_sequence_edges": 0,
+      "explicit_prose_edges": 0,
+      "total_edges": 0,
+      "prose_only_35_baseline_edges": 0,
+      "median_cpu_ms": 0.05
+    },
+    {
+      "filename": "rice_comp321.html",
+      "institution": "Rice University",
+      "format": "HTML",
+      "file_sha256": "7463bfb296f0f9a5a0be2afc6e2dc9599be5efb4a8e78f3679fea136a8975b9c",
+      "units_extracted": 0,
+      "syllabus_sequence_edges": 0,
+      "explicit_prose_edges": 0,
+      "total_edges": 0,
+      "prose_only_35_baseline_edges": 0,
+      "median_cpu_ms": 0.22
+    },
+    {
+      "filename": "sydney_comp5318.html",
+      "institution": "University of Sydney",
+      "format": "HTML",
+      "file_sha256": "d227d091f1c8e61ee584538fa4e37fe4013c8f6be4c7a01678f3a794cab18b7c",
+      "units_extracted": 1,
+      "syllabus_sequence_edges": 0,
+      "explicit_prose_edges": 1,
+      "total_edges": 1,
+      "prose_only_35_baseline_edges": 0,
+      "median_cpu_ms": 18.47
+    },
+    {
+      "filename": "ucalgary_cpsc457.pdf",
+      "institution": "University of Calgary",
+      "format": "PDF",
+      "file_sha256": "5afde463747e4d907df99d58f67117dca06dbf1530992aae86c29d12aa05b928",
+      "units_extracted": 0,
+      "syllabus_sequence_edges": 0,
+      "explicit_prose_edges": 0,
+      "total_edges": 0,
+      "prose_only_35_baseline_edges": 0,
+      "median_cpu_ms": 11.97
+    },
+    {
+      "filename": "ualberta_cmput304.pdf",
+      "institution": "University of Alberta",
+      "format": "PDF",
+      "file_sha256": "c9b4c4429455b1ba85648f85912f7ce4e2d44f743e3229d47e00f79bdac84577",
+      "units_extracted": 0,
+      "syllabus_sequence_edges": 0,
+      "explicit_prose_edges": 0,
+      "total_edges": 0,
+      "prose_only_35_baseline_edges": 0,
+      "median_cpu_ms": 25.89
+    },
+    {
+      "filename": "sfu_cmpt_dsa.pdf",
+      "institution": "Simon Fraser University",
+      "format": "PDF",
+      "file_sha256": "35fa0ed1d44f8411a8e65fdfcd1894d1ad96135bd7a044af0f9da252ca54b7ee",
+      "extraction_error": "RuntimeError: Could not extract text from PDF data/heldout_syllabi_v8_2_explicit_prereq/sfu_cmpt_dsa.pdf",
+      "units_extracted": 0,
+      "syllabus_sequence_edges": 0,
+      "explicit_prose_edges": 0,
+      "total_edges": 0,
+      "prose_only_35_baseline_edges": 0,
+      "median_cpu_ms": 0.0
+    }
+  ]
+}

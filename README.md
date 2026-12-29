@@ -2,7 +2,7 @@
 
 [![SIGIR 2027 Demo](https://img.shields.io/badge/Target-ACM%20SIGIR%202027%20Demos-1e3a8a)](sigir2027_v2/main.pdf)
 [![Zero LLM Tokens](https://img.shields.io/badge/Live%20CPU%20Demo-0%20LLM%20Tokens-0f766e)](https://archipelago-sigir.vercel.app/)
-[![Demo Video](https://img.shields.io/badge/Video-v4.0%20(2%3A17%2C%201080p)-6d28d9)](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027)
+[![Demo Video](https://img.shields.io/badge/Video-v5.0%20(1%3A59%2C%201080p)-6d28d9)](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v5.0-sigir2027)
 [![Tests](https://img.shields.io/badge/Pytest-117%2F117%20Passed-166534)](tests/test_archipelago_f2_v2.py)
 [![Frozen Parser](https://img.shields.io/badge/Parser-v8.2%20Frozen-1d4ed8)](src/ingestion/syllabus_outline_v4.py)
 
@@ -15,7 +15,7 @@
 | **Live Site Entry** | <https://archipelago-sigir.vercel.app/> | Main landing page → `Enter the chat →` → `/chat` (`Base #3`, `SCREENED` badges) |
 | **Live Syllabus Workbench (`/v2`)** | <https://archipelago-sigir.vercel.app/v2> | Light-theme BYOS screening, **Proposed Study Order** diff + JSON export, Step 2 coupled context |
 | **Live Knowledge Graph** | <https://archipelago-sigir.vercel.app/graph?mode=f2> | Interactive `Transformer Architecture` hub (active green vs. red-dashed quarantined), snapshot switcher |
-| **Narrated Demo Video (`v4.0-sigir2027`)** | <https://github.com/prataykarali/Archipelago-F2-/releases/tag/v4.0-sigir2027> | 2:17 (`137.24s`, `1920×1080 @ 30fps`), single-site walkthrough, male neural voice, ducked BGM, burned-in subtitles |
+| **Narrated Demo Video (`v5.0-sigir2027`)** | <https://github.com/prataykarali/Archipelago-F2-/releases/tag/v5.0-sigir2027> | 1:59 (`119.36s`, `1920×1080 @ 30fps`), Daylight `/v2`-only 5-beat walkthrough, Kokoro `am_michael` narration (`-14 LUFS`), SHA-256 `4feb14d6...` |
 | **Paper PDF (5 pages)** | [`sigir2027_v2/main.pdf`](sigir2027_v2/main.pdf) | Strict 4-page body + Page 5 References |
 | **EasyChair Abstract (1 page)** | [`sigir2027_v2/easychair_abstract.pdf`](sigir2027_v2/easychair_abstract.pdf) | Submission abstract (`main.tex` synced) |
 | **Technical Appendix** | [`docs/TECHNICAL_APPENDIX.md`](docs/TECHNICAL_APPENDIX.md) | Frozen thresholds, sensitivity sweeps, API endpoints, and provenance notes |
@@ -114,22 +114,20 @@
 
 ---
 
-## Quick Verification & Local Reproduction (0 LLM Tokens)
+## Quick Verification & Local Reproduction (One Copy-Paste Block, 0 LLM Tokens)
+
+Run the entire clean-machine verification—fresh environment with `PyMuPDF`, 15 locked SHA-256 artifacts, `117/117` regression tests, deterministic `v8.2` audit scorer (zero flags), and the NetworkX downstream consumer demo—in one copy-paste block from the repository root:
 
 ```bash
-# 1. Verify all 15 locked SHA-256 artifact hashes + live BYOS smoke check (~5-10s)
-python3 -u benchmark_v2/run_all_v2_benchmarks.py --verify-only
-
-# 2. Run full v2 regression suite (117/117 passing in tests/test_archipelago_f2_v2.py)
-PYTHONPATH=.. pytest -q tests/test_archipelago_f2_v2.py
-
-# 3. Deterministically recompute frozen v8.2 full-census audit & recall summary
-python3 scripts/score_v82_heldout.py \
-  --annotator-a eval_audit_human/v8_2_heldout/v8_2_heldout_annotator_A.csv \
-  --annotator-b eval_audit_human/v8_2_heldout/v8_2_heldout_annotator_B.csv \
-  --adjudicated eval_audit_human/v8_2_heldout/v8_2_heldout_adjudicated.csv \
-  --recall-json eval_audit_human/v8_2_heldout/per_file_recall_counts.json
+python3 -m venv .venv && source .venv/bin/activate && \
+  pip install -q -r requirements.txt && \
+  python3 -u benchmark_v2/run_all_v2_benchmarks.py --verify-only && \
+  PYTHONPATH=.. pytest -q tests/test_archipelago_f2_v2.py && \
+  python3 scripts/score_v82_heldout.py && \
+  python3 examples/graphrag_consumer_demo.py
 ```
+
+*Booth 1-Click Quick-Starts (local `/v2`):* click **1-Click: Poisoned Database Example** (or open `/v2?demo=poisoned-db`) to load and analyze the poisoned Database Internals example immediately, or click **1-Click: Missed-Schedule Failure (CSS Cards)** (or open `/v2?demo=missed-schedule`) to inspect honest `0`-edge abstention where human review is required.
 
 ## Immutable Protected Snapshot Checksums
 

@@ -26,6 +26,10 @@ ARCH = Path(__file__).resolve().parents[1]
 HELDOUT_DIR = ARCH / "eval_audit_human" / "v8_2_heldout"
 DEFAULT_KEY = HELDOUT_DIR / "v8_2_heldout_key.json"
 DEFAULT_EVAL = ARCH / "results" / "v8_2_heldout_eval.json"
+DEFAULT_ANNOTATOR_A = HELDOUT_DIR / "v8_2_heldout_annotator_A.csv"
+DEFAULT_ANNOTATOR_B = HELDOUT_DIR / "v8_2_heldout_annotator_B.csv"
+DEFAULT_ADJUDICATED = HELDOUT_DIR / "v8_2_heldout_adjudicated.csv"
+DEFAULT_RECALL_JSON = HELDOUT_DIR / "per_file_recall_counts.json"
 DEFAULT_OUT_JSON = ARCH / "results" / "v8_2_heldout_audit_summary.json"
 DEFAULT_DISAGREE_CSV = HELDOUT_DIR / "v8_2_disagreements_to_adjudicate.csv"
 
@@ -133,6 +137,10 @@ def cohens_kappa(seq_a: list[str], seq_b: list[str], categories: tuple[str, ...]
     ca, cb = Counter(seq_a), Counter(seq_b)
     pe = sum((ca[c] / n) * (cb[c] / n) for c in categories)
     kappa = 1.0 if abs(1.0 - pe) < 1e-12 else (po - pe) / (1.0 - pe)
+    q = len(categories)
+    pis = [(ca[c] + cb[c]) / (2.0 * n) for c in categories]
+    pe_ac1 = (1.0 / (q - 1)) * sum(p * (1.0 - p) for p in pis) if q > 1 else 0.0
+    ac1 = 1.0 if abs(1.0 - pe_ac1) < 1e-12 else (po - pe_ac1) / (1.0 - pe_ac1)
     conf = {r: {c: 0 for c in categories} for r in categories}
     for a, b in zip(seq_a, seq_b):
         conf[a][b] += 1
@@ -142,6 +150,7 @@ def cohens_kappa(seq_a: list[str], seq_b: list[str], categories: tuple[str, ...]
         "percent_agreement": round(po * 100.0, 1),
         "expected_agreement": round(pe * 100.0, 1),
         "cohens_kappa": round(kappa, 4),
+        "gwets_ac1": round(ac1, 4),
         "confusion_matrix_A_rows_B_cols": conf,
     }
 
@@ -241,17 +250,51 @@ def summarize_records(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Score Archipelago F2 v8.2 frozen unseen full-census blind audit.")
+    ap = argparse.ArgumentParser(
+        description="Score Archipelago F2 v8.2 frozen unseen full-census blind audit. "
+        "Running with no arguments uses the bundled repo-relative dual-peer, adjudicated, and recall files."
+    )
     ap.add_argument("--key", type=Path, default=DEFAULT_KEY)
     ap.add_argument("--eval-json", type=Path, default=DEFAULT_EVAL)
-    ap.add_argument("--annotator-a", type=Path, required=True)
-    ap.add_argument("--annotator-b", type=Path, default=None)
-    ap.add_argument("--adjudicated", type=Path, default=None)
-    ap.add_argument("--recall-json", type=Path, default=None)
+    ap.add_argument(
+        "--annotator-a",
+        type=Path,
+        default=None,
+        help="Peer A blind CSV (defaults to eval_audit_human/v8_2_heldout/v8_2_heldout_annotator_A.csv when omitted).",
+    )
+    ap.add_argument(
+        "--annotator-b",
+        type=Path,
+        default=None,
+        help="Peer B blind CSV (defaults to bundled v8_2_heldout_annotator_B.csv when --annotator-a is omitted).",
+    )
+    ap.add_argument(
+        "--adjudicated",
+        type=Path,
+        default=None,
+        help="Adjudicated consensus CSV (defaults to bundled v8_2_heldout_adjudicated.csv when --annotator-a is omitted).",
+    )
+    ap.add_argument(
+        "--recall-json",
+        type=Path,
+        default=None,
+        help="Per-file recall GT JSON (defaults to bundled per_file_recall_counts.json when neither recall flag is set).",
+    )
     ap.add_argument("--recall-csv", type=Path, default=None)
     ap.add_argument("--out-json", type=Path, default=DEFAULT_OUT_JSON)
     ap.add_argument("--disagreements-csv", type=Path, default=DEFAULT_DISAGREE_CSV)
     args = ap.parse_args()
+
+    using_default_bundle = args.annotator_a is None
+    if args.annotator_a is None:
+        args.annotator_a = DEFAULT_ANNOTATOR_A
+    if using_default_bundle:
+        if args.annotator_b is None and DEFAULT_ANNOTATOR_B.exists():
+            args.annotator_b = DEFAULT_ANNOTATOR_B
+        if args.adjudicated is None and DEFAULT_ADJUDICATED.exists():
+            args.adjudicated = DEFAULT_ADJUDICATED
+    if args.recall_json is None and args.recall_csv is None and DEFAULT_RECALL_JSON.exists():
+        args.recall_json = DEFAULT_RECALL_JSON
 
     key_map: dict[str, dict[str, Any]] = json.loads(args.key.read_text(encoding="utf-8"))
     eval_data = json.loads(args.eval_json.read_text(encoding="utf-8"))
@@ -338,6 +381,7 @@ def main() -> None:
         kb = iaa["binary_VALID_vs_NON_VALID"]
         print(
             f"IAA: raw agreement {k3['agree_count']}/{k3['n']} ({k3['percent_agreement']}\\%), "
+            f"Gwet's AC1 $={k3['gwets_ac1']:.4f}$, "
             f"3-class $\\kappa{{=}}{k3['cohens_kappa']:.4f}$, binary $\\kappa{{=}}{kb['cohens_kappa']:.4f}$."
         )
     print(
