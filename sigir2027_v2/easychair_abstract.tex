@@ -7,6 +7,7 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \pagenumbering{gobble}
+\emergencystretch=1.5em
 
 \definecolor{AccentBlue}{HTML}{1B4F72}
 \definecolor{RuleGray}{HTML}{CBD5E1}
@@ -22,22 +23,22 @@
 
 \vspace{0.25em}
 \noindent{\color{RuleGray}\rule{\linewidth}{0.6pt}}
-\vspace{0.6em}
+\vspace{0.65em}
 
-\noindent The week before term starts, an instructor uploads a course syllabus to power an academic GraphRAG assistant---yet raw syllabus extraction silently leaks administrative rows, broken course-code fragments, and malformed prerequisites straight into student study paths and retrieved context. Existing RAG interfaces expose provenance only \emph{after} an LLM has already answered, leaving educators with no interactive way to catch and repair graph errors upstream.
-
-\vspace{0.45em}
-\noindent We demonstrate \textbf{Archipelago F2}, a zero-token, CPU-only pre-flight auditing workbench (no generative chatbot) where an instructor pastes any syllabus, separates explicit prerequisites (\texttt{prerequisite\_\allowbreak of}) from weekly schedules (\texttt{precedes\_\allowbreak in\_\allowbreak syllabus}), inspects verbatim quotes under honest review states, and quarantines, reinstates, or promotes any link in one click---watching both a student's topological \emph{Proposed Study Order} DAG and the coupled GraphRAG retrieval neighborhood rewrite and diff live without mutating the reference snapshot.
+\noindent The week before term begins, an instructor uploads a course syllabus to power an academic GraphRAG assistant---yet raw extraction leaks administrative rows and malformed prerequisites into student study paths and retrieved context, while existing RAG interfaces inspect provenance only \emph{after} generation.
 
 \vspace{0.45em}
-\noindent Across six unseen international syllabi disjoint from 123 dev universities (3~HTML, 3~PDF; 60/73 edges from McMaster and DTU), a full-census dual-peer Stage~1 audit judged \textbf{72/73 (98.6\%)} extracted links chronologically valid at \textbf{68.6\% micro / 52.2\% macro recall} (author-audited), shifting to \textbf{69/73 (94.5\%)} (\textbf{65.7\% micro / 48.2\% macro}) under strict rubric enforcement on three flagged artifacts, or \textbf{62/73 (84.9\%)} when also counting seven within-week subtopic skips on IUJ. On 12 additional disjoint universities rich in \texttt{Prerequisites} clauses (6~HTML, 6~PDF, parser frozen), raw \texttt{prerequisite\_\allowbreak of} extraction yielded only \textbf{8/25 (32.0\%)} strictly valid edges (\textbf{7/25} ambiguous, \textbf{10/25} wrong; \textbf{53.3\% micro / 65.0\% macro recall})---leaving \textbf{68.0\%} needing curator quarantine and directly motivating interactive pre-flight auditing.
+\noindent We demonstrate \textbf{Archipelago F2}, a zero-token, CPU-only pre-flight auditing workbench (no generative chatbot) where an instructor pastes any syllabus, inspects verbatim source quotes under honest review states, and quarantines, reinstates, or promotes any link in one click---watching both a student's topological \emph{Proposed Study Sequence} and the coupled GraphRAG retrieval neighborhood update live without mutating the reference snapshot. Optional cosine triage covers a 35-concept CS catalog, while open-domain topics flow straight to human review.
+
+\vspace{0.45em}
+\noindent On six unseen international syllabi, Stage~1 extraction achieved \textbf{95.8\% (68/71)} meeting-level schedule adjacency and \textbf{68.6\% micro / 52.2\% macro} chronological recall (\textbf{84.9\%} strict-rubric validity). On 12 additional universities rich in prerequisite clauses, raw \texttt{prerequisite\_\allowbreak of} precision reached only \textbf{32.0\% (8/25)} (\textbf{53.3\% micro / 65.0\% macro recall})---leaving \textbf{68.0\%} needing curator quarantine.
 
 \vspace{0.75em}
 \noindent{\bfseries\color{AccentBlue} Public Resources (Zero Login, Zero API Keys)}
 \begin{itemize}[leftmargin=1.25em,itemsep=0.25em,topsep=0.35em]
-  \item \textbf{Live Interactive Workbench:} \url{https://archipelago-sigir.vercel.app/v2}
-  \item \textbf{Code, Audit Logs \& Appendix:} \url{https://github.com/prataykarali/Archipelago-F2-}
-  \item \textbf{Narrated Demo Video:} \url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v5.0-sigir2027}
+  \item \textbf{Live Workbench:} \url{https://archipelago-sigir.vercel.app/v2}
+  \item \textbf{Code \& Appendix:} \url{https://github.com/prataykarali/Archipelago-F2-}
+  \item \textbf{Demo Video:} \url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v5.0-sigir2027}
 \end{itemize}
 
 \vspace{0.55em}

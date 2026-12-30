@@ -1,0 +1,46 @@
+{
+  "eval_audit_human/ta_microstudy/INSTRUCTOR_5MIN_TRYOUT.md": {
+    "bytes": 2166,
+    "sha256": "03acb237339bb3e47d92c220f796f816b55c50bb6d5015071a59907dcdb25a7b"
+  },
+  "eval_audit_human/ta_microstudy/instructor_5min_feedback.csv": {
+    "bytes": 289,
+    "sha256": "794270c3a898ae29e7c4cba1159233f3f29c9c36419376e38e690fcfe9a8866e"
+  },
+  "eval_audit_human/v8_2_explicit_prereq/v8_2_explicit_prereq_annotator_B_blank.csv": {
+    "bytes": 4274,
+    "sha256": "71c483f78b964a457e8f308ef93d231e1e47ffaf7bcf8e3c343de91d86acb2eb"
+  },
+  "scripts/reconcile_explicit_prereq_peer.py": {
+    "bytes": 2649,
+    "sha256": "fdad8851cc41a0f1887ae2f552c1e3e76be21a528afa7385774ee298365e2e53"
+  },
+  "scripts/score_instructor_feedback.py": {
+    "bytes": 2070,
+    "sha256": "aec4c8cc2ba089e471ed33b097a9fe48e0674d74f86c0169652e8b041690fcae"
+  },
+  "sigir2027_v2/Archipelago_F2_v2_SIGIR2027_Demo.pdf": {
+    "bytes": 1927606,
+    "sha256": "e894af78e20e15c85064bb39daee6e649f4f791d2af5dd1dc2ee2ca0ff9c610a"
+  },
+  "sigir2027_v2/easychair_abstract.pdf": {
+    "bytes": 133056,
+    "sha256": "aab640aa8b85a4067ae2f1d9a0c9a1c050ea871811e463cd9f750a780497e748"
+  },
+  "sigir2027_v2/easychair_abstract.tex": {
+    "bytes": 2862,
+    "sha256": "5645fae88604ff39f691f6dbbfac80e6450b449e2883afb27be9c6ca5009b998"
+  },
+  "sigir2027_v2/easychair_abstract.txt": {
+    "bytes": 1458,
+    "sha256": "bd2f978b579cd334d56ec71267433360729697a645e673dec5169acc4f3c1b1e"
+  },
+  "sigir2027_v2/main.pdf": {
+    "bytes": 1927606,
+    "sha256": "e894af78e20e15c85064bb39daee6e649f4f791d2af5dd1dc2ee2ca0ff9c610a"
+  },
+  "sigir2027_v2/main.tex": {
+    "bytes": 22423,
+    "sha256": "baedd382a4e915b92e7b7991a30086261a15c521bc6dc46cae27706026c69052"
+  }
+}
