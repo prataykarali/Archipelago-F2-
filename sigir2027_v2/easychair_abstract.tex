@@ -15,7 +15,7 @@
 \begin{document}
 
 \begin{center}
-  {\Large\bfseries\color{AccentBlue} Archipelago F2: Interactive Pre-Flight Auditing of Syllabus Knowledge Graphs for Academic GraphRAG}\\[0.55em]
+  {\Large\bfseries\color{AccentBlue} Archipelago F2: Counterfactual Impact-Ranked Pre-Flight Auditing of Syllabus Knowledge Graphs for Academic GraphRAG}\\[0.55em]
   {\normalsize\bfseries Pratay Karali}\\
   {\small Institute of Engineering and Management (IEM), New Town, Kolkata, West Bengal, India}\\
   {\small\texttt{pratay.karali2005@gmail.com}}
@@ -25,23 +25,23 @@
 \noindent{\color{RuleGray}\rule{\linewidth}{0.6pt}}
 \vspace{0.65em}
 
-\noindent Before term starts, instructors feed syllabi into academic GraphRAG assistants---yet raw extraction leaks administrative rows and malformed prerequisites into student study paths and retrieved context, while prior RAG auditing interfaces primarily inspect provenance \emph{after} generation.
+\noindent Before term starts, instructors feed syllabi into academic GraphRAG assistants---yet raw extraction leaks recurring lab rows, table noise, and malformed prerequisites into student study orders and retrieved context, while prior RAG interfaces inspect provenance \emph{after} generation.
 
 \vspace{0.45em}
-\noindent We demonstrate \textbf{Archipelago F2}, a zero-token, CPU-only pre-flight auditing workbench (no chatbot) where curators can paste syllabus text, inspect extracted links and verbatim source quotes under honest review states, and quarantine, reinstate, or promote links in one click---updating both a student's topological \emph{Proposed Study Sequence} and the coupled GraphRAG neighborhood live without mutating the snapshot. Optional cosine triage covers a 35-concept CS catalog, while uncertain or open-domain links route straight to human review.
+\noindent We demonstrate \textbf{Archipelago F2 (\texttt{v9.0})}, a zero-token, CPU-only pre-flight auditing workbench (no chatbot) where curators paste or upload syllabi, inspect verbatim quotes under honest review states, and act on a \textbf{closed-loop counterfactual impact-ranked review queue}. For every active link, the queue simulates exact leave-one-out ablation over both the topological \emph{Proposed Study Order} DAG and the coupled GraphRAG passage index in \textbf{1.95\,ms} median CPU time (\textbf{3.19\,ms} per interactive recomputation), updating study order and exported retrieval context live on every one-click quarantine, reinstatement, or promotion without mutating the read-only snapshot.
 
 \vspace{0.45em}
-\noindent Across six unseen international syllabi, Stage~1 achieved \textbf{95.8\% (68/71)} schedule adjacency, with \textbf{62/73 (84.9\%)} emitted links valid under the strict written rubric (\textbf{59.0\% micro / 35.3\% macro} recall, including one complete extraction miss). A separate peer chronological assessment judged \textbf{72/73} valid (\textbf{68.6\% micro / 52.2\% macro} recall). Of 25 raw \texttt{prerequisite\_of} candidates across 12 additional prerequisite-rich universities, \textbf{8 (32.0\%)} were strictly valid (\textbf{53.3\% / 65.0\%} recall), \textbf{7} were ambiguous, and \textbf{10} were wrong, underscoring the need for curator review. These audits evaluate Stage~1 extraction only; they do not measure curator performance or downstream answer quality.
+\noindent Across \textbf{93 real multi-university syllabi} under structural-only triage, closed-loop counterfactual ranking achieves \textbf{AUBC\,=\,0.927} versus \textbf{0.557} for document-order FIFO ($p{=}5.57{\times}10^{-17}$) and \textbf{0.821} for static one-shot ranking ($p{=}1.05{\times}10^{-11}$), cutting full-hazard capture effort by \textbf{69.5\%} (\textbf{3.16} vs.\ \textbf{10.35} edges; \textbf{22.1\%} vs.\ \textbf{67.8\%} of active edges). On a strictly post-freeze unseen cohort of \textbf{9 disjoint international syllabi} (7 countries; Prose-Only: 0/9), \texttt{v9.0} achieved \textbf{26/39 (66.7\%)} strict schedule validity (\textbf{36/39 [92.3\%]} chronological; \textbf{49.1\%} micro / \textbf{58.2\%} macro recall; \textbf{0} lab-row leakage) and \textbf{1/2 (50.0\%)} explicit-prerequisite precision (\textbf{1/14 [7.1\%]} recall), illustrating real extraction errors that motivate interactive pre-flight curation. These evaluations measure extraction and automated triage ranking; external instructor usability and downstream QA accuracy remain future work.
 
 \vspace{0.75em}
 \noindent{\bfseries\color{AccentBlue} Public Resources (Zero Login, Zero API Keys)}
 \begin{itemize}[leftmargin=1.2em,itemsep=0.25em,topsep=0.35em]
   \item \textbf{Live Workbench:} {\small\url{https://archipelago-sigir.vercel.app/v2}}
   \item \textbf{Code \& Appendix:} {\small\url{https://github.com/prataykarali/Archipelago-F2-}}
-  \item \textbf{Demo Video:} {\small\url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v5.0-sigir2027}}
+  \item \textbf{Demo Video Releases:} {\small\url{https://github.com/prataykarali/Archipelago-F2-/releases}}
 \end{itemize}
 
 \vspace{0.55em}
-\noindent{\bfseries\color{AccentBlue} Keywords:} Interactive GraphRAG Auditing; Syllabus Knowledge Graphs; Reversible Quarantine; Academic Search Demonstrations.
+\noindent{\bfseries\color{AccentBlue} Keywords:} Interactive GraphRAG Auditing; Counterfactual Edge Ranking; Syllabus Knowledge Graphs; Reversible Quarantine.
 
 \end{document}

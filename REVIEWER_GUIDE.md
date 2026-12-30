@@ -1,21 +1,29 @@
-# Archipelago F2 (Frozen Parser `v8.2` / API `2.5.0-f2-v6`) — SIGIR 2027 Complete Review Pack
+# Archipelago F2 (Frozen `v9.0` / Rev11 / API `2.5.0-f2-v6`) — SIGIR 2027 Complete Review Pack
 
-All compiled submission PDFs, benchmarks, frozen `v8.2` extraction outputs, and the 100% full-census dual-annotator human audit reflect the verified **Archipelago F2 `v8.2`** release (`src/ingestion/syllabus_outline_v4.py`, SHA-256 `e792e011096371e5873d08e64aeaba305bf188061834176c11c55ef4c2f6c91f`; FastAPI contract `version: "2.5.0-f2-v6"`):
+All compiled submission PDFs, benchmarks, frozen `v9.0` extraction outputs, and the counterfactual impact-ranked queue reflect the verified **Archipelago F2 `v9.0` (`Rev11`)** release (`docs/V9_0_FREEZE_MANIFEST.json`, `10/10` SHA-256 verified; `src/ingestion/syllabus_outline_v4.py`, SHA-256 `446a925647ddb5199bfa2518688f8e6db3cd4f3bf578c0fe849c5c6cd962f24b`; `src/ingestion/impact_ranker.py`, SHA-256 `0507ff431c84a1160c058f463068cdc3712717bc1647a2e85c243698a29e23ad`; FastAPI contract `version: "2.5.0-f2-v6"`, `parser_release: "v9.0"`, `impact_ranker_enabled: true`). Previous tag `v8.2-sigir2027-rev10` (`981fca60e8e1520acf58b07327040ae2d1cc2905`) and release `v5.0-sigir2027` are preserved untouched.
 - Live Landing: https://archipelago-sigir.vercel.app/
 - Live AI Librarian Chat & Snapshots: https://archipelago-sigir.vercel.app/chat
 - Live Knowledge Graph Explorer: https://archipelago-sigir.vercel.app/graph?mode=f2
 - Live Syllabus Audit Workbench (`/v2`): https://archipelago-sigir.vercel.app/v2
 - Health Endpoint (`version: "2.5.0-f2-v6"`): https://archipelago-sigir.vercel.app/api/v2/health
 - GitHub Repository: https://github.com/prataykarali/Archipelago-F2-
-- GitHub Release (Demo Video): https://github.com/prataykarali/Archipelago-F2-/releases/tag/v5.0-sigir2027
+- GitHub Release (`v6.0-sigir2027`, latest video `2:58` / `177.72s`, SHA-256 `ff08b4f2...`; `v5.0-sigir2027` preserved): https://github.com/prataykarali/Archipelago-F2-/releases/tag/v6.0-sigir2027
 
-## Key Artifact Specs
-- **Manuscript (`sigir2027_v2/main.pdf` & `sigir2027_v2/Archipelago_F2_v2_SIGIR2027_Demo.pdf`, tag `v8.2-sigir2027-rev10`)**: strictly 5 pages (4-page body + Page 5 References, balanced columns, 0 overfull warnings), `1,929,140` bytes; SHA-256 `195026e385898b0411fb64c9b208718939d3a58e8d3056a5a374f32f86e82903`.
-- **EasyChair Abstract (`sigir2027_v2/easychair_abstract.pdf`, tag `v8.2-sigir2027-rev10`)**: 1 page, `133,256` bytes; SHA-256 `8c155fa6b7596f9cc768a2482a727bfd2a73773587bbd190ac775238b28b20bb` (synced identically in meaning with `sigir2027_v2/easychair_abstract.txt` & `sigir2027_v2/main.tex`).
-- **Frozen `v8.2` Parser (`src/ingestion/syllabus_outline_v4.py`)**: `212,023` bytes; SHA-256 `e792e011096371e5873d08e64aeaba305bf188061834176c11c55ef4c2f6c91f`.
-- **Demo Video (`v5.0-sigir2027` release; `v5.1` Rev9-aligned MP4; `v4.0-sigir2027` preserved untouched)**: 2:05.15 (`125.15s`), `1920x1080@30fps`, Daylight `/v2`-only 5-beat walkthrough, Kokoro `am_michael` narration (`-14 LUFS`, `archipelago_sigir2027_demo_v5_1.mp4`, `SHA-256: 514f1e069b2ba84dffd28bb59627c6c041067ff704adc5cdde79b0239b8f68de`).
+## Key Artifact Specs (`v9.0` / Rev11)
+- **Manuscript (`sigir2027_v2/Archipelago_F2_SIGIR2027_Rev11_Paper.pdf` & `sigir2027_v2/main.pdf`, tag `v9.0-sigir2027`)**: strictly 5 pages (`4`-page body + Page 5 References), `1,527,144` bytes; SHA-256 `cf20535eff75299467ccbe99475a81a56945a7d76430aba21e0c6130a9d7bc64`.
+- **EasyChair Abstract (`sigir2027_v2/Archipelago_F2_SIGIR2027_Rev11_EasyChair_Abstract.pdf` & `sigir2027_v2/easychair_abstract.pdf`, tag `v9.0-sigir2027`)**: 1 page, `190,175` bytes; SHA-256 `a87ed273010372282b2715fa8a2e91660aff58b3e2805fef0e4b830019763340`.
+- **Frozen `v9.0` Parser (`src/ingestion/syllabus_outline_v4.py`)**: `234,180` bytes; SHA-256 `446a925647ddb5199bfa2518688f8e6db3cd4f3bf578c0fe849c5c6cd962f24b`.
+- **Frozen `v9.0` Impact Ranker (`src/ingestion/impact_ranker.py`)**: `21,916` bytes; SHA-256 `0507ff431c84a1160c058f463068cdc3712717bc1647a2e85c243698a29e23ad`.
+- **Tests (`pytest -q`, `PyMuPDF 2.3`)**: **`133 passed, 0 failed`** (`127` baseline + `6` `v9.0`).
 
-## Frozen `v8.2` Unseen 6-University Full-Census Human Audit (`eval_audit_human/v8_2_heldout/`)
+## Frozen `v9.0` Headline Results (Rev11)
+- **Impact-Ranked Queue (`N=93` real multi-university syllabi, structural-only, `results/v9_0_eval/v9_0_impact_queue_and_regression.json`):** **AUBC = 0.927** vs. **0.557** FIFO (`p = 5.57e-17`) and **0.821** static one-shot (`p = 1.05e-11`); **`E_100 = 3.16 ± 0.60` edges (`22.1%`)** vs. **`10.35` (`67.8%`)** FIFO (**`-69.5%` effort**, `p = 5.15e-17`); **`1.95 ms`** median clean / **`3.19 ms`** median interactive CPU latency; `0` LLM tokens.
+- **Post-Freeze 9-University Unseen International Cohort (`v9.0`, 7 countries, 5 PDF / 4 HTML, Prose-Only `0/9`, `results/v9_0_eval/v9_0_unseen_9univ_strict_audit.csv`):**
+  - Schedule channel (`precedes_in_syllabus`): **`26/39` (`66.7%`)** strict valid (**`36/39`, `92.3%`** chronological; **`49.1%` micro / `58.2%` macro recall**; **`0` lab-row leakage**; `3/3` clean abstentions on non-schedule catalog pages).
+  - Explicit prerequisite channel (`prerequisite_of`): **`1/2` (`50.0%`)** strict valid (**`1/14`, `7.1%`** mandatory recall).
+- **Scope note:** Evaluates extraction and automated triage ranking; external instructor usability and downstream QA accuracy remain future work.
+
+## Historical `v8.2` (`v8.2-sigir2027-rev10`) Unseen 6-University Full-Census Audit (`eval_audit_human/v8_2_heldout/`)
 - **100% Institution-Disjoint Unseen Split (`data/heldout_syllabi_v8_2_unseen/manifest.json`)**: 6 brand-new universities spanning 6 disciplines (zero overlap with Dev-129 / 123 institutions): 3 static HTML (`uconn_me2120.html`, `itu_copenhagen_tid.html`, `mcmaster_stats3ds3.html`) and 3 native PDF (`dtu_co327_ml.pdf`, `iuj_dcc5230_methods.pdf`, `brandeis_econ2a.pdf`).
 - **Single-Shot Extraction (`results/v8_2_heldout_eval.json`)**: `73` edges across `87` units (`32` HTML + `41` PDF; `71` `SYLLABUS_SEQUENCE` + `2` `EXPLICIT_PROSE`; `itu_copenhagen_tid.html` missed CSS schedule card layout at `0/12`). Prose-Only baseline (`extract_sentence_relations_v2`) = `0` edges on `6/6` files.
 - **Full-Census Independent Dual-Peer Audit (`n = 73/73`, `seed = 2027`, `results/v8_2_heldout_audit_summary.json`, `v8.2-sigir2027-rev10`) — Stage 1 extraction only:**

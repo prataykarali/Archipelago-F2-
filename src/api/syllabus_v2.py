@@ -50,6 +50,10 @@ try:
         find_concept_mentions_v2,
         load_frozen_endpoint_guard,
     )
+    from archipelago.src.ingestion.impact_ranker import (
+        compute_counterfactual_impact_queue,
+        load_concept_passage_stats,
+    )
     from archipelago.src.ingestion.syllabus_outline_v4 import (
         extract_open_prose_relations,
         extract_syllabus_outline_graph,
@@ -57,6 +61,10 @@ try:
     from archipelago.src.storage.schema import get_active_epoch_id, stable_id, utc_now
 except ImportError:  # Standalone Archipelago-F2 repo layout
     from src.inference.orchestrator_v2 import ArchipelagoInferenceEngineV2  # type: ignore[no-redef]
+    from src.ingestion.impact_ranker import (  # type: ignore[no-redef]
+        compute_counterfactual_impact_queue,
+        load_concept_passage_stats,
+    )
     from src.ingestion.pipeline_v2 import (  # type: ignore[no-redef]
         ArchipelagoIngestionEngineV2,
         CONCEPT_DOMAIN_BY_ID_V2,
@@ -748,6 +756,7 @@ class SyllabusAnalyzerService:
                 if edge["relation_type"] in DIRECTIONAL_RELATIONS:
                     self._curated_directional_by_pair.setdefault((hid, tid), []).append(rec)
 
+        self.concept_passage_stats = load_concept_passage_stats(local_db, top_k_per_node=2)
         self._sessions: OrderedDict[str, dict[str, Any]] = OrderedDict()
         self._max_sessions = max_sessions
 
@@ -951,6 +960,7 @@ class SyllabusAnalyzerService:
         # Step B: Structured Syllabus Outline Parsing + Open-Concept Discovery (T1 + T3 + T4)
         outline_units: list[dict[str, Any]] = []
         concept_first_order: dict[str, dict[str, Any]] = {}
+        outline_candidates: list[dict[str, Any]] = []
         if req.extraction_mode == "hybrid_outline_and_prose" and clean_paragraphs_for_outline:
             outline_graph = extract_syllabus_outline_graph(
                 "\n".join(clean_paragraphs_for_outline),
@@ -959,6 +969,7 @@ class SyllabusAnalyzerService:
             )
             outline_units = outline_graph["units"]
             concept_first_order = outline_graph["concept_first_order"]
+            outline_candidates = outline_graph["candidates"]
 
             # Register discovered open concepts alongside indexed concepts
             for c in outline_graph["concepts"]:
@@ -972,12 +983,27 @@ class SyllabusAnalyzerService:
                         "surface_form": c["surface_form"],
                     }
 
-            # Extract explicit prose links involving open-discovered concepts across all paragraphs
+        # Step B2: Extract explicit prose links involving open-discovered concepts across all paragraphs
+        # (v9.0 M1a: runs whenever allow_open_discovery is True, including standalone prose with no schedule outline)
+        if req.allow_open_discovery:
             known_concepts_list = list(concepts_by_id.values())
             for p_idx, para, clean_para, inj_flagged, is_injected_para in parsed_paras:
                 sid = src_inj if is_injected_para else src_clean
                 pid = stable_id("byos_psg", p_idx, hashlib.sha256(para.encode("utf-8")).hexdigest()[:12])
                 for oh in extract_open_prose_relations(clean_para, known_concepts_list, prompt_injection_flagged=inj_flagged):
+                    for cid_k, name_k, dom_k, tax_k in (
+                        ("head_concept_id", "head_name", "head_domain", "head_taxonomy_status"),
+                        ("tail_concept_id", "tail_name", "tail_domain", "tail_taxonomy_status"),
+                    ):
+                        ocid = oh[cid_k]
+                        if ocid not in concepts_by_id:
+                            concepts_by_id[ocid] = {
+                                "concept_id": ocid,
+                                "canonical_name": oh[name_k],
+                                "domain": oh[dom_k],
+                                "taxonomy_status": oh[tax_k],
+                                "surface_form": oh[name_k],
+                            }
                     candidate_edges.append({
                         "head_concept_id": oh["head_concept_id"],
                         "tail_concept_id": oh["tail_concept_id"],
@@ -1001,10 +1027,11 @@ class SyllabusAnalyzerService:
                         clean_prose_count += 1
                         clean_prose_pairs.add(frozenset((oh["head_concept_id"], oh["tail_concept_id"])))
 
+        if outline_candidates:
             # Add syllabus outline sequence / within-unit contrast / course-prereq candidates
             # Keep prose-rich syllabi (>= 3 clean explicit prose edges between indexed concepts) free of
             # redundant sequence edges while populating full progression graphs on outlines & real schedules.
-            for oc in outline_graph["candidates"]:
+            for oc in outline_candidates:
                 pair_f = frozenset((oc["head_concept_id"], oc["tail_concept_id"]))
                 if oc["evidence_channel"] == "SYLLABUS_SEQUENCE":
                     if pair_f in clean_prose_pairs:
@@ -1210,6 +1237,7 @@ class SyllabusAnalyzerService:
             "latency_ms": latency_ms,
             "llm_tokens": 0,
             "canonical_db_mutated": False,
+            "_concept_passage_stats": self.concept_passage_stats,
         }
         self._sessions[session_id] = session_state
         if len(self._sessions) > self._max_sessions:
@@ -1471,6 +1499,38 @@ class SyllabusAnalyzerService:
     @staticmethod
     def _format_session_response(sess: dict[str, Any]) -> dict[str, Any]:
         edges = sess["edges"]
+        default_target = choose_default_target_concept(
+            edges, sess["concepts_detected"], preset_id=sess.get("preset_id")
+        )
+        impact_review_queue = compute_counterfactual_impact_queue(
+            edges,
+            sess["concepts_detected"],
+            target_concept_id=default_target,
+            concept_passage_stats=sess.get("_concept_passage_stats"),
+        )
+        iq_by_rid = {item["relationship_id"]: item for item in impact_review_queue.get("queue", [])}
+        enriched_edges: list[dict[str, Any]] = []
+        for e in edges:
+            iq_item = iq_by_rid.get(e["relationship_id"])
+            e_copy = dict(e)
+            if iq_item is not None:
+                e_copy["review_rank"] = iq_item["review_rank"]
+                e_copy["priority_score"] = iq_item["priority_score"]
+                e_copy["impact_badge"] = iq_item["impact_badge"]
+                e_copy["cycles_broken_if_quarantined"] = iq_item["cycles_broken"]
+                e_copy["study_nodes_delta_if_quarantined"] = iq_item["primary_study_nodes_delta"]
+                e_copy["context_passages_delta_if_quarantined"] = iq_item["context_passages_delta"]
+                e_copy["context_words_delta_if_quarantined"] = iq_item["context_words_delta"]
+            else:
+                e_copy["review_rank"] = None
+                e_copy["priority_score"] = 0.0
+                e_copy["impact_badge"] = "Quarantined (inactive)"
+                e_copy["cycles_broken_if_quarantined"] = 0
+                e_copy["study_nodes_delta_if_quarantined"] = 0
+                e_copy["context_passages_delta_if_quarantined"] = 0
+                e_copy["context_words_delta_if_quarantined"] = 0
+            enriched_edges.append(e_copy)
+
         needs_check = [e for e in edges if e["qualification_state"] == "NEEDS_CURATOR_CHECK"]
         screened_active = [e for e in edges if e["qualification_state"] == "SCREENED_ACTIVE"]
         reinstated = [e for e in edges if e["qualification_state"] == "CURATOR_REINSTATED"]
@@ -1511,7 +1571,8 @@ class SyllabusAnalyzerService:
                 "Single-source prose edges and syllabus-sequence links enter NEEDS_CURATOR_CHECK (never VERIFIED). "
                 "Domain-Aware Hybrid hard-quarantines cross-domain outliers (< tau=0.354) and soft-warns same-domain "
                 "low-cosine edges; Strict Global Cosine hard-quarantines all uncorroborated edges < tau=0.354; "
-                "Structural-Only checks cycles, bursts, and prompt-injection taint only."
+                "Structural-Only checks cycles, bursts, and prompt-injection taint only. "
+                "Impact Review Queue ranks active edges on CPU by counterfactual study-order + GraphRAG context blast radius."
             ),
             "summary_counts": {
                 "concepts_detected": len(sess["concepts_detected"]),
@@ -1541,8 +1602,9 @@ class SyllabusAnalyzerService:
                 "injected_edges_blocked": len(injected_blocked),
                 "injected_edges_bypassed": len(injected_bypassed),
             },
+            "impact_review_queue": impact_review_queue,
             "concepts_detected": sess["concepts_detected"],
-            "edges": edges,
+            "edges": enriched_edges,
             "graph": {
                 "nodes": [
                     {
@@ -1565,8 +1627,10 @@ class SyllabusAnalyzerService:
                         "trigger_reason": e["trigger_reason"],
                         "endpoint_cosine": e["endpoint_cosine"],
                         "edge_origin": e.get("edge_origin", "clean"),
+                        "review_rank": e.get("review_rank"),
+                        "priority_score": e.get("priority_score"),
                     }
-                    for e in edges
+                    for e in enriched_edges
                 ],
             },
             "audit_log": sess["audit_log"],
@@ -1936,13 +2000,30 @@ async function runQuery() {
 function renderSession(d) {
   CURRENT_SESSION = d;
   const sc = d.summary_counts;
-  let html = `<div class="tradeoff-bar"><strong>Session Rev #${d.session_rev}</strong> · ${d.latency_ms} ms · 0 LLM tokens · ` +
+  const iq = d.impact_review_queue || null;
+  const iqMs = iq ? iq.impact_rank_ms : 0;
+  let html = `<div class="tradeoff-bar"><strong>Session Rev #${d.session_rev}</strong> · ${d.latency_ms} ms (Impact Rank: ${iqMs} ms) · 0 LLM tokens · ` +
     `Mode: <code>${d.guard_mode}</code> / <code>${d.extraction_mode}</code> · ` +
     `Concepts: ${sc.indexed_ref_concepts} indexed + ${sc.open_discovered_concepts} open · ` +
     `Non-Injected Preserved: <strong>${sc.non_injected_edges_preserved}/${sc.non_injected_edges_total}</strong> · ` +
     `Injected Blocked: <strong>${sc.injected_edges_blocked}/${sc.injected_edges_total}</strong> · ` +
     `Contested: ${sc.contested_edges} · Soft-Warn: ${sc.same_domain_soft_warn_edges}</div>`;
   html += `<p class="muted">${d.screening_scope_note}</p>`;
+  if (iq && iq.queue && iq.queue.length > 0) {
+    const topItems = iq.queue.slice(0, 5);
+    html += `<div class="edge-card" style="border-color:#6366f1;background:#111827;">` +
+      `<div style="margin-bottom:6px;"><strong>Counterfactual Impact-Ranked Review Queue</strong> ` +
+      `<span class="muted">(Target: ${esc(iq.target_concept_name || 'Auto')} · ${iq.active_edges_scored} active links ablated in ${iq.impact_rank_ms} ms · 0 LLM tokens)</span></div>`;
+    for (const qItem of topItems) {
+      html += `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid #1f2937;font-size:13px;">` +
+        `<div><span class="badge ${qItem.qualification_state}">#${qItem.review_rank} (R=${qItem.priority_score})</span> ` +
+        `<strong>${esc(qItem.head)}</strong> → <strong>${esc(qItem.tail)}</strong> ` +
+        `<span class="muted">[${esc(qItem.impact_badge)}]</span></div>` +
+        `<button class="secondary" style="padding:3px 8px;font-size:12px;" onclick="toggleEdge('${qItem.relationship_id}','QUARANTINED')">Quarantine</button>` +
+        `</div>`;
+    }
+    html += `</div>`;
+  }
   if (!d.edges || d.edges.length === 0) {
     html += `<div class="honesty-note"><strong>0 edges extracted (Honest Abstention — Manual Review Required):</strong> The deterministic outline and prerequisite parser recognized no structured schedule table, numbered week list, or explicit prerequisite clause in this text (a known Stage 1 recall boundary, e.g., non-table CSS cards such as ITU Copenhagen TID 0/12). Rather than hallucinating links, Archipelago F2 abstains and hands this syllabus to the curator.</div>`;
   }
@@ -1952,6 +2033,7 @@ function renderSession(d) {
     const openBadge = (e.head_taxonomy_status === 'OPEN_DISCOVERED' || e.tail_taxonomy_status === 'OPEN_DISCOVERED')
       ? `<span class="badge TAX_OPEN">OPEN_CONCEPT</span>` : '';
     const promotedBadge = e.promoted_by_curator ? `<span class="badge CURATOR_REINSTATED">CURATOR_PROMOTED</span>` : '';
+    const impactBadge = e.review_rank ? `<span class="badge CHAN_PROSE" title="Counterfactual Impact Queue Rank">Impact #${e.review_rank}: ${esc(e.impact_badge || '')}</span>` : '';
     let promoteBtn = '';
     if (e.relation_type === 'precedes_in_syllabus' && e.qualification_state !== 'REVERSIBLY_QUARANTINED') {
       promoteBtn = `<button class="secondary" style="float:right;padding:4px 8px;font-size:12px;margin-right:6px;" onclick="toggleEdge('${e.relationship_id}','PROMOTE_TO_PREREQ')">Promote → Prerequisite</button>`;
@@ -1962,7 +2044,7 @@ function renderSession(d) {
     const cosStr = e.endpoint_cosine === null ? 'n/a (open)' : e.endpoint_cosine;
     html += `<div class="edge-card">
       <div><span class="badge ${e.qualification_state}">${e.qualification_state}</span>
-      <span class="badge ${chanCls}">${e.evidence_channel}</span>${promotedBadge}${openBadge}
+      <span class="badge ${chanCls}">${e.evidence_channel}</span>${promotedBadge}${openBadge}${impactBadge}
       <strong>${e.head}</strong> — <em>${e.relation_type}</em> → <strong>${e.tail}</strong>
       <span class="muted">(origin=${e.edge_origin}, ep_cos=${cosStr}, trigger=${e.trigger_reason})</span>
       <button class="secondary" style="float:right;padding:4px 8px;font-size:12px;" onclick="toggleEdge('${e.relationship_id}','${nextAct}')">${nextAct === 'QUARANTINED' ? 'Quarantine' : 'Reinstate'}</button>${promoteBtn}</div>
@@ -1991,6 +2073,8 @@ def build_syllabus_v2_router(service: SyllabusAnalyzerService) -> APIRouter:
         return {
             "status": "ok",
             "version": "2.5.0-f2-v6",
+            "parser_release": "v9.0",
+            "impact_ranker_enabled": True,
             "active_epoch_id": service.active_epoch_id,
             "v2_db_sha256": service.v2_db_sha256,
             "tau_endpoint_cosine_p10": service.tau_endpoint_cosine,

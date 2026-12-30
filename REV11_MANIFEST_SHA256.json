@@ -1,0 +1,157 @@
+{
+  "release": "v9.0-sigir2027-rev11",
+  "paper_pdf_sha256": "cf20535eff75299467ccbe99475a81a56945a7d76430aba21e0c6130a9d7bc64",
+  "easychair_abstract_pdf_sha256": "a87ed273010372282b2715fa8a2e91660aff58b3e2805fef0e4b830019763340",
+  "v9_0_freeze_manifest_verified": true,
+  "file_count": 37,
+  "files": {
+    "src/ingestion/syllabus_outline_v4.py": {
+      "sha256": "446a925647ddb5199bfa2518688f8e6db3cd4f3bf578c0fe849c5c6cd962f24b",
+      "size_bytes": 234180
+    },
+    "src/ingestion/impact_ranker.py": {
+      "sha256": "0507ff431c84a1160c058f463068cdc3712717bc1647a2e85c243698a29e23ad",
+      "size_bytes": 21916
+    },
+    "src/api/syllabus_v2.py": {
+      "sha256": "8aa51d46152bbe9f00c144360049e8d0d503f2d4cf8a793b793dc226f3a83db0",
+      "size_bytes": 110725
+    },
+    "tests/test_v9_0_upgrades.py": {
+      "sha256": "be127b0ac02388d9c30e5dbfcf8a83550551e661fa1d9593b3660287009271d7",
+      "size_bytes": 15824
+    },
+    "docs/V9_0_FREEZE_MANIFEST.json": {
+      "sha256": "163b9d2b1e42388f9e077c75b1f2dfe72017a9454d13cc52158b2731e2f97530",
+      "size_bytes": 2210
+    },
+    "docs/draft_human_study_protocol/protocol_and_task_sheet.md": {
+      "sha256": "fd75f6d9db43d1faee6606571ebb7196b0a2f9b37849d817a6a8431d95be019a",
+      "size_bytes": 5807
+    },
+    "scripts/eval_v9_0_impact_queue_and_regression.py": {
+      "sha256": "f5ee79ef666b5740fcc7c0f1ec3a059463636432e916631888285388f241641d",
+      "size_bytes": 32388
+    },
+    "scripts/run_v9_0_unseen_eval.py": {
+      "sha256": "03df145fdab122a78cc4dbbd64dcdd3aad9bc758dbe665806973934f4176023d",
+      "size_bytes": 12468
+    },
+    "scripts/audit_v9_0_unseen_strict.py": {
+      "sha256": "7f2386b91886d856a2502ef7b860c75fe216eafae1bf749ace035b74ebd0a025",
+      "size_bytes": 13468
+    },
+    "scripts/plot_v9_0_impact_benchmark.py": {
+      "sha256": "91d6d34fdf38a3427e880ecbd6c680338afdeb2c1f87542283ae3297266b0987",
+      "size_bytes": 7632
+    },
+    "results/v9_0_eval/v9_0_impact_queue_and_regression.json": {
+      "sha256": "1c578dd47ba24f9dcb20214df5875a883997a3a9217f71f8ee40c97e994e39a7",
+      "size_bytes": 56667
+    },
+    "results/v9_0_eval/impact_queue_b1_per_course.csv": {
+      "sha256": "160c7ac4b186dba6e1370b6f6bc69358df4e392e8f57f90b4b13de8fc28cdb0e",
+      "size_bytes": 13439
+    },
+    "results/v9_0_eval/v9_0_unseen_raw_extractions.json": {
+      "sha256": "f0dc94c6e66617aa5fb6d661612874194ed9a70a28c637812da669aa8bbefc51",
+      "size_bytes": 104588
+    },
+    "results/v9_0_eval/v9_0_unseen_9univ_strict_audit.json": {
+      "sha256": "d81ca5e17f0663c98fe120b26834dee942b7afe6e0bca8dcc2c32576093b8013",
+      "size_bytes": 31022
+    },
+    "results/v9_0_eval/v9_0_unseen_9univ_strict_audit.csv": {
+      "sha256": "e8287a6c565a7a34dcc6a0abad1cec83b4d4a948a253d5d5c9f490e8ee481906",
+      "size_bytes": 9944
+    },
+    "sigir2027_v2/main.tex": {
+      "sha256": "6d9e5ee81672be1e87a8b91f1f16469003266c235041affdbb624b9c34417c91",
+      "size_bytes": 24504
+    },
+    "sigir2027_v2/main.pdf": {
+      "sha256": "cf20535eff75299467ccbe99475a81a56945a7d76430aba21e0c6130a9d7bc64",
+      "size_bytes": 1527144
+    },
+    "sigir2027_v2/Archipelago_F2_SIGIR2027_Rev11_Paper.pdf": {
+      "sha256": "cf20535eff75299467ccbe99475a81a56945a7d76430aba21e0c6130a9d7bc64",
+      "size_bytes": 1527144
+    },
+    "sigir2027_v2/easychair_abstract.tex": {
+      "sha256": "6e49ace2a90deebaadca2ad5f8e4d7e68ff7bfeb514ffe8976a08a5c9c5a329a",
+      "size_bytes": 3610
+    },
+    "sigir2027_v2/easychair_abstract.pdf": {
+      "sha256": "a87ed273010372282b2715fa8a2e91660aff58b3e2805fef0e4b830019763340",
+      "size_bytes": 190175
+    },
+    "sigir2027_v2/Archipelago_F2_SIGIR2027_Rev11_EasyChair_Abstract.pdf": {
+      "sha256": "a87ed273010372282b2715fa8a2e91660aff58b3e2805fef0e4b830019763340",
+      "size_bytes": 190175
+    },
+    "sigir2027_v2/references.bib": {
+      "sha256": "eba13af86f08d996979a9d28c6dbc16fda0d365c9e98688031ab2fde23b8c0e4",
+      "size_bytes": 7649
+    },
+    "sigir2027_v2/figures/fig1_v5_architecture.png": {
+      "sha256": "71ea367efe96df21b405ca5dc4c78f055fc5083a87aa930c8dab86665a11a24c",
+      "size_bytes": 1104088
+    },
+    "sigir2027_v2/figures/fig2_v9_impact_queue_benchmark.png": {
+      "sha256": "a8d6f9e87baaae3a171784dd8f17ea016c8fef67203a14d03b8aa6eec86a61fd",
+      "size_bytes": 331509
+    },
+    "sigir2027_v2/figures/fig2_v9_impact_queue_benchmark.pdf": {
+      "sha256": "53add114d3e2ee3a69c1275b3de2054f7a15800efad6297536e9186aae11e862",
+      "size_bytes": 45794
+    },
+    "sigir2027_v2/figures/fig2_v9_impact_queue_benchmark.svg": {
+      "sha256": "c0ea754fa54a0100818825b81280efa70b2f0a0978ade0d775fca8c3b8fa1f3d",
+      "size_bytes": 132751
+    },
+    "ANTIGRAVITY_V9_0_REV11_HANDOFF.md": {
+      "sha256": "c44be91093d1763e3bc614bc8196221aaca2566d839af42246786ea5973560c5",
+      "size_bytes": 7564
+    },
+    "data/heldout_syllabi_v9_0_unseen/UNSEEN_V9_0_MANIFEST.json": {
+      "sha256": "dc39e12aa90e9a77edafb5d4ae82ef16e742a8b3e20f4f626ec30d0e536f575d",
+      "size_bytes": 5188
+    },
+    "data/heldout_syllabi_v9_0_unseen/edinburgh_infr11277.html": {
+      "sha256": "1e1675f6accf056623e1abfde0b5a3be7f821375a7543766b696a62af12bdf67",
+      "size_bytes": 21765
+    },
+    "data/heldout_syllabi_v9_0_unseen/epfl_cs233_ml.html": {
+      "sha256": "36d439b6ee38c01a833739c6a48aea5c290b92c11736813626b5c30561e8e237",
+      "size_bytes": 33060
+    },
+    "data/heldout_syllabi_v9_0_unseen/iitb_ds303_ml.pdf": {
+      "sha256": "2206727c16df25512cadb45d595b2afc504b47a47fe6b0e9ae4dc31c98e7495c",
+      "size_bytes": 260883
+    },
+    "data/heldout_syllabi_v9_0_unseen/kaist_ee209_prog.html": {
+      "sha256": "3d93c564dd5eb793b03ec026eff87e293d0adc5cec074b5ffe8d33907e299b47",
+      "size_bytes": 73365
+    },
+    "data/heldout_syllabi_v9_0_unseen/ualberta_renr690_ml.pdf": {
+      "sha256": "fee8245e8135861e45194a15541d067cfe7796e300bf979f72279c1c7ffdccd6",
+      "size_bytes": 395288
+    },
+    "data/heldout_syllabi_v9_0_unseen/unsw_tele3118_networks.pdf": {
+      "sha256": "f7d6fb98493c8822bcdf87631e08446a27412aaa6aedf764a55473c539122bdc",
+      "size_bytes": 121666
+    },
+    "data/heldout_syllabi_v9_0_unseen/usask_arec440_econ.pdf": {
+      "sha256": "c60d6146c4c47a4e5e18e939e9c95fd49cb351bfe3250d6ff62773209ab58aed",
+      "size_bytes": 280442
+    },
+    "data/heldout_syllabi_v9_0_unseen/vt_cs4204_graphics.html": {
+      "sha256": "cba6914c08cfd65244e7cc2bd9428ae823cec287afcb201090d3cb859ed8e724",
+      "size_bytes": 13669
+    },
+    "data/heldout_syllabi_v9_0_unseen/yukonu_math105_stats.pdf": {
+      "sha256": "1db4e57e2fe153cbe87e114d44b276961c43a0b3ca2e7ba8f0d90e6a4e0ae105",
+      "size_bytes": 122503
+    }
+  }
+}

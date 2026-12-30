@@ -148,3 +148,19 @@ To directly stress-test explicit prerequisite (`EXPLICIT_PROSE` / `prerequisite_
       --recall-csv eval_audit_human/v8_2_explicit_prereq_expansion_v2/EXPLICIT_PREREQ_RECALL_FILLED.csv \
       --out-json eval_audit_human/v8_2_explicit_prereq_expansion_v2/v8_2_explicit_prereq_audit_summary.json
   ```
+
+---
+
+## 6. Frozen `v9.0` (Rev11): Counterfactual Impact-Ranked Queue & Post-Freeze 9-University Unseen Cohort
+
+All `v9.0` backend files are cryptographically frozen in `docs/V9_0_FREEZE_MANIFEST.json` (`10/10` SHA-256 verified; `src/ingestion/syllabus_outline_v4.py` = `446a9256...`, `src/ingestion/impact_ranker.py` = `0507ff43...`, `src/api/syllabus_v2.py` = `8aa51d46...`; `133/133` pytest passing in clean venv with `PyMuPDF 2.3`). Previous tag `v8.2-sigir2027-rev10` (`981fca60e8e1520acf58b07327040ae2d1cc2905`) and release `v5.0-sigir2027` are preserved untouched.
+
+- **Closed-Loop Counterfactual Impact-Ranked Curator Queue (`N=93` real multi-university syllabi, structural-only, `results/v9_0_eval/v9_0_impact_queue_and_regression.json`):**
+  - `v9.0 Interactive (Closed-Loop)`: **AUBC = 0.927**, **`E_100 = 3.16 ± 0.60` edges (`22.1%`)**
+  - vs. FIFO: **0.557** (`p = 5.57e-17`), **`10.35` edges (`67.8%`)** (**`-69.5%` effort**, `p = 5.15e-17`)
+  - vs. Static One-Shot: **0.821** (`p = 1.05e-11`)
+  - CPU latency: **`1.95 ms`** median clean / **`3.19 ms`** median interactive; `0` LLM tokens.
+- **Post-Freeze 9-University Unseen International Cohort (`data/heldout_syllabi_v9_0_unseen/`, 7 countries, 5 PDF / 4 HTML, Prose-Only `0/9`, `results/v9_0_eval/v9_0_unseen_9univ_strict_audit.csv`):**
+  - Schedule channel (`precedes_in_syllabus`): **`26/39` (`66.7%`)** strict valid (**`36/39`, `92.3%`** chronological; **`49.1%` micro / `58.2%` macro recall**; **`0` lab-row leakage**; `3/3` clean abstentions on non-schedule catalog pages).
+  - Explicit prerequisite channel (`prerequisite_of`): **`1/2` (`50.0%`)** strict valid (**`1/14`, `7.1%`** mandatory recall).
+- **Scope note:** Evaluates extraction and automated triage ranking; external instructor usability and downstream QA accuracy remain future work.

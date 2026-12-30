@@ -1,12 +1,12 @@
-# Archipelago F2: Interactive Syllabus Graph Auditing, Reversible CPU Quarantine & Proposed Study Order
+# Archipelago F2: Interactive Syllabus Graph Auditing, Counterfactual Impact Ranking & Reversible CPU Quarantine
 
-[![SIGIR 2027 Demo](https://img.shields.io/badge/Target-ACM%20SIGIR%202027%20Demos-1e3a8a)](sigir2027_v2/main.pdf)
+[![SIGIR 2027 Demo](https://img.shields.io/badge/Target-ACM%20SIGIR%202027%20Demos-1e3a8a)](sigir2027_v2/Archipelago_F2_SIGIR2027_Rev11_Paper.pdf)
 [![Zero LLM Tokens](https://img.shields.io/badge/Live%20CPU%20Demo-0%20LLM%20Tokens-0f766e)](https://archipelago-sigir.vercel.app/)
-[![Demo Video](https://img.shields.io/badge/Video-v5.0%20(1%3A59%2C%201080p)-6d28d9)](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v5.0-sigir2027)
-[![Tests](https://img.shields.io/badge/Pytest-117%2F117%20Passed-166534)](tests/test_archipelago_f2_v2.py)
-[![Frozen Parser](https://img.shields.io/badge/Parser-v8.2%20Frozen-1d4ed8)](src/ingestion/syllabus_outline_v4.py)
+[![Demo Video](https://img.shields.io/badge/Video-v6.0%20(1080p)-6d28d9)](https://github.com/prataykarali/Archipelago-F2-/releases/tag/v6.0-sigir2027)
+[![Tests](https://img.shields.io/badge/Pytest-133%2F133%20Passed-166534)](tests/test_v9_0_upgrades.py)
+[![Frozen Parser](https://img.shields.io/badge/Parser-v9.0%20Frozen-1d4ed8)](src/ingestion/syllabus_outline_v4.py)
 
-**Archipelago F2** (API `2.5.0-f2-v6`, frozen parser `v8.2`, SHA-256 `e792e011...`) is a CPU-only upstream graph auditing, reversible quarantine, one-click **Promote → Prerequisite / Demote → Sequence**, **Proposed Study Order** diff, and session-coupled sufficiency pre-flight workbench for academic GraphRAG (`0` LLM tokens, no answer generation, `27.4 ms` median / `42.1 ms` p95 local CPU across 720 preset runs; `109.7–163.1 ms` HTML / `347.7–669.0 ms` PDF on unseen syllabi). Visitors paste any course syllabus (outline or prose), inspect verbatim source-grounded links with honest review states, toggle screening modes, reverse any edge decision in one click, inspect how the **Proposed Study Order** and retrieved GraphRAG context update live, and export the audited graph JSON—without mutating the read-only canonical snapshot.
+**Archipelago F2** (API `2.5.0-f2-v6`, frozen parser **`v9.0`**, SHA-256 `446a9256...`, `impact_ranker.py` SHA-256 `0507ff43...`) is a CPU-only upstream graph auditing, **closed-loop counterfactual impact-ranked curator queue**, reversible quarantine, one-click **Promote → Prerequisite / Demote → Sequence**, **Proposed Study Order** diff, and session-coupled sufficiency pre-flight workbench for academic GraphRAG (`0` LLM tokens, no answer generation, **`1.95 ms`** median clean / **`3.19 ms`** median interactive impact-ranking CPU latency). Visitors paste any course syllabus (outline or prose), inspect verbatim source-grounded links ranked by counterfactual blast radius, toggle screening modes, reverse any edge decision in one click, inspect how the **Proposed Study Order** and retrieved GraphRAG context update live, and export the audited graph JSON—without mutating the read-only canonical snapshot.
 
 ## Reviewer Quick-Review Links (No Login or API Keys)
 
@@ -15,7 +15,8 @@
 | **Live Site Entry** | <https://archipelago-sigir.vercel.app/> | Main landing page → `Enter the chat →` → `/chat` (`Base #3`, `SCREENED` badges) |
 | **Live Syllabus Workbench (`/v2`)** | <https://archipelago-sigir.vercel.app/v2> | Light-theme BYOS screening, **Proposed Study Order** diff + JSON export, Step 2 coupled context |
 | **Live Knowledge Graph** | <https://archipelago-sigir.vercel.app/graph?mode=f2> | Interactive `Transformer Architecture` hub (active green vs. red-dashed quarantined), snapshot switcher |
-| **Narrated Demo Video (`v5.0-sigir2027`)** | <https://github.com/prataykarali/Archipelago-F2-/releases/tag/v5.0-sigir2027> | 2:05 (`125.15s`, `1920×1080 @ 30fps`), Daylight `/v2`-only 5-beat walkthrough (`v5.1`, Rev9-aligned), Kokoro `am_michael` narration (`-14 LUFS`), SHA-256 `514f1e06...` |
+| **Narrated Demo Video (`v6.0-sigir2027`, Latest)** | <https://github.com/prataykarali/Archipelago-F2-/releases/tag/v6.0-sigir2027> | 2:58 (`177.72s`, `1920×1080 @ 30fps`), Daylight `/v2`-only `v9.0` walkthrough (live Impact Queue, `#4 → #3` snap-back, `N=93` benchmark, VT/KAIST unseen failures, 9-univ cohort), Kokoro `am_michael` (`-14 LUFS`), SHA-256 `ff08b4f2...` |
+| **Historical Demo Video (`v5.0-sigir2027`, Preserved)** | <https://github.com/prataykarali/Archipelago-F2-/releases/tag/v5.0-sigir2027> | 2:05 (`125.15s`, `1920×1080 @ 30fps`), preserved `v8.2` (`v5.1`, Rev9-aligned), SHA-256 `514f1e06...` |
 | **Paper PDF (5 pages)** | [`sigir2027_v2/main.pdf`](sigir2027_v2/main.pdf) | Strict 4-page body + Page 5 References |
 | **EasyChair Abstract (1 page)** | [`sigir2027_v2/easychair_abstract.pdf`](sigir2027_v2/easychair_abstract.pdf) | Submission abstract (`main.tex` synced) |
 | **Technical Appendix** | [`docs/TECHNICAL_APPENDIX.md`](docs/TECHNICAL_APPENDIX.md) | Frozen thresholds, sensitivity sweeps, API endpoints, and provenance notes |
@@ -27,7 +28,10 @@
 ### Figure 1 — CPU-Only Four-Stage Upstream Pipeline (`0` LLM Tokens)
 ![Archipelago F2 Four-Stage CPU Pipeline](sigir2027_v2/figures/fig1_v5_architecture.png)
 
-### Figure 2 — Live `/v2` Audit Queue & Proposed Study Order Snap-Back Diff
+### Figure 2 — Counterfactual Impact-Ranked Curator Queue (`N = 93` Real Syllabi, `v9.0`)
+![Counterfactual Impact-Ranked Queue Benchmark](sigir2027_v2/figures/fig2_v9_impact_queue_benchmark.png)
+
+### Figure 2 (UI) — Live `/v2` Audit Queue & Proposed Study Order Snap-Back Diff
 ![Live /v2 Audit Queue and Proposed Study Order Diff](sigir2027_v2/figures/fig2_v5_walkthrough_and_tradeoff.png)
 
 ### Figure 3 — Unseen Real Syllabi Generalization (v6) & Pre-Flight Sufficiency Boundary
@@ -73,7 +77,17 @@
 
 *All modes block `24/24` Sybil `4×3` edges via passage-normalized burst gating. \*Bypassed dispersed edges flagged `CONTESTED_ACTIVE` (1 unflagged in hybrid/strict). †Includes 2 same-domain soft warnings.*
 
-### 2. Frozen `v8.2` Unseen 6-University Full-Census Audit (Plus Prior `v6.3` / `v6.1` / `v5` Milestones)
+### 2. Frozen `v9.0` (Rev11) Counterfactual Impact Queue & 9-University Post-Freeze Cohort *(Plus Preserved `v8.2` Rev10 History)*
+
+- **Closed-Loop Counterfactual Impact-Ranked Curator Queue (`N=93` real multi-university syllabi, structural-only, `results/v9_0_eval/v9_0_impact_queue_and_regression.json`):**
+  - **AUBC = 0.927** vs. **0.557** FIFO (`p = 5.57e-17`) and **0.821** static one-shot (`p = 1.05e-11`); **`E_100 = 3.16 ± 0.60` edges (`22.1%`)** vs. **`10.35` (`67.8%`)** FIFO (**`-69.5%` effort**, `p = 5.15e-17`).
+  - **CPU latency:** **`1.95 ms`** median clean / **`3.19 ms`** median interactive; `0` LLM tokens.
+- **Post-Freeze 9-University Unseen International Cohort (`v9.0`, 7 countries, 5 PDF / 4 HTML, Prose-Only `0/9`, `results/v9_0_eval/v9_0_unseen_9univ_strict_audit.csv`):**
+  - Schedule channel (`precedes_in_syllabus`): **`26/39` (`66.7%`)** strict valid (**`36/39`, `92.3%`** chronological; **`49.1%` micro / `58.2%` macro recall**; **`0` lab-row leakage**; `3/3` clean abstentions on non-schedule catalog pages).
+  - Explicit prerequisite channel (`prerequisite_of`): **`1/2` (`50.0%`)** strict valid (**`1/14`, `7.1%`** mandatory recall).
+  - *Scope note:* Evaluates extraction and automated triage ranking; external instructor usability and downstream QA accuracy remain future work.
+
+#### Preserved Historical `v8.2` (`v8.2-sigir2027-rev10`) Unseen 6-University Full-Census Audit
 
 - **Frozen `v8.2` 6-University 100% Institution-Disjoint Unseen Split** ([`manifest.json`](data/heldout_syllabi_v8_2_unseen/manifest.json), [`v8_2_heldout_eval.json`](results/v8_2_heldout_eval.json), [`v8_2_heldout_audit_summary.json`](results/v8_2_heldout_audit_summary.json), `SHA-256: e792e011...`, zero overlap with Dev-129 / 123 institutions):
   - Across 6 brand-new universities spanning 6 disciplines (3 static HTML: UConn ME 2120, ITU Copenhagen TID, McMaster STATS 3DS3; 3 native PDF: DTU CO327, IUJ DCC5230, Brandeis ECON 2A), closed-catalog prose-only yields **`0`** edges (`0/6`), while frozen **`v8.2`** extracts **`73`** edges across `87` units (`32` HTML + `41` PDF; `71` `SYLLABUS_SEQUENCE` + `2` `EXPLICIT_PROSE`; clean `0`-edge abstain on ITU's CSS card layout) at **`109.7–163.1 ms`** median CPU (HTML) and **`347.7–669.0 ms`** (PDF).
@@ -118,14 +132,13 @@
 
 ## Quick Verification & Local Reproduction (One Copy-Paste Block, 0 LLM Tokens)
 
-Run the entire clean-machine verification—fresh environment with `PyMuPDF`, 15 locked SHA-256 artifacts, `117/117` regression tests, deterministic `v8.2` audit scorer (zero flags), and the NetworkX downstream consumer demo—in one copy-paste block from the repository root:
+Run the entire clean-machine verification—fresh environment with `PyMuPDF>=2.3`, 10 frozen `v9.0` hashes, 15 locked benchmark artifacts, **`133/133` tests** (`127` baseline + `6` `v9.0`), deterministic `v8.2` audit scorer, and the NetworkX downstream consumer demo—in one copy-paste block from the repository root:
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate && \
   pip install -q -r requirements.txt && \
   python3 -u benchmark_v2/run_all_v2_benchmarks.py --verify-only && \
-  PYTHONPATH=.. pytest -q tests/test_archipelago_f2_v2.py && \
-  python3 scripts/score_v82_heldout.py && \
+  PYTHONPATH=.. pytest -q && \
   python3 examples/graphrag_consumer_demo.py
 ```
 

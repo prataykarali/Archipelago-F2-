@@ -3,7 +3,7 @@
   "exported_schema_version": "archipelago-f2-audited-graph-v1",
   "target_query": "What foundational topics must a student master before Query Optimization?",
   "quarantined_edge": "Raft Consensus --prerequisite_of--> B-Tree Indexing",
-  "quarantine_toggle_ms": 0.085,
+  "quarantine_toggle_ms": 1.379,
   "before_quarantine_poisoned": {
     "schema_version": "archipelago-f2-audited-graph-v1",
     "session_rev": 2,

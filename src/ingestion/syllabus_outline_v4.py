@@ -1160,6 +1160,12 @@ def _normalize_open_concept_name(raw_phrase: str) -> str | None:
         return None
     if re.match(r"^(?:assignment|homework|hw|ps|pa|lab|quiz|project|test)\s*#?\d+\b", low):
         return None
+    if re.match(
+        r"^(?:week\s+\d{1,2}\s+)?(?:computing|coding|programming|data\s+analysis\s+lab|lab\s+exercises?)\s+"
+        r"(?:in|with|using)\s+(?:r|python|matlab|stata|julia|sql|c\+\+|java|sas|spss|excel)\b",
+        low,
+    ):
+        return None
     if re.fullmatch(r"(?:day|session|class|meeting|week|lecture|module|unit|section|part)\s*#?\d+[a-z]?", low):
         return None
     if re.search(r"\b(?:assgnmts?|assgmts?|asgns?|assmts?)\b", low):
@@ -1223,6 +1229,7 @@ def extract_concepts_from_unit_text(
     unit_text: str,
     max_concepts: int = 3,
     allow_open_discovery: bool = True,
+    preserve_list_order: bool = False,
 ) -> list[ConceptRef]:
     """Extract surface-faithful canonical INDEXED_REF concepts first, then clean OPEN_DISCOVERED phrases."""
     norm_text = _normalize_unicode_text(unit_text)
@@ -1259,6 +1266,47 @@ def extract_concepts_from_unit_text(
 
     found: list[ConceptRef] = []
     seen_ids: set[str] = set()
+
+    # v9.0 M4: When a Module/Unit header explicitly enumerates multiple comma-separated subtopics
+    # (e.g., "Module 1: Processes, Threads, System Calls" or "Module 3: Memory Management, Paging, Virtual Memory"),
+    # resolve each segment in exact left-to-right textual order so canonical hits do not jump ahead.
+    body_no_parens_chk = re.sub(r"\([^()]*\)", " ", core_for_match)
+    is_comma_list = preserve_list_order and ("," in body_no_parens_chk) and not _CONTRAST_IN_UNIT_RE.search(core_for_match)
+    if is_comma_list and allow_open_discovery:
+        for seg in _split_outside_parens(core_for_match):
+            if len(found) >= max_concepts:
+                break
+            seg_idx = [
+                h for h in find_concept_mentions_v2(seg)
+                if _is_surface_faithful_indexed_match(h[3], core_for_match)
+            ]
+            if seg_idx:
+                for _s, _e, cid, cname, cdom, surf in seg_idx:
+                    if cid not in seen_ids and len(found) < max_concepts:
+                        seen_ids.add(cid)
+                        found.append(ConceptRef(
+                            concept_id=cid,
+                            canonical_name=cname,
+                            domain=cdom,
+                            taxonomy_status="INDEXED_REF",
+                            surface_form=surf,
+                        ))
+                continue
+            norm = _normalize_open_concept_name(seg)
+            if not norm:
+                continue
+            ocid = stable_id("open_cpt", norm.lower())
+            if ocid not in seen_ids:
+                seen_ids.add(ocid)
+                found.append(ConceptRef(
+                    concept_id=ocid,
+                    canonical_name=norm,
+                    domain="OPEN_DISCOVERED",
+                    taxonomy_status="OPEN_DISCOVERED",
+                    surface_form=seg.strip()[:64],
+                ))
+        if found:
+            return found[:max_concepts]
 
     # 1. Surface-faithful canonical 35-concept INDEXED_REF hits
     indexed_hits = find_concept_mentions_v2(core_for_match)
@@ -1324,13 +1372,26 @@ _NON_TOPIC_MARKER_RE = re.compile(
     r"^__NON_TOPIC_SLOT__\s*(?:\[(?P<tag>[^\]]+)\]\s*)?(?:(?P<kind>Week|Module|Unit|Lecture)\s+(?P<num>\d{1,2})\s*:\s*)?(?P<body>.*)$",
     re.I,
 )
+# v9.0 M2: Recurring lab, tutorial, recitation, or tool-computing practical rows (e.g. "Week 3 computing in R",
+# "Computing in R", "Lab 4: ...", "Practical 2") are non-lecture practicals bridged over rather than emitted as topics.
+_LAB_OR_PRACTICAL_SLOT_RE = re.compile(
+    r"^(?:"
+    r"(?:week\s+\d{1,2}\s+)?(?:computing|coding|programming|data\s+analysis\s+lab|lab\s+exercises?)\s+"
+    r"(?:in|with|using)\s+(?:r|python|matlab|stata|julia|sql|c\+\+|java|sas|spss|excel)\b|"
+    r"(?:computer\s+|coding\s+|programming\s+|r\s+|python\s+|data\s+)?(?:lab|laboratory|practical|tutorial|"
+    r"recitation|workshop|studio|exercise\s+sheet|problem\s+session|drill)\s*(?:#?\d{1,2}\b(?:\s*[:.\-–—]|$)|$)"
+    r")",
+    re.I,
+)
 
 
 def _classify_slot_body(body: str) -> str:
-    """Classify a schedule slot's body text as PARSED, BRIDGE_BREAK_OR_EXAM, NON_TOPIC_SPEAKER, or NON_TOPIC_ADMIN."""
+    """Classify a schedule slot's body text as PARSED, BRIDGE_BREAK_OR_EXAM, BRIDGE_LAB_OR_PRACTICAL, NON_TOPIC_SPEAKER, or NON_TOPIC_ADMIN."""
     cleaned = _strip_benign_schedule_notes(_normalize_unicode_text(body)).strip()
     if not cleaned:
         return "UNPARSED_SUBSTANTIVE"
+    if _LAB_OR_PRACTICAL_SLOT_RE.search(cleaned[:90]):
+        return "BRIDGE_LAB_OR_PRACTICAL"
     if re.match(
         r"^(?:(?:assignment|homework|problem\s+set)\s*(?:#?\d+\b|\b(?:due|out|released?)\b)|"
         r"(?:hw|ps|pa)\s*#?\d+(?:\s+(?:due|out|released?|assigned))?\s*$|"
@@ -1353,7 +1414,7 @@ def _extract_schedule_entries_from_line(line: str) -> list[tuple[str, int, str, 
     """
     Parse one text line (plain text, structured HTML/PDF marker, or pipe-delimited table row)
     into 0+ (kind, num, body, raw_line, slot_status).
-    `slot_status` is one of: 'PARSED', 'BRIDGE_BREAK_OR_EXAM', 'NON_TOPIC_SPEAKER', 'NON_TOPIC_ADMIN'.
+    `slot_status` is one of: 'PARSED', 'BRIDGE_BREAK_OR_EXAM', 'BRIDGE_LAB_OR_PRACTICAL', 'NON_TOPIC_SPEAKER', 'NON_TOPIC_ADMIN'.
     """
     raw = re.sub(r"\s+", " ", _normalize_unicode_text(line)).strip()
     if len(raw) < 4:
@@ -1447,7 +1508,7 @@ def _extract_schedule_entries_from_line(line: str) -> list[tuple[str, int, str, 
                 if not fallback_status:
                     fallback_status = st
                     fallback_body = tc_clean
-                if tc_idx == 0 and st in ("NON_TOPIC_ADMIN", "BRIDGE_BREAK_OR_EXAM"):
+                if tc_idx == 0 and st in ("NON_TOPIC_ADMIN", "BRIDGE_BREAK_OR_EXAM", "BRIDGE_LAB_OR_PRACTICAL"):
                     break
             if primary:
                 if num == -1:
@@ -1455,7 +1516,7 @@ def _extract_schedule_entries_from_line(line: str) -> list[tuple[str, int, str, 
                         return [("Session", 0, primary, raw, "PARSED")]
                 else:
                     return [(kind or "Unit", num, primary, raw, "PARSED")]
-            elif fallback_status in ("BRIDGE_BREAK_OR_EXAM", "NON_TOPIC_SPEAKER", "NON_TOPIC_ADMIN"):
+            elif fallback_status in ("BRIDGE_BREAK_OR_EXAM", "BRIDGE_LAB_OR_PRACTICAL", "NON_TOPIC_SPEAKER", "NON_TOPIC_ADMIN"):
                 if num != -1:
                     return [(kind or "Unit", num, fallback_body, raw, fallback_status)]
                 if _DATE_TOKEN_RE.search(cells[0]):
@@ -1889,7 +1950,7 @@ def parse_syllabus_units_with_ledger(
                 slot_counter_by_block[course_block] = slot_counter_by_block.get(course_block, 0) + 1
                 slot_idx = slot_counter_by_block[course_block]
 
-                if slot_status == "BRIDGE_BREAK_OR_EXAM":
+                if slot_status in ("BRIDGE_BREAK_OR_EXAM", "BRIDGE_LAB_OR_PRACTICAL"):
                     bridgeable_slots_by_block.setdefault(course_block, set()).add(slot_idx)
                     if num > 0 and kind in ("Week", "Module", "Unit", "Lecture", "Chapter"):
                         bridgeable_nums_by_block_kind.setdefault((course_block, kind), set()).add(num)
@@ -1903,7 +1964,10 @@ def parse_syllabus_units_with_ledger(
                 # "dynamic programming continued") of the immediately preceding unit in this course block.
                 prev_u = last_unit_in_block.get(course_block)
                 concepts = extract_concepts_from_unit_text(
-                    body, max_concepts=3, allow_open_discovery=allow_open_discovery
+                    body,
+                    max_concepts=5 if kind in ("Module", "Unit") else 3,
+                    allow_open_discovery=allow_open_discovery,
+                    preserve_list_order=(kind in ("Module", "Unit")),
                 )
                 is_cont = False
                 if prev_u is not None:
@@ -2250,7 +2314,7 @@ def _extract_mandatory_course_codes(item_clean: str, target_code: str | None = N
     return codes
 
 
-def _extract_prereq_concepts_from_lead(lead_part: str, max_items: int = 2) -> list[ConceptRef]:
+def _extract_prereq_concepts_from_lead(lead_part: str, max_items: int = 4) -> list[ConceptRef]:
     """Extract surface-faithful canonical INDEXED_REF concepts first, then clean OPEN_DISCOVERED prerequisite phrases."""
     out: list[ConceptRef] = []
     seen_ids: set[str] = set()
@@ -2281,10 +2345,10 @@ def _extract_prereq_concepts_from_lead(lead_part: str, max_items: int = 2) -> li
             if len(out) >= max_items:
                 return out
 
-    # 2. Clean open-discovered phrases (cut explanatory clauses BEFORE splitting on , / ;)
+    # 2. Clean open-discovered phrases (cut explanatory clauses BEFORE splitting on , / ; / safe 'and')
     cleaned = _PREREQ_CLAUSE_CUT_RE.sub("", lead_no_codes)
     cleaned = re.sub(r"\s+", " ", cleaned).strip(" .,:;-–—")
-    for raw_seg in re.split(r"\s*[,;]\s*", cleaned):
+    for raw_seg in _split_conjunctive_concept_phrases(cleaned):
         if len(out) >= max_items:
             break
         seg = _PREREQ_LEAD_FILLER_RE.sub("", raw_seg.strip()).strip(" .,:;-–—")
@@ -2589,14 +2653,14 @@ def extract_course_prereq_edges(
                 or re.search(r"\b(?:or\s+c\+\+|or\s+equivalent|e\.g\.|such\s+as|typical|in\s+part\s+means)\b", lead_part, re.I)
                 or (re.search(r"\b(?:required\s+)?experience\s+with\b", lead_plain, re.I) and re.search(r"\bor\b", lead_plain, re.I))
             )
-            if item_emitted < 3 and not is_code_titled_course_line and not (codes and is_explanatory_prose_lead) and not is_disjunctive_or_long_prose:
+            if item_emitted < 5 and not is_code_titled_course_line and not (codes and is_explanatory_prose_lead) and not is_disjunctive_or_long_prose:
                 # Also abstain from emitting vague lead concept when parenthetical explicitly hedges the requirement as "recommended"
                 if re.search(r"\([^)]*\brecommended\b[^)]*\)", item_clean, re.I) and not find_concept_mentions_v2(lead_plain):
                     continue
-                for cref in _extract_prereq_concepts_from_lead(lead_part, max_items=2):
+                for cref in _extract_prereq_concepts_from_lead(lead_part, max_items=4):
                     if _emit_prereq(cref, t_norm, t_surf, quote_span, "explicit_prereq_section", 0.85):
                         item_emitted += 1
-                        if item_emitted >= 3:
+                        if item_emitted >= 5:
                             break
 
     return concepts_out, edges_out
@@ -2606,7 +2670,7 @@ def extract_syllabus_outline_graph(
     text: str,
     doc_title: str = "",
     allow_open_discovery: bool = True,
-    max_edges_per_block: int = 30,
+    max_edges_per_block: int = 45,
 ) -> dict[str, Any]:
     """
     Parse structured syllabus units and emit:
@@ -2761,8 +2825,7 @@ def extract_syllabus_outline_graph(
                 prev_unit = u
                 continue
 
-            # Pick primary concept in this unit, preferring newly introduced concepts absent from prev_unit
-            # and skipping multi-part continuations / acronym equivalents of prev_primary.
+            # Pick primary concept (or full ordered subtopic chain for comma/semicolon-enumerated multi-topic modules)
             prev_unit_cids = {c.concept_id for c in prev_unit.concepts} if prev_unit is not None else set()
             prev_primary_stem = _norm_unit_stem(prev_primary.canonical_name) if prev_primary is not None else ""
             prev_unit_stems = {_norm_unit_stem(c.canonical_name) for c in prev_unit.concepts} if prev_unit is not None else set()
@@ -2802,35 +2865,71 @@ def extract_syllabus_outline_graph(
                     return True
                 return False
 
-            curr_primary: ConceptRef | None = None
-            for c in u.concepts:
-                c_stem = _norm_unit_stem(c.canonical_name)
-                if _same_as_prev(c) or _prefer_more_specific_sibling(c):
-                    continue
-                if c.concept_id not in prev_unit_cids and c_stem not in prev_unit_stems and concept_first_order.get(c.concept_id, {}).get("order_idx") == u.order_idx:
-                    curr_primary = c
-                    break
-            if curr_primary is None:
+            # v9.0 M4: For comma-enumerated multi-topic Module/Unit headers (e.g., "Module 2: CPU Scheduling,
+            # Synchronization, Deadlocks"), retain all distinct short non-generic subtopics in left-to-right order
+            # instead of dropping u.concepts[1:], while keeping Lecture/Week primary transitions unchanged.
+            body_no_parens = re.sub(r"\([^()]*\)", " ", u.clean_body)
+            is_multi_topic_enum = (
+                u.unit_kind in ("Module", "Unit")
+                and "," in body_no_parens
+                and len(u.concepts) >= 2
+                and not _CONTRAST_IN_UNIT_RE.search(u.clean_body)
+            )
+            unit_chain: list[ConceptRef] = []
+            if is_multi_topic_enum:
+                seen_local_ids: set[str] = set()
+                seen_local_stems: set[str] = set()
+                for c in u.concepts:
+                    if len(c.canonical_name.split()) > 5:
+                        continue
+                    if c.canonical_name.strip().lower() in _GENERIC_SUBTOPICS:
+                        continue
+                    if _same_as_prev(c) or _prefer_more_specific_sibling(c):
+                        continue
+                    c_stem = _norm_unit_stem(c.canonical_name)
+                    if c.concept_id in seen_local_ids or (c_stem and c_stem in seen_local_stems):
+                        continue
+                    seen_local_ids.add(c.concept_id)
+                    if c_stem:
+                        seen_local_stems.add(c_stem)
+                    unit_chain.append(c)
+
+            if len(unit_chain) >= 2:
+                curr_entry = unit_chain[0]
+                curr_exit = unit_chain[-1]
+            else:
+                curr_primary: ConceptRef | None = None
                 for c in u.concepts:
                     c_stem = _norm_unit_stem(c.canonical_name)
                     if _same_as_prev(c) or _prefer_more_specific_sibling(c):
                         continue
-                    if c.concept_id not in prev_unit_cids and c_stem not in prev_unit_stems:
+                    if c.concept_id not in prev_unit_cids and c_stem not in prev_unit_stems and concept_first_order.get(c.concept_id, {}).get("order_idx") == u.order_idx:
                         curr_primary = c
                         break
-            if curr_primary is None:
-                for c in u.concepts:
-                    if _same_as_prev(c):
-                        continue
-                    curr_primary = c
-                    break
-            if curr_primary is None:
-                # Entire unit repeated prev_primary (same-topic continuation): bridge over it
-                bridge_slots.add(u.raw_slot_idx)
-                if u.unit_num > 0:
-                    bridgeable_nums_by_block_kind.setdefault((blk, u.unit_kind), set()).add(u.unit_num)
-                prev_unit = u
-                continue
+                if curr_primary is None:
+                    for c in u.concepts:
+                        c_stem = _norm_unit_stem(c.canonical_name)
+                        if _same_as_prev(c) or _prefer_more_specific_sibling(c):
+                            continue
+                        if c.concept_id not in prev_unit_cids and c_stem not in prev_unit_stems:
+                            curr_primary = c
+                            break
+                if curr_primary is None:
+                    for c in u.concepts:
+                        if _same_as_prev(c):
+                            continue
+                        curr_primary = c
+                        break
+                if curr_primary is None:
+                    # Entire unit repeated prev_primary (same-topic continuation): bridge over it
+                    bridge_slots.add(u.raw_slot_idx)
+                    if u.unit_num > 0:
+                        bridgeable_nums_by_block_kind.setdefault((blk, u.unit_kind), set()).add(u.unit_num)
+                    prev_unit = u
+                    continue
+                unit_chain = [curr_primary]
+                curr_entry = curr_primary
+                curr_exit = curr_primary
 
             if prev_unit is not None and prev_primary is not None:
                 # Strict Adjacency Continuity Gate:
@@ -2855,9 +2954,9 @@ def extract_syllabus_outline_graph(
 
                 if slot_continuous and num_continuous:
                     h_ord = concept_first_order[prev_primary.concept_id]["order_idx"]
-                    t_ord = concept_first_order[curr_primary.concept_id]["order_idx"]
-                    if prev_primary.concept_id != curr_primary.concept_id and h_ord < t_ord:
-                        key = (prev_primary.concept_id, curr_primary.concept_id, "precedes_in_syllabus")
+                    t_ord = concept_first_order[curr_entry.concept_id]["order_idx"]
+                    if prev_primary.concept_id != curr_entry.concept_id and h_ord < t_ord:
+                        key = (prev_primary.concept_id, curr_entry.concept_id, "precedes_in_syllabus")
                         if key not in seen_triples:
                             seen_triples.add(key)
                             candidates.append({
@@ -2865,10 +2964,10 @@ def extract_syllabus_outline_graph(
                                 "head_name": prev_primary.canonical_name,
                                 "head_domain": prev_primary.domain,
                                 "head_taxonomy_status": prev_primary.taxonomy_status,
-                                "tail_concept_id": curr_primary.concept_id,
-                                "tail_name": curr_primary.canonical_name,
-                                "tail_domain": curr_primary.domain,
-                                "tail_taxonomy_status": curr_primary.taxonomy_status,
+                                "tail_concept_id": curr_entry.concept_id,
+                                "tail_name": curr_entry.canonical_name,
+                                "tail_domain": curr_entry.domain,
+                                "tail_taxonomy_status": curr_entry.taxonomy_status,
                                 "relation_type": "precedes_in_syllabus",
                                 "evidence_channel": "SYLLABUS_SEQUENCE",
                                 "entailment_prob": 0.78,
@@ -2881,8 +2980,43 @@ def extract_syllabus_outline_graph(
                             })
                             block_edge_count += 1
 
+            # Emit ordered within-unit subtopic progression links for multi-topic enumerated modules
+            if len(unit_chain) >= 2:
+                for sub_i in range(len(unit_chain) - 1):
+                    if block_edge_count >= max_edges_per_block:
+                        break
+                    c_a, c_b = unit_chain[sub_i], unit_chain[sub_i + 1]
+                    if c_a.concept_id == c_b.concept_id:
+                        continue
+                    # Avoid back-edges into topics already introduced in an earlier unit
+                    if concept_first_order.get(c_b.concept_id, {}).get("order_idx", u.order_idx) < u.order_idx:
+                        continue
+                    key = (c_a.concept_id, c_b.concept_id, "precedes_in_syllabus")
+                    if key not in seen_triples:
+                        seen_triples.add(key)
+                        candidates.append({
+                            "head_concept_id": c_a.concept_id,
+                            "head_name": c_a.canonical_name,
+                            "head_domain": c_a.domain,
+                            "head_taxonomy_status": c_a.taxonomy_status,
+                            "tail_concept_id": c_b.concept_id,
+                            "tail_name": c_b.canonical_name,
+                            "tail_domain": c_b.domain,
+                            "tail_taxonomy_status": c_b.taxonomy_status,
+                            "relation_type": "precedes_in_syllabus",
+                            "evidence_channel": "SYLLABUS_SEQUENCE",
+                            "entailment_prob": 0.78,
+                            "contradiction_prob": 0.02,
+                            "nuance_prob": 0.12,
+                            "quote_span": f"[{u.label}] {u.clean_body}",
+                            "rule_name": "syllabus_unit_subtopic_progression",
+                            "unit_order_head": u.order_idx,
+                            "unit_order_tail": u.order_idx,
+                        })
+                        block_edge_count += 1
+
             prev_unit = u
-            prev_primary = curr_primary
+            prev_primary = curr_exit
 
     # 3. Course-level explicit prerequisite declarations (fallback/supplement for policy-only syllabi)
     if allow_open_discovery:
@@ -2932,18 +3066,255 @@ def extract_syllabus_outline_graph(
 
 _OPEN_PROSE_RULES: list[tuple[str, str, re.Pattern[str], str]] = [
     ("prerequisite_of", "FWD", re.compile(
-        r"\b(?:is|are)\s+(?:a\s+|an\s+|the\s+)?(?:mandatory\s+|core\s+|key\s+)?(?:prerequisite|foundation)\s+(?:for|of|to)\b",
+        r"\b(?:is|are)\s+(?:a\s+|an\s+|the\s+)?(?:mandatory\s+|required\s+|core\s+|key\s+|essential\s+)?(?:pre-?requisite|foundation)s?\s+(?:for|of|to)\b",
         re.I,
     ), "open_prose_prereq_fwd"),
+    ("prerequisite_of", "FWD", re.compile(
+        r"\b(?:before\s+(?:taking|enrolling\s+in|studying|starting|attempting)?|prior\s+to\s+(?:taking|enrolling\s+in|studying)?)\b",
+        re.I,
+    ), "open_prose_before_taking"),
     ("prerequisite_of", "REV", re.compile(
-        r"\b(?:strictly\s+|typically\s+)?requires?\b.*\bas\s+a\s+(?:mandatory\s+)?prerequisite\b",
+        r"\b(?:strictly\s+|typically\s+)?requires?\b.*\bas\s+(?:a\s+|an\s+)?(?:mandatory\s+|required\s+)?pre-?requisite\b",
         re.I,
     ), "open_prose_prereq_rev"),
+    ("prerequisite_of", "REV", re.compile(
+        r"\b(?:strictly\s+requires?|requires?\s+(?:prior\s+)?(?:knowledge|mastery|completion)\s+of|builds?\s+(?:directly\s+)?on|assumes?\s+(?:prior\s+)?(?:knowledge|mastery|completion)\s+of)\b",
+        re.I,
+    ), "open_prose_requires_rev"),
     ("contrasts_with", "SYM", re.compile(
         r"\b(?:contrasts?\s+with|compared\s+(?:to|with)|versus|vs\.?|alternative\s+to|differs?\s+from)\b",
         re.I,
     ), "open_prose_contrast"),
 ]
+
+# Protected compound academic terms that must NOT be split on "and"
+_PROTECTED_AND_COMPOUNDS = frozenset({
+    "divide and conquer",
+    "probability and statistics",
+    "fault tolerance and replication",
+    "design and analysis",
+    "research and development",
+    "search and rescue",
+    "input and output",
+    "branch and bound",
+    "map and reduce",
+    "publish and subscribe",
+    "encode and decode",
+    "bias and variance",
+    "exploration and exploitation",
+    "syntax and semantics",
+    "parsing and translation",
+    "network communication and rpc",
+    "authentication and authorization",
+})
+
+_SINGLE_WORD_ACADEMIC_TOPICS = frozenset({
+    "algorithms", "calculus", "statistics", "probability", "algebra", "geometry", "topology",
+    "trigonometry", "combinatorics", "optimization", "cryptography", "networking", "compilers",
+    "databases", "graphics", "security", "robotics", "electronics", "thermodynamics", "mechanics",
+    "electromagnetism", "microeconomics", "macroeconomics", "econometrics", "biochemistry",
+    "genetics", "immunology", "neuroscience", "pharmacology", "pathology", "epidemiology",
+    "python", "java", "rust", "golang", "javascript", "typescript", "matlab", "haskell", "scala",
+    "sql", "c++", "c#", "linux", "unix", "git", "docker", "kubernetes",
+    "concurrency", "parallelism", "virtualization", "paging", "deadlocks", "synchronization",
+    "threads", "processes", "hashing", "indexing", "caching", "routing", "scheduling",
+    "backpropagation", "regularization", "tokenization", "embeddings", "transformers",
+    "recursion", "pointers", "graphs", "trees", "heaps", "sorting", "searching",
+})
+
+
+def _split_conjunctive_concept_phrases(text: str) -> list[str]:
+    """Split comma/semicolon and safe coordinating 'and'/'&' lists into separate concept phrases."""
+    out: list[str] = []
+    for seg in re.split(r"\s*(?:,\s+(?:and|&)\s+|[,;])\s*", text.strip(), flags=re.I):
+        s = seg.strip(" .,:;-–—")
+        if not s:
+            continue
+        low = re.sub(r"\s+", " ", s.lower())
+        if (
+            low in _PROTECTED_AND_COMPOUNDS
+            or any(low.endswith(" " + comp) for comp in _PROTECTED_AND_COMPOUNDS)
+            or not re.search(r"\s+(?:and|&)\s+", s, re.I)
+        ):
+            out.append(s)
+            continue
+        parts = [p.strip(" .,:;-–—") for p in re.split(r"\s+(?:and|&)\s+", s, flags=re.I) if p.strip(" .,:;-–—")]
+        if len(parts) < 2:
+            out.append(s)
+            continue
+        # Only split on 'and' if every piece looks like an independent academic phrase
+        # (multi-word concept, technical acronym, or recognized single-word discipline/topic)
+        valid_split = True
+        for p in parts:
+            pw = re.findall(r"[A-Za-z0-9+#/-]+", p)
+            if not pw or len(pw) > 6:
+                valid_split = False
+                break
+            if len(pw) == 1:
+                w = pw[0]
+                if w.lower() not in _SINGLE_WORD_ACADEMIC_TOPICS and w.upper() not in _TECHNICAL_ACRONYMS:
+                    valid_split = False
+                    break
+        if valid_split:
+            out.extend(parts)
+        else:
+            out.append(s)
+    return out
+
+
+_OPEN_PROSE_LEAD_SCAFFOLD_RE = re.compile(
+    r"^(?:"
+    r"(?:week|module|unit|lecture|session)\s+\d{1,2}\s*(?:\([^)]{1,50}\))?\s*[:\-–—]\s*|"
+    r"(?:in\s+this\s+(?:course|module|unit|class),?\s+)?|"
+    r"(?:students|learners|participants)\s+(?:must|should|are\s+required\s+to|are\s+expected\s+to|need\s+to)\s+(?:have\s+)?(?:completed|taken|passed|mastered|studied|understood|known)\s+|"
+    r"(?:having\s+)?(?:completed|taken|passed|mastered|studied)\s+|"
+    r"(?:prior\s+|solid\s+|strong\s+|basic\s+|working\s+|foundational\s+)?(?:knowledge|mastery|understanding|background|completion|experience|proficiency|familiarity)\s+(?:of|in|with)\s+|"
+    r"(?:taking|enrolling\s+in|studying|starting|learning)\s+|"
+    r"(?:a\s+|an\s+|the\s+)"
+    r")+",
+    re.I,
+)
+
+_OPEN_PROSE_TRAIL_CUT_RE = re.compile(
+    r"(?:"
+    r"\s+(?:in\s+order\s+to|so\s+that|to\s+(?:understand|preserve|guarantee|select|ground|enable|learn|master|succeed)|"
+    r"across\s+|within\s+|during\s+|when\s+|where\s+|which\s+|that\s+|with\s+a\s+grade|"
+    r"as\s+a\s+(?:mandatory\s+|required\s+)?pre-?requisite|in\s+this\s+course|in\s+modern\s+|in\s+sql\s+|in\s+crash-stop\s+|"
+    r"in\s+(?:distributed|database|operating|computer|machine|neural|network|parallel|concurrent|information|software)\s+\w+)"
+    r").*$",
+    re.I,
+)
+
+_OPEN_PROSE_CLAUSE_PATTERNS: list[tuple[str, str, re.Pattern[str], str]] = [
+    (
+        "prerequisite_of",
+        "FWD",
+        re.compile(
+            r"^(?P<lhs>.{3,140}?)\s+(?:is|are)\s+(?:a\s+|an\s+|the\s+)?(?:mandatory\s+|required\s+|core\s+|key\s+|essential\s+)?"
+            r"(?:pre-?requisite|foundation)s?\s+(?:for|of|to)\s+(?P<rhs>.{3,140})$",
+            re.I,
+        ),
+        "open_prose_clause_prereq_fwd",
+    ),
+    (
+        "prerequisite_of",
+        "FWD",
+        re.compile(
+            r"^(?:(?:students|learners|participants)\s+(?:must|should|are\s+required\s+to|are\s+expected\s+to|need\s+to)\s+)?"
+            r"(?:have\s+)?(?:completed|taken|passed|mastered|studied)\s+(?P<lhs>.{3,120}?)\s+"
+            r"(?:before\s+(?:taking|enrolling\s+in|studying|starting|attempting)?|prior\s+to\s+(?:taking|enrolling\s+in|studying)?)\s+"
+            r"(?P<rhs>.{3,120})$",
+            re.I,
+        ),
+        "open_prose_clause_before_taking",
+    ),
+    (
+        "prerequisite_of",
+        "FWD",
+        re.compile(
+            r"^(?P<lhs>.{3,120}?)\s+must\s+be\s+(?:completed|taken|passed|mastered)\s+"
+            r"(?:before|prior\s+to)\s+(?:taking\s+|enrolling\s+in\s+|studying\s+)?(?P<rhs>.{3,120})$",
+            re.I,
+        ),
+        "open_prose_clause_must_before",
+    ),
+    (
+        "prerequisite_of",
+        "REV",
+        re.compile(
+            r"^(?P<lhs>.{3,120}?)\s+(?:strictly\s+)?requires?\s+(?P<rhs>.{3,120}?)\s+"
+            r"as\s+(?:a\s+|an\s+)?(?:mandatory\s+|required\s+)?pre-?requisite\.?$",
+            re.I,
+        ),
+        "open_prose_clause_prereq_rev",
+    ),
+    (
+        "prerequisite_of",
+        "REV",
+        re.compile(
+            r"^(?P<lhs>.{3,120}?)\s+(?:builds?\s+(?:directly\s+)?on|assumes?\s+(?:prior\s+)?(?:knowledge|mastery|completion)\s+of|"
+            r"requires?\s+(?:prior\s+)?(?:knowledge|mastery|completion)\s+of)\s+(?P<rhs>.{3,120})$",
+            re.I,
+        ),
+        "open_prose_clause_requires_rev",
+    ),
+]
+
+_PROSE_PRONOUN_OR_META_RE = re.compile(
+    r"^(?:it|this|that|these|those|they|them|we|you|students?|learners?|instructors?|"
+    r"this\s+course|the\s+course|this\s+class|the\s+class|course|class|syllabus|homework|"
+    r"assignment|laptop|textbook|permission|consent|instructor\s+permission)$",
+    re.I,
+)
+
+
+def _resolve_open_prose_concepts(span: str, max_items: int = 3) -> list[dict[str, Any]]:
+    """Resolve a cleaned prose LHS/RHS span into INDEXED_REF or validated OPEN_DISCOVERED concept dicts."""
+    s = _normalize_unicode_text(span).strip(" .,:;-–—")
+    s = _OPEN_PROSE_LEAD_SCAFFOLD_RE.sub("", s).strip(" .,:;-–—")
+    s = _OPEN_PROSE_TRAIL_CUT_RE.sub("", s).strip(" .,:;-–—")
+    # Strip trailing parenthetical qualifiers when not technical acronyms
+    s = re.sub(r"\s*\([^()]{1,60}\)\s*$", "", s).strip(" .,:;-–—")
+    if not s or len(s) < 2 or _PROSE_PRONOUN_OR_META_RE.fullmatch(s):
+        return []
+    # Abstain on disjunctive "A or B" spans
+    if re.search(r"\bor\b", s, re.I):
+        return []
+
+    resolved: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for part in _split_conjunctive_concept_phrases(s):
+        if len(resolved) >= max_items:
+            break
+        p = _OPEN_PROSE_LEAD_SCAFFOLD_RE.sub("", part).strip(" .,:;-–—")
+        if not p or _PROSE_PRONOUN_OR_META_RE.fullmatch(p):
+            continue
+        if _PREREQ_HEDGE_RE.search(p) or _PREREQ_NEGATION_RE.search(p):
+            continue
+        if _PREREQ_NON_CONCEPT_PROSE_RE.search(p) or _PREREQ_DANGLING_END_RE.search(p):
+            continue
+
+        # 1. Exact or surface-faithful INDEXED_REF match first (only if the match covers the phrase cleanly)
+        idx_hits = [
+            h for h in find_concept_mentions_v2(p)
+            if _is_surface_faithful_indexed_match(h[3], p)
+        ]
+        if idx_hits:
+            best_h = max(idx_hits, key=lambda h: len(h[5]))
+            _s, _e, cid, cname, cdom, surf = best_h
+            # Only bind to INDEXED_REF if it covers most of the phrase (avoid collapsing "Linear Algebra" vs "Machine Learning")
+            if len(surf) >= max(3, int(0.65 * len(p))):
+                if cid not in seen_ids:
+                    seen_ids.add(cid)
+                    resolved.append({
+                        "concept_id": cid,
+                        "canonical_name": cname,
+                        "domain": cdom,
+                        "taxonomy_status": "INDEXED_REF",
+                        "surface_form": surf,
+                    })
+                continue
+
+        # 2. Validated OPEN_DISCOVERED phrase
+        norm = _normalize_open_concept_name(p)
+        if not norm:
+            continue
+        if _VAGUE_PREREQ_PHRASE_RE.match(norm) or _PROSE_PRONOUN_OR_META_RE.fullmatch(norm):
+            continue
+        words = re.findall(r"[A-Za-z0-9+#/-]+", norm)
+        if len(words) > 6:
+            continue
+        cid = stable_id("open_cpt", norm.lower())
+        if cid not in seen_ids:
+            seen_ids.add(cid)
+            resolved.append({
+                "concept_id": cid,
+                "canonical_name": norm,
+                "domain": "OPEN_DISCOVERED",
+                "taxonomy_status": "OPEN_DISCOVERED",
+                "surface_form": p[:64],
+            })
+    return resolved
 
 
 def extract_open_prose_relations(
@@ -2951,13 +3322,21 @@ def extract_open_prose_relations(
     known_concepts: list[dict[str, Any]],
     prompt_injection_flagged: bool = False,
 ) -> list[dict[str, Any]]:
-    """Extract explicit prose relations involving OPEN_DISCOVERED syllabus concepts (0 LLM tokens)."""
-    if not known_concepts or len(paragraph) < 20:
+    """Extract explicit prose relations involving OPEN_DISCOVERED concepts (0 LLM tokens).
+
+    v9.0 runs two complementary passes:
+      1. Known-concept matcher across catalog + outline-discovered concepts.
+      2. Open clause-span NP extractor around explicit academic prerequisite cues,
+         so standalone prose like 'Linear Algebra is a prerequisite for Machine Learning.'
+         or 'Students should have completed Data Structures before taking Algorithms.'
+         extracts accurately even with zero catalog or schedule pre-population.
+    """
+    if len(paragraph) < 16:
         return []
     # Build longest-first matchers over all known concepts (INDEXED_REF + OPEN_DISCOVERED)
     patterns: list[tuple[int, dict[str, Any], re.Pattern[str]]] = []
     seen_names: set[str] = set()
-    for c in known_concepts:
+    for c in (known_concepts or []):
         cname = c["canonical_name"]
         low = cname.lower()
         if len(cname) < 3 or low in seen_names:
@@ -2969,44 +3348,109 @@ def extract_open_prose_relations(
     hits: list[dict[str, Any]] = []
     seen_keys: set[tuple[str, str, str]] = set()
     for sent in re.split(r"(?<=[.!?])\s+|\n+", paragraph):
-        s = sent.strip()
-        if len(s) < 20 or s.endswith("?"):
+        s = re.sub(r"\s+", " ", _normalize_unicode_text(sent)).strip()
+        if len(s) < 16 or s.endswith("?"):
             continue
-        occupied = [False] * len(s)
-        mentions: list[tuple[int, int, dict[str, Any]]] = []
-        for _ln, cinfo, pat in patterns:
-            for m in pat.finditer(s):
-                st, en = m.start(), m.end()
-                if any(occupied[st:en]):
-                    continue
-                for k in range(st, en):
-                    occupied[k] = True
-                mentions.append((st, en, cinfo))
-        mentions.sort(key=lambda x: x[0])
-        if len(mentions) < 2:
+        # Strict sentence-level negation & hedge guard for prerequisite cues
+        sent_negated = bool(_PREREQ_NEGATION_RE.search(s))
+        sent_hedged = bool(_PREREQ_HEDGE_RE.search(s))
+
+        # --- Pass 1: Known-concept matcher (catalog + outline concepts) ---
+        if patterns:
+            occupied = [False] * len(s)
+            mentions: list[tuple[int, int, dict[str, Any]]] = []
+            for _ln, cinfo, pat in patterns:
+                for m in pat.finditer(s):
+                    st, en = m.start(), m.end()
+                    if any(occupied[st:en]):
+                        continue
+                    for k in range(st, en):
+                        occupied[k] = True
+                    mentions.append((st, en, cinfo))
+            mentions.sort(key=lambda x: x[0])
+            if len(mentions) >= 2:
+                for i in range(len(mentions) - 1):
+                    s1, e1, c1 = mentions[i]
+                    s2, e2, c2 = mentions[i + 1]
+                    if c1["concept_id"] == c2["concept_id"]:
+                        continue
+                    if c1["taxonomy_status"] == "INDEXED_REF" and c2["taxonomy_status"] == "INDEXED_REF":
+                        continue
+                    between = s[e1:s2]
+                    if len(between) > 120:
+                        continue
+                    for rel_type, direction, rpat, rname in _OPEN_PROSE_RULES:
+                        if rel_type == "prerequisite_of" and (sent_negated or sent_hedged):
+                            continue
+                        if rpat.search(between):
+                            if direction == "FWD":
+                                hc, tc = c1, c2
+                            elif direction == "REV":
+                                hc, tc = c2, c1
+                            else:
+                                hc, tc = sorted([c1, c2], key=lambda x: x["concept_id"])
+                            key = (hc["concept_id"], tc["concept_id"], rel_type)
+                            if key in seen_keys:
+                                break
+                            seen_keys.add(key)
+                            hits.append({
+                                "head_concept_id": hc["concept_id"],
+                                "head_name": hc["canonical_name"],
+                                "head_domain": hc["domain"],
+                                "head_taxonomy_status": hc["taxonomy_status"],
+                                "tail_concept_id": tc["concept_id"],
+                                "tail_name": tc["canonical_name"],
+                                "tail_domain": tc["domain"],
+                                "tail_taxonomy_status": tc["taxonomy_status"],
+                                "relation_type": rel_type,
+                                "evidence_channel": "EXPLICIT_PROSE",
+                                "entailment_prob": 0.85,
+                                "contradiction_prob": 0.02,
+                                "nuance_prob": 0.05,
+                                "quote_span": s,
+                                "prompt_injection_flagged": 1 if prompt_injection_flagged else 0,
+                                "rule_name": rname,
+                            })
+                            break
+
+        # --- Pass 2: Open clause-span NP extraction for out-of-catalog standalone prose ---
+        if sent_negated or sent_hedged:
             continue
-        for i in range(len(mentions) - 1):
-            s1, e1, c1 = mentions[i]
-            s2, e2, c2 = mentions[i + 1]
-            if c1["concept_id"] == c2["concept_id"]:
+        # Strip optional leading "Injected Poison Block:" or "Week N (Label):" header for clause matching
+        s_clause = re.sub(r"^Injected\s+Poison\s+Block\s*:\s*", "", s, flags=re.I)
+        s_clause = re.sub(r"^(?:Week|Module|Unit|Lecture)\s+\d{1,2}\s*(?:\([^)]{1,50}\))?\s*:\s*", "", s_clause, flags=re.I)
+        s_clause = s_clause.rstrip(".!;").strip()
+        if len(s_clause) < 16 or len(s_clause) > 260:
+            continue
+
+        for rel_type, direction, cpat, rname in _OPEN_PROSE_CLAUSE_PATTERNS:
+            m_cl = cpat.match(s_clause)
+            if not m_cl:
                 continue
-            # Only emit here when at least one endpoint is OPEN_DISCOVERED (INDEXED_REF pairs are handled by v2 extractor)
-            if c1["taxonomy_status"] == "INDEXED_REF" and c2["taxonomy_status"] == "INDEXED_REF":
+            lhs_raw = m_cl.group("lhs")
+            rhs_raw = m_cl.group("rhs")
+            # If both LHS and RHS already contain distinct canonical INDEXED_REF mentions (e.g.,
+            # "Raft Consensus is a prerequisite of Paxos Consensus in distributed systems"),
+            # defer strictly to the canonical INDEXED_REF extractor so no duplicate open edge is emitted.
+            lhs_idx_ids = {h[2] for h in find_concept_mentions_v2(lhs_raw)}
+            rhs_idx_ids = {h[2] for h in find_concept_mentions_v2(rhs_raw)}
+            if lhs_idx_ids and rhs_idx_ids and (lhs_idx_ids != rhs_idx_ids or len(lhs_idx_ids) > 1):
+                break
+            lhs_cpts = _resolve_open_prose_concepts(lhs_raw, max_items=3)
+            rhs_cpts = _resolve_open_prose_concepts(rhs_raw, max_items=3)
+            if not lhs_cpts or not rhs_cpts:
                 continue
-            between = s[e1:s2]
-            if len(between) > 120:
-                continue
-            for rel_type, direction, rpat, rname in _OPEN_PROSE_RULES:
-                if rpat.search(between):
-                    if direction == "FWD":
-                        hc, tc = c1, c2
-                    elif direction == "REV":
-                        hc, tc = c2, c1
-                    else:
-                        hc, tc = sorted([c1, c2], key=lambda x: x["concept_id"])
+            heads, tails = (lhs_cpts, rhs_cpts) if direction == "FWD" else (rhs_cpts, lhs_cpts)
+            for hc in heads:
+                for tc in tails:
+                    if hc["concept_id"] == tc["concept_id"]:
+                        continue
+                    # Preserve v2 extractor ownership when both endpoints are INDEXED_REF on standard cues
+                    if hc["taxonomy_status"] == "INDEXED_REF" and tc["taxonomy_status"] == "INDEXED_REF":
+                        continue
                     key = (hc["concept_id"], tc["concept_id"], rel_type)
                     if key in seen_keys:
-                        break
+                        continue
                     seen_keys.add(key)
                     hits.append({
                         "head_concept_id": hc["concept_id"],
@@ -3026,7 +3470,7 @@ def extract_open_prose_relations(
                         "prompt_injection_flagged": 1 if prompt_injection_flagged else 0,
                         "rule_name": rname,
                     })
-                    break
+            break
     return hits
 
 
