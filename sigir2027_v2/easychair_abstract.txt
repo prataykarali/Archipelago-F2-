@@ -1,9 +1,9 @@
-The week before term begins, an instructor uploads a course syllabus to power an academic GraphRAG assistant—yet raw extraction leaks administrative rows and malformed prerequisites into student study paths and retrieved context, while existing RAG interfaces inspect provenance only after generation.
+Before term starts, instructors feed syllabi into academic GraphRAG assistants—yet raw extraction leaks administrative rows and malformed prerequisites into student study paths and retrieved context, while existing RAG UIs inspect provenance only after generation.
 
-We demonstrate Archipelago F2, a zero-token, CPU-only pre-flight auditing workbench (no generative chatbot) where an instructor pastes any syllabus, inspects verbatim source quotes under honest review states, and quarantines, reinstates, or promotes any link in one click—watching both a student's topological Proposed Study Sequence and the coupled GraphRAG retrieval neighborhood update live without mutating the reference snapshot. Optional cosine triage covers a 35-concept CS catalog, while open-domain topics flow straight to human review.
+We demonstrate Archipelago F2, a zero-token, CPU-only pre-flight auditing workbench (no chatbot) where curators paste any syllabus, inspect verbatim quotes under honest review states, and quarantine, reinstate, or promote links in one click—updating both a student's topological Proposed Study Sequence and the coupled GraphRAG neighborhood live without mutating the snapshot. Optional cosine triage covers a 35-concept CS catalog; open-domain topics flow straight to human review.
 
-On six unseen international syllabi, Stage 1 extraction achieved 95.8% (68/71) meeting-level schedule adjacency and 68.6% micro / 52.2% macro chronological recall (84.9% strict-rubric validity). On 12 additional universities rich in prerequisite clauses, raw prerequisite_of precision reached only 32.0% (8/25) (53.3% micro / 65.0% macro recall)—leaving 68.0% needing curator quarantine.
+Across six unseen international syllabi, Stage 1 achieved 95.8% (68/71) schedule adjacency and 68.6% micro / 52.2% macro recall (84.9% strict-rubric validity). Across 12 additional universities rich in prerequisite clauses, raw prerequisite_of precision reached only 32.0% (8/25) (53.3% / 65.0% recall)—leaving 68.0% needing quarantine.
 
 Live Workbench: https://archipelago-sigir.vercel.app/v2
 Code & Appendix: https://github.com/prataykarali/Archipelago-F2-
-Narrated Video: https://github.com/prataykarali/Archipelago-F2-/releases/tag/v5.0-sigir2027
+Demo Video: https://github.com/prataykarali/Archipelago-F2-/releases/tag/v5.0-sigir2027

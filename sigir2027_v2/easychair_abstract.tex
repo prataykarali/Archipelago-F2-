@@ -25,13 +25,13 @@
 \noindent{\color{RuleGray}\rule{\linewidth}{0.6pt}}
 \vspace{0.65em}
 
-\noindent The week before term begins, an instructor uploads a course syllabus to power an academic GraphRAG assistant---yet raw extraction leaks administrative rows and malformed prerequisites into student study paths and retrieved context, while existing RAG interfaces inspect provenance only \emph{after} generation.
+\noindent Before term starts, instructors feed syllabi into academic GraphRAG assistants---yet raw extraction leaks administrative rows and malformed prerequisites into student study paths and retrieved context, while existing RAG UIs inspect provenance only \emph{after} generation.
 
 \vspace{0.45em}
-\noindent We demonstrate \textbf{Archipelago F2}, a zero-token, CPU-only pre-flight auditing workbench (no generative chatbot) where an instructor pastes any syllabus, inspects verbatim source quotes under honest review states, and quarantines, reinstates, or promotes any link in one click---watching both a student's topological \emph{Proposed Study Sequence} and the coupled GraphRAG retrieval neighborhood update live without mutating the reference snapshot. Optional cosine triage covers a 35-concept CS catalog, while open-domain topics flow straight to human review.
+\noindent We demonstrate \textbf{Archipelago F2}, a zero-token, CPU-only pre-flight auditing workbench (no chatbot) where curators paste any syllabus, inspect verbatim quotes under honest review states, and quarantine, reinstate, or promote links in one click---updating both a student's topological \emph{Proposed Study Sequence} and the coupled GraphRAG neighborhood live without mutating the snapshot. Optional cosine triage covers a 35-concept CS catalog; open-domain topics flow straight to human review.
 
 \vspace{0.45em}
-\noindent On six unseen international syllabi, Stage~1 extraction achieved \textbf{95.8\% (68/71)} meeting-level schedule adjacency and \textbf{68.6\% micro / 52.2\% macro} chronological recall (\textbf{84.9\%} strict-rubric validity). On 12 additional universities rich in prerequisite clauses, raw \texttt{prerequisite\_\allowbreak of} precision reached only \textbf{32.0\% (8/25)} (\textbf{53.3\% micro / 65.0\% macro recall})---leaving \textbf{68.0\%} needing curator quarantine.
+\noindent Across six unseen international syllabi, Stage~1 achieved \textbf{95.8\% (68/71)} schedule adjacency and \textbf{68.6\% micro / 52.2\% macro} recall (\textbf{84.9\%} strict-rubric validity). Across 12 additional universities rich in prerequisite clauses, raw \texttt{prerequisite\_\allowbreak of} precision reached only \textbf{32.0\% (8/25)} (\textbf{53.3\% / 65.0\%} recall)---leaving \textbf{68.0\%} needing quarantine.
 
 \vspace{0.75em}
 \noindent{\bfseries\color{AccentBlue} Public Resources (Zero Login, Zero API Keys)}

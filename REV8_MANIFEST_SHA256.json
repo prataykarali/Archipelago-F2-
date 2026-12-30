@@ -1,0 +1,26 @@
+{
+  "sigir2027_v2/Archipelago_F2_v2_SIGIR2027_Demo.pdf": {
+    "bytes": 1927536,
+    "sha256": "c13c2cdc95b012cc120798129910f1e10a9aa00e752a6b56fc0525caef2e42ee"
+  },
+  "sigir2027_v2/easychair_abstract.pdf": {
+    "bytes": 132935,
+    "sha256": "8d51384518fbf92b634fb216f0e15bde3e93b1d2f3ded8535e544e7b038e808e"
+  },
+  "sigir2027_v2/easychair_abstract.tex": {
+    "bytes": 2710,
+    "sha256": "b469421f9c134b930db64816ddae875ca44850cccb125b4285eb10968ea2bb22"
+  },
+  "sigir2027_v2/easychair_abstract.txt": {
+    "bytes": 1302,
+    "sha256": "4981ea5f8d1f3ead386ea588472c55bb6256ee0397d8fa73b1452af64297ea75"
+  },
+  "sigir2027_v2/main.pdf": {
+    "bytes": 1927536,
+    "sha256": "c13c2cdc95b012cc120798129910f1e10a9aa00e752a6b56fc0525caef2e42ee"
+  },
+  "sigir2027_v2/main.tex": {
+    "bytes": 22335,
+    "sha256": "2cd392c3fa75256663f3064600474e83463d57055194cac02aa0748145145f9a"
+  }
+}
