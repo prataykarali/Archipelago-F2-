@@ -1,4 +1,4 @@
-# Pre-Registered Blind Dual-Annotator Full-Census Audit Protocol — Archipelago F2 v8.2
+# Frozen-Parser Blind Dual-Annotator Full-Census Audit Protocol — Archipelago F2 v8.2
 
 - **Status:** FROZEN SINGLE-SHOT `v8.2` EXTRACTION (parser frozen & SHA-256 verified before locking unseen manifest; zero parser edits after fetch; zero parser invocations during candidate discovery).
 - **Frozen Parser:** `archipelago/src/ingestion/syllabus_outline_v4.py` (`SHA-256`: `e792e011096371e5873d08e64aeaba305bf188061834176c11c55ef4c2f6c91f`)
@@ -60,3 +60,15 @@
 1. **Zero Parser Edits:** Do not modify `syllabus_outline_v4.py` after inspecting these 6 unseen files.
 2. **Never Edit Blind Keys:** Keep `v8_2_heldout_master.csv`, `v8_2_heldout_all_edges.csv`, and `v8_2_heldout_key.json` untouched.
 3. **Honest Recall Reporting:** Always include all 6 unseen files (including `itu_copenhagen_tid.html` and `dtu_co327_ml.pdf`) in the denominator of per-file, micro, and macro recall.
+
+---
+
+## Chronology Disclosure & Strict-Rubric Sensitivity Addendum (Rev5)
+
+- **Protocol Timing:** Parser `v8.2` (`e792e011096371e5873d08e64aeaba305bf188061834176c11c55ef4c2f6c91f`) was frozen *before* fetching the 6 unseen syllabi and executed in a single shot with zero post-fetch parser edits. This protocol document was assembled **post-extraction and pre-annotation** (listing the 6 fetched filenames, edge counts, and concrete extracted examples for the two independent peers before they labeled `v8_2_heldout_annotator_{A,B}.csv`).
+- **Rubric-vs.-Label Audit:** Auditing the recorded peer consensus (`72/73 [98.6%] VALID`, `1/73 AMBIGUOUS` on `V82_70`, `0/73 WRONG`) against the `WRONG` clause above revealed three edges that peers marked chronologically `VALID` despite noting rubric-flagged artifacts in their CSV notes (`V82_20` Brandeis `Foundations -> Analyzing` truncated titles; `V82_46` DTU `Announcement of Methods...` administrative item; `V82_44` IUJ `Makeup` row), plus 7 additional IUJ weekly rows (`V82_02`, `V82_29`, `V82_35`, `V82_41`, `V82_49`, `V82_65`, `V82_66`) that Annotator B flagged `full_schedule_adjacent_YES_NO_NA=NO` due to two-topic weekly rows.
+- **Strict-Rubric Sensitivity (Computed Deterministically from Recorded Peer CSVs):**
+  - Recorded peer consensus: **72/73 (98.6%)** `VALID` (`68.6%` micro / `52.2%` macro recall vs. 105 GT).
+  - Strict rubric (reclassifying `V82_20`, `V82_44`, `V82_46` to `WRONG`): **69/73 (94.5%)** `VALID`, `1/73` `AMBIGUOUS`, `3/73` `WRONG` (`65.7%` micro / `48.2%` macro recall).
+  - Strict rubric + IUJ within-week subtopic granularity (all 10 rows): **62/73 (84.9%)** `VALID`, `1/73` `AMBIGUOUS`, `10/73` `WRONG` (`59.0%` micro / `35.3%` macro recall; `63/73 [86.3%]` if excluding only `V82_20` + 8 IUJ rows).
+- **2-Minute Peer Re-Adjudication Packet:** All 10 affected edges are staged in `v8_2_strict_rubric_readjudication_10edges.csv` for formal non-author peer confirmation without author intervention; run `python3 scripts/reconcile_v82_strict_rubric.py` once peers fill `peer_strict_label_VALID_AMBIGUOUS_WRONG`.

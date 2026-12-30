@@ -1,0 +1,6 @@
+participant_id,role,status,time_seconds,spotted_and_quarantined_YES_NO,clarity_1to5,usefulness_1to5,would_use_preflight_YES_NO,one_sentence_feedback
+INST_01,,PENDING,,,,,,
+INST_02,,PENDING,,,,,,
+INST_03,,PENDING,,,,,,
+INST_04,,PENDING,,,,,,
+INST_05,,PENDING,,,,,,

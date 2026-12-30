@@ -1,0 +1,83 @@
+{
+  "n_edges": 25,
+  "VALID": {
+    "count": 8,
+    "pct": 32.0,
+    "wilson_ci95_pct": [
+      17.2,
+      51.6
+    ]
+  },
+  "AMBIGUOUS": {
+    "count": 7,
+    "pct": 28.0,
+    "wilson_ci95_pct": [
+      14.3,
+      47.6
+    ]
+  },
+  "WRONG": {
+    "count": 10,
+    "pct": 40.0,
+    "wilson_ci95_pct": [
+      23.4,
+      59.3
+    ]
+  },
+  "by_format": {
+    "HTML": {
+      "VALID": 4,
+      "WRONG": 7,
+      "AMBIGUOUS": 5
+    },
+    "PDF": {
+      "VALID": 4,
+      "WRONG": 3,
+      "AMBIGUOUS": 2
+    }
+  },
+  "by_file": {
+    "drexel_cs380.pdf": {
+      "WRONG": 1,
+      "VALID": 1
+    },
+    "mines_csci561.pdf": {
+      "VALID": 1
+    },
+    "pomona_cs181ca.html": {
+      "VALID": 1
+    },
+    "queensu_cisc271.html": {
+      "AMBIGUOUS": 1,
+      "WRONG": 3
+    },
+    "swarthmore_cs31.html": {
+      "VALID": 1,
+      "WRONG": 1
+    },
+    "uh_nlp_ugrad.pdf": {
+      "WRONG": 2,
+      "VALID": 1
+    },
+    "unl_csce475.pdf": {
+      "VALID": 1
+    },
+    "unsw_comp3231.html": {
+      "AMBIGUOUS": 4,
+      "WRONG": 3
+    },
+    "uottawa_csi3140.html": {
+      "VALID": 2
+    },
+    "vt_cs4114.pdf": {
+      "AMBIGUOUS": 2
+    }
+  },
+  "recall": {
+    "files_with_ground_truth": 12,
+    "micro_recall_num": 8,
+    "micro_recall_den": 15,
+    "micro_recall_pct": 53.3,
+    "macro_recall_pct": 65.0
+  }
+}
