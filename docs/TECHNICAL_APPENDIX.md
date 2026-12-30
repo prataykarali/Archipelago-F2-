@@ -6,20 +6,36 @@ This appendix archives the detailed diagnostic ablations, exhaustive offline def
 
 ## 1a. Frozen `v8.2` Unseen 6-University Disjoint Split & Full-Census Human Audit
 
-Following development across `Dev-129` (123 distinct institutions), parser **`v8.2`** (`SHA-256: e792e011...`) was frozen prior to fetching six brand-new, 100% institution-disjoint university syllabi spanning six disciplines (`data/heldout_syllabi_v8_2_unseen/manifest.json`; 3 static HTML + 3 native PDF), with zero post-fetch parser edits. All `73/73` extracted edges (`87` units; `32` HTML + `41` PDF; `71` `SYLLABUS_SEQUENCE` + `2` `EXPLICIT_PROSE`) underwent a **100% full-census independent dual-annotator human audit** (`seed = 2027`, `eval_audit_human/v8_2_heldout/`, `results/v8_2_heldout_audit_summary.json`), with the two disagreements (`V82_20`, `V82_70`) adjudicated strictly by the independent peers (author excluded).
+Following development across `Dev-129` (123 distinct institutions), parser **`v8.2`** (`SHA-256: e792e011...`) was frozen prior to fetching six brand-new, 100% institution-disjoint university syllabi spanning six disciplines (`data/heldout_syllabi_v8_2_unseen/manifest.json`; 3 static HTML + 3 native PDF), with zero post-fetch parser edits. All `73/73` extracted edges (`87` units; `32` HTML + `41` PDF; `71` `SYLLABUS_SEQUENCE` + `2` `EXPLICIT_PROSE`; `Prose-Only`: `0/6`; warm E2E CPU `109.7–163.1 ms` HTML / `347.7–669.0 ms` PDF) are reported below in **two explicitly separated tables** because they apply distinct validity criteria (**Rev10 / Reviewer 2 Issue 4**).
 
-| File (`data/heldout_syllabi_v8_2_unseen/`) | Institution & Course (Discipline) | Format | Units | Prose-Only | `v8.2` Seq. | `v8.2` Prose | `v8.2` Total | Consensus `VALID` | Author-Audited Recall (`TP/GT`) | Warm E2E CPU (ms, 5-rep med.) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `uconn_me2120.html` | Univ. of Connecticut — ME 2120 (Mech. Eng.) | HTML | 4 | 0 | 0 | 2 | 2 | 1/2 (50.0%) | 1/6 (16.7%) | 146.9 |
-| `itu_copenhagen_tid.html` | IT Univ. of Copenhagen — TID (HCI / Design) | HTML | 1 | 0 | 0 | 0 | 0 | — (clean abstain) | 0/12 (0.0%) | 109.7 |
-| `mcmaster_stats3ds3.html` | McMaster Univ. — STATS 3DS3 (Stats / DS) | HTML | 32 | 0 | 30 | 0 | 30 | 30/30 (100.0%) | 30/33 (90.9%) | 163.1 |
-| `dtu_co327_ml.pdf` | Delhi Tech. Univ. — CO327 (CS / ML) | PDF | 36 | 0 | 30 | 0 | 30 | 30/30 (100.0%) | 30/35 (85.7%)* | 390.2 |
-| `iuj_dcc5230_methods.pdf` | Intl. Univ. of Japan — DCC5230 (Soc. Sci.) | PDF | 10 | 0 | 9 | 0 | 9 | 9/9 (100.0%) | 9/9 (100.0%) | 347.7 |
-| `brandeis_econ2a.pdf` | Brandeis Univ. — ECON 2A (Economics) | PDF | 4 | 0 | 2 | 0 | 2 | 2/2 (100.0%) | 2/10 (20.0%) | 669.0 |
-| **Total / Aggregate (`v8.2` Frozen)** | **6 Brand-New Institutions (6 Disciplines)** | **3 HTML, 3 PDF** | **87** | **0** | **71** | **2** | **73** | **Strict: 62/73 (84.9%); Peer chron.: 72/73** | **Strict: 59.0% / 35.3% (Chron.: 68.6% / 52.2%)** | **109.7–163.1 (HTML) / 347.7–669.0 (PDF)** |
+### Table A1 — Primary Evaluation: Strict Written Rubric (Author-Applied Deterministically; Matches Paper Table 2 Row-for-Row)
+
+| Syllabus | Format | Sq/Pr | Meeting-Level Adj. | Strict Valid (Written Rubric) | Strict Recall (Author-Audited GT) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| UConn (`uconn_me2120.html`) | HTML | 0/2 | — | 1/2 (50.0%) | 16.7% (6) |
+| ITU (`itu_copenhagen_tid.html`) | HTML | 0/0 | — | 0/0 (miss) | 0.0% (12) |
+| McMaster (`mcmaster_stats3ds3.html`) | HTML | 30/0 | 27/30 | 30/30 (100.0%) | 90.9% (33) |
+| DTU (`dtu_co327_ml.pdf`) | PDF | 30/0 | 30/30 | 29/30 (96.7%) | 82.9% (35, capped at 30) |
+| IUJ (`iuj_dcc5230_methods.pdf`) | PDF | 9/0 | 9/9 | 1/9 (11.1%) | 11.1% (9) |
+| Brandeis (`brandeis_econ2a.pdf`) | PDF | 2/0 | 2/2 | 1/2 (50.0%) | 10.0% (10) |
+| **Strict Total** | **3 HTML, 3 PDF** | **71/2** | **68/71 (95.8%)** | **62/73 (84.9%)** | **59.0% micro / 35.3% macro (GT=105)** |
+
+### Table A2 — Separate Assessment: Independent Dual-Peer Chronological Consensus (Different Validity Criterion)
+
+| Syllabus | Format | Peer Chronological Valid | Peer Chronological Recall (Author-Audited GT) |
+| :--- | :---: | :---: | :---: |
+| UConn (`uconn_me2120.html`) | HTML | 1/2 (50.0%) | 16.7% (6) |
+| ITU (`itu_copenhagen_tid.html`) | HTML | 0/0 (miss) | 0.0% (12) |
+| McMaster (`mcmaster_stats3ds3.html`) | HTML | 30/30 (100.0%) | 90.9% (33) |
+| DTU (`dtu_co327_ml.pdf`) | PDF | 30/30 (100.0%) | 85.7% (35) |
+| IUJ (`iuj_dcc5230_methods.pdf`) | PDF | 9/9 (100.0%) | 100.0% (9) |
+| Brandeis (`brandeis_econ2a.pdf`) | PDF | 2/2 (100.0%) | 20.0% (10) |
+| **Peer Chronological Total** | **3 HTML, 3 PDF** | **72/73 (98.6%)** | **68.6% micro / 52.2% macro (GT=105)** |
+
+**Audit Provenance:** Two non-author peers independently ran the chronological pass (`71/73` raw agreement, `72/73` adjudicated chronologically valid; Peer B additionally marked 8 within-week IUJ edges non-adjacent); the author deterministically applied the pre-annotation strict written rubric (not a second independent peer pass) and audited the 105-transition GT denominators.
 
 *Notes on Frozen `v8.2` Audit (`scripts/score_v82_heldout.py`, `results/v8_2_heldout_audit_summary.json`, `results/v8_2_unseen_latency_and_baseline.json`) — Stage 1 extraction only:*
-1. **Strict Written Rubric vs. Peer Chronological Assessment (Rev9 Alignment):** Strict written rubric: **`62/73` valid (`84.9%`; `59.0%` micro / `35.3%` macro recall)**, `1/73` `AMBIGUOUS` (`V82_70` in `uconn_me2120.html`: disjunctive prerequisite `"CE 2110 and MATH 2110 or 2130"`), `10/73` `WRONG` (`V82_20`, `V82_44`, `V82_46`, plus 7 IUJ within-week subtopic splits; `69/73 = 94.5%` excluding only the 3 artifact rows). Peer chronological assessment (separate criterion, recorded in `v8_2_heldout_adjudicated.csv`): `72/73` judged chronologically valid (`68.6%` micro / `52.2%` macro recall; `1/73` `AMBIGUOUS`). Stage 1 extraction only; optional Stage 2 cosine triage is evaluated separately on author-written benchmarks over 35 CS concepts.
+1. **Strict Written Rubric vs. Peer Chronological Assessment (Rev10):** Under the strict written rubric (Table A1), **`62/73` valid (`84.9%`; `59.0%` micro / `35.3%` macro recall)**, `1/73` `AMBIGUOUS` (`V82_70` in `uconn_me2120.html`: disjunctive prerequisite `"CE 2110 and MATH 2110 or 2130"`), and `10/73` `WRONG` (`V82_20`, `V82_44`, `V82_46`, plus 7 IUJ within-week subtopic splits; `69/73 = 94.5%` excluding only the 3 artifact rows). Under the separate peer chronological assessment (Table A2, recorded in `v8_2_heldout_adjudicated.csv`), `72/73` (`98.6%`) were judged chronologically valid (`68.6%` micro / `52.2%` macro recall; `1/73` `AMBIGUOUS`). Stage 1 extraction only; optional Stage 2 cosine triage is evaluated separately on author-written benchmarks over 35 CS concepts.
 2. **Inter-Annotator Agreement (Peer Chronological Pass):** Raw pre-adjudication agreement is `71/73` (`97.3%`; Peer A flagged `V82_20` `AMBIGUOUS`; Peer B flagged `V82_70` `AMBIGUOUS`). Because expected chance agreement is `97.3%` under high chronological-validity prevalence, Cohen's $\kappa = -0.0139$ (classic Feinstein–Cicchetti prevalence paradox); prevalence-adjusted metrics show 3-class Gwet's AC1 = `0.9722` (binary `0.9718`) and 3-class PABAK = `0.9589` (binary `0.9452`).
 3. **Full-Schedule Adjacency Granularity (`n = 71` sequence edges):** `68/71` (`95.8%`) at meeting/week level (3 merged multi-part lectures in McMaster `STATS 3DS3`) vs. `60/71` (`84.5%`) at within-week subtopic level (an 8-edge shift on IUJ `DCC5230`, where each weekly row lists two numbered subtopics).
 4. **Recall Provenance & Structural Cap Disclosure:** Per-file ground-truth denominators (`105` total transitions across all 6 files; `eval_audit_human/v8_2_heldout/v8_2_recall_ground_truth_audit.md`, `per_file_recall_counts.json`) were author-audited line-by-line from raw HTML/PDF files. \*`dtu_co327_ml.pdf` contains 36 lecture items (35 transitions) but hits the frozen per-syllabus cap `max_candidates = 30`, yielding `30/35` (`85.7%`) uncapped recall (`30/30 = 100.0%` pre-cap over L1–L31); its raw recall is structurally capped below 100%. `itu_copenhagen_tid.html` renders weekly sessions inside non-tabular CSS cards, producing a clean `0`-edge abstention (`0/12 = 0.0%` recall, `0` false positives).

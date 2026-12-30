@@ -1,0 +1,30 @@
+{
+  "bundle": "archipelago_v8_2_rev10_final_bundle.zip",
+  "target_tag": "v8.2-sigir2027-rev10",
+  "files": {
+    "sigir2027_v2/main.tex": {
+      "sha256": "02eabb4792b312bc835fba7de35ee899bb7c3cb0fb57084edff50d3ea7eb69c2",
+      "bytes": 23219
+    },
+    "sigir2027_v2/main.pdf": {
+      "sha256": "195026e385898b0411fb64c9b208718939d3a58e8d3056a5a374f32f86e82903",
+      "bytes": 1929140
+    },
+    "sigir2027_v2/Archipelago_F2_v2_SIGIR2027_Demo.pdf": {
+      "sha256": "195026e385898b0411fb64c9b208718939d3a58e8d3056a5a374f32f86e82903",
+      "bytes": 1929140
+    },
+    "sigir2027_v2/easychair_abstract.tex": {
+      "sha256": "a2caad1dde5a2acf6603f376d23b20a163a58d758b86bfa00d50e044ba7bb63f",
+      "bytes": 3154
+    },
+    "sigir2027_v2/easychair_abstract.pdf": {
+      "sha256": "8c155fa6b7596f9cc768a2482a727bfd2a73773587bbd190ac775238b28b20bb",
+      "bytes": 133256
+    },
+    "sigir2027_v2/easychair_abstract.txt": {
+      "sha256": "c881051e295f8b03c9774855edd36cd3974c7d06b59503157405b641e5d3c489",
+      "bytes": 1707
+    }
+  }
+}
