@@ -1,0 +1,89 @@
+{
+  "split_name": "heldout_syllabi_v8_2_explicit_prereq_v2",
+  "files": [
+    {
+      "filename": "pomona_cs181ca.html",
+      "institution": "Pomona College",
+      "course": "CS 181CA Computer Architecture",
+      "format": "HTML",
+      "source_url": "https://cs.pomona.edu/classes/cs181ca/"
+    },
+    {
+      "filename": "queensu_cisc271.html",
+      "institution": "Queen's University",
+      "course": "CISC 271 Scientific Computing",
+      "format": "HTML",
+      "source_url": "https://research.cs.queensu.ca/home/yurai/cisc271/syllabus.htm"
+    },
+    {
+      "filename": "uottawa_csi3140.html",
+      "institution": "University of Ottawa",
+      "course": "CSI 3140 WWW Structures, Techniques and Standards",
+      "format": "HTML",
+      "source_url": "https://www.site.uottawa.ca/~gvj/Courses/CSI3140/syllabus.html"
+    },
+    {
+      "filename": "swarthmore_cs31.html",
+      "institution": "Swarthmore College",
+      "course": "CS 31 Introduction to Computer Systems",
+      "format": "HTML",
+      "source_url": "https://www.cs.swarthmore.edu/~rware/cs31/s26/"
+    },
+    {
+      "filename": "unsw_comp3231.html",
+      "institution": "UNSW Sydney",
+      "course": "COMP 3231 Operating Systems",
+      "format": "HTML",
+      "source_url": "https://cgi.cse.unsw.edu.au/~cs3231/intro.php"
+    },
+    {
+      "filename": "kth_dd2466.html",
+      "institution": "KTH Royal Institute of Technology",
+      "course": "DD2466 Second Advanced, Individual Course in Computer Science 6.0 credits",
+      "format": "HTML",
+      "source_url": "https://www.kth.se/student/kurser/kurs/DD2466?l=en"
+    },
+    {
+      "filename": "vt_cs4114.pdf",
+      "institution": "Virginia Tech",
+      "course": "CS 4114 Introduction to Formal Languages and Automata Theory",
+      "format": "PDF",
+      "source_url": "https://courses.cs.vt.edu/cs4114/spring2025/syllabus.pdf"
+    },
+    {
+      "filename": "uh_nlp_ugrad.pdf",
+      "institution": "University of Houston",
+      "course": "COSC 43xx Introduction to Natural Language Processing",
+      "format": "PDF",
+      "source_url": "https://www2.cs.uh.edu/~arjun/courses/nlp_ugrad/syllabus/Syllabus_NLP_official_ugrad.pdf"
+    },
+    {
+      "filename": "unl_csce475.pdf",
+      "institution": "University of Nebraska-Lincoln",
+      "course": "CSCE 475/875 Multiagent Systems",
+      "format": "PDF",
+      "source_url": "http://cse.unl.edu/~lksoh/Classes/CSCE475_875_Spring20/syllabus.pdf"
+    },
+    {
+      "filename": "drexel_cs380.pdf",
+      "institution": "Drexel University",
+      "course": "CS 380 Artificial Intelligence",
+      "format": "PDF",
+      "source_url": "https://www.cs.drexel.edu/~dds26/courses/syllabi/CS380_Syllabus.pdf"
+    },
+    {
+      "filename": "mines_csci561.pdf",
+      "institution": "Colorado School of Mines",
+      "course": "CSCI 561 Theory of Computation",
+      "format": "PDF",
+      "source_url": "https://inside.mines.edu/~ndantam/csci-561/syllabus.pdf"
+    },
+    {
+      "filename": "lehigh_cse327.pdf",
+      "institution": "Lehigh University",
+      "course": "CSE 327 Artificial Intelligence: Theory and Practice",
+      "format": "PDF",
+      "source_url": "https://www.cse.lehigh.edu/~heflin/courses/ai-2019/syllabus.pdf"
+    }
+  ]
+}

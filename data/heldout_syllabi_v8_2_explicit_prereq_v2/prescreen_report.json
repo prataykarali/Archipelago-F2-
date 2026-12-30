@@ -1,0 +1,225 @@
+{
+  "passed": 12,
+  "total": 12,
+  "files": [
+    {
+      "filename": "pomona_cs181ca.html",
+      "institution": "Pomona College",
+      "format": "HTML",
+      "visible_chars": 8641,
+      "visible_words": 1326,
+      "syllabus_section_hits": [
+        "grading_or_eval",
+        "exams_or_hw",
+        "schedule_or_topics",
+        "policies_or_logistics"
+      ],
+      "active_prereq_count": 1,
+      "sample_prereq_window": "Prerequisites: CS105: Computer Systems Lecture: MWF 10:00-10:50AM (Edmunds 101) Lab: Th 2:45-4PM (Edmunds 105) Course Feedback: Feel free to notify me of things that are working, n",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "filename": "queensu_cisc271.html",
+      "institution": "Queen's University",
+      "format": "HTML",
+      "visible_chars": 6835,
+      "visible_words": 946,
+      "syllabus_section_hits": [
+        "grading_or_eval",
+        "exams_or_hw",
+        "schedule_or_topics",
+        "textbook_or_readings",
+        "objectives_or_outcomes",
+        "policies_or_logistics"
+      ],
+      "active_prereq_count": 1,
+      "sample_prereq_window": "Prerequisites CISC 101* or 121*; MATH 111 and 121 or equivalents. (Programming, Algebra and Calculus). Note: If you are taking MATH 272* you are excluded from this course. Goals By",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "filename": "uottawa_csi3140.html",
+      "institution": "University of Ottawa",
+      "format": "HTML",
+      "visible_chars": 3340,
+      "visible_words": 434,
+      "syllabus_section_hits": [
+        "grading_or_eval",
+        "exams_or_hw",
+        "schedule_or_topics",
+        "objectives_or_outcomes",
+        "policies_or_logistics"
+      ],
+      "active_prereq_count": 1,
+      "sample_prereq_window": "Prerequisites: CSI2110, CSI2132. Course objectives Understand the World Wide Web fundamentals and protocols Client side programming Server side programming Data representation usin",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "filename": "swarthmore_cs31.html",
+      "institution": "Swarthmore College",
+      "format": "HTML",
+      "visible_chars": 28005,
+      "visible_words": 4103,
+      "syllabus_section_hits": [
+        "grading_or_eval",
+        "exams_or_hw",
+        "schedule_or_topics",
+        "textbook_or_readings",
+        "policies_or_logistics"
+      ],
+      "active_prereq_count": 1,
+      "sample_prereq_window": "Prerequisite: Completion of CS21 or its equivalent. Goals for the Course: To understand how a sequential or parallel program goes from being expressed in a high-level programming l",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "filename": "unsw_comp3231.html",
+      "institution": "UNSW Sydney",
+      "format": "HTML",
+      "visible_chars": 14461,
+      "visible_words": 2002,
+      "syllabus_section_hits": [
+        "grading_or_eval",
+        "exams_or_hw",
+        "schedule_or_topics",
+        "textbook_or_readings",
+        "policies_or_logistics"
+      ],
+      "active_prereq_count": 2,
+      "sample_prereq_window": "Prerequisites and Assumed Knowledge Technical Knowledge It is assumed that an enroled student is familiar with the organisation of a general-purpose computer (in particular, CPU, m",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "filename": "kth_dd2466.html",
+      "institution": "KTH Royal Institute of Technology",
+      "format": "HTML",
+      "visible_chars": 5159,
+      "visible_words": 718,
+      "syllabus_section_hits": [
+        "grading_or_eval",
+        "exams_or_hw",
+        "schedule_or_topics",
+        "objectives_or_outcomes"
+      ],
+      "active_prereq_count": 1,
+      "sample_prereq_window": "prerequisites Advanced individual work in computer science, 6 higher education credits, equivalent to completed course DD2465. Recommended prerequisites Depends on the contents of ",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "filename": "vt_cs4114.pdf",
+      "institution": "Virginia Tech",
+      "format": "PDF",
+      "visible_chars": 12496,
+      "visible_words": 1796,
+      "syllabus_section_hits": [
+        "grading_or_eval",
+        "exams_or_hw",
+        "schedule_or_topics",
+        "textbook_or_readings",
+        "objectives_or_outcomes",
+        "policies_or_logistics"
+      ],
+      "active_prereq_count": 1,
+      "sample_prereq_window": "Prerequisites: \u2022 MATH 3134, Applied Combinatorics and Graph Theory, or MATH 3034, Introduction to Proofs Required Textbook: Introduction to Automata Theory, Languages, and Computat",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "filename": "uh_nlp_ugrad.pdf",
+      "institution": "University of Houston",
+      "format": "PDF",
+      "visible_chars": 4448,
+      "visible_words": 562,
+      "syllabus_section_hits": [
+        "grading_or_eval",
+        "exams_or_hw",
+        "schedule_or_topics",
+        "textbook_or_readings",
+        "objectives_or_outcomes"
+      ],
+      "active_prereq_count": 2,
+      "sample_prereq_window": "PREREQUISITES: Required prerequisite: Data Structures (COSC 2436) COURSE ELECTION: Undergraduate /Elective COURSE GOALS (Objectives): In this course, students will study algorithms",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "filename": "unl_csce475.pdf",
+      "institution": "University of Nebraska-Lincoln",
+      "format": "PDF",
+      "visible_chars": 7063,
+      "visible_words": 995,
+      "syllabus_section_hits": [
+        "grading_or_eval",
+        "exams_or_hw",
+        "schedule_or_topics",
+        "textbook_or_readings",
+        "policies_or_logistics"
+      ],
+      "active_prereq_count": 1,
+      "sample_prereq_window": "Prerequisites: CSCE 310 (Data Structures & Algorithms required), or instructor permission. Text Book Shoham, Y. and K. Leyton-Brown (2011). Multiagent Systems: Algorithmic, Game-Th",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "filename": "drexel_cs380.pdf",
+      "institution": "Drexel University",
+      "format": "PDF",
+      "visible_chars": 7366,
+      "visible_words": 946,
+      "syllabus_section_hits": [
+        "grading_or_eval",
+        "exams_or_hw",
+        "schedule_or_topics",
+        "textbook_or_readings",
+        "objectives_or_outcomes",
+        "policies_or_logistics"
+      ],
+      "active_prereq_count": 1,
+      "sample_prereq_window": "Prerequisites: CS 260 [Min Grade: D] and CS 270 [Min Grade: D] Credits: 3 hours of lecture (3 credits total) Course Purpose within a Program of Study This course is an advanced Com",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "filename": "mines_csci561.pdf",
+      "institution": "Colorado School of Mines",
+      "format": "PDF",
+      "visible_chars": 52535,
+      "visible_words": 7327,
+      "syllabus_section_hits": [
+        "grading_or_eval",
+        "exams_or_hw",
+        "schedule_or_topics",
+        "textbook_or_readings",
+        "objectives_or_outcomes",
+        "policies_or_logistics"
+      ],
+      "active_prereq_count": 3,
+      "sample_prereq_window": "Prerequisites The of\ufb01cial prerequisite is CSCI 406: Algorithms. Generally, prerequisites are: \u2022 Comfort with discrete math / set theory, recursion. \u2022 Moderate programming experienc",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "filename": "lehigh_cse327.pdf",
+      "institution": "Lehigh University",
+      "format": "PDF",
+      "visible_chars": 4325,
+      "visible_words": 579,
+      "syllabus_section_hits": [
+        "grading_or_eval",
+        "exams_or_hw",
+        "schedule_or_topics",
+        "textbook_or_readings",
+        "objectives_or_outcomes",
+        "policies_or_logistics"
+      ],
+      "active_prereq_count": 2,
+      "sample_prereq_window": "Prerequisites: (CSE 1 and 2) or CSE 17. CSE 140 is recommended as a corequisite or prerequisite. Time and Location: MW 2:35-3:50pm, Building C, Room 220 Textbook: Russell, Stuart a",
+      "passed": true,
+      "failures": []
+    }
+  ]
+}

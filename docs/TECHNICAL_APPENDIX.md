@@ -111,3 +111,24 @@ Fit strictly on `dev-60` (39 supported, 21 negative; L2-regularized logistic reg
 
 - **Origin of the 13 Curated Reference Edges (`eval_audit_human/v2_dual_audit/v2_dual_audit_summary.json`):** Prior to v6 syllabus auditing, a 65-item candidate edge pool extracted from the read-only CS reference corpus (`archipelago_f2_v2.sqlite`) underwent a human-reviewed, AI-assisted dual audit (pooled 65-item exact agreement `56/65 = 86.2%`, 3-class $\kappa = 0.7581$; v2 23-edge subset `22/23 = 95.7%`, 3-class $\kappa = 0.9125$; 100% of disagreements adjudicated by the author). From that pool, **13 validated edges** were frozen into the read-only reference snapshot for exact-match corroboration and conflict detection.
 - **Disambiguation (`m4`):** The `κ = 0.9125` figure belongs strictly to that legacy 23-edge reference-corpus audit, **not** to the zero-AI blind-30 syllabus audit ($\kappa = 0.4444$), and is removed from the live `/v2` demo banner to avoid confusion.
+
+---
+
+## 5. Frozen-Parser `v8.2` 12-University Explicit-Prerequisite Unseen Expansion (Rev4)
+
+To directly stress-test explicit prerequisite (`EXPLICIT_PROSE` / `prerequisite_of`) extraction without touching parser **`v8.2`** (`SHA-256: e792e011096371e5873d08e64aeaba305bf188061834176c11c55ef4c2f6c91f`), we assembled 12 brand-new, 100% institution-disjoint university syllabi (`data/heldout_syllabi_v8_2_explicit_prereq_v2/`: 6 static HTML + 6 text-based PDF; 0 overlap vs. 136 prior institutions and 135 prior slugs; US, Canada, Australia, Sweden). All 12 files were parser-blind pre-screened via `scripts/prescreen_explicit_prereq_corpus.py` (12/12 PASS, exit 0) before invoking frozen `v8.2` **exactly once** via `scripts/run_frozen_v82_explicit_prereq_eval.py` (`14.77 ms` median CPU across files; `0` LLM tokens).
+
+- **Raw Extraction Output (`eval_audit_human/v8_2_explicit_prereq_expansion_v2/v8_2_explicit_prereq_eval.json`):** `25` `EXPLICIT_PROSE` (`prerequisite_of`) candidates across `10/12` files (`16` HTML, `9` PDF) + `12` `SYLLABUS_SEQUENCE` (`precedes_in_syllabus`) edges (`37` total), vs. **`0`** edges for the Prose-Only 35-concept baseline.
+- **Author-Audited `EXPLICIT_PROSE` Evaluation (`n = 25`, single-author audit, `v8_2_explicit_prereq_audit_summary.json`):**
+  - **`VALID`:** **`8/25` (`32.0%`, Wilson 95% CI `[17.2%, 51.6%]`)** — HTML `4/16`, PDF `4/9`
+  - **`AMBIGUOUS`:** **`7/25` (`28.0%`, CI `[14.3%, 47.6%]`)** — HTML `5/16`, PDF `2/9`
+  - **`WRONG`:** **`10/25` (`40.0%`, CI `[23.4%, 59.3%]`)** — HTML `7/16`, PDF `3/9`
+  - **Needs Human Triage (`AMBIGUOUS + WRONG`):** `17/25` (`68.0%`), directly motivating human-in-the-loop review and 1-click quarantine.
+  - **Mandatory-Prerequisite Recall (`EXPLICIT_PREREQ_RECALL_FILLED.csv`, 12 files, `15` mandatory prerequisites):** **`8/15` (`53.3%` micro / `65.0%` macro recall)**.
+- **Deterministic Re-Verification Command:**
+  ```bash
+  python3 scripts/score_v82_explicit_prereq.py \
+      --blind-csv eval_audit_human/v8_2_explicit_prereq_expansion_v2/v8_2_explicit_prereq_ONLY_blind_packet_FILLED.csv \
+      --recall-csv eval_audit_human/v8_2_explicit_prereq_expansion_v2/EXPLICIT_PREREQ_RECALL_FILLED.csv \
+      --out-json eval_audit_human/v8_2_explicit_prereq_expansion_v2/v8_2_explicit_prereq_audit_summary.json
+  ```

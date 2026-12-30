@@ -1,0 +1,13 @@
+filename,institution,format,extracted_explicit_prose,true_mandatory_explicit_prereqs,valid_extracted_explicit_prereqs,notes
+pomona_cs181ca.html,Pomona College,HTML,1,,,
+queensu_cisc271.html,Queen's University,HTML,4,,,
+uottawa_csi3140.html,University of Ottawa,HTML,2,,,
+swarthmore_cs31.html,Swarthmore College,HTML,2,,,
+unsw_comp3231.html,UNSW Sydney,HTML,7,,,
+kth_dd2466.html,KTH Royal Institute of Technology,HTML,0,,,
+vt_cs4114.pdf,Virginia Tech,PDF,2,,,
+uh_nlp_ugrad.pdf,University of Houston,PDF,3,,,
+unl_csce475.pdf,University of Nebraska-Lincoln,PDF,1,,,
+drexel_cs380.pdf,Drexel University,PDF,2,,,
+mines_csci561.pdf,Colorado School of Mines,PDF,1,,,
+lehigh_cse327.pdf,Lehigh University,PDF,0,,,

@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>KTH | DD2466</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KTH course information DD2466">
+  <link rel="shortcut icon" href="/student/kurser/kurs/static/icon/favicon">
+
+  
+  
+  
+  
+
+  <link href="/student/kurser/kurs/static/kth-style/css/kth-bootstrap.css?v=2.0.0-20261216.1_3e3b70ab6d7b580a952d7b61611e34edf78a5fe5" media="screen" rel="stylesheet">
+<link href="/student/kurser/kurs/assets/fonts.css?v=2.0.0-20261216.1_3e3b70ab6d7b580a952d7b61611e34edf78a5fe5" media="screen" rel="stylesheet">
+<link href="/student/kurser/kurs/static/app.css?v=2.0.0-20261216.1_3e3b70ab6d7b580a952d7b61611e34edf78a5fe5" media="screen" rel="stylesheet">
+
+    
+
+
+
+
+  <!-- Begin JavaScript contentId-1_1137647 -->
+  <script>/* global klaroConfig */
+var klaroConfig = {
+    testing: false,
+  acceptAll: true,
+  styling: {
+      theme: [],
+  },
+  htmlTexts: false,
+  groupByPurpose: false,
+  storageMethod: 'cookie',
+  cookieDomain: 'kth.se',
+  cookieExpiresAfterDays: 30,
+  hideDeclineAll: false,
+  translations: {
+      sv: {
+          service: {
+            disableAll: {
+              description: 'Använd detta reglage för att tillåta alla tjänster eller endast nödvändiga.',
+              title: 'Ändra för alla tjänster',
+            },
+          },
+          consentModal: {
+            description:
+              'Här kan du se och anpassa vilken information vi samlar om dig.',
+          },
+          privacyPolicy: {
+              name: 'kakor',
+              text: 'Läs mer om hur vi hanterar {privacyPolicy}.',
+          },
+          privacyPolicyUrl: 'https://www.kth.se/gemensamt/om-kakor-cookies-pa-kth-s-webbplats-1.844',
+          consentNotice: {
+              title: '',
+              testing: '',
+              description: 'Denna webbplats använder tjänster som kan lagra information om dig och hur du använder denna webbplats. Vissa tjänster är nödvändiga för att webbplatsen ska fungera och andra är valbara.',
+              learnMore: 'Hantera valbara tjänster',
+          },
+          decline: 'Tillåt bara nödvändiga tjänster',
+          ok: 'Tillåt alla tjänster',
+          purposeItem: {
+              service: 'Tjänster'
+          },
+            contextualConsent:{
+                acceptAlways: 'Alltid',
+                acceptOnce: 'Ja',
+                description: 'Du har tidigare nekat visning av innehåll av typen "{title}". Vill du visa innehållet?',
+          }
+      },
+      en: {
+          service: {
+            disableAll: {
+              description: 'Use this slider to allow all cookies or only necessary.',
+              title: 'Change for all services',
+            },
+          },
+        consentModal: {
+            description:
+              'Here you can assess and customise the services we use on this website.',
+          },
+          privacyPolicy: {
+              name: 'cookies',
+              text: 'Find out more about our usage of {privacyPolicy}.',
+          },
+          privacyPolicyUrl: 'https://www.kth.se/en/gemensamt/om-kakor-cookies-pa-kth-s-webbplats-1.844',
+          consentNotice: {
+              title: '',
+              testing: '',
+              description: 'This website uses services that may store information about you and how you use the website. Some services are necessary for the website to work, and others are optional.',
+              learnMore: 'Manage services',
+          },
+          decline: 'Accept only necessary services',
+          ok: 'Accept all services',
+          purposeItem: {
+              service: 'Services'
+          },
+            contextualConsent:{
+                acceptAlways: 'Always',
+                acceptOnce: 'Yes',
+                description: 'You have previously denied the display of content of the type "{title}". Do you want to show content?',
+          }
+      }
+  },
+  services: [
+      {
+          name: "required-consent",
+          default: true,
+          contextualConsentOnly: false,
+          required: true,
+          translations: {
+              zz: {
+                  title: 'Required Services',
+                  description: 'These services are necessary for the site to function and cannot be turned off. They are usually used when you utilise a function on the website that needs an answer, such as setting cookies, logging in, or filling in a form.'
+              },
+              sv: {
+                  title: 'Nödvändiga tjänster',
+                  description: 'Dessa tjänster är nödvändiga för att webbplatsen ska fungera och kan inte stängas av. De används främst när du nyttjar en funktion på webbplatsen som behöver ett svar, exempelvis ställer in kakor, loggar in eller fyller i formulär.'
+              },
+          },
+      },
+      {
+          name: "media-consent",
+          default: false,
+          translations: {
+              zz: {
+                  title: 'External media',
+                  description: 'Media on the site embedded from external providers like Youtube, Vimeo and Kaltura. When these are played, the providers may use cookies and local storage.'
+              },
+              sv: {
+                  title: 'Extern media',
+                  description: 'Inbäddad media från externa leverantörer som Youtube, Vimeo och Kaltura. När media spelas upp kan leverantörerna använda sig av kakor och lokal lagring.'
+              },
+          },
+      },
+      {
+        name: "service-consent",
+        default: false,
+        translations: {
+          zz: {
+            title: 'External Services',
+            description: 'Embedded services by external providers such as forms, maps, chat applications et c. When these are loaded, the providers may use cookies and local storage.'
+          },
+          sv: {
+            title: 'Externa tjänster',
+            description: 'Inbäddade tjänster från externa leverantörer såsom formulär, kartor, chat-funktion et c. När tjänsterna laddas in kan leverantörerna använda sig av kakor och lokal lagring.'
+          },
+        },
+      },
+      {
+          name: "analytics-consent",
+          default: false,
+          translations: {
+              zz: {
+                  title: 'Analytics and Tracking',
+                  description: 'The website uses Matomo to evaluate and improve the website content, experience and structure. The information collected is anonymised and only stored at KTH servers.'
+              },
+              sv: {
+                  title: 'Analys och spårning',
+                  description: 'Webbplatsen använder Matomo för att utvärdera och förbättra webbplatsens innehåll, upplevelse och struktur. Insamlandet av informationen anonymiseras och lagras enbart på KTH-servrar.'
+              },
+          },
+      },
+      {
+        name: "marketing-consent",
+        default: false,
+        translations: {
+            zz: {
+                title: 'Marketing',
+                description: 'The website contains pages that, via cookies, communicate with advertising services and social media.'
+            },
+            sv: {
+                title: 'Marknadsföring',
+                description: 'På webbplatsen förekommer sidor som via kakor kommunicerar med annonseringstjänster och sociala medier.'
+            },
+        },
+    }
+    
+  ]
+}</script>
+  
+  
+  <!-- End JavaScript contentId-1_1137647 -->
+
+
+
+    
+  
+  
+  
+
+  <script src="/student/kurser/kurs/static/kth-style/js/klaro-no-css.js?v=2.0.0-20261216.1_3e3b70ab6d7b580a952d7b61611e34edf78a5fe5"></script>
+<script src="/student/kurser/kurs/static/browserConfig?v=2.0.0-20261216.1_3e3b70ab6d7b580a952d7b61611e34edf78a5fe5"></script>
+<script src="/student/kurser/kurs/static/kth-style/js/backtotop.js?v=2.0.0-20261216.1_3e3b70ab6d7b580a952d7b61611e34edf78a5fe5"></script>
+  
+  <script src="https://app.kth.se/kpm/kpm.js" async></script>
+
+</head>
+<body>
+  <a class="skipToMainContent" href="#mainContent" tabindex="1">Skip to main content</a>
+  <!--indexOff: all-->
+  <header class="kth-header student-web">
+    <div class="kth-header__container">
+      <a href="/student" class="kth-logotype">
+        <figure>
+          <img class="blue" alt="Till KTH:s startsida" width="64" height="64" src="/student/kurser/kurs/assets/logotype/logotype-blue.svg">
+        </figure>
+      </a>    
+  
+  
+  
+  
+  
+    <nav class="kth-mega-menu" aria-label="Main menu" data-ajax-path="/cm/1.1066510?l=en&amp;contentIdPath=/2.75593/1.1066510/&amp;target=">
+      <ul>
+        
+          <li><button data-id="1.1066580" class="kth-menu-item dropdown">
+              <span>
+                Studies
+              </span>
+            </button>
+            <dialog class="kth-menu-panel">
+              <div class="kth-menu-panel__container">
+                <div class="kth-menu-panel__header">
+                  <div>
+                    <a href="/en/student/studier">
+                      <h2>
+                        Studies
+                      </h2>
+                    </a>
+                  </div>
+                  <button class="kth-icon-button close" title="Close" aria-label="Close">
+                    <span class="kth-visually-hidden">close</span>
+                  </button>
+                </div>
+                <div class="kth-menu-panel__content"></div>
+              </div>
+            </dialog>
+          </li>
+          <li><button data-id="1.1073361" class="kth-menu-item dropdown">
+              <span>
+                Support and guidance
+              </span>
+            </button>
+            <dialog class="kth-menu-panel">
+              <div class="kth-menu-panel__container">
+                <div class="kth-menu-panel__header">
+                  <div>
+                    <a href="/en/student/stod">
+                      <h2>
+                        Support and guidance
+                      </h2>
+                    </a>
+                  </div>
+                  <button class="kth-icon-button close" title="Close" aria-label="Close">
+                    <span class="kth-visually-hidden">close</span>
+                  </button>
+                </div>
+                <div class="kth-menu-panel__content"></div>
+              </div>
+            </dialog>
+          </li>
+          <li><button data-id="1.1178617" class="kth-menu-item dropdown">
+              <span>
+                IT and digital services
+              </span>
+            </button>
+            <dialog class="kth-menu-panel">
+              <div class="kth-menu-panel__container">
+                <div class="kth-menu-panel__header">
+                  <div>
+                    <a href="/en/student/it">
+                      <h2>
+                        IT and digital services
+                      </h2>
+                    </a>
+                  </div>
+                  <button class="kth-icon-button close" title="Close" aria-label="Close">
+                    <span class="kth-visually-hidden">close</span>
+                  </button>
+                </div>
+                <div class="kth-menu-panel__content"></div>
+              </div>
+            </dialog>
+          </li>
+          <li><button data-id="1.1178655" class="kth-menu-item dropdown">
+              <span>
+                Contact
+              </span>
+            </button>
+            <dialog class="kth-menu-panel">
+              <div class="kth-menu-panel__container">
+                <div class="kth-menu-panel__header">
+                  <div>
+                    <a href="/en/student/kontakt">
+                      <h2>
+                        Contact
+                      </h2>
+                    </a>
+                  </div>
+                  <button class="kth-icon-button close" title="Close" aria-label="Close">
+                    <span class="kth-visually-hidden">close</span>
+                  </button>
+                </div>
+                <div class="kth-menu-panel__content"></div>
+              </div>
+            </dialog>
+          </li>
+        
+      </ul>
+    </nav>
+  
+    <!-- Mobile menu -->
+    <nav class="kth-mega-menu--collapsable">
+      <dialog class="kth-mobile-menu">
+        <div class="kth-mobile-menu__navigation">
+          <button class="kth-icon-button close" title="Close" aria-label="Close">
+            <span class="kth-visually-hidden">Close</span>
+          </button>
+        </div>
+        <div class="kth-mobile-menu__content">
+          <ul class="kth-mobile-menu__items">
+            <li>
+              <button class="kth-mobile-menu__item" data-id="1.1066580">
+                <span>
+                  Studies
+                </span>
+              </button>
+              <dialog class="kth-menu-panel--modal">
+                <button class="kth-icon-button close" title="Close" aria-label="Close">
+                  <span class="kth-visually-hidden">Close</span>
+                </button>
+                <div class="kth-menu-panel__content"></div>
+              </dialog>
+            </li>
+            <li>
+              <button class="kth-mobile-menu__item" data-id="1.1073361">
+                <span>
+                  Support and guidance
+                </span>
+              </button>
+              <dialog class="kth-menu-panel--modal">
+                <button class="kth-icon-button close" title="Close" aria-label="Close">
+                  <span class="kth-visually-hidden">Close</span>
+                </button>
+                <div class="kth-menu-panel__content"></div>
+              </dialog>
+            </li>
+            <li>
+              <button class="kth-mobile-menu__item" data-id="1.1178617">
+                <span>
+                  IT and digital services
+                </span>
+              </button>
+              <dialog class="kth-menu-panel--modal">
+                <button class="kth-icon-button close" title="Close" aria-label="Close">
+                  <span class="kth-visually-hidden">Close</span>
+                </button>
+                <div class="kth-menu-panel__content"></div>
+              </dialog>
+            </li>
+            <li>
+              <button class="kth-mobile-menu__item" data-id="1.1178655">
+                <span>
+                  Contact
+                </span>
+              </button>
+              <dialog class="kth-menu-panel--modal">
+                <button class="kth-icon-button close" title="Close" aria-label="Close">
+                  <span class="kth-visually-hidden">Close</span>
+                </button>
+                <div class="kth-menu-panel__content"></div>
+              </dialog>
+            </li>
+          </ul>
+        </div>
+      </dialog>
+      <dialog class="kth-mobile-menu details" data-id="1.1066580">
+        <div class="kth-mobile-menu__navigation">
+          <button class="kth-button back">Main menu</button>
+          <button class="kth-icon-button close" title="Close" aria-label="Close">
+            <span class="kth-visually-hidden">Close</span>
+          </button>
+        </div>
+        <div class="kth-mobile-menu__header">
+          <a href="/en/student/studier">
+            <h2>
+              Studies
+            </h2>
+          </a>
+        </div>
+        <div class="kth-mobile-menu__content">
+          <div class="kth-mobile-menu__cortina-content"></div>
+        </div>
+      </dialog><dialog class="kth-mobile-menu details" data-id="1.1073361">
+        <div class="kth-mobile-menu__navigation">
+          <button class="kth-button back">Main menu</button>
+          <button class="kth-icon-button close" title="Close" aria-label="Close">
+            <span class="kth-visually-hidden">Close</span>
+          </button>
+        </div>
+        <div class="kth-mobile-menu__header">
+          <a href="/en/student/stod">
+            <h2>
+              Support and guidance
+            </h2>
+          </a>
+        </div>
+        <div class="kth-mobile-menu__content">
+          <div class="kth-mobile-menu__cortina-content"></div>
+        </div>
+      </dialog><dialog class="kth-mobile-menu details" data-id="1.1178617">
+        <div class="kth-mobile-menu__navigation">
+          <button class="kth-button back">Main menu</button>
+          <button class="kth-icon-button close" title="Close" aria-label="Close">
+            <span class="kth-visually-hidden">Close</span>
+          </button>
+        </div>
+        <div class="kth-mobile-menu__header">
+          <a href="/en/student/it">
+            <h2>
+              IT and digital services
+            </h2>
+          </a>
+        </div>
+        <div class="kth-mobile-menu__content">
+          <div class="kth-mobile-menu__cortina-content"></div>
+        </div>
+      </dialog><dialog class="kth-mobile-menu details" data-id="1.1178655">
+        <div class="kth-mobile-menu__navigation">
+          <button class="kth-button back">Main menu</button>
+          <button class="kth-icon-button close" title="Close" aria-label="Close">
+            <span class="kth-visually-hidden">Close</span>
+          </button>
+        </div>
+        <div class="kth-mobile-menu__header">
+          <a href="/en/student/kontakt">
+            <h2>
+              Contact
+            </h2>
+          </a>
+        </div>
+        <div class="kth-mobile-menu__content">
+          <div class="kth-mobile-menu__cortina-content"></div>
+        </div>
+      </dialog>
+    </nav>
+    <!-- Mobile menu -->
+  
+    
+    <script>/* eslint-disable no-unused-expressions, no-unused-vars, no-undef */function onDomReady(e){"loading"===document.readyState?document.addEventListener("DOMContentLoaded",e):e()}onDomReady(()=>{function e(e){return document.querySelector(".kth-mega-menu[data-ajax-path]")?.getAttribute("data-ajax-path")+e}function t(){document.querySelectorAll("dialog").forEach(e=>e.close())}function n(e){const n=e.querySelector(".kth-icon-button.close");e.addEventListener("keydown",t=>{"Escape"===t.key&&e.close()}),n instanceof HTMLButtonElement&&n.addEventListener("click",()=>{t()})}function o(e,o){n(e),o.addEventListener("click",n=>{n.preventDefault(),e.open?t():(t(),e.show())}),document.addEventListener("click",n=>{!e.open||n.composedPath().includes(o)||n.composedPath().includes(e)||(n.preventDefault(),t())})}function c(e,o,c){const l=e.querySelector(".kth-button.back");n(e),o.addEventListener("click",n=>{n.preventDefault(),t(),e.showModal()}),l instanceof HTMLButtonElement&&l.addEventListener("click",()=>{e.close(),c&&c.showModal()})}var l,i;document.querySelectorAll(".kth-menu-item[data-id], .kth-menu-item--modal[data-id]").forEach(t=>{const n=t.nextElementSibling,o=n?.querySelector(".kth-menu-panel__content");if(!(t instanceof HTMLElement))return;if(!(n instanceof HTMLDialogElement))return;const c=t.dataset.id;let l;function i(){o instanceof HTMLElement&&(l||(l=fetch(e(c)).then(e=>e.ok?e.text():(l=void 0,null)).catch(e=>(l=void 0,null))),l.then(e=>{null!==e&&(o.innerHTML=e)}))}t.addEventListener("mouseover",i),t.addEventListener("click",i)}),document.querySelectorAll(".kth-mobile-menu__item[data-id]").forEach(t=>{if(!(t instanceof HTMLElement))return;const n=t.dataset.id,o=document.querySelector(`.kth-mobile-menu[data-id='${n}']`),c=o?.querySelector(".kth-mobile-menu__cortina-content");if(!(o instanceof HTMLDialogElement))return;let l;t.addEventListener("click",function(){c instanceof HTMLElement&&(l||(l=fetch(e(n)).then(e=>e.ok?e.text():(l=void 0,null)).catch(e=>(l=void 0,null))),l.then(e=>{null!==e&&(c.innerHTML=e)}))})}),function(e,n){if(e){for(const e of n){if(!(e instanceof HTMLElement))continue;const t=e.nextElementSibling;t instanceof HTMLDialogElement&&o(t,e)}e.addEventListener("focusout",function(n){const o=n.relatedTarget;o&&o instanceof Node&&!e.contains(o)&&t()})}}(document.querySelector(".kth-header"),document.querySelectorAll(".kth-mega-menu .kth-menu-item")),l=document.querySelector(".kth-menu-item.collapsable"),i=document.querySelector(".kth-mobile-menu"),l instanceof HTMLElement&&i instanceof HTMLDialogElement&&c(i,l),function(e,t){if(!t||t instanceof HTMLDialogElement)for(const n of e){if(!(n instanceof HTMLElement))continue;const e=n.getAttribute("data-id"),o=document.querySelector(`.kth-mobile-menu[data-id='${e}']`);if(!(o instanceof HTMLDialogElement))return;c(o,n,t)}}(document.querySelectorAll(".kth-mobile-menu__item"),document.querySelector(".kth-mobile-menu"))}),onDomReady(()=>{const e={threshold:32,className:"collapsed"};function t(e,{threshold:t,className:n}){window.scrollY>t?e?.classList.add(n):e?.classList.remove(n)}!function(n,o=e){t(n,o),window.addEventListener("scroll",()=>{t(n,o)})}(document.querySelector(".kth-header"))});</script>
+  
+  
+  
+      <ul class="kth-header__tools">
+        <li><button class="kth-menu-item search">
+      <span>Search</span>
+  </button>
+  <dialog class="kth-menu-panel">
+      <div class="kth-menu-panel__container search">
+          <button class="kth-icon-button close">
+              <span class="kth-visually-hidden">Close</span>
+          </button>
+          <div class="kth-menu-panel__content">
+              
+  
+  
+  
+  
+    <div class="block search mainWidget default-size" data-cid="1.1066521" lang="en">
+      <div id="widget_ewacwktg" class="searchWidgetContainer"><div class="searchWidget"><div class="searchInputBar"><form class="searchInputForm" method="GET" role="search" action="https://www.kth.se/search"><div class="searchAutoCompleteField kth-search"><label class="inputbar-label" for="widget_ewacwktg_search__Field">Search the Student web</label><input id="widget_ewacwktg_search__Field" name="q" autoComplete="off" type="text" maxLength="1024" value=""/><button type="submit"><span class="kth-visually-hidden">Search</span></button></div><input type="hidden" name="urlFilter" value="https://www.kth.se/en/student"/><input type="hidden" name="entityFilter" value="kth-profile,kth-course,kth-place,kth-program,kth-system"/><input type="hidden" name="metaSystemFilter" value=""/><input type="hidden" name="documentFilter" value=""/><input type="hidden" name="filterLabel" value="Search the Student web"/><input type="hidden" name="l" value="en"/><input type="hidden" name="noscript" class="noscriptInput" value=""/></form></div><div class="searchAlternativesWidget"><div class="searchAlternativesWidgetLinks"><a href="https://www.kth.se/search?l=en">Search in kth.se</a><a href="https://intra.kth.se/search?l=en">Search the Intranet</a></div></div></div></div>
+  
+  <script>
+    (() => {
+      const SCRIPT_PATH = 'https://www.kth.se/search/static/widget.js?v=2.0.0-20261217.1_1a687b19'
+      const STYLE_PATH = 'https://www.kth.se/search/static/widget.css?v=2.0.0-20261217.1_1a687b19'
+      const DATA_PATH = 'https://www.kth.se/search/widgetData.js?widgetId=widget_ewacwktg&filterLabel=Search%20the%20Student%20web&placeholder=Search%20the%20KTH%20website&urlFilter=https%3A%2F%2Fwww.kth.se%2Fen%2Fstudent&entityFilter=kth-profile%2Ckth-course%2Ckth-place%2Ckth-program%2Ckth-system&l=en&includeLinks=true'
+      const WIDGET_ID = 'widget_ewacwktg'
+      const scriptAnchor = document.currentScript
+  
+      new IntersectionObserver((entries, observer) => {
+  
+        if (entries[0].target?.checkVisibility?.()) {
+  
+          if (!window.searchWidgetIsLoaded) {
+  
+            const styleElement = document.createElement('link')
+            styleElement.href = STYLE_PATH
+            styleElement.media = "screen"
+            styleElement.rel = "stylesheet"
+            styleElement.async = 1
+            scriptAnchor.after(styleElement)
+  
+            const scriptElement = document.createElement('script')
+            scriptElement.src = SCRIPT_PATH
+            scriptElement.async = 1
+            scriptAnchor.after(scriptElement)
+          }
+  
+          const dataElement = document.createElement('script')
+          dataElement.src = DATA_PATH
+          dataElement.async = 1
+          scriptAnchor.after(dataElement)
+  
+          window.searchWidgetIsLoaded = true
+          observer.disconnect()
+        }
+      }).observe(document.getElementById(WIDGET_ID))
+    })()
+  </script>
+      
+      <script>/* eslint-disable no-unused-expressions, no-unused-vars, no-undef */!function(){function e(){document.querySelectorAll("dialog").forEach(e=>e.close())}window.addEventListener("load",function(){document.querySelectorAll(".block.search").forEach(n=>{n.parentElement.className.includes("kth-menu-panel__content")&&function(n,t){if(!(t instanceof HTMLElement))return;const c=t.nextElementSibling;if(!(c instanceof HTMLDialogElement))return;c.addEventListener("keydown",n=>{"Escape"===n.key&&e()});const o=c.querySelector(".close");o instanceof HTMLButtonElement&&o.addEventListener("click",()=>{e()}),t.addEventListener("click",t=>{t.preventDefault(),c.open?e():(e(),c.show(),function(e){const n=e.querySelector("template");if(null===n)return;const t=n.content;n.replaceWith(t)}(n),function(e){const n=e.querySelector(".searchAutoCompleteField")?.querySelector("input");n&&n.focus()}(c))}),document.addEventListener("click",n=>{!c.open||n.composedPath().includes(t)||n.composedPath().includes(c)||(n.preventDefault(),e())})}(n,document.querySelector(".kth-menu-item.search"))})})}();</script>
+    </div>
+  
+  
+  
+          </div>
+      </div>
+  </dialog></li>
+        <li><a class="kth-menu-item language" hreflang="sv-SE" href="?l=sv">Svenska</a></li>
+      </ul>
+      <button class="kth-menu-item menu collapsable">
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+  <div class="kth-content articleNavigation">
+    <div class="row justify-content-between">
+      
+    <nav id="breadcrumbs" aria-label="Breadcrumbs" class="kth-breadcrumbs">
+      <ol class="kth-breadcrumbs__list">
+        <li><a href="/en/student">Student web</a></li><li><a href="/en/student/studier">Studies</a></li><li><a href="/student/kurser/kurser-inom-program?l=en">Course and programme directory</a></li><li><a href="/student/kurser/kurs/DD2466?l=en">About course DD2466</a></li>
+      </ol>
+    </nav>
+   
+    </div>
+  </div>
+  <!--indexOn: all-->  <div class="kth-content">
+    <div class="row">
+      <script>window.__compressedData__DATA = "%7B%22lang%22%3A%22en%22%2C%22proxyPrefixPath%22%3A%7B%22uri%22%3A%22%2Fstudent%2Fkurser%2Fkurs%22%7D%2C%22browserConfig%22%3A%7B%22hostUrl%22%3A%22https%3A%2F%2Fwww.kth.se%22%2C%22useSsl%22%3Afalse%2C%22port%22%3A%223000%22%2C%22proxyPrefixPath%22%3A%7B%22uri%22%3A%22%2Fstudent%2Fkurser%2Fkurs%22%7D%2C%22imageStorageUri%22%3A%22https%3A%2F%2Fkursinfostorageprod.blob.core.windows.net%2Fkursinfo-image-container%2F%22%2C%22memoStorageUri%22%3A%22https%3A%2F%2Fkursinfostorageprod.blob.core.windows.net%2Fmemo-blob-container%2F%22%2C%22env%22%3A%22prod%22%7D%2C%22paths%22%3A%7B%22system%22%3A%7B%22monitor%22%3A%7B%22uri%22%3A%22%2Fstudent%2Fkurser%2Fkurs%2F_monitor%22%2C%22method%22%3A%22get%22%7D%2C%22about%22%3A%7B%22uri%22%3A%22%2Fstudent%2Fkurser%2Fkurs%2F_about%22%2C%22method%22%3A%22get%22%7D%2C%22paths%22%3A%7B%22uri%22%3A%22%2Fstudent%2Fkurser%2Fkurs%2F_paths%22%2C%22method%22%3A%22get%22%7D%2C%22robots%22%3A%7B%22uri%22%3A%22%2Frobots.txt%22%2C%22method%22%3A%22get%22%7D%2C%22experiment%22%3A%7B%22index%22%3A%7B%22uri%22%3A%22%2Fstudent%2Fkurser%2Fkurs%2Fexperiment%2F%3AcourseCode%22%2C%22method%22%3A%22get%22%7D%7D%2C%22index%22%3A%7B%22uri%22%3A%22%2Fstudent%2Fkurser%2Fkurs%2F%3AcourseCode%22%2C%22method%22%3A%22get%22%7D%2C%22home%22%3A%7B%22uri%22%3A%22%2Fstudent%2Fkurser%2Fkurs%2F%22%2C%22method%22%3A%22get%22%7D%7D%2C%22statistics%22%3A%7B%22getData%22%3A%7B%22uri%22%3A%22%2Fstudent%2Fkurser%2Fkurs%2Fstatistik%22%2C%22method%22%3A%22get%22%7D%7D%2C%22api%22%3A%7B%22statisticsMemo%22%3A%7B%22uri%22%3A%22%2Fstudent%2Fkurser%2Fkurs%2Fapi%2Fkursinfo%2Fstatistics%2FcourseMemo%2Fyear%2F%3Ayear%22%2C%22method%22%3A%22get%22%7D%2C%22plannedSchemaModules%22%3A%7B%22uri%22%3A%22%2Fstudent%2Fkurser%2Fkurs%2Fapi%2Fkursinfo%2Fplannedschemamodules%2F%3AcourseCode%2F%3Asemester%2F%3AapplicationCode%22%2C%22method%22%3A%22get%22%7D%2C%22employees%22%3A%7B%22uri%22%3A%22%2Fstudent%2Fkurser%2Fkurs%2Fapi%2Fkursinfo%2Femployees%22%2C%22method%22%3A%22post%22%7D%7D%2C%22SyllabusPdf%22%3A%7B%22getPdfProxy%22%3A%7B%22uri%22%3A%22%2Fstudent%2Fkurser%2Fkurs%2Fkursplan%2F%3Acourse_semester%22%2C%22method%22%3A%22get%22%7D%7D%7D%2C%22hostUrl%22%3A%22https%3A%2F%2Fwww.kth.se%22%2C%22activeSemesters%22%3A%5B%7B%22year%22%3A2026%2C%22semesterNumber%22%3A2%2C%22semester%22%3A%2220262%22%7D%2C%7B%22year%22%3A2027%2C%22semesterNumber%22%3A1%2C%22semester%22%3A%2220271%22%7D%2C%7B%22year%22%3A2027%2C%22semesterNumber%22%3A2%2C%22semester%22%3A%2220272%22%7D%5D%2C%22initiallySelectedSemester%22%3A20271%2C%22courseData%22%3A%7B%22syllabusList%22%3A%5B%7B%22course_goals%22%3A%22%3Cp%3EAfter%20passing%20the%20course%2C%20the%20student%20should%20be%20able%20to%3C%2Fp%3E%5Cn%3Cul%3E%5Cn%3Cli%3Eindependently%20plan%2C%20carry%20out%2C%20report%20and%20defend%20a%20design-%20or%20investigative%20assignment%20in%20the%20computer%20science%20field%3C%2Fli%3E%5Cn%3Cli%3Eacquire%20and%20evaluate%20information%20applicable%20for%20carrying%20out%20the%20task%3C%2Fli%3E%5Cn%3Cli%3Echoose%20a%20course%20of%20approach%20and%20define%2C%20follow%20and%20follow%20up%20a%20plan%20for%20carrying%20out%20the%20task%20in%20a%20given%20resource%20budget%2C%3C%2Fli%3E%5Cn%3Cli%3Ewrite%20legible%20reports%20in%20English%20or%20Swedish%20that%20satisfy%20established%20norms%20as%20to%20structure%2C%20language%20and%20contents%3C%2Fli%3E%5Cn%3Cli%3Eorally%20report%20a%20work%20with%20certain%20requirements%20of%20preparation%2C%20structure%2C%20style%20and%20time%3C%2Fli%3E%5Cn%3Cli%3Eshow%20increased%20knowledge%20and%20skills%20in%20a%20computer%20science%20problem%20area.%3C%2Fli%3E%5Cn%3C%2Ful%3E%5Cn%22%2C%22course_content%22%3A%22%3Cp%3EThe%20course%20gives%20a%20possibility%20to%20students%20with%20a%20special%20interest%20in%20computer%20science%20to%20specialise%20in%20their%20own%20area%20of%20interest%20and%20solve%20a%20design-%20or%20investigative%20assignment%20in%20computer%20science%20with%20limited%20supervision.%20Both%20course%20content%20and%20assessment%20are%20designed%20individually%20for%20each%20student.%20The%20student%20should%20contact%20the%20person%20responsible%20for%20their%20specialization%20or%20other%20teacher%2C%20and%20thereafter%20contact%20the%20course%20coordinator.%20The%20course%20can%20only%20be%20offered%20if%20the%20department%20has%20enough%20resources%20and%20skills%20in%20the%20current%20field.%3C%2Fp%3E%5Cn%3Cp%3ENo%20instruction%20is%20given%20in%20this%20course.%3C%2Fp%3E%5Cn%22%2C%22course_eligibility%22%3A%22%3Cp%3EAdvanced%20individual%20work%20in%20computer%20science%2C%206%20higher%20education%20credits%2C%20equivalent%20to%20completed%20course%20DD2465.%3C%2Fp%3E%5Cn%22%2C%22course_requirments_for_final_grade%22%3A%22%22%2C%22course_literature%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22course_valid_from%22%3A%7B%22year%22%3A2023%2C%22semesterNumber%22%3A2%7D%2C%22course_examination%22%3A%22%3Cul%3E%3Cli%3E%C3%96VN1%20-%20Exercises%2C%206.0%20credits%2C%20grading%20scale%3A%20A%2C%20B%2C%20C%2C%20D%2C%20E%2C%20FX%2C%20F%3C%2Fli%3E%3C%2Ful%3E%22%2C%22course_examination_comments%22%3A%22%3Cp%3EBased%20on%20recommendation%20from%20KTH%E2%80%99s%20coordinator%20for%20disabilities%2C%20the%20examiner%20will%20decide%20how%20to%20adapt%20an%20examination%20for%20students%20with%20documented%20disability.%3C%2Fp%3E%5Cn%3Cp%3EThe%20examiner%20may%20apply%20another%20examination%20format%20when%20re-examining%20individual%20students.%3C%2Fp%3E%5Cn%3Cp%3EIf%20the%20course%20is%20discontinued%2C%20students%20may%20request%20to%20be%20examined%20during%20the%20following%20two%20academic%20years.%3C%2Fp%3E%5Cn%22%2C%22course_examination_comments_freetext%22%3A%22%22%2C%22course_ethical%22%3A%22%3Cul%3E%5Cn%3Cli%3EAll%20members%20of%20a%20group%20are%20responsible%20for%20the%20group%26%2339%3Bs%20work.%3C%2Fli%3E%5Cn%3Cli%3EIn%20any%20assessment%2C%20every%20student%20shall%20honestly%20disclose%20any%20help%20received%20and%20sources%20used.%3C%2Fli%3E%5Cn%3Cli%3EIn%20an%20oral%20assessment%2C%20every%20student%20shall%20be%20able%20to%20present%20and%20answer%20questions%20about%20the%20entire%20assignment%20and%20solution.%3C%2Fli%3E%5Cn%3C%2Ful%3E%5Cn%22%2C%22course_additional_regulations%22%3A%22%22%2C%22course_transitional_reg%22%3A%22%22%7D%2C%7B%22course_goals%22%3A%22%3Cp%3EAfter%20passing%20this%20course%20you%20will%20be%20able%20to%20solve%20a%20design%2C%20implementation%20or%20investigative%20task%20with%20limited%20supervision%2C%20and%20to%20report%20the%20result%20of%20such%20a%20task.%20More%20precisely%2C%20you%20will%20be%20able%20to%3C%2Fp%3E%5Cn%3Cul%3E%5Cn%3Cli%3Eplan%2C%20carry%20through%20and%20report%20such%20a%20task%20in%20Computer%20Science%2C%3C%2Fli%3E%5Cn%3Cli%3Eobtain%20and%20evaluate%20information%20applicable%20for%20carrying%20out%20the%20task%2C%3C%2Fli%3E%5Cn%3Cli%3Echoose%20a%20course%20of%20approach%20and%20define%2C%20follow%20and%20follow%20up%20a%20plan%20for%20carrying%20out%20the%20task%20in%20a%20given%20resource%20budget%20(6%20hp)%2C%3C%2Fli%3E%5Cn%3Cli%3Ereport%20your%20results%20orally%20and%20in%20writing%2C%20professionally%2C%3C%2Fli%3E%5Cn%3Cli%3Eshow%20increased%20knowledge%20in%20an%20area%20of%20Computer%20Science.%3C%2Fli%3E%5Cn%3C%2Ful%3E%5Cn%22%2C%22course_content%22%3A%22%3Cp%3EThrough%20this%20course%20students%20with%20a%20special%20interest%20area%20within%20the%20field%20of%20computer%20science%20can%20perform%20studies%20that%20have%20been%20individually%20defined%20for%20the%20specific%20student%20to%20fit%20his%2Fher%20interests.%20Course%20contents%20and%20examination%20will%20be%20individually%20defined%20for%20each%20student.%20Students%20interested%20in%20taking%20the%20course%20are%20asked%20to%20contact%20first%20the%20person%20in%20charge%20of%20the%20corresponding%20specialization%20or%20some%20other%20teacher%20and%20then%20the%20person%20in%20charge%20of%20this%20course.%20The%20course%20can%20only%20be%20offered%20if%20the%20department%20has%20sufficient%20resources%20and%20competence%20within%20the%20special%20interest%20area.%3C%2Fp%3E%5Cn%3Cp%3ENo%20instruction%20is%20given%20on%20this%20course.%3C%2Fp%3E%5Cn%22%2C%22course_eligibility%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22course_requirments_for_final_grade%22%3A%22%22%2C%22course_literature%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22course_valid_from%22%3A%7B%22year%22%3A2020%2C%22semesterNumber%22%3A2%7D%2C%22course_valid_to%22%3A%7B%22year%22%3A2023%2C%22semesterNumber%22%3A1%7D%2C%22course_examination%22%3A%22%3Cul%3E%3Cli%3E%C3%96VN1%20-%20Exercises%2C%206.0%20credits%2C%20grading%20scale%3A%20A%2C%20B%2C%20C%2C%20D%2C%20E%2C%20FX%2C%20F%3C%2Fli%3E%3C%2Ful%3E%22%2C%22course_examination_comments%22%3A%22%3Cp%3EBased%20on%20recommendation%20from%20KTH%E2%80%99s%20coordinator%20for%20disabilities%2C%20the%20examiner%20will%20decide%20how%20to%20adapt%20an%20examination%20for%20students%20with%20documented%20disability.%3C%2Fp%3E%5Cn%3Cp%3EThe%20examiner%20may%20apply%20another%20examination%20format%20when%20re-examining%20individual%20students.%3C%2Fp%3E%5Cn%3Cp%3EIf%20the%20course%20is%20discontinued%2C%20students%20may%20request%20to%20be%20examined%20during%20the%20following%20two%20academic%20years.%3C%2Fp%3E%5Cn%22%2C%22course_examination_comments_freetext%22%3A%22%22%2C%22course_ethical%22%3A%22%3Cul%3E%5Cn%3Cli%3EAll%20members%20of%20a%20group%20are%20responsible%20for%20the%20group%26%2339%3Bs%20work.%3C%2Fli%3E%5Cn%3Cli%3EIn%20any%20assessment%2C%20every%20student%20shall%20honestly%20disclose%20any%20help%20received%20and%20sources%20used.%3C%2Fli%3E%5Cn%3Cli%3EIn%20an%20oral%20assessment%2C%20every%20student%20shall%20be%20able%20to%20present%20and%20answer%20questions%20about%20the%20entire%20assignment%20and%20solution.%3C%2Fli%3E%5Cn%3C%2Ful%3E%5Cn%22%2C%22course_additional_regulations%22%3A%22%22%2C%22course_transitional_reg%22%3A%22%22%7D%2C%7B%22course_goals%22%3A%22%3Cp%3EAfter%20passing%20this%20course%20you%20will%20be%20able%20to%20solve%20a%20design%2C%20implementation%20or%20investigative%20task%20with%20limited%20supervision%2C%20and%20to%20report%20the%20result%20of%20such%20a%20task.%20More%20precisely%2C%20you%20will%20be%20able%20to%3C%2Fp%3E%5Cn%3Cul%3E%5Cn%3Cli%3Eplan%2C%20carry%20through%20and%20report%20such%20a%20task%20in%20Computer%20Science%2C%3C%2Fli%3E%5Cn%3Cli%3Eobtain%20and%20evaluate%20information%20applicable%20for%20carrying%20out%20the%20task%2C%3C%2Fli%3E%5Cn%3Cli%3Echoose%20a%20course%20of%20approach%20and%20define%2C%20follow%20and%20follow%20up%20a%20plan%20for%20carrying%20out%20the%20task%20in%20a%20given%20resource%20budget%20(6%20hp)%2C%3C%2Fli%3E%5Cn%3Cli%3Ereport%20your%20results%20orally%20and%20in%20writing%2C%20professionally%2C%3C%2Fli%3E%5Cn%3Cli%3Eshow%20increased%20knowledge%20in%20an%20area%20of%20Computer%20Science.%3C%2Fli%3E%5Cn%3C%2Ful%3E%5Cn%22%2C%22course_content%22%3A%22%3Cp%3EThrough%20this%20course%20students%20with%20a%20special%20interest%20area%20within%20the%20field%20of%20computer%20science%20can%20perform%20studies%20that%20have%20been%20individually%20defined%20for%20the%20specific%20student%20to%20fit%20his%2Fher%20interests.%20Course%20contents%20and%20examination%20will%20be%20individually%20defined%20for%20each%20student.%20Students%20interested%20in%20taking%20the%20course%20are%20asked%20to%20contact%20first%20the%20person%20in%20charge%20of%20the%20corresponding%20specialization%20or%20some%20other%20teacher%20and%20then%20the%20person%20in%20charge%20of%20this%20course.%20The%20course%20can%20only%20be%20offered%20if%20the%20department%20has%20sufficient%20resources%20and%20competence%20within%20the%20special%20interest%20area.%3C%2Fp%3E%5Cn%3Cp%3ENo%20instruction%20is%20given%20on%20this%20course.%3C%2Fp%3E%5Cn%22%2C%22course_eligibility%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22course_requirments_for_final_grade%22%3A%22%22%2C%22course_literature%22%3A%22%3Cp%3EBeror%20p%C3%A5%20kursinneh%C3%A5llet.%3C%2Fp%3E%5Cn%22%2C%22course_valid_from%22%3A%7B%22year%22%3A2019%2C%22semesterNumber%22%3A1%7D%2C%22course_valid_to%22%3A%7B%22year%22%3A2020%2C%22semesterNumber%22%3A1%7D%2C%22course_examination%22%3A%22%3Cul%3E%3Cli%3E%C3%96VN1%20-%20Exercises%2C%206.0%20credits%2C%20grading%20scale%3A%20A%2C%20B%2C%20C%2C%20D%2C%20E%2C%20FX%2C%20F%3C%2Fli%3E%3C%2Ful%3E%22%2C%22course_examination_comments%22%3A%22%3Cp%3EBased%20on%20recommendation%20from%20KTH%E2%80%99s%20coordinator%20for%20disabilities%2C%20the%20examiner%20will%20decide%20how%20to%20adapt%20an%20examination%20for%20students%20with%20documented%20disability.%3C%2Fp%3E%5Cn%3Cp%3EThe%20examiner%20may%20apply%20another%20examination%20format%20when%20re-examining%20individual%20students.%3C%2Fp%3E%5Cn%3Cp%3EIf%20the%20course%20is%20discontinued%2C%20students%20may%20request%20to%20be%20examined%20during%20the%20following%20two%20academic%20years.%3C%2Fp%3E%5Cn%3Cp%3EIn%20this%20course%20all%20the%20regulations%20of%20the%20code%20of%20honor%20at%20the%20School%20of%20Computer%20science%20and%20Communication%20apply%2C%20see%3A%20http%3A%2F%2Fwww.kth.se%2Fcsc%2Fstudent%2Fhederskodex%2F1.17237%3Fl%3Den%5C%5C_UK.%3C%2Fp%3E%5Cn%22%2C%22course_examination_comments_freetext%22%3A%22%22%2C%22course_ethical%22%3A%22%3Cul%3E%5Cn%3Cli%3EAll%20members%20of%20a%20group%20are%20responsible%20for%20the%20group%26%2339%3Bs%20work.%3C%2Fli%3E%5Cn%3Cli%3EIn%20any%20assessment%2C%20every%20student%20shall%20honestly%20disclose%20any%20help%20received%20and%20sources%20used.%3C%2Fli%3E%5Cn%3Cli%3EIn%20an%20oral%20assessment%2C%20every%20student%20shall%20be%20able%20to%20present%20and%20answer%20questions%20about%20the%20entire%20assignment%20and%20solution.%3C%2Fli%3E%5Cn%3C%2Ful%3E%5Cn%22%2C%22course_additional_regulations%22%3A%22%22%2C%22course_transitional_reg%22%3A%22%22%7D%2C%7B%22course_goals%22%3A%22%3Cp%3EAfter%20passing%20this%20course%20you%20will%20be%20able%20to%20solve%20a%20design%2C%20implementation%20or%20investigative%20task%20with%20limited%20supervision%2C%20and%20to%20report%20the%20result%20of%20such%20a%20task.%20More%20precisely%2C%20you%20will%20be%20able%20to%3C%2Fp%3E%5Cn%3Cul%3E%5Cn%3Cli%3Eplan%2C%20carry%20through%20and%20report%20such%20a%20task%20in%20Computer%20Science%2C%3C%2Fli%3E%5Cn%3Cli%3Eobtain%20and%20evaluate%20information%20applicable%20for%20carrying%20out%20the%20task%2C%3C%2Fli%3E%5Cn%3Cli%3Echoose%20a%20course%20of%20approach%20and%20define%2C%20follow%20and%20follow%20up%20a%20plan%20for%20carrying%20out%20the%20task%20in%20a%20given%20resource%20budget%20(6%20hp)%2C%3C%2Fli%3E%5Cn%3Cli%3Ereport%20your%20results%20orally%20and%20in%20writing%2C%20professionally%2C%3C%2Fli%3E%5Cn%3Cli%3Eshow%20increased%20knowledge%20in%20an%20area%20of%20Computer%20Science.%3C%2Fli%3E%5Cn%3C%2Ful%3E%5Cn%22%2C%22course_content%22%3A%22%3Cp%3EThrough%20this%20course%20students%20with%20a%20special%20interest%20area%20within%20the%20field%20of%20computer%20science%20can%20perform%20studies%20that%20have%20been%20individually%20defined%20for%20the%20specific%20student%20to%20fit%20his%2Fher%20interests.%20Course%20contents%20and%20examination%20will%20be%20individually%20defined%20for%20each%20student.%20Students%20interested%20in%20taking%20the%20course%20are%20asked%20to%20contact%20first%20the%20person%20in%20charge%20of%20the%20corresponding%20specialization%20or%20some%20other%20teacher%20and%20then%20the%20person%20in%20charge%20of%20this%20course.%20The%20course%20can%20only%20be%20offered%20if%20the%20department%20has%20sufficient%20resources%20and%20competence%20within%20the%20special%20interest%20area.%3C%2Fp%3E%5Cn%3Cp%3ENo%20instruction%20is%20given%20on%20this%20course.%3C%2Fp%3E%5Cn%22%2C%22course_eligibility%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22course_requirments_for_final_grade%22%3A%22%22%2C%22course_literature%22%3A%22%3Cp%3EDepends%20on%20the%20syllabus.%3C%2Fp%3E%5Cn%22%2C%22course_valid_from%22%3A%7B%22year%22%3A2010%2C%22semesterNumber%22%3A1%7D%2C%22course_valid_to%22%3A%7B%22year%22%3A2018%2C%22semesterNumber%22%3A2%7D%2C%22course_examination%22%3A%22%3Cul%3E%3Cli%3E%C3%96VN1%20-%20Exercises%2C%206.0%20credits%2C%20grading%20scale%3A%20A%2C%20B%2C%20C%2C%20D%2C%20E%2C%20FX%2C%20F%3C%2Fli%3E%3C%2Ful%3E%22%2C%22course_examination_comments%22%3A%22%3Cp%3EBased%20on%20recommendation%20from%20KTH%E2%80%99s%20coordinator%20for%20disabilities%2C%20the%20examiner%20will%20decide%20how%20to%20adapt%20an%20examination%20for%20students%20with%20documented%20disability.%3C%2Fp%3E%5Cn%3Cp%3EThe%20examiner%20may%20apply%20another%20examination%20format%20when%20re-examining%20individual%20students.%3C%2Fp%3E%5Cn%3Cp%3EIf%20the%20course%20is%20discontinued%2C%20students%20may%20request%20to%20be%20examined%20during%20the%20following%20two%20academic%20years.%3C%2Fp%3E%5Cn%3Cp%3EIn%20this%20course%20all%20the%20regulations%20of%20the%20code%20of%20honor%20at%20the%20School%20of%20Computer%20science%20and%20Communication%20apply%2C%20see%3A%20http%3A%2F%2Fwww.kth.se%2Fcsc%2Fstudent%2Fhederskodex%2F1.17237%3Fl%3Den%5C%5C_UK.%3C%2Fp%3E%5Cn%22%2C%22course_examination_comments_freetext%22%3A%22%22%2C%22course_ethical%22%3A%22%3Cul%3E%5Cn%3Cli%3EAll%20members%20of%20a%20group%20are%20responsible%20for%20the%20group%26%2339%3Bs%20work.%3C%2Fli%3E%5Cn%3Cli%3EIn%20any%20assessment%2C%20every%20student%20shall%20honestly%20disclose%20any%20help%20received%20and%20sources%20used.%3C%2Fli%3E%5Cn%3Cli%3EIn%20an%20oral%20assessment%2C%20every%20student%20shall%20be%20able%20to%20present%20and%20answer%20questions%20about%20the%20entire%20assignment%20and%20solution.%3C%2Fli%3E%5Cn%3C%2Ful%3E%5Cn%22%2C%22course_additional_regulations%22%3A%22%22%2C%22course_transitional_reg%22%3A%22%22%7D%5D%2C%22courseInfo%22%3A%7B%22course_code%22%3A%22DD2466%22%2C%22course_title%22%3A%22Second%20Advanced%2C%20Individual%20Course%20in%20Computer%20Science%22%2C%22course_credits_label%22%3A%226.0%20credits%22%2C%22course_department%22%3A%22EECS%2FTheoretical%20Computer%20Science%22%2C%22course_department_code%22%3A%22JHT%22%2C%22course_department_link%22%3A%22%3Ca%20href%3D%5C%22%2Feecs%2F%5C%22%20target%3D%5C%22blank%5C%22%3EEECS%2FTheoretical%20Computer%20Science%3C%2Fa%3E%22%2C%22course_education_type_id%22%3A%2224%22%2C%22course_level_code%22%3A%222%22%2C%22course_level_code_label%22%3A%22Second%20cycle%22%2C%22course_main_subject%22%3A%22Computer%20Science%20and%20Engineering%2C%20Information%20Technology%2C%20Information%20and%20Communication%20Technology%22%2C%22course_grade_scale%22%3A%22A%2C%20B%2C%20C%2C%20D%2C%20E%2C%20FX%2C%20F%22%2C%22course_is_discontinued%22%3Afalse%2C%22course_is_being_discontinued%22%3Afalse%2C%22course_decision_to_discontinue%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22course_last_exam%22%3A%22%22%2C%22course_prerequisites%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22course_examiners%22%3A%22%3Cp%20class%3D%5C%22person%5C%22%3E%5Cn%20%20%20%20%20%20%3Cimg%20class%3D%5C%22profile-picture%5C%22%20src%3D%5C%22https%3A%2F%2Fwww.kth.se%2Ffiles%2Fthumbnail%2Fsebdalle%5C%22%20alt%3D%5C%22Profile%20picture%5C%22%20width%3D%5C%2231%5C%22%20height%3D%5C%2231%5C%22%3E%5Cn%20%20%20%20%20%20%3Ca%20href%3D%5C%22%2Fprofile%2Fsebdalle%2F%5C%22%20property%3D%5C%22teach%3Ateacher%5C%22%3E%5Cn%20%20%20%20%20%20%20%20%20%20Sebastian%20Dalleiger%20%5Cn%20%20%20%20%20%20%3C%2Fa%3E%20%5Cn%20%20%20%20%3C%2Fp%3E%22%2C%22sellingText%22%3A%22%3Cp%3EAdvanced%20course%20in%20computer%20science%20individually%20formed%20to%20suit%20the%20interests%20of%20the%20students.%3C%2Fp%3E%22%2C%22imageFromAdmin%22%3A%22%22%2C%22course_disposition%22%3A%22%22%2C%22course_recommended_prerequisites%22%3A%22%3Cp%3EDepends%20on%20the%20contents%20of%20the%20course.%3C%2Fp%3E%22%2C%22course_supplemental_information%22%3A%22%3Cp%3ENo%20teaching%20at%20the%20course.%20You%20can%20read%20all%20the%20course%20DD2463%2C%26%23160%3BDD2464%2C%20DD2465%20and%20DD2466.%3Cbr%20%2F%3EThe%20course%20can%20be%20read%20whenever%20you%20wish%20during%20the%20school%20year.%20You%20can%20read%20the%20course%20in%20Swedish%20or%20English.%3C%2Fp%3E%3Cp%3EIn%20this%20course%2C%20the%20EECS%20code%20of%20honor%20applies%2C%20see%3A%3Cbr%20%2F%3Ehttp%3A%2F%2Fwww.kth.se%2Fen%2Feecs%2Futbildning%2Fhederskodex%3C%2Fp%3E%22%7D%2C%22roundsBySemester%22%3A%7B%2220262%22%3A%5B%7B%22round_start_date%22%3A%2224%20Aug%202026%22%2C%22round_end_date%22%3A%2211%20Jan%202027%22%2C%22round_target_group%22%3A%22Students%20admitted%20to%20a%20master's%20program%20who%20have%20already%20taken%20DD2465.%5Cn%5Cn%22%2C%22round_tutoring_form%22%3A%22NML%22%2C%22round_tutoring_time%22%3A%22DAG%22%2C%22round_tutoring_language%22%3A%22English%22%2C%22round_course_place%22%3A%22KTH%20Campus%22%2C%22round_short_name%22%3A%22avind2-h26%22%2C%22round_application_code%22%3A%2211021%22%2C%22round_study_pace%22%3A17%2C%22round_course_term%22%3A%5B2026%2C2%5D%2C%22round_funding_type%22%3A%22ORD%22%2C%22round_seats%22%3A%22Min%3A%201%22%2C%22round_periods%22%3A%22%3Cp%20class%3D%5C%22periode-list%5C%22%3EAutumn%202026%3A%20P1%20(3%20hp)%2C%20P2%20(3%20hp)%3C%2Fp%3E%22%2C%22round_schedule%22%3A%22https%3A%2F%2Fcloud.timeedit.net%2Fkth%2Fweb%2Fpublic01%2Fs.html%3Fp%3D0.m%2C2.w%26sid%3D10%26object%3DDD2466-11021%2B%2528HT26%2529%26startdate%3D20260824%26enddate%3D20270111%22%2C%22round_selection_criteria%22%3A%22%22%2C%22round_application_link%22%3A%22https%3A%2F%2Fwww.antagning.se%2Fse%2Faddtobasket%3Fperiod%3DHT_2026%26id%3DKTH-11021%22%2C%22round_part_of_programme%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22round_status%22%3A%22S3%22%2C%22round_is_cancelled%22%3Afalse%2C%22show_application_link%22%3Afalse%7D%5D%2C%2220271%22%3A%5B%7B%22round_start_date%22%3A%2212%20Jan%202027%22%2C%22round_end_date%22%3A%2231%20May%202027%22%2C%22round_target_group%22%3A%22Students%20admitted%20to%20a%20master's%20program%20who%20have%20already%20taken%20DD2465.%5Cn%5Cn%22%2C%22round_tutoring_form%22%3A%22NML%22%2C%22round_tutoring_time%22%3A%22DAG%22%2C%22round_tutoring_language%22%3A%22English%22%2C%22round_course_place%22%3A%22KTH%20Campus%22%2C%22round_short_name%22%3A%22avind2-v27%22%2C%22round_application_code%22%3A%2211779%22%2C%22round_study_pace%22%3A17%2C%22round_course_term%22%3A%5B2027%2C1%5D%2C%22round_funding_type%22%3A%22ORD%22%2C%22round_seats%22%3A%22Min%3A%201%22%2C%22round_periods%22%3A%22%3Cp%20class%3D%5C%22periode-list%5C%22%3ESpring%202027%3A%20P3%20(3%20hp)%2C%20P4%20(3%20hp)%3C%2Fp%3E%22%2C%22round_schedule%22%3A%22https%3A%2F%2Fcloud.timeedit.net%2Fkth%2Fweb%2Fpublic01%2Fs.html%3Fp%3D0.m%2C2.w%26sid%3D10%26object%3DDD2466-11779%2B%2528VT27%2529%26startdate%3D20270112%26enddate%3D20270531%22%2C%22round_selection_criteria%22%3A%22%22%2C%22round_application_link%22%3A%22https%3A%2F%2Fwww.antagning.se%2Fse%2Faddtobasket%3Fperiod%3DVT_2027%26id%3DKTH-11779%22%2C%22round_part_of_programme%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22round_status%22%3A%22S3%22%2C%22round_is_cancelled%22%3Afalse%2C%22show_application_link%22%3Afalse%7D%5D%2C%2220272%22%3A%5B%7B%22round_start_date%22%3A%2230%20Aug%202027%22%2C%22round_end_date%22%3A%2217%20Jan%202028%22%2C%22round_target_group%22%3A%22Students%20admitted%20to%20a%20master's%20program%20who%20have%20already%20taken%20DD2465.%5Cn%5Cn%22%2C%22round_tutoring_form%22%3A%22NML%22%2C%22round_tutoring_time%22%3A%22DAG%22%2C%22round_tutoring_language%22%3A%22English%22%2C%22round_course_place%22%3A%22KTH%20Campus%22%2C%22round_short_name%22%3A%22avind2-h27%22%2C%22round_application_code%22%3A%2211627%22%2C%22round_study_pace%22%3A17%2C%22round_course_term%22%3A%5B2027%2C2%5D%2C%22round_funding_type%22%3A%22ORD%22%2C%22round_seats%22%3A%22Min%3A%201%22%2C%22round_periods%22%3A%22%3Cp%20class%3D%5C%22periode-list%5C%22%3EAutumn%202027%3A%20P1%20(3%20hp)%2C%20P2%20(3%20hp)%3C%2Fp%3E%22%2C%22round_schedule%22%3A%22https%3A%2F%2Fcloud.timeedit.net%2Fkth%2Fweb%2Fpublic01%2Fs.html%3Fp%3D0.m%2C2.w%26sid%3D10%26object%3DDD2466-11627%2B%2528HT27%2529%26startdate%3D20270830%26enddate%3D20280117%22%2C%22round_selection_criteria%22%3A%22%22%2C%22round_application_link%22%3A%22https%3A%2F%2Fwww.antagning.se%2Fse%2Faddtobasket%3Fperiod%3DHT_2027%26id%3DKTH-11627%22%2C%22round_part_of_programme%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22round_status%22%3A%22S2%22%2C%22round_is_cancelled%22%3Afalse%2C%22show_application_link%22%3Afalse%7D%5D%7D%2C%22courseTitleData%22%3A%7B%22course_code%22%3A%22DD2466%22%2C%22course_title%22%3A%22Second%20Advanced%2C%20Individual%20Course%20in%20Computer%20Science%22%2C%22course_credits_label%22%3A%226.0%20credits%22%7D%2C%22language%22%3A%22en%22%2C%22emptySyllabusData%22%3A%7B%22course_goals%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22course_content%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22course_eligibility%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22course_requirments_for_final_grade%22%3A%22%22%2C%22course_literature%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22course_examination%22%3A%22%3Ci%3ENo%20information%20inserted%3C%2Fi%3E%22%2C%22course_examination_comments%22%3A%22%22%2C%22course_ethical%22%3A%22%22%2C%22course_additional_regulations%22%3A%22%22%2C%22course_transitional_reg%22%3A%22%22%7D%7D%2C%22courseCode%22%3A%22DD2466%22%7D";</script>
+
+  <div id='app'><div id="kursinfo-main-page" class="row"><nav class="kth-local-navigation--mobile" aria-labelledby="kth-local-navigation-title--mobile"><button class="kth-button menu" id="kth-local-navigation-title--mobile"><span>About course DD2466</span></button><dialog class="kth-mobile-menu left"><div class="kth-mobile-menu__navigation"><button class="kth-icon-button close"><span class="kth-visually-hidden">Close</span></button></div><div class="mobile-menu__content"><a href="/student/kurser/kurser-inom-program?l=en" class="kth-button back">Course and programme directory</a><h2>About course DD2466</h2><ul><li><a href="/student/kurser/kurs/DD2466?l=en" aria-current="page">Before course selection</a></li><li><a href="/kurs-pm/DD2466?l=en" class="expandable">Prepare and take course</a></li><li><a href="/kursutveckling/DD2466?l=en">Course development</a></li><li><a href="/kursutveckling/DD2466/arkiv?l=en">Archive</a></li></ul></div></dialog></nav><nav id="mainMenu" class="kth-local-navigation col" aria-labelledby="local-navigation-title"><a href="/student/kurser/kurser-inom-program?l=en" class="kth-button back">Course and programme directory</a><h2 id="local-navigation-title">About course DD2466</h2><ul><li><a href="/student/kurser/kurs/DD2466?l=en" aria-current="page">Before course selection</a></li><li><a href="/kurs-pm/DD2466?l=en" class="expandable">Prepare and take course</a></li><li><a href="/kursutveckling/DD2466?l=en">Course development</a></li><li><a href="/kursutveckling/DD2466/arkiv?l=en">Archive</a></li></ul></nav><main class="col" id="mainContent"><div class="row"><header class="col"><h1 id="page-heading" aria-labelledby="page-heading page-sub-heading">DD2466 Second Advanced, Individual Course in Computer Science 6.0 credits</h1><div id="page-sub-heading-wrapper"><p id="page-sub-heading" aria-hidden="true">Before course selection</p><p id="page-sub-heading-admin-link" class="d-none d-sm-block"><a title="Administer About course" href="/kursinfoadmin/kurser/kurs/DD2466?l=en">Administer About course</a></p></div></header></div><section class="row" id="courseIntroText" aria-label="Introduction to course"><div class="col"><img class="float-md-start" src="https://kursinfostorageprod.blob.core.windows.net/kursinfo-image-container/Picture_by_MainFieldOfStudy_03_Computer_Science.jpg" alt="" height="auto" width="300px"/><div class="paragraphs"><p>Advanced course in computer science individually formed to suit the interests of the students.</p></div></div></section><div class="roundSelector"><div><h2>Information per course offering<button type="button" class="info-modal" aria-label="Information about choosing semester and course offering"></button></h2><p>Choose semester and course offering to see current information and more about the course, such as course syllabus, study period, and application information.</p></div><div class="roundSelector__selectAndApplicationButton"><div><fieldset><legend>Termin</legend><div><span><input type="radio" name="semester" id="semester-option-20262" value="20262"/><label for="semester-option-20262">Autumn 2026</label></span><span><input type="radio" name="semester" id="semester-option-20271" checked="" value="20271"/><label for="semester-option-20271">Spring 2027</label></span><span><input type="radio" name="semester" id="semester-option-20272" value="20272"/><label for="semester-option-20272">Autumn 2027</label></span></div></fieldset></div><div></div></div></div><div class="roundInformation fadeIn"><h3>Information for<!-- --> <!-- -->Spring 2027 avind2-v27 programme students</h3><dl class="roundInformation__infoGrid"><div><dt>Course location</dt><dd class="roundInformation__infoGridItem"><div class="roundInformation__infoGridItemContent "><p>KTH Campus</p></div></dd></div><div><dt>Duration</dt><dd class="roundInformation__infoGridItem"><div class="roundInformation__infoGridItemContent "><div>12 Jan 2027<!-- --> - <!-- -->31 May 2027</div></div></dd></div><div><dt>Periods</dt><dd class="roundInformation__infoGridItem"><div class="roundInformation__infoGridItemContent "><p class="periode-list">Spring 2027: P3 (3 hp), P4 (3 hp)</p></div></dd></div><div><dt>Pace of study</dt><dd class="roundInformation__infoGridItem"><div class="roundInformation__infoGridItemContent "><p> 17%</p></div></dd></div><div><dt>Application code</dt><dd class="roundInformation__infoGridItem"><div class="roundInformation__infoGridItemContent "><p>11779</p></div></dd></div><div><dt>Form of study</dt><dd class="roundInformation__infoGridItem"><div class="roundInformation__infoGridItemContent "><p>Normal Daytime</p></div></dd></div><div><dt>Language of instruction</dt><dd class="roundInformation__infoGridItem"><div class="roundInformation__infoGridItemContent "><p>English</p></div></dd></div><div><dt>Course memo</dt><dd class="roundInformation__infoGridItem"><div class="roundInformation__infoGridItemContent "><div><span><i>Course memo is not published</i></span></div></div></dd></div><div><dt>Number of places<button type="button" class="info-modal"></button></dt><dd class="roundInformation__infoGridItem"><div class="roundInformation__infoGridItemContent "><p>Min: 1</p></div></dd></div><div><dt>Target group</dt><dd class="roundInformation__infoGridItem"><div class="roundInformation__infoGridItemContent ">Students admitted to a master's program who have already taken DD2465.
+
+</div></dd></div><div><dt>Planned modular schedule</dt><dd class="roundInformation__infoGridItem"><div class="roundInformation__infoGridItemContent ">[object Object]</div></dd></div><div><dt>Schedule</dt><dd class="roundInformation__infoGridItem"><div class="roundInformation__infoGridItemContent "><a href="https://cloud.timeedit.net/kth/web/public01/s.html?p=0.m,2.w&amp;sid=10&amp;object=DD2466-11779+%28VT27%29&amp;startdate=20270112&amp;enddate=20270531">Link to schedule</a></div></dd></div><div><dt>Part of programme</dt><dd class="roundInformation__infoGridItem"><div class="roundInformation__infoGridItemContent "><i>No information inserted</i></div></dd></div></dl><h3>Contact</h3><div class="roundInformation__contacts"><div><dt>Examiner</dt><dd><i>No information inserted</i></dd></div><div><dt>Course coordinator</dt><dd><i>No information inserted</i></dd></div><div><dt>Teachers</dt><dd><i>No information inserted</i></dd></div></div></div><div class="info-box"><h3>Course syllabus as PDF</h3><p>Please note: all information from the Course syllabus is available on this page in an accessible format.</p><a href="/student/kurser/kurs/kursplan/DD2466-20232.pdf?lang=en" id="20232_active" target="_blank" rel="noreferrer" class="pdf-link pdf-link-fix pdf-link-last-line">Course syllabus DD2466 (Autumn 2023–)</a></div><section class="course-section-list" id="courseContentBlock" aria-label="Course information, including syllabus DD2466 (Autumn 2023–)"><div>Headings with content from the Course syllabus DD2466 (Autumn 2023–) are denoted with an asterisk<!-- --> ( <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" class="syllabus-marker-icon-small" aria-label="Retrieved from course syllabus" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M478.21 334.093L336 256l142.21-78.093c11.795-6.477 15.961-21.384 9.232-33.037l-19.48-33.741c-6.728-11.653-21.72-15.499-33.227-8.523L296 186.718l3.475-162.204C299.763 11.061 288.937 0 275.48 0h-38.96c-13.456 0-24.283 11.061-23.994 24.514L216 186.718 77.265 102.607c-11.506-6.976-26.499-3.13-33.227 8.523l-19.48 33.741c-6.728 11.653-2.562 26.56 9.233 33.037L176 256 33.79 334.093c-11.795 6.477-15.961 21.384-9.232 33.037l19.48 33.741c6.728 11.653 21.721 15.499 33.227 8.523L216 325.282l-3.475 162.204C212.237 500.939 223.064 512 236.52 512h38.961c13.456 0 24.283-11.061 23.995-24.514L296 325.282l138.735 84.111c11.506 6.976 26.499 3.13 33.227-8.523l19.48-33.741c6.728-11.653 2.563-26.559-9.232-33.036z"></path></svg> )</div><div id="Content" aria-labelledby="Content-header"><h2 id="Content-header">Content and learning outcomes</h2><h3>Course contents<sup><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" class="syllabus-marker-icon" aria-label="Retrieved from course syllabus" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M478.21 334.093L336 256l142.21-78.093c11.795-6.477 15.961-21.384 9.232-33.037l-19.48-33.741c-6.728-11.653-21.72-15.499-33.227-8.523L296 186.718l3.475-162.204C299.763 11.061 288.937 0 275.48 0h-38.96c-13.456 0-24.283 11.061-23.994 24.514L216 186.718 77.265 102.607c-11.506-6.976-26.499-3.13-33.227 8.523l-19.48 33.741c-6.728 11.653-2.562 26.56 9.233 33.037L176 256 33.79 334.093c-11.795 6.477-15.961 21.384-9.232 33.037l19.48 33.741c6.728 11.653 21.721 15.499 33.227 8.523L216 325.282l-3.475 162.204C212.237 500.939 223.064 512 236.52 512h38.961c13.456 0 24.283-11.061 23.995-24.514L296 325.282l138.735 84.111c11.506 6.976 26.499 3.13 33.227-8.523l19.48-33.741c6.728-11.653 2.563-26.559-9.232-33.036z"></path></svg></sup></h3><div class="course-section-content-wrapper"><p>The course gives a possibility to students with a special interest in computer science to specialise in their own area of interest and solve a design- or investigative assignment in computer science with limited supervision. Both course content and assessment are designed individually for each student. The student should contact the person responsible for their specialization or other teacher, and thereafter contact the course coordinator. The course can only be offered if the department has enough resources and skills in the current field.</p>
+<p>No instruction is given in this course.</p>
+</div><h3>Intended learning outcomes<sup><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" class="syllabus-marker-icon" aria-label="Retrieved from course syllabus" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M478.21 334.093L336 256l142.21-78.093c11.795-6.477 15.961-21.384 9.232-33.037l-19.48-33.741c-6.728-11.653-21.72-15.499-33.227-8.523L296 186.718l3.475-162.204C299.763 11.061 288.937 0 275.48 0h-38.96c-13.456 0-24.283 11.061-23.994 24.514L216 186.718 77.265 102.607c-11.506-6.976-26.499-3.13-33.227 8.523l-19.48 33.741c-6.728 11.653-2.562 26.56 9.233 33.037L176 256 33.79 334.093c-11.795 6.477-15.961 21.384-9.232 33.037l19.48 33.741c6.728 11.653 21.721 15.499 33.227 8.523L216 325.282l-3.475 162.204C212.237 500.939 223.064 512 236.52 512h38.961c13.456 0 24.283-11.061 23.995-24.514L296 325.282l138.735 84.111c11.506 6.976 26.499 3.13 33.227-8.523l19.48-33.741c6.728-11.653 2.563-26.559-9.232-33.036z"></path></svg></sup></h3><div class="course-section-content-wrapper"><p>After passing the course, the student should be able to</p>
+<ul>
+<li>independently plan, carry out, report and defend a design- or investigative assignment in the computer science field</li>
+<li>acquire and evaluate information applicable for carrying out the task</li>
+<li>choose a course of approach and define, follow and follow up a plan for carrying out the task in a given resource budget,</li>
+<li>write legible reports in English or Swedish that satisfy established norms as to structure, language and contents</li>
+<li>orally report a work with certain requirements of preparation, structure, style and time</li>
+<li>show increased knowledge and skills in a computer science problem area.</li>
+</ul>
+</div></div><div id="Execution" aria-labelledby="Execution-header"><h2 id="Execution-header">Literature and preparations</h2><h3>Specific prerequisites<sup><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" class="syllabus-marker-icon" aria-label="Retrieved from course syllabus" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M478.21 334.093L336 256l142.21-78.093c11.795-6.477 15.961-21.384 9.232-33.037l-19.48-33.741c-6.728-11.653-21.72-15.499-33.227-8.523L296 186.718l3.475-162.204C299.763 11.061 288.937 0 275.48 0h-38.96c-13.456 0-24.283 11.061-23.994 24.514L216 186.718 77.265 102.607c-11.506-6.976-26.499-3.13-33.227 8.523l-19.48 33.741c-6.728 11.653-2.562 26.56 9.233 33.037L176 256 33.79 334.093c-11.795 6.477-15.961 21.384-9.232 33.037l19.48 33.741c6.728 11.653 21.721 15.499 33.227 8.523L216 325.282l-3.475 162.204C212.237 500.939 223.064 512 236.52 512h38.961c13.456 0 24.283-11.061 23.995-24.514L296 325.282l138.735 84.111c11.506 6.976 26.499 3.13 33.227-8.523l19.48-33.741c6.728-11.653 2.563-26.559-9.232-33.036z"></path></svg></sup></h3><div class="course-section-content-wrapper"><p>Advanced individual work in computer science, 6 higher education credits, equivalent to completed course DD2465.</p>
+</div><h3>Recommended prerequisites<button type="button" class="info-modal" aria-label="Information about recommended prerequisites"></button></h3><div class="course-section-content-wrapper"><p>Depends on the contents of the course.</p></div><h3>Literature</h3><div class="course-section-content-wrapper">You can find information about course literature either in the course memo for the course offering or in the course room in Canvas.</div></div><div id="Examination" aria-labelledby="Examination-header"><h2 id="Examination-header">Examination and completion</h2><h3>Grading scale<sup><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" class="syllabus-marker-icon" aria-label="Retrieved from course syllabus" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M478.21 334.093L336 256l142.21-78.093c11.795-6.477 15.961-21.384 9.232-33.037l-19.48-33.741c-6.728-11.653-21.72-15.499-33.227-8.523L296 186.718l3.475-162.204C299.763 11.061 288.937 0 275.48 0h-38.96c-13.456 0-24.283 11.061-23.994 24.514L216 186.718 77.265 102.607c-11.506-6.976-26.499-3.13-33.227 8.523l-19.48 33.741c-6.728 11.653-2.562 26.56 9.233 33.037L176 256 33.79 334.093c-11.795 6.477-15.961 21.384-9.232 33.037l19.48 33.741c6.728 11.653 21.721 15.499 33.227 8.523L216 325.282l-3.475 162.204C212.237 500.939 223.064 512 236.52 512h38.961c13.456 0 24.283-11.061 23.995-24.514L296 325.282l138.735 84.111c11.506 6.976 26.499 3.13 33.227-8.523l19.48-33.741c6.728-11.653 2.563-26.559-9.232-33.036z"></path></svg></sup></h3><div class="course-section-content-wrapper">A, B, C, D, E, FX, F</div><h3>Examination<sup><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" class="syllabus-marker-icon" aria-label="Retrieved from course syllabus" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M478.21 334.093L336 256l142.21-78.093c11.795-6.477 15.961-21.384 9.232-33.037l-19.48-33.741c-6.728-11.653-21.72-15.499-33.227-8.523L296 186.718l3.475-162.204C299.763 11.061 288.937 0 275.48 0h-38.96c-13.456 0-24.283 11.061-23.994 24.514L216 186.718 77.265 102.607c-11.506-6.976-26.499-3.13-33.227 8.523l-19.48 33.741c-6.728 11.653-2.562 26.56 9.233 33.037L176 256 33.79 334.093c-11.795 6.477-15.961 21.384-9.232 33.037l19.48 33.741c6.728 11.653 21.721 15.499 33.227 8.523L216 325.282l-3.475 162.204C212.237 500.939 223.064 512 236.52 512h38.961c13.456 0 24.283-11.061 23.995-24.514L296 325.282l138.735 84.111c11.506 6.976 26.499 3.13 33.227-8.523l19.48-33.741c6.728-11.653 2.563-26.559-9.232-33.036z"></path></svg></sup></h3><div class="course-section-content-wrapper"><ul><li>ÖVN1 - Exercises, 6.0 credits, grading scale: A, B, C, D, E, FX, F</li></ul></div><div class="course-section-content-wrapper"><p>Based on recommendation from KTH’s coordinator for disabilities, the examiner will decide how to adapt an examination for students with documented disability.</p><p>The examiner may apply another examination format when re-examining individual students.</p><p>If the course is discontinued, students may request to be examined during the following two academic years.</p></div><h3>Examiner</h3><div class="course-section-content-wrapper"><p class="person">
+      <img class="profile-picture" src="https://www.kth.se/files/thumbnail/sebdalle" alt="Profile picture" width="31" height="31">
+      <a href="/profile/sebdalle/" property="teach:teacher">
+          Sebastian Dalleiger 
+      </a> 
+    </p></div><h3>Ethical approach<sup><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" class="syllabus-marker-icon" aria-label="Retrieved from course syllabus" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M478.21 334.093L336 256l142.21-78.093c11.795-6.477 15.961-21.384 9.232-33.037l-19.48-33.741c-6.728-11.653-21.72-15.499-33.227-8.523L296 186.718l3.475-162.204C299.763 11.061 288.937 0 275.48 0h-38.96c-13.456 0-24.283 11.061-23.994 24.514L216 186.718 77.265 102.607c-11.506-6.976-26.499-3.13-33.227 8.523l-19.48 33.741c-6.728 11.653-2.562 26.56 9.233 33.037L176 256 33.79 334.093c-11.795 6.477-15.961 21.384-9.232 33.037l19.48 33.741c6.728 11.653 21.721 15.499 33.227 8.523L216 325.282l-3.475 162.204C212.237 500.939 223.064 512 236.52 512h38.961c13.456 0 24.283-11.061 23.995-24.514L296 325.282l138.735 84.111c11.506 6.976 26.499 3.13 33.227-8.523l19.48-33.741c6.728-11.653 2.563-26.559-9.232-33.036z"></path></svg></sup></h3><div class="course-section-content-wrapper"><ul>
+<li>All members of a group are responsible for the group&#39;s work.</li>
+<li>In any assessment, every student shall honestly disclose any help received and sources used.</li>
+<li>In an oral assessment, every student shall be able to present and answer questions about the entire assignment and solution.</li>
+</ul>
+</div></div><div id="Other" aria-labelledby="Other-header"><h2 id="Other-header">Further information</h2><h3>Course room in Canvas</h3><div class="course-section-content-wrapper">Registered students find further information about the implementation of the course in the course room in Canvas. A link to the course room can be found under the tab Studies in the Personal menu at the start of the course.</div><h3>Offered by</h3><div class="course-section-content-wrapper"><a href="/eecs/" target="blank">EECS/Theoretical Computer Science</a></div><h3>Main field of study<sup><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" class="syllabus-marker-icon" aria-label="Retrieved from course syllabus" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M478.21 334.093L336 256l142.21-78.093c11.795-6.477 15.961-21.384 9.232-33.037l-19.48-33.741c-6.728-11.653-21.72-15.499-33.227-8.523L296 186.718l3.475-162.204C299.763 11.061 288.937 0 275.48 0h-38.96c-13.456 0-24.283 11.061-23.994 24.514L216 186.718 77.265 102.607c-11.506-6.976-26.499-3.13-33.227 8.523l-19.48 33.741c-6.728 11.653-2.562 26.56 9.233 33.037L176 256 33.79 334.093c-11.795 6.477-15.961 21.384-9.232 33.037l19.48 33.741c6.728 11.653 21.721 15.499 33.227 8.523L216 325.282l-3.475 162.204C212.237 500.939 223.064 512 236.52 512h38.961c13.456 0 24.283-11.061 23.995-24.514L296 325.282l138.735 84.111c11.506 6.976 26.499 3.13 33.227-8.523l19.48-33.741c6.728-11.653 2.563-26.559-9.232-33.036z"></path></svg></sup></h3><div class="course-section-content-wrapper">Computer Science and Engineering, Information Technology, Information and Communication Technology</div><h3>Education cycle<sup><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" class="syllabus-marker-icon" aria-label="Retrieved from course syllabus" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M478.21 334.093L336 256l142.21-78.093c11.795-6.477 15.961-21.384 9.232-33.037l-19.48-33.741c-6.728-11.653-21.72-15.499-33.227-8.523L296 186.718l3.475-162.204C299.763 11.061 288.937 0 275.48 0h-38.96c-13.456 0-24.283 11.061-23.994 24.514L216 186.718 77.265 102.607c-11.506-6.976-26.499-3.13-33.227 8.523l-19.48 33.741c-6.728 11.653-2.562 26.56 9.233 33.037L176 256 33.79 334.093c-11.795 6.477-15.961 21.384-9.232 33.037l19.48 33.741c6.728 11.653 21.721 15.499 33.227 8.523L216 325.282l-3.475 162.204C212.237 500.939 223.064 512 236.52 512h38.961c13.456 0 24.283-11.061 23.995-24.514L296 325.282l138.735 84.111c11.506 6.976 26.499 3.13 33.227-8.523l19.48-33.741c6.728-11.653 2.563-26.559-9.232-33.036z"></path></svg></sup></h3><div class="course-section-content-wrapper">Second cycle</div><h3>Supplementary information </h3><div class="course-section-content-wrapper"><p>No teaching at the course. You can read all the course DD2463,&#160;DD2464, DD2465 and DD2466.<br />The course can be read whenever you wish during the school year. You can read the course in Swedish or English.</p><p>In this course, the EECS code of honor applies, see:<br />http://www.kth.se/en/eecs/utbildning/hederskodex</p></div></div></section></main></div></div>
+
+<!---->
+    </div>
+  </div>
+  <!--indexOff: all-->
+  <!-- add "scroll-to-top" button when scrolled down -->
+  <div id="back-to-top" role="link" aria-label="To page top"></div>
+  <footer class="kth-footer student-web">
+      <div class="kth-footer__content">
+          
+  
+  
+  
+  
+    <div class="columnSplitterWrapper" data-cid="1.1066523" lang="en">
+      
+      <div class="columnSplitter  using4Columns ">
+        <div class="col c1">
+          
+  
+  
+  
+  
+    <div class="block list links" data-cid="1.1066538" lang="en">
+      <h2>Student web</h2>
+      
+      <ul>
+        <li><a href="/en/student/studier">Studies</a></li>
+        <li><a href="/en/student/stod">Support and guidance</a></li>
+        <li><a href="/en/student/it">IT and digital services</a></li>
+        <li><a href="/en/student/kontakt">Contact</a></li>
+      </ul>
+    </div>
+  
+  
+  
+        </div>
+        <div class="col c2">
+          
+  
+  
+  
+  
+    <div class="block list links" data-cid="1.1066542" lang="en">
+      <h2>Services</h2>
+      
+      <ul>
+        <li><a href="/en/student/studier/schema">Schedule</a></li>
+        <li><a href="https://canvas.kth.se/">Canvas</a></li>
+        <li><a href="http://webmail.kth.se">Webmail</a></li>
+        <li><a href="/en/student/it/studenttjanster/personligamenyn">Personal menu</a></li>
+        <li><a href="https://www.student.ladok.se/student/app/studentwebb">Ladok for students</a></li>
+      </ul>
+    </div>
+  
+  
+  
+        </div>
+        <div class="col c3">
+          
+  
+  
+  
+  
+    <div class="block list links" data-cid="1.1066545" lang="en">
+      <h2>Contact</h2>
+      
+      <ul>
+        <li><a href="/en/student/kontakt/kontaktuppgifter/kontakta-utbildningsprogram-1.1170401">Contact programme</a></li>
+        <li><a href="/en/student/kontakt/kontaktuppgifter/kontakta-kurs-1.1171899">Contact course</a></li>
+        <li><a href="/en/student/it/contact/contact-kth-it-support-1.642185">IT-support</a></li>
+        <li><a href="/en/student/kontakt/campus/kth-entre/kth-entre-1.575635">KTH Entré</a></li>
+        <li><a href="/en/student/kontakt/campus/kth-biblioteket-1.2479">KTH Library</a></li>
+      </ul>
+    </div>
+  
+  
+  
+        </div>
+        <div class="col c4">
+          
+  
+  
+  
+  
+    <article class="block teaser top white" data-cid="1.1083702" lang="en">
+      
+      <div class="teaserBody   ">
+        
+        
+        <div class="lead">
+          
+          
+        
+          
+          <p><strong>KTH Royal Institute of Technology</strong><br><em>SE-100 44 Stockholm<br>
+     Sweden<br>
+     +46 8 790 60 00</em><br><em>
+        
+      
+        
+          
+  
+  
+  
+  
+    <a class="block link" data-cid="1.1083703" lang="en" href="mailto:info@kth.se">info@kth.se</a>
+  
+  
+  
+          
+        
+      
+        
+          
+          </em></p>
+  <p>
+        
+      
+        
+          
+  
+  
+  
+  
+    <a class="block link" data-cid="1.1421866" lang="en" href="https://www.instagram.com/kthstudent">📷 @KTHstudent on Instagram</a>
+  
+  
+  
+          
+        
+      
+        
+          
+          </p>
+        
+      
+        </div>
+        
+      </div>
+    </article>
+  
+  
+  
+        </div>
+      </div>
+    </div>
+  
+  
+  
+      </div>
+  </footer>
+  <!--indexOn: all-->  <script src="/student/kurser/kurs/static/app.js?v=2.0.0-20261216.1_3e3b70ab6d7b580a952d7b61611e34edf78a5fe5"></script>
+</body>
+
+</html>

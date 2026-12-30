@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+
+<!-- prev doctype HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+            "http://www.w3.org/TR/html4/loose.dtd" -->
+
+<!-- begin HTML header.php -->
+<html>
+<head>
+<!-- begin config.php -->
+
+<!-- begin common.php -->
+<!-- end common.php -->
+
+<!-- end config.php -->
+
+<!-- begin metadata.php -->
+<!-- base tag not set up -->
+<link rel="stylesheet" type="text/css" href="/~cs3231/style.css">
+<link rel="shortcut icon" href="/~cs3231/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="Keywords" content="course University New South Wales UNSW Computer Science Engineering"> 
+<meta name="Author" content="Kevin Elphinstone & Cameron Stone">
+<meta name="resource-type" content="document">
+<meta name="language" content="en">
+<meta name="Description" content="COMP3231 Introductory level operating systems course (third year)">
+<meta name="resource-type" content="document">
+<meta name="language" content="en">
+<!-- end metadata.php -->
+
+<title>Course Introduction : COMP3231/9201/3891/9283 Operating Systems 2026/T2</title>
+</head>
+<body>
+<header id="pageHeader">
+  <table width="100%">
+    <tr>
+      <td align="left"><img src="/~cs3231/images/unsw_0.png" alt="[UNSW]" height="75"></td>
+      <td class="top">
+COMP3231/9201/3891/9283 Operating Systems 2026/T2      </td>
+    </tr>
+  </table>
+</header>
+
+<!-- begin nav.php -->
+
+<nav id="mainNav">
+  <ul>
+<!-- begin menuparse.php -->
+<li><span class="menusection">Administration</span><ul>
+<li><a href="/~cs3231/notices.php">Welcome Notices</a></li>
+<li><a href="/~cs3231/intro.php">Course Intro</a></li>
+<li><a href="/~cs3231/surveys.php">Survey Results!!</a></li>
+<li><span class="menusection">Timetables</span><ul>
+<li><a href="http://www.timetable.unsw.edu.au/current/COMP3231.html">COMP3231 Timetable</a></li>
+<li><a href="http://www.timetable.unsw.edu.au/current/COMP3891.html">COMP3891 Timetable</a></li>
+<li><a href="http://www.timetable.unsw.edu.au/current/COMP9201.html">COMP9201 Timetable</a></li>
+<li><a href="http://www.timetable.unsw.edu.au/current/COMP9283.html">COMP9283 Timetable</a></li>
+<li><a href="https://www.cse.unsw.edu.au/~give/Admindata/26T2/COMP3231_timetable.html">Tutorial Timetable</a></li>
+</ul></li>
+</ul></li>
+<li><span class="menusection">Courseware</span><ul>
+<li><a href="/~cs3231/lectures.php">Lectures</a></li>
+<li><a href="https://moodle.telt.unsw.edu.au/course/view.php?id=99804"> Moodle (for Echo360) </a></li>
+<li><a href="/~cs3231/tutorials.php">Tutorials</a></li>
+<li><a href="/~cs3231/extlectures.php">Extended Lectures</a></li>
+</ul></li>
+<li><span class="menusection">Support</span><ul>
+<li><a href="https://discourse01.cse.unsw.edu.au/26T2/COMP3231">Discourse Forums</a></li>
+<li><a href="/~cs3231/26T2/faqs/discourse.php">Info about Discourse</a></li>
+</ul></li>
+<li><span class="menusection">Assignments</span><ul>
+<li><a href="/~cs3231/26T2/assignments/warmup/">Assignment 0 Warm-up</a></li>
+<li><a href="/~cs3231/26T2/assignments/asst1/">Assignment 1</a></li>
+<li><a href="/~cs3231/26T2/assignments/asst2/">Assignment 2</a></li>
+<li><a href="/~cs3231/26T2/assignments/asst3/">Assignment 3</a></li>
+<li><a href="https://ccws02.cse.unsw.edu.au/~cs3231/groups/index.php">Group Nomination</a></li>
+<li><a href="https://wiki.cse.unsw.edu.au/cs3231cgi/Setup/Submission"> Submission Guide</a></li>
+</ul></li>
+<li><span class="menusection">Exam</span><ul>
+<li><a href="https://wiki.cse.unsw.edu.au/cs3231cgi/Exam/Sample%20Exam%20Questions">Sample Questions and Answers</a></li>
+<li><a href="https://moodle.telt.unsw.edu.au/course/view.php?id=99804"> Inspera SEB demo via Moodle </a></li>
+<li><a href="https://moodle.telt.unsw.edu.au/course/view.php?id=99804"> Inspera Content Vote via Moodle </a></li>
+</ul></li>
+<li><span class="menusection">Resources</span><ul>
+<li><span class="menusection">Books</span><ul>
+<li><a href="/~cs3231/intro.php#texts">Textbook and Recommended Books</a></li>
+</ul></li>
+<li><span class="menusection">OS/161</span><ul>
+<li><a href="/~cs3231/os161/index.php">General</a></li>
+<li><a href="/~cs3231/os161/man/index.html">Man Pages</a></li>
+<li><a href="http://os161.eecs.harvard.edu/documentation/sys161-2.0.8/">Sys161 Pages</a></li>
+</ul></li>
+<li><span class="menusection">C coding</span><ul>
+<li><a href="/~cs3231/doc/C-Info-Sheet.pdf">Info Sheet</a></li>
+</ul></li>
+<li><span class="menusection">Debugging</span><ul>
+<li><a href="https://www.cse.unsw.edu.au/~learn/debugging/">Learn Debugging</a></li>
+</ul></li>
+<li><span class="menusection">General</span><ul>
+<li><a href="/~cs3231/doc/hardware.php">"Hardware" Guide</a></li>
+<li><a href="/~cs3231/doc/R3000.pdf">R3000 Reference Manual</a></li>
+<li><a href="/~cs3231/doc/birrel89introduction.pdf">Intro. to Prog. Threads</a></li>
+</ul></li>
+</ul></li>
+<li><span class="menusection">Staff</span><ul>
+<li><a href="https://www.unsw.edu.au/staff/thomas-sewell">Thomas Sewell (LiC)</a></li>
+<li><a href="https://www.unsw.edu.au/staff/gernot-heiser">Gernot Heiser (Extended Lectures)</a></li>
+<li><a href="/~cs3231/intro.php">Michael Mospan (Admin)</a></li>
+<li><a href="/~cs3231/intro.php">Ivan Velickovic (Admin)</a></li>
+<li><a href="/~cs3231/intro.php">Szymon Duchniewicz (Admin)</a></li>
+</ul></li>
+<li><span class="menusection">Grievances</span><ul>
+<li><a href="http://www.cse.unsw.edu.au/~stureps/">Student Reps</a></li>
+</ul></li>
+<li><span class="menusection">Previous years</span><ul>
+<li><a href="/~cs3231/index.php?session=25T2">2025 T2</a></li>
+<li><a href="/~cs3231/index.php?session=24T1">2024 T1</a></li>
+<li><a href="/~cs3231/index.php?session=23T1">2023 T1</a></li>
+<li><a href="/~cs3231/index.php?session=22T1">2022 T1</a></li>
+<li><a href="/~cs3231/index.php?session=21T1">2021 T1</a></li>
+<li><a href="/~cs3231/index.php?session=20T2">2020 T2</a></li>
+<li><a href="/~cs3231/index.php?session=20T1">2020 T1</a></li>
+<li><a href="/~cs3231/index.php?session=19T1">2019 T1</a></li>
+<li><a href="/~cs3231/index.php?session=18s1">2018 S1</a></li>
+<li><a href="/~cs3231/index.php?session=17s1">2017 S1</a></li>
+<li><a href="/~cs3231/index.php?session=16s1">2016 S1</a></li>
+<li><a href="/~cs3231/index.php?session=15s1">2015 S1</a></li>
+<li><a href="/~cs3231/index.php?session=14s1">2014 S1</a></li>
+<li><a href="/~cs3231/index.php?session=13s1">2013 S1</a></li>
+<li><a href="/~cs3231/index.php?session=12s1">2012 S1</a></li>
+<li><a href="/~cs3231/index.php?session=11s1">2011 S1</a></li>
+<li><a href="/~cs3231/index.php?session=10s1">2010 S1</a></li>
+<li><a href="/~cs3231/index.php?session=09s1">2009 S1</a></li>
+<li><a href="/~cs3231/index.php?session=08s1">2008 S1</a></li>
+<li><a href="/~cs3231/index.php?session=07s1">2007 S1</a></li>
+<li><a href="/~cs3231/index.php?session=06s1">2006 S1</a></li>
+<li><a href="/~cs3231/index.php?session=05s2">2005 S2</a></li>
+<li><a href="/~cs3231/index.php?session=05s1">2005 S1</a></li>
+<li><a href="/~cs3231/index.php?session=04s2">2004 S2</a></li>
+<li><a href="/~cs3231/index.php?session=04s1">2004 S1</a></li>
+</ul></li>
+<!-- end menuparse.php -->
+ </ul>
+</nav>
+
+<!-- end nav.php -->
+
+<article id="mainArticle">
+  <h2 class="title">Course Introduction</h2>
+
+<!-- end header.php -->
+
+This is an overview of the approach to the course. The official course outline
+can be viewed using the <a href="https://www.unsw.edu.au/course-outlines">
+UNSW course outline finder </a>. This intro covers similar issues informally.
+
+<h1>Course Staff</h1>
+  <table border="1">
+    <tbody>
+      <tr align="center">
+        <th>Name</th>
+        <th>Function</th>
+        <th>Contact</th>
+      </tr>
+      <tr align="left">
+        <td> Thomas Sewell </td>
+        <td>Lecturer in Charge</td>
+        <td>cs3231@cse.unsw.edu.au</td>
+      </tr>
+      <tr align="left">
+        <td> Gernot Heiser </td>
+        <td>Lecturer for Extended OS</td>
+        <td>cs3231@cse.unsw.edu.au</td>
+      </tr>
+      <tr>
+        <td>Michael Mospan</td>
+        <td>Course Admin</td>
+        <td>cs3231@cse.unsw.edu.au</td>
+      </tr>
+      <tr>
+        <td>Ivan Velickovic</td>
+        <td>Course Admin</td>
+        <td>cs3231@cse.unsw.edu.au</td>
+      </tr>
+      <tr>
+        <td>Szymon Duchniewicz</td>
+        <td>Course Admin</td>
+        <td>cs3231@cse.unsw.edu.au</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <p>Note: Please use the forum to ask questions when possible, unless the issue
+    is sufficiently personal that it shouldn't be visible to all students or all tutors.
+    This is so that answers
+    can benefit others. Personal emails can be sent to the class account 
+    <a href="mailto:cs3231@cse.unsw.edu.au">cs3231@cse.unsw.edu.au</a> which
+    is read by all the lecturing and admin staff.</p>
+
+<h1>Course Information</h1>
+    
+  <h4>Units of Credit: 6</h4>
+  <h4>Course Delivery</h4>
+    
+    <p> COMP3231/9201/3891/9283 are taught in parallel. The lectures are
+        common for all courses. </p>
+    
+        
+      <p> For students doing Extended Operating Systems (COMP3891/9283), your
+        tutorial is an advanced tutorial where lecture topics are covered in
+        extended depth, and new topics are introduced and discussed. </p>
+    
+      
+<h2> Course Aims</h2>
+  
+  <p> Operating systems are an essential part of computer systems, a course on
+    operating systems is an essential part of any computer science or computer
+    engineering program. This course exposes students to the essential
+    concepts and issues that underlie operating systems and their design. </p>
+  
+  <p> In general terms, the course aims to educate students in the basic
+    concepts and components of operating systems, the relevant characteristics
+    of hardware, and the trade-offs between conflicting objectives faced by
+    the operating systems in efficiently supporting a wide range of
+    applications. </p>
+  
+  <p>This course provides an understanding of the underlying
+    operating systems which students have implicitly relied upon
+    when developing applications in the foundational courses within
+    Computer Science and Engineering. The knowledge gained will
+    continue to be relevant in future careers when developing
+    systems and applications.  The course also builds upon
+    COMP2121/9032 <em>Microprocessors and Interfacing</em> by
+    illustrating how more complex software systems are supported on
+    microprocessor-based systems.</p>
+
+<h2>Specific Aims and Outcomes</h2>
+
+  <h4>Technical</h4>
+  
+  <p> Understand the key concepts and mechanisms of modern
+    operating systems: </p>
+  <ul>
+    <li> processes and process management, including threads and concurrency        management,</li>
+    <li> physical and virtual memory management techniques , </li>
+    <li> on-line storage methods (file systems), </li>
+    <!--li> security and protection (optional), </li-->
+  </ul>
+  
+  <h4>Educational</h4>
+
+  <p> Understand the reasons why operating systems are built the
+    way they are, and what the implications and lessons are for other software
+    systems. Specific learning objectives are: </p>
+  <ul>
+    <li> appreciation of design trade-offs and design decisions and their
+      dependence on the target environment; </li>
+    <!--li>appreciation of the distinction between mechanisms and policies, and
+      why this is important; </li-->
+    <li> exposure to low-level code; </li>
+    <li> exposure to current trends in operating systems research and
+      development. </li>
+  </ul>
+  
+  <h4>Professional</h4>
+
+  <p> The tutorial format gives students the opportunity to present
+    and discuss course content to an audience of their peers. Furthermore, the whole course encourages
+    critical examination and analysis of "standard" solutions. </p>
+  
+  <p> The assignments give students an opportunity to develop the skills required
+    to work as a team on a technical project, and the opportunity to work with
+    a substantial body. </p>
+    
+<h2>Teaching Approach</h2>
+
+  <p> Our approach to teaching operating systems is</p>
+    
+  <ul>
+    <li> introducing operating system theory in the lecture component of the
+      course, including case studies of real systems </li>
+    <li> actively engaging students in the practical application of that
+      theory through challenging assignments, including assessment and
+      feedback on their efforts.</li>
+    <li> We also seek engagement of students by encouraging dialogue between
+      staff and students both in lectures and tutorials to re-enforce concepts
+      being taught. </li>
+    <li> Students also are encouraged to learn collaboratively through group
+      assignments, which also hones their skills as "team players" for future
+      entry into the workforce.</li>
+  </ul>
+
+<h2>Course Development</h2>
+
+  <p> We strive to continually improve this course by actively seeking feedback
+    both during session, and via various evaluation surveys (CATEI and my own)
+    at the end of the course. The results of surveys and any feedback are
+    taken seriously and are actively used as input to further improvements in
+    the course. See the <a href="surveys.php">survey archive</a>
+    for what students thought about the course, and how the course is evolving
+    based on their feedback.</p>
+    
+<h2>Prerequisites and Assumed Knowledge</h2>
+
+  <h3>Technical Knowledge</h3>
+  
+  <p> It is assumed that an enroled student is familiar with the organisation of a
+    general-purpose computer (in particular, CPU, memory, bus, registers,
+    machine instructions, interrupts/exceptions). </p>
+
+  <p><font color="#ff0000">Students are assumed to be competent using the C
+    programming language. More specifically, students should understand
+    pointers, function pointers, memory allocation (<tt>malloc()</tt>), and
+    be comfortable navigating around an existing code base. They should be confident implementing data structures and algorithms, and able to debug their implementation.</font> </p>
+
+  <p> Students are assumed to be familiar with the <tt>git</tt> revision control system or capable of learning the basics quickly.</p>
+
+  <h3>Course Prerequisites</h3>
+    
+  <ul>
+        
+        <li>COMP3231:
+        
+          <ul>
+            <li>        
+              <p>COMP2521 or COMP1927</p>
+              <p>These are the foundational data struture and
+                algorithms courses.  You should be able to implement
+                standard data structures and algorithms such as trees,
+                hashing, heaps, sorting, etc... </p>
+            </li>
+          
+            <li>
+              <p>COMP2121 or ELEC2142 or COMP1521 or DPST1092</p>
+              <p> These are microprocessor programming courses or
+                systems programming courses. We expect you to be
+                comfortable with low-level microprocessor-based
+                hardware, registers, interrupts, memory, devices, and
+                programming in assembler.</p>
+            </li>
+          </ul>
+        </li>
+    
+          
+        <li>COMP9201:
+          <ul>
+            <li> COMP9024 Data Structures and Algorithms</li>
+            <li> COMP9032 Microprocessors and Interfacing</li>
+          </ul>
+        </li>
+    
+        
+        <li>COMP3891:
+          <ul>
+            <li> As for COMP3231. Additionally, we would expect students enrolled
+              in Extended OS would have achieved a WAM of at least 75.</li>
+          </ul>
+        </li>
+    
+          
+        <li>COMP9283:
+          <ul>
+            <li> As for COMP9201. Additionally, we would expect students enrolled
+              in Extended OS would have achieved a WAM of at least 75.</li>
+          </ul>
+        </li>
+      </ul>
+  
+  <h3>Course Exclusions</h3>
+    
+  <p>Enroling in one of the following courses excludes you from enrolling in any of the other three courses.</p>
+
+  <ul>
+    <li> COMP3231 Operating Systems </li>
+    <li> COMP3891 Extended Operating Systems </li>
+    <li> COMP9201 Operating Systems </li>
+    <li> COMP9283 Extended Operating Systems </li>
+  </ul>
+  
+  
+  <h2>Course Components</h2>
+    
+  <p>Broadly, the course consists of lectures, tutorials, assignments, and a
+    final exam.</p>
+
+    <h3>Lectures</h3>
+    
+      <p> The lecture delivery (4 hours per week) and material covered
+        is common for all operating system students, independent of
+        the course code enrolled under.</p>
+
+      <p> Lectures will cover roughly the following topics (although
+      not in this order):</p>
+    
+      <ul>
+        <li><strong>Introduction and Overview</strong>
+          <ul>
+            <li>Introduction to operating systems, computer systems
+              structures, operating system structures</li>
+          </ul>
+        </li>
+        <li><strong>Threads</strong>
+          <ul>
+            <li>execution abstraction, state, context, preemption,
+              scheduling, synchronisation, deadlocks</li>
+          </ul>
+        </li>
+        <li><strong>Process Management</strong>
+          <ul>
+            <li> resources, address spaces, multi-threading </li>
+          </ul>
+        </li>
+        <li><strong>Storage Management</strong>
+          <ul>
+            <li> memory management, virtual memory, file systems</li>
+          </ul>
+        </li>
+        <li><strong>Case Studies</strong>
+          <ul>
+            <li> drawn from UNIX, Linux, Windows and OS/161 will be
+            used throughout the course.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <p>A detailed list of lecture topics and the slides used for the lectures will
+      be posted on the course website as session progresses.</p>
+
+    <h3>Tutorials</h3>
+
+      <p> Tutorials start in Week Two. Part of the allocated tutorial time will be
+        devoted towards solving problems and discussing solutions related to
+        lecture topics. The remaining time will be used to discuss topics
+        relevant to assignments.</p>
+      
+      <!--p> Students will be required to present tutorial problems under the
+        guidance of the tutor.</p-->
+    
+       <p>
+      For students doing Extended Operating Systems (COMP3891/9283), the tutorial
+      is an advanced tutorial where lecture topics are covered in extended depth,
+      and new topics are introduced and discussed.</p>
+       
+
+      <!-- <P> <h4><A NAME="Remedial">Remedial C Lecture</A></h4> <P> We
+      will use two hours of the Week 1 lecture for a remedial lecture     for students who are not very confident with the C     language. Attendance is highly recommended if you have no or very     little practical C experience, while students familiar with C are     encouraged to spend the time otherwise. We will also offer     voluntary C exercises which students can submit and get     (automatically) marked. The exercises and solutions to them will     be discussed in the tutorials of Week 2. -->
+
+    <h3>Assignments</h3>
+
+    <p>There will be three main assignments plus a warm up assignment
+    to encourage you to set up you development environment - ASST0 -
+    ASST3. They are due approximately in weeks 2, 4, 7 and 10. Note
+    that the ASST0 assignment is a really trivial familiarisation
+    exercise, and should not be used to judge the difficulty of the
+    other assignments. ASST0 and ASST1 are completed as individuals,
+    ASST2 and ASST3 are done in groups of two. </p>
+    
+    <p>Assignments will use the OS/161 educational operating system
+    running on a simulated MIPS R3000 computer called System/161. Both
+    the operating system and the simulator were developed at by
+    the <a href="http://www.eecs.harvard.edu/%7Esyrah/index.shtml">Systems
+    Research at Harvard</a> group. The simulator is relatively
+    platform independent. Assignment solutions in C code will be
+    submitted as git repositories. Details will be released in due
+    course.</p>
+
+    <p> The assignments have <em>advanced</em> components which
+      provide a significantly higher level of challenge than the
+      standard assignments (which most students find fairly
+      challenging already). We want students to do the advanced
+      assignments for the challenge rather than the marks, therefore
+      the opportunity to earn marks is intentionally kept small
+      compared to the amount of extra work required.  The marks are
+      limited to 10% of the class mark component of the course, see
+      the Assessment section below for details. </p>
+    
+      <!--?php if (preg_match(".*3891.*",COURSE_CODE)) { ?> </p>
+    <p>Students enrolled Extended Operating Systems (COMP3891/9283) are required
+      to attempt an explicit subset of the advanced assignment components, and marks awarded form part
+      of their assessment. </p>
+      -->
+    
+    <!-- p> In order to minimise cheating ,we attempt to not re-run unmodified
+assignments from earlier years. This implies that there are some newassignment specifications. Even though we will not release thespecifications until we have a prototype solution, this does notguarantee that there are no problems with the specification. In orderto minimise the impact of specification problems to average studentswe will offer 5% bonus marks to students solving the assignment within48 hours of release. Such submissions will have to be demonstrated anddiscussed with a tutor. This procedure should then help to iron out
+all problems with the spec before most students start on theassignment. These bonus marks can be used to make up lost marks in thesame or other assignments (and are in addition to the early submissionbonus below). </p -->
+
+    <p> Students have, unfortunately, a tendency to underestimate the time
+      required to do the assignments. Experience from the last few years shows
+      that the assignments in this course are considered challenging, and they
+      consume a fair amount of time. It is important to start early. If you
+      start on them on the weekend before the deadline you'll almost certainly
+      miss the deadline. As a tip, the majority of the assignment is learning
+      how to solve the problem (approx. 75% of the effort). The programming
+      component is actually the minority of the work required (approx 25%).</p>
+
+    <p> Penalty for late submission of assignments will be <font color="#ff0000">5%
+        (of the worth of the assignment) subtracted from the raw mark per day of
+        being late. In other words, earned marks will be lost.</font> For
+      example, assume an assignment worth 25 marks is marked as 20, but had been
+      submitted two days late. <em>The late penalty will be 2 marks, resulting
+        in a mark of <font color="#ff0000">18</font> being awarded.</em> <b>No
+        assignments will be accepted later than 5 days after the deadline.</b>
+      The late penalty is purposely lenient due to the tendency of students to
+      underestimate the work required.</p>
+
+    <ul style="color: #ff0000">
+      <li> Group Assignments will be marked as a group, i.e. groups of one will be
+        marked the same as groups of two (or three or four, if that were to be
+        permitted).</li>
+      <li> All group members are expected to contribute equally to
+        EACH group assignment.. In submitting an assignment, the group is
+        agreeing that all members have contributed equally unless we
+        receive an agreed-to statement from all group members
+        identifying differing levels of contribution.</li>
+      <li> Submissions are required to have significant contributions
+      attributable to each individual group member that can be
+      verified using the revision control system.</li>
+    </ul>
+   
+    <h3>Mid-Session Quiz</h3>
+
+    <p> There will be <b>no</b> mid-session quiz. </p>
+    
+    <h3>Final Exam</h3>
+    <p> A two hour written final examination will be conducted. Note: Extended
+      and normal OS have different exams with approximately 80% common content.
+    </p>
+
+    <h3>Supplementary assessments</h3>
+    <p> Supplementary exams will only be awarded in well justified and
+    documented cases of illness or misadventure, in accordance with
+    School policy for <em>Special Consideration</em>, <b>not</b> as a
+    second chance for poorly performing students. In particular, it is
+    unlikely that a supplementary will be awarded to students who have
+    actually sat the proper exam. <b>Make up your mind whether or not
+    you are sick before attempting the exam!</b> </p>
+    
+    <h2>Assessment</h2>
+    <p>The final assessment is based on a "class mark" (C) and a final
+      exam (E).  The class mark is based on the assignment work and
+      any bonuses accrued during the semester.</p>
+
+      <p> The class mark (C) is formed as
+          follows:<span style="font-family: monospace;"> (
+          asst1 + asst2 + asst3) + min(10, adv_bonus)</span></p>
+     
+    <p>As described above, any early bonuses contribute to the applicable
+      individual assignment (which is capped at max marks for that assignment).
+    </p>
+    <p>(Note that the class mark is capped at 100, irrespective of how many
+      bonus marks you have accumulated.) The exam will be the second component
+      of the final assessment. The final mark is the weighted average of the
+      exam and class components. A 50% average is required to pass the course.
+      In addition, a "hurdle" mark of 40% on the
+      exam is required to pass the course. </p>
+
+    
+    <p> We reserve the right to moderate mark components of the individual
+      courses (COMP3231/9201/3891/9283) separately where appropriate. </p>
+   
+
+    <h2>
+      Academic Honesty and Plagiarism
+    </h2>
+    <p>
+      UNSW has an ongoing commitment to fostering a culture of learning
+      informed by academic integrity. All UNSW staff and students have a
+      responsibility to adhere to this principle of academic
+      integrity. Plagiarism undermines academic integrity and is not
+      tolerated at UNSW. Plagiarism at UNSW is defined as using the words
+      or ideas of others and passing them off as your own.
+    </p>
+    <p>
+      If you haven't done so yet, please take the time to read the full text of
+    </p>
+    <ul>
+      <li>
+	<a href="https://student.unsw.edu.au/plagiarism">
+	  UNSW's policy regarding academic honesty and plagiarism
+	</a>
+      </li>
+    </ul>
+    <p>
+      The pages below describe the policies and procedures in more detail:
+    </p>
+    <ul>
+      <li>
+	<a href="https://www.gs.unsw.edu.au/policy/documents/studentcodepolicy.pdf">
+	  Student Code Policy
+	</a>
+      </li>
+      <li>
+	<a href="https://www.gs.unsw.edu.au/policy/documents/plagiarismpolicy.pdf">
+	  Plagiarism Policy Statement
+	</a>
+      </li>
+      <li>
+	<a href="https://www.gs.unsw.edu.au/policy/documents/plagiarismprocedure.pdf">
+	  Plagiarism Procedure
+	</a>
+      </li>
+      <li>
+	<a href="https://www.gs.unsw.edu.au/policy/documents/studentmisconductprocedures.pdf">
+	  Student Misconduct Procedure
+	</a>
+      </li>
+    </ul>
+    <h2 id=texts>Text and Reference Books</h2>
+    
+    <h3><a name="SECTION00051000000000000000">Textbook</a></h3>
+    <p></p>
+    <ul>
+      <li> A. Tannenbaum and H. Bos, <em>Modern Operating Systems</em>, 4<sup>th</sup>
+        ed.</li>
+    </ul>
+    <h3><a name="SECTION00052000000000000000">Reference Books</a></h3>
+    <p>For Operating Systems: </p>
+    <ul>
+      <li> A. Silberschatz, P.B. Galvin and Greg Gagne, <em>Operating System
+          Concepts</em>, 7<sup>th</sup> ed. (2004) </li>
+      <li>William Stallings, <em>Operating Systems: Internals and Design
+          Principles,</em> 5<sup>th</sup> edition, 2005, Prentice Hall. </li>
+      <li> A. Tannenbaum, A. Woodhull, <em>Operating Systems--Design and
+          Implementation</em>,3<sup>rd</sup> ed., Prentice Hall, 2006 </li>
+      <li> John O'Gorman, <em>Operating Systems</em>, MacMillan, 2000 </li>
+      <li> Uresh Vahalla, <em>UNIX Internals: The New Frontiers</em>, Prentice
+        Hall, 1996 </li>
+    </ul>
+    For the C language:
+    <ul>
+      <li>B Kernighan and D. Ritchie, <em>The C Programming Language</em>, 2<sup>nd</sup>
+        ed, Prentice Hall. </li>
+      <li>S. Harbison and G. Steele, <em>C: A Reference Manual</em>, Prentice
+        Hall. </li>
+    </ul>
+    <p>Copies of lecture slides and other information can be found under the
+      course's WWW home page at URL <a name="tex2html6" href="http://www.cse.unsw.edu.au/%7Ecs3231/">http://www.cse.unsw.edu.au/~cs3231/</a>.
+    </p>
+    <p> </p>
+    <!-- Please direct COMP3231/9201/3891/9283-related questions to the <a
+href="mailto:cs3231@cse.unsw.edu.au">class account</a>, not theindividual academics or tutors. We will endeavour to provide reasonably quickresponse for questions mailed to <ahref="mailto:cs3231@cse.unsw.edu.au">cs3231</a>, and reserve the rightto ignore questions mailed to individuals. Furthermore, in order to beable to maximise the support for relevant questions we need to minimisethe time wasted on dealing with repeated questions. Therefore,questions which have already been answered in a relevant FAQ will be
+ignored.--><!-- end intro.html -->
+ 
+
+<!-- begin footer.php -->
+</article>
+<footer id="pageFooter">
+<p class="modified">Page last modified: 1:18pm on Tuesday, 30th of June, 2026 UTC</p><p>CRICOS Provider Number: 00098G</p>
+</footer>
+</body>
+</html>
+<!-- end footer.php -->

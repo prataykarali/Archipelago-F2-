@@ -1,0 +1,13 @@
+filename,institution,format,extracted_explicit_prose,true_mandatory_explicit_prereqs,valid_extracted_explicit_prereqs,notes
+pomona_cs181ca.html,Pomona College,HTML,1,1,1,CS105 correct
+queensu_cisc271.html,Queen's University,HTML,4,3,0,101/121 is one either-or slot; other 3 are junk (Bibliography, truncated fragments)
+uottawa_csi3140.html,University of Ottawa,HTML,2,2,2,both clean
+swarthmore_cs31.html,Swarthmore College,HTML,2,1,1,003 is a broken head string
+unsw_comp3231.html,UNSW Sydney,HTML,7,2,0,missed 9024 and 9032; extracted cross-list sibling 9201/3891 and a WAM token
+kth_dd2466.html,KTH Royal Institute of Technology,HTML,0,0,0,nothing in source
+vt_cs4114.pdf,Virginia Tech,PDF,2,1,0,same requirement split across two edges
+uh_nlp_ugrad.pdf,University of Houston,PDF,3,1,1,2436 ok; 004 duplicate name-only; 021 "COURSE ELECTION" is not a course
+unl_csce475.pdf,University of Nebraska-Lincoln,PDF,1,1,1,ok
+drexel_cs380.pdf,Drexel University,PDF,2,2,1,"008 is the ""Min Grade"" token; CS 270 never extracted"
+mines_csci561.pdf,Colorado School of Mines,PDF,1,1,1,ok
+lehigh_cse327.pdf,Lehigh University,PDF,0,0,0,
