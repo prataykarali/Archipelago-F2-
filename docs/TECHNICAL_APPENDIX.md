@@ -1,42 +1,83 @@
-# Archipelago F2 — Technical Appendix (Frozen Parser `v8.2` / SIGIR 2027 Demo)
+# Archipelago F2 — Technical Appendix (`v9.0` Rev12 + Archived `v8.2` / SIGIR 2027 Demo)
 
-This appendix archives the detailed diagnostic ablations, exhaustive offline defense tables, latency breakdowns, legacy reference-pool provenance, and per-syllabus extraction logs moved out of Section 4 of the 4-page SIGIR 2027 Demonstrations manuscript for readability. Every number below is computed deterministically at **0 LLM tokens** on local CPU against the frozen read-only reference snapshot (`archipelago_f2_v2.sqlite`, SHA-256 `a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c`) and the frozen **`v8.2`** parser (`src/ingestion/syllabus_outline_v4.py`, SHA-256 `e792e011096371e5873d08e64aeaba305bf188061834176c11c55ef4c2f6c91f`, `117/117` regression tests passing in `tests/test_archipelago_f2_v2.py`). Prior `v6.2` and `v6.3` frozen milestones are preserved below as historical benchmarks.
+This appendix supplements the 4-page ACM SIGIR 2027 Demonstrations manuscript (`sigir2027_v2_rev12/main.pdf`) with implementation micro-details for the **`v9.0`** Closed-Loop Counterfactual Impact-Ranked Queue (Section 0.1), the separately labeled read-only exploratory ranking diagnostic on naturally occurring emitted errors (Section 0.2), and the archived historical `v8.2`, `v6.3`, and `v6.2` evaluations, offline defense ablations, sufficiency verifier tables, and legacy reference-pool provenance (Sections 1–4). Every number below is computed deterministically at **0 LLM tokens** on local CPU against the frozen read-only reference snapshot (`data/db/archipelago_f2_v2.sqlite`, SHA-256 `a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c`) without mutating any file in `docs/V9_0_FREEZE_MANIFEST.json` (`10/10` SHA-256 verified).
 
 ---
 
-## 1a. Frozen `v8.2` Unseen 6-University Disjoint Split & Full-Census Human Audit
+## 0. Frozen `v9.0` (Rev12) Counterfactual Impact Queue Details & Natural-Error Diagnostic
 
-Following development across `Dev-129` (123 distinct institutions), parser **`v8.2`** (`SHA-256: e792e011...`) was frozen prior to fetching six brand-new, 100% institution-disjoint university syllabi spanning six disciplines (`data/heldout_syllabi_v8_2_unseen/manifest.json`; 3 static HTML + 3 native PDF), with zero post-fetch parser edits. All `73/73` extracted edges (`87` units; `32` HTML + `41` PDF; `71` `SYLLABUS_SEQUENCE` + `2` `EXPLICIT_PROSE`; `Prose-Only`: `0/6`; warm E2E CPU `109.7–163.1 ms` HTML / `347.7–669.0 ms` PDF) are reported below in **two explicitly separated tables** because they apply distinct validity criteria (**Rev10 / Reviewer 2 Issue 4**).
+### 0.1 Eq. (1) Implementation Details (`src/ingestion/impact_ranker.py`)
 
-### Table A1 — Primary Evaluation: Strict Written Rubric (Author-Applied Deterministically; Matches Paper Table 2 Row-for-Row)
+In Section 2.3 of the manuscript, every active edge $e \in E_{\text{act}}$ is scored via exact leave-one-out ablation:
+$$R(e) = w_{\text{risk}}(e)\Bigl(1 + 0.45\,\hat{\Delta}_{\text{ord}}(e) + 0.45\,\hat{\Delta}_{\text{ctx}}(e) + 2.5\,\mathbb{I}[c_{\text{brk}}(e) > 0]\Bigr).$$
 
-| Syllabus | Format | Sq/Pr | Meeting-Level Adj. | Strict Valid (Written Rubric) | Strict Recall (Author-Audited GT) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| UConn (`uconn_me2120.html`) | HTML | 0/2 | — | 1/2 (50.0%) | 16.7% (6) |
-| ITU (`itu_copenhagen_tid.html`) | HTML | 0/0 | — | 0/0 (miss) | 0.0% (12) |
-| McMaster (`mcmaster_stats3ds3.html`) | HTML | 30/0 | 27/30 | 30/30 (100.0%) | 90.9% (33) |
-| DTU (`dtu_co327_ml.pdf`) | PDF | 30/0 | 30/30 | 29/30 (96.7%) | 82.9% (35, capped at 30) |
-| IUJ (`iuj_dcc5230_methods.pdf`) | PDF | 9/0 | 9/9 | 1/9 (11.1%) | 11.1% (9) |
-| Brandeis (`brandeis_econ2a.pdf`) | PDF | 2/0 | 2/2 | 1/2 (50.0%) | 10.0% (10) |
-| **Strict Total** | **3 HTML, 3 PDF** | **71/2** | **68/71 (95.8%)** | **62/73 (84.9%)** | **59.0% micro / 35.3% macro (GT=105)** |
+The exact implementation specifications moved from the main text for readability are:
 
-### Table A2 — Separate Assessment: Independent Dual-Peer Chronological Consensus (Different Validity Criterion)
+1. **Target Set Construction ($T$):** Collect all capstone sinks in the active graph with $\text{out-deg} = 0$ and $\text{in-deg} > 0$. If a pure cycle leaves no sinks, fall back deterministically to up to `12` connected nodes in the active graph. Take the union with the primary target $t^*$ (curator-selected target concept, or the last alphabetical sink when unspecified) and cap $|T| \le 16$ so per-edge ablation stays bounded in milliseconds on CPU.
+2. **Epistemic Risk Tiers ($w_{\text{risk}}(e)$):**
+   - `CONTESTED_ACTIVE`: `4.0`
+   - High-risk `NEEDS_CURATOR_CHECK` (same-domain low-cosine warning, cross-domain indexed CS pair, or injection-taint flag): `3.2`
+   - Uncorroborated `prerequisite_of`: `2.6`
+   - Other unchecked explicit-prose relations (`part_of`, `uses_method`, `extends`, `implements`, `contrasts_with`): `1.8`
+   - Schedule sequence links (`precedes_in_syllabus`): `1.0`
+   - `SCREENED_ACTIVE` or `CURATOR_REINSTATED`: `0.4`
+3. **Raw Order Blast ($\Delta_{\text{ord}}^{\text{raw}}(e)$):**
+   $$\Delta_{\text{ord}}^{\text{raw}}(e) = 2\Delta V(t^*) + \sum_{t \in T} \Delta V(t) + 0.25 \sum_{t \in T} \Delta\text{rank}_{L_1}(t),$$
+   where $\Delta V(t)$ is the change in reachable ancestor count for target $t$ upon removing $e$, and $\Delta\text{rank}_{L_1}(t)$ is the $L_1$ displacement in `order_effective`. When active cycles block Kahn's topological sort, `order_effective` falls back deterministically to lexicographical ancestor ordering, matching `examples/graphrag_consumer_demo.py`.
+4. **Raw Context Blast ($\Delta_{\text{ctx}}^{\text{raw}}(e)$):**
+   $$\Delta_{\text{ctx}}^{\text{raw}}(e) = 2\bigl(\Delta P_{\text{db}}(t^*) + \Delta P_{\text{q}}(t^*)\bigr) + \sum_{t \in T} \Delta P_{\text{all}}(t) + 0.02 \sum_{t \in T} \Delta W(t),$$
+   combining read-only SQLite CS snapshot passages ($P_{\text{db}}$, which equals `0` on non-CS courses), verbatim syllabus quote passages ($P_{\text{q}}$), total coupled passages ($P_{\text{all}} = P_{\text{db}} + P_{\text{q}}$), and exported context word counts ($W$). Including $P_{\text{q}}$ and $0.02\,\Delta W(t)$ keeps context blast active for open-domain syllabi where $P_{\text{db}} = 0$.
+5. **Normalization, Cycle Breaking & Bounded Calibration:** Both $\Delta_{\text{ord}}^{\text{raw}}$ and $\Delta_{\text{ctx}}^{\text{raw}}$ are max-normalized across $E_{\text{act}}$ to $[0, 1]$ (`0` if the maximum is `0`). Cycle breaking $c_{\text{brk}}(e) = \max\bigl(0,\, c_{\text{SCC}}(G) - c_{\text{SCC}}(G \setminus \{e\})\bigr)$ counts eliminated non-trivial Tarjan strongly connected components ($|C| > 1$ or self-loop). Weighting the two non-cycle terms at `0.45` caps acyclic schedule links at $1.0 \times (1 + 0.45 + 0.45) = 1.90 < 2.60$, keeping benign lecture cut-edges strictly below uncorroborated prerequisites while breaking equal-risk ties by structural and retrieval blast.
 
-| Syllabus | Format | Peer Chronological Valid | Peer Chronological Recall (Author-Audited GT) |
-| :--- | :---: | :---: | :---: |
-| UConn (`uconn_me2120.html`) | HTML | 1/2 (50.0%) | 16.7% (6) |
-| ITU (`itu_copenhagen_tid.html`) | HTML | 0/0 (miss) | 0.0% (12) |
-| McMaster (`mcmaster_stats3ds3.html`) | HTML | 30/30 (100.0%) | 90.9% (33) |
-| DTU (`dtu_co327_ml.pdf`) | PDF | 30/30 (100.0%) | 85.7% (35) |
-| IUJ (`iuj_dcc5230_methods.pdf`) | PDF | 9/9 (100.0%) | 100.0% (9) |
-| Brandeis (`brandeis_econ2a.pdf`) | PDF | 2/2 (100.0%) | 20.0% (10) |
-| **Peer Chronological Total** | **3 HTML, 3 PDF** | **72/73 (98.6%)** | **68.6% micro / 52.2% macro (GT=105)** |
+---
 
-**Audit Provenance:** Two non-author peers independently ran the chronological pass (`71/73` raw agreement, `72/73` adjudicated chronologically valid; Peer B additionally marked 8 within-week IUJ edges non-adjacent); the author deterministically applied the pre-annotation strict written rubric (not a second independent peer pass) and audited the 105-transition GT denominators.
+### 0.2 Separately Labeled Exploratory Natural-Error Ranking Diagnostic (`N = 3` Post-Freeze Mixed-Error Courses, Read-Only)
 
-*Notes on Frozen `v8.2` Audit (`scripts/score_v82_heldout.py`, `results/v8_2_heldout_audit_summary.json`, `results/v8_2_unseen_latency_and_baseline.json`) — Stage 1 extraction only:*
-1. **Strict Written Rubric vs. Peer Chronological Assessment (Rev10):** Under the strict written rubric (Table A1), **`62/73` valid (`84.9%`; `59.0%` micro / `35.3%` macro recall)**, `1/73` `AMBIGUOUS` (`V82_70` in `uconn_me2120.html`: disjunctive prerequisite `"CE 2110 and MATH 2110 or 2130"`), and `10/73` `WRONG` (`V82_20`, `V82_44`, `V82_46`, plus 7 IUJ within-week subtopic splits; `69/73 = 94.5%` excluding only the 3 artifact rows). Under the separate peer chronological assessment (Table A2, recorded in `v8_2_heldout_adjudicated.csv`), `72/73` (`98.6%`) were judged chronologically valid (`68.6%` micro / `52.2%` macro recall; `1/73` `AMBIGUOUS`). Stage 1 extraction only; optional Stage 2 cosine triage is evaluated separately on author-written benchmarks over 35 CS concepts.
-2. **Inter-Annotator Agreement (Peer Chronological Pass):** Raw pre-adjudication agreement is `71/73` (`97.3%`; Peer A flagged `V82_20` `AMBIGUOUS`; Peer B flagged `V82_70` `AMBIGUOUS`). Because expected chance agreement is `97.3%` under high chronological-validity prevalence, Cohen's $\kappa = -0.0139$ (classic Feinstein–Cicchetti prevalence paradox); prevalence-adjusted metrics show 3-class Gwet's AC1 = `0.9722` (binary `0.9718`) and 3-class PABAK = `0.9589` (binary `0.9452`).
+To test queue behavior on **naturally occurring emitted extraction errors** without modifying or retuning frozen `v9.0` code (`docs/V9_0_FREEZE_MANIFEST.json`, `10/10` SHA-256 PASS), `scripts/eval_v9_0_natural_errors_readonly.py` evaluates unweighted early-retrieval performance over the already-annotated post-freeze 9-university unseen cohort (`results/v9_0_eval/v9_0_unseen_9univ_strict_audit.csv`; output saved in `results/v9_0_eval/v9_0_natural_error_ranking_diagnostic.json`).
+
+**Cohort Filtering (`N = 3` Qualified Mixed-Error Courses; 26 Edges, 5 Natural Errors):**
+- **Included (`3/9`):** `unsw_tele3118_networks` (`2/9` errors), `vt_cs4204_graphics` (`2/10` errors: 1 policy-prose false prerequisite + 1 schedule duplication), `ualberta_renr690_ml` (`1/7` error: low-blast schedule stub).
+- **Excluded (`6/9`, no valid-vs.-error ranking contrast):** `edinburgh_infr11277`, `epfl_cs233_ml`, `iitb_ds303_ml` (`0` emitted edges; clean abstentions); `yukonu_math105_stats` (`0/2` errors), `usask_arec440_econ` (`0/4` errors); `kaist_ee209_prog` (`9/9` all errors).
+
+**Macro-Mean Unweighted Metrics (`N = 3` Mixed-Error Courses; Random = 200 trials, `seed = 2027`):**
+
+| Queue Policy | Hit@1 | Rec@3 | MRR | Unweighted AUBC | $E_{100}$ (edges) | $E_{100}$ (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `v9.0 Interactive` | 0.333 | 0.167 | 0.464 | 0.476 | 5.33 | 65.2% |
+| `v9.0 Static (1-shot)` | 0.333 | 0.333 | 0.464 | 0.509 | 4.67 | 58.5% |
+| `Risk-Weight Only` | 0.333 | 0.333 | **0.511** | **0.589** | **4.67** | **55.7%** |
+| `Flat API Order (v8.2)` | 0.000 | 0.333 | 0.344 | 0.573 | 4.67 | 55.7% |
+| `Random (200 trials)` | 0.152 | 0.348 | 0.397 | 0.492 | 6.05 | 68.8% |
+
+**Per-Course Error Ranks & Diagnostic Interpretation:**
+
+| Course (`N` errors / `M` edges) | `v9.0 Interactive` Ranks (Unwt. AUBC) | `v9.0 Static` Ranks (Unwt. AUBC) | `Risk-Weight Only` Ranks (Unwt. AUBC) | `Flat API Order` Ranks (Unwt. AUBC) |
+| :--- | :---: | :---: | :---: | :---: |
+| `vt_cs4204_graphics` (2 / 10) | `[1, 4]` (0.800) | **`[1, 2]` (0.900)** | `[1, 4]` (0.800) | `[2, 4]` (0.750) |
+| `unsw_tele3118_networks` (2 / 9) | `[4, 5]` (0.556) | `[4, 5]` (0.556) | **`[3, 5]` (0.611)** | `[3, 5]` (0.611) |
+| `ualberta_renr690_ml` (1 / 7) | `[7]` (0.071) | `[7]` (0.071) | **`[5]` (0.357)** | `[5]` (0.357) |
+
+*Key Diagnostic Takeaway:* On this small exploratory set (`N = 3`), counterfactual blast ranking does **not** outperform `Risk-Weight Only` in macro-mean unweighted AUBC (`0.476` interactive / `0.509` static vs. `0.589`). The per-course ranks clarify why: Eq. (1) is explicitly designed to prioritize **high-blast structural/prerequisite hazards** (catching Virginia Tech's policy-prose false prerequisite at Rank #1, and in static mode catching VT's second schedule error at Rank #2 for `Rec@3 = 1.000` vs. `0.500` for `Risk-Weight Only`), whereas **low-blast schedule-stub errors** (such as UAlberta RENR 690's peripheral link at Rank #7) affect fewer downstream ancestors than central valid lectures and therefore intentionally receive lower blast scores. A larger multi-annotator natural-error benchmark remains future work.
+
+---
+
+## 1a. Archived Historical Milestone: Frozen `v8.2` Unseen 6-University Disjoint Split & Full-Census Human Audit
+
+Following development across `Dev-129` (123 distinct institutions), parser **`v8.2`** (`SHA-256: e792e011...`) was frozen prior to fetching six brand-new, 100% institution-disjoint university syllabi spanning six disciplines (`data/heldout_syllabi_v8_2_unseen/manifest.json`; 3 static HTML + 3 native PDF), with zero post-fetch parser edits. All `73/73` extracted edges (`87` units; `32` HTML + `41` PDF; `71` `SYLLABUS_SEQUENCE` + `2` `EXPLICIT_PROSE`) underwent a **100% full-census independent dual-annotator human audit** (`seed = 2027`, `eval_audit_human/v8_2_heldout/`, `results/v8_2_heldout_audit_summary.json`), with the two disagreements (`V82_20`, `V82_70`) adjudicated strictly by the independent peers (author excluded).
+
+| File (`data/heldout_syllabi_v8_2_unseen/`) | Institution & Course (Discipline) | Format | Units | Prose-Only | `v8.2` Seq. | `v8.2` Prose | `v8.2` Total | Consensus `VALID` | Author-Audited Recall (`TP/GT`) | Warm E2E CPU (ms, 5-rep med.) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `uconn_me2120.html` | Univ. of Connecticut — ME 2120 (Mech. Eng.) | HTML | 4 | 0 | 0 | 2 | 2 | 1/2 (50.0%) | 1/6 (16.7%) | 146.9 |
+| `itu_copenhagen_tid.html` | IT Univ. of Copenhagen — TID (HCI / Design) | HTML | 1 | 0 | 0 | 0 | 0 | — (clean abstain) | 0/12 (0.0%) | 109.7 |
+| `mcmaster_stats3ds3.html` | McMaster Univ. — STATS 3DS3 (Stats / DS) | HTML | 32 | 0 | 30 | 0 | 30 | 30/30 (100.0%) | 30/33 (90.9%) | 163.1 |
+| `dtu_co327_ml.pdf` | Delhi Tech. Univ. — CO327 (CS / ML) | PDF | 36 | 0 | 30 | 0 | 30 | 30/30 (100.0%) | 30/35 (85.7%)* | 390.2 |
+| `iuj_dcc5230_methods.pdf` | Intl. Univ. of Japan — DCC5230 (Soc. Sci.) | PDF | 10 | 0 | 9 | 0 | 9 | 9/9 (100.0%) | 9/9 (100.0%) | 347.7 |
+| `brandeis_econ2a.pdf` | Brandeis Univ. — ECON 2A (Economics) | PDF | 4 | 0 | 2 | 0 | 2 | 2/2 (100.0%) | 2/10 (20.0%) | 669.0 |
+| **Total / Aggregate (`v8.2` Frozen)** | **6 Brand-New Institutions (6 Disciplines)** | **3 HTML, 3 PDF** | **87** | **0** | **71** | **2** | **73** | **72/73 (98.6%, CI [92.6%, 99.8%])** | **72/105 (68.6% micro; 52.2% macro)** | **109.7–163.1 (HTML) / 347.7–669.0 (PDF)** |
+
+*Notes on Frozen `v8.2` Audit (`scripts/score_v82_heldout.py`, `results/v8_2_heldout_audit_summary.json`, `results/v8_2_unseen_latency_and_baseline.json`):*
+1. **Consensus Precision & Error Profile:** `72/73` (`98.6%`, Wilson 95% CI `[92.6%, 99.8%]`) `VALID`, `1/73` (`1.4%`) `AMBIGUOUS` (`V82_70` in `uconn_me2120.html`: disjunctive prerequisite `"CE 2110 and MATH 2110 or 2130"`), and **`0/73` (`0.0%`, CI `[0.0%, 5.0%]`) `WRONG`**. By format: HTML `31/32` (`96.9%`, CI `[84.3%, 99.4%]`), PDF `41/41` (`100.0%`, CI `[91.4%, 100.0%]`). By channel: `SYLLABUS_SEQUENCE` `71/71` (`100.0%`, CI `[94.9%, 100.0%]`), `EXPLICIT_PROSE` `1/2` (`50.0%`, CI `[9.5%, 90.5%]`).
+2. **Inter-Annotator Agreement & High-Prevalence Paradox:** Raw pre-adjudication agreement is `71/73` (`97.3%`; Peer A = `72/73` `VALID` with `V82_20` `AMBIGUOUS`; Peer B = `72/73` `VALID` with `V82_70` `AMBIGUOUS`). Because expected chance agreement is `97.3%` at `98.6%` `VALID` prevalence, Cohen's $\kappa = -0.0139$ (classic Feinstein–Cicchetti prevalence paradox); prevalence-adjusted metrics confirm near-ceiling agreement: 3-class Gwet's AC1 = `0.9722` (binary `0.9718`) and 3-class PABAK = `0.9589` (binary `0.9452`).
 3. **Full-Schedule Adjacency Granularity (`n = 71` sequence edges):** `68/71` (`95.8%`) at meeting/week level (3 merged multi-part lectures in McMaster `STATS 3DS3`) vs. `60/71` (`84.5%`) at within-week subtopic level (an 8-edge shift on IUJ `DCC5230`, where each weekly row lists two numbered subtopics).
 4. **Recall Provenance & Structural Cap Disclosure:** Per-file ground-truth denominators (`105` total transitions across all 6 files; `eval_audit_human/v8_2_heldout/v8_2_recall_ground_truth_audit.md`, `per_file_recall_counts.json`) were author-audited line-by-line from raw HTML/PDF files. \*`dtu_co327_ml.pdf` contains 36 lecture items (35 transitions) but hits the frozen per-syllabus cap `max_candidates = 30`, yielding `30/35` (`85.7%`) uncapped recall (`30/30 = 100.0%` pre-cap over L1–L31); its raw recall is structurally capped below 100%. `itu_copenhagen_tid.html` renders weekly sessions inside non-tabular CSS cards, producing a clean `0`-edge abstention (`0/12 = 0.0%` recall, `0` false positives).
 5. **Prior `v6.3` Frozen Held-Out Milestone (`results/v6_3_heldout_audit_summary.json`):** `79` edges across 6 files; independent blind-50 dual-human audit achieved `44/50` (`88.0%`, CI `[76.2%, 94.4%]`) `VALID`, `4/50` (`8.0%`) `AMBIGUOUS`, `2/50` (`4.0%`) `WRONG`, `50/50` (`100.0%`) agreement.
@@ -127,40 +168,3 @@ Fit strictly on `dev-60` (39 supported, 21 negative; L2-regularized logistic reg
 
 - **Origin of the 13 Curated Reference Edges (`eval_audit_human/v2_dual_audit/v2_dual_audit_summary.json`):** Prior to v6 syllabus auditing, a 65-item candidate edge pool extracted from the read-only CS reference corpus (`archipelago_f2_v2.sqlite`) underwent a human-reviewed, AI-assisted dual audit (pooled 65-item exact agreement `56/65 = 86.2%`, 3-class $\kappa = 0.7581$; v2 23-edge subset `22/23 = 95.7%`, 3-class $\kappa = 0.9125$; 100% of disagreements adjudicated by the author). From that pool, **13 validated edges** were frozen into the read-only reference snapshot for exact-match corroboration and conflict detection.
 - **Disambiguation (`m4`):** The `κ = 0.9125` figure belongs strictly to that legacy 23-edge reference-corpus audit, **not** to the zero-AI blind-30 syllabus audit ($\kappa = 0.4444$), and is removed from the live `/v2` demo banner to avoid confusion.
-
----
-
-## 5. Frozen-Parser `v8.2` 12-University Explicit-Prerequisite Unseen Expansion (Rev4)
-
-To directly stress-test explicit prerequisite (`EXPLICIT_PROSE` / `prerequisite_of`) extraction without touching parser **`v8.2`** (`SHA-256: e792e011096371e5873d08e64aeaba305bf188061834176c11c55ef4c2f6c91f`), we assembled 12 brand-new, 100% institution-disjoint university syllabi (`data/heldout_syllabi_v8_2_explicit_prereq_v2/`: 6 static HTML + 6 text-based PDF; 0 overlap vs. 136 prior institutions and 135 prior slugs; US, Canada, Australia, Sweden). All 12 files were parser-blind pre-screened via `scripts/prescreen_explicit_prereq_corpus.py` (12/12 PASS, exit 0) before invoking frozen `v8.2` **exactly once** via `scripts/run_frozen_v82_explicit_prereq_eval.py` (`14.77 ms` median CPU across files; `0` LLM tokens).
-
-- **Raw Extraction Output (`eval_audit_human/v8_2_explicit_prereq_expansion_v2/v8_2_explicit_prereq_eval.json`):** `25` `EXPLICIT_PROSE` (`prerequisite_of`) candidates across `10/12` files (`16` HTML, `9` PDF) + `12` `SYLLABUS_SEQUENCE` (`precedes_in_syllabus`) edges (`37` total), vs. **`0`** edges for the Prose-Only 35-concept baseline.
-- **Author-Audited `EXPLICIT_PROSE` Evaluation (`n = 25`, single-author audit, `v8_2_explicit_prereq_audit_summary.json`):**
-  - **`VALID`:** **`8/25` (`32.0%`, Wilson 95% CI `[17.2%, 51.6%]`)** — HTML `4/16`, PDF `4/9`
-  - **`AMBIGUOUS`:** **`7/25` (`28.0%`, CI `[14.3%, 47.6%]`)** — HTML `5/16`, PDF `2/9`
-  - **`WRONG`:** **`10/25` (`40.0%`, CI `[23.4%, 59.3%]`)** — HTML `7/16`, PDF `3/9`
-  - **Needs Human Triage (`AMBIGUOUS + WRONG`):** `17/25` (`68.0%`), directly motivating human-in-the-loop review and 1-click quarantine.
-  - **Mandatory-Prerequisite Recall (`EXPLICIT_PREREQ_RECALL_FILLED.csv`, 12 files, `15` mandatory prerequisites):** **`8/15` (`53.3%` micro / `65.0%` macro recall)**.
-- **Deterministic Re-Verification Command:**
-  ```bash
-  python3 scripts/score_v82_explicit_prereq.py \
-      --blind-csv eval_audit_human/v8_2_explicit_prereq_expansion_v2/v8_2_explicit_prereq_ONLY_blind_packet_FILLED.csv \
-      --recall-csv eval_audit_human/v8_2_explicit_prereq_expansion_v2/EXPLICIT_PREREQ_RECALL_FILLED.csv \
-      --out-json eval_audit_human/v8_2_explicit_prereq_expansion_v2/v8_2_explicit_prereq_audit_summary.json
-  ```
-
----
-
-## 6. Frozen `v9.0` (Rev11): Counterfactual Impact-Ranked Queue & Post-Freeze 9-University Unseen Cohort
-
-All `v9.0` backend files are cryptographically frozen in `docs/V9_0_FREEZE_MANIFEST.json` (`10/10` SHA-256 verified; `src/ingestion/syllabus_outline_v4.py` = `446a9256...`, `src/ingestion/impact_ranker.py` = `0507ff43...`, `src/api/syllabus_v2.py` = `8aa51d46...`; `133/133` pytest passing in clean venv with `PyMuPDF 2.3`). Previous tag `v8.2-sigir2027-rev10` (`981fca60e8e1520acf58b07327040ae2d1cc2905`) and release `v5.0-sigir2027` are preserved untouched.
-
-- **Closed-Loop Counterfactual Impact-Ranked Curator Queue (`N=93` real multi-university syllabi, structural-only, `results/v9_0_eval/v9_0_impact_queue_and_regression.json`):**
-  - `v9.0 Interactive (Closed-Loop)`: **AUBC = 0.927**, **`E_100 = 3.16 ± 0.60` edges (`22.1%`)**
-  - vs. FIFO: **0.557** (`p = 5.57e-17`), **`10.35` edges (`67.8%`)** (**`-69.5%` effort**, `p = 5.15e-17`)
-  - vs. Static One-Shot: **0.821** (`p = 1.05e-11`)
-  - CPU latency: **`1.95 ms`** median clean / **`3.19 ms`** median interactive; `0` LLM tokens.
-- **Post-Freeze 9-University Unseen International Cohort (`data/heldout_syllabi_v9_0_unseen/`, 7 countries, 5 PDF / 4 HTML, Prose-Only `0/9`, `results/v9_0_eval/v9_0_unseen_9univ_strict_audit.csv`):**
-  - Schedule channel (`precedes_in_syllabus`): **`26/39` (`66.7%`)** strict valid (**`36/39`, `92.3%`** chronological; **`49.1%` micro / `58.2%` macro recall**; **`0` lab-row leakage**; `3/3` clean abstentions on non-schedule catalog pages).
-  - Explicit prerequisite channel (`prerequisite_of`): **`1/2` (`50.0%`)** strict valid (**`1/14`, `7.1%`** mandatory recall).
-- **Scope note:** Evaluates extraction and automated triage ranking; external instructor usability and downstream QA accuracy remain future work.

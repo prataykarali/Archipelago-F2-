@@ -1,0 +1,292 @@
+{
+  "note": "Read-only exploratory diagnostic over already-annotated naturally occurring emitted errors in the post-freeze v9.0 9-university unseen cohort (no code/parameter edits; does not replace frozen audit).",
+  "freeze_manifest_verified": true,
+  "n_mixed_error_courses": 3,
+  "total_edges_evaluated": 26,
+  "total_natural_errors": 5,
+  "excluded_courses": [
+    {
+      "syllabus_id": "edinburgh_infr11277",
+      "reason": "0 emitted edges (clean no-schedule abstention)"
+    },
+    {
+      "syllabus_id": "epfl_cs233_ml",
+      "reason": "0 emitted edges (clean no-schedule abstention)"
+    },
+    {
+      "syllabus_id": "iitb_ds303_ml",
+      "reason": "0 emitted edges (clean no-schedule abstention)"
+    },
+    {
+      "syllabus_id": "yukonu_math105_stats",
+      "reason": "0 natural errors among 2 emitted edges"
+    },
+    {
+      "syllabus_id": "kaist_ee209_prog",
+      "reason": "all 9/9 emitted edges are errors (no valid vs. error ranking contrast)"
+    },
+    {
+      "syllabus_id": "usask_arec440_econ",
+      "reason": "0 natural errors among 4 emitted edges"
+    }
+  ],
+  "per_course": [
+    {
+      "syllabus_id": "unsw_tele3118_networks",
+      "university": "UNSW Sydney",
+      "n_edges": 9,
+      "n_natural_errors": 2,
+      "matched_target_concept_id": null,
+      "policies": {
+        "v9_interactive": {
+          "n_edges": 9,
+          "n_errors": 2,
+          "error_ranks": [
+            4,
+            5
+          ],
+          "hit_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "mrr": 0.25,
+          "unweighted_aubc": 0.5556,
+          "e_100": 5.0,
+          "e_100_frac": 0.5556
+        },
+        "v9_static": {
+          "n_edges": 9,
+          "n_errors": 2,
+          "error_ranks": [
+            4,
+            5
+          ],
+          "hit_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "mrr": 0.25,
+          "unweighted_aubc": 0.5556,
+          "e_100": 5.0,
+          "e_100_frac": 0.5556
+        },
+        "risk_weight_only": {
+          "n_edges": 9,
+          "n_errors": 2,
+          "error_ranks": [
+            3,
+            5
+          ],
+          "hit_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "mrr": 0.3333,
+          "unweighted_aubc": 0.6111,
+          "e_100": 5.0,
+          "e_100_frac": 0.5556
+        },
+        "flat_api_order": {
+          "n_edges": 9,
+          "n_errors": 2,
+          "error_ranks": [
+            3,
+            5
+          ],
+          "hit_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "mrr": 0.3333,
+          "unweighted_aubc": 0.6111,
+          "e_100": 5.0,
+          "e_100_frac": 0.5556
+        },
+        "random_200": {
+          "hit_at_1": 0.175,
+          "recall_at_3": 0.3325,
+          "mrr": 0.4349,
+          "unweighted_aubc": 0.4992,
+          "e_100": 6.65,
+          "e_100_frac": 0.7389
+        }
+      }
+    },
+    {
+      "syllabus_id": "vt_cs4204_graphics",
+      "university": "Virginia Tech",
+      "n_edges": 10,
+      "n_natural_errors": 2,
+      "matched_target_concept_id": null,
+      "policies": {
+        "v9_interactive": {
+          "n_edges": 10,
+          "n_errors": 2,
+          "error_ranks": [
+            1,
+            4
+          ],
+          "hit_at_1": 1.0,
+          "recall_at_3": 0.5,
+          "mrr": 1.0,
+          "unweighted_aubc": 0.8,
+          "e_100": 4.0,
+          "e_100_frac": 0.4
+        },
+        "v9_static": {
+          "n_edges": 10,
+          "n_errors": 2,
+          "error_ranks": [
+            1,
+            2
+          ],
+          "hit_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "mrr": 1.0,
+          "unweighted_aubc": 0.9,
+          "e_100": 2.0,
+          "e_100_frac": 0.2
+        },
+        "risk_weight_only": {
+          "n_edges": 10,
+          "n_errors": 2,
+          "error_ranks": [
+            1,
+            4
+          ],
+          "hit_at_1": 1.0,
+          "recall_at_3": 0.5,
+          "mrr": 1.0,
+          "unweighted_aubc": 0.8,
+          "e_100": 4.0,
+          "e_100_frac": 0.4
+        },
+        "flat_api_order": {
+          "n_edges": 10,
+          "n_errors": 2,
+          "error_ranks": [
+            2,
+            4
+          ],
+          "hit_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "mrr": 0.5,
+          "unweighted_aubc": 0.75,
+          "e_100": 4.0,
+          "e_100_frac": 0.4
+        },
+        "random_200": {
+          "hit_at_1": 0.145,
+          "recall_at_3": 0.2925,
+          "mrr": 0.3993,
+          "unweighted_aubc": 0.4987,
+          "e_100": 7.345,
+          "e_100_frac": 0.7345
+        }
+      }
+    },
+    {
+      "syllabus_id": "ualberta_renr690_ml",
+      "university": "University of Alberta",
+      "n_edges": 7,
+      "n_natural_errors": 1,
+      "matched_target_concept_id": "open_cpt_0d46888353be1a5b",
+      "policies": {
+        "v9_interactive": {
+          "n_edges": 7,
+          "n_errors": 1,
+          "error_ranks": [
+            7
+          ],
+          "hit_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "mrr": 0.1429,
+          "unweighted_aubc": 0.0714,
+          "e_100": 7.0,
+          "e_100_frac": 1.0
+        },
+        "v9_static": {
+          "n_edges": 7,
+          "n_errors": 1,
+          "error_ranks": [
+            7
+          ],
+          "hit_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "mrr": 0.1429,
+          "unweighted_aubc": 0.0714,
+          "e_100": 7.0,
+          "e_100_frac": 1.0
+        },
+        "risk_weight_only": {
+          "n_edges": 7,
+          "n_errors": 1,
+          "error_ranks": [
+            5
+          ],
+          "hit_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "mrr": 0.2,
+          "unweighted_aubc": 0.3571,
+          "e_100": 5.0,
+          "e_100_frac": 0.7143
+        },
+        "flat_api_order": {
+          "n_edges": 7,
+          "n_errors": 1,
+          "error_ranks": [
+            5
+          ],
+          "hit_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "mrr": 0.2,
+          "unweighted_aubc": 0.3571,
+          "e_100": 5.0,
+          "e_100_frac": 0.7143
+        },
+        "random_200": {
+          "hit_at_1": 0.135,
+          "recall_at_3": 0.42,
+          "mrr": 0.3581,
+          "unweighted_aubc": 0.4793,
+          "e_100": 4.145,
+          "e_100_frac": 0.5921
+        }
+      }
+    }
+  ],
+  "macro_mean_unweighted": {
+    "v9_interactive": {
+      "hit_at_1": 0.3333,
+      "recall_at_3": 0.1667,
+      "mrr": 0.4643,
+      "unweighted_aubc": 0.4757,
+      "e_100": 5.3333,
+      "e_100_frac": 0.6519
+    },
+    "v9_static": {
+      "hit_at_1": 0.3333,
+      "recall_at_3": 0.3333,
+      "mrr": 0.4643,
+      "unweighted_aubc": 0.509,
+      "e_100": 4.6667,
+      "e_100_frac": 0.5852
+    },
+    "risk_weight_only": {
+      "hit_at_1": 0.3333,
+      "recall_at_3": 0.3333,
+      "mrr": 0.5111,
+      "unweighted_aubc": 0.5894,
+      "e_100": 4.6667,
+      "e_100_frac": 0.5566
+    },
+    "flat_api_order": {
+      "hit_at_1": 0.0,
+      "recall_at_3": 0.3333,
+      "mrr": 0.3444,
+      "unweighted_aubc": 0.5727,
+      "e_100": 4.6667,
+      "e_100_frac": 0.5566
+    },
+    "random_200": {
+      "hit_at_1": 0.1517,
+      "recall_at_3": 0.3483,
+      "mrr": 0.3974,
+      "unweighted_aubc": 0.4924,
+      "e_100": 6.0467,
+      "e_100_frac": 0.6885
+    }
+  }
+}
