@@ -21,7 +21,7 @@ from fastapi.testclient import TestClient
 
 socket.setdefaulttimeout(30)
 
-REPO_ROOT = Path("/home/sandbox/workspace/archipelago")
+REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from src.api.syllabus_v2 import create_app_v2
@@ -33,7 +33,7 @@ from src.ingestion.syllabus_outline_v4 import (
 FREEZE_MANIFEST = REPO_ROOT / "docs" / "V9_0_FREEZE_MANIFEST.json"
 OUT_DIR = REPO_ROOT / "data" / "heldout_syllabi_v9_0_unseen"
 RESULTS_DIR = REPO_ROOT / "results" / "v9_0_eval"
-SCRATCH_TXT_DIR = Path("/home/sandbox/workspace/.scratch/v9_0_unseen_texts")
+SCRATCH_TXT_DIR = Path(tempfile.gettempdir()) / "archipelago_v9_0_unseen_texts"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 SCRATCH_TXT_DIR.mkdir(parents=True, exist_ok=True)

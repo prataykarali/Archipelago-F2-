@@ -14,7 +14,7 @@ import json
 import math
 from pathlib import Path
 
-REPO_ROOT = Path("/home/sandbox/workspace/archipelago")
+REPO_ROOT = Path(__file__).resolve().parent.parent
 RAW_JSON = REPO_ROOT / "results" / "v9_0_eval" / "v9_0_unseen_raw_extractions.json"
 OUT_JSON = REPO_ROOT / "results" / "v9_0_eval" / "v9_0_unseen_9univ_strict_audit.json"
 OUT_CSV = REPO_ROOT / "results" / "v9_0_eval" / "v9_0_unseen_9univ_strict_audit.csv"

@@ -1,0 +1,49 @@
+\documentclass[10pt]{article}
+\usepackage[top=0.82in,bottom=0.82in,left=0.88in,right=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{enumitem}
+\definecolor{AccentBlue}{HTML}{1B4F72}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\usepackage[colorlinks=true,urlcolor=AccentBlue,linkcolor=AccentBlue,citecolor=AccentBlue]{hyperref}
+\pagenumbering{gobble}
+\linespread{1.16}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.72em}
+\emergencystretch=1.8em
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{AccentBlue} Archipelago F2: Counterfactual Impact-Ranked Pre-Flight Auditing\\[0.16em]
+  of Syllabus Knowledge Graphs for Academic GraphRAG}\\[0.55em]
+  {\normalsize\bfseries Pratay Karali}\\[0.15em]
+  {\small Institute of Engineering and Management (IEM), New Town, Kolkata, West Bengal, India}\\[0.10em]
+  {\small\href{mailto:pratay.karali2005@gmail.com}{\texttt{pratay.karali2005@gmail.com}}}
+\end{center}
+
+\vspace{0.08em}
+{\color{RuleGray}\rule{\linewidth}{0.7pt}}
+\vspace{0.30em}
+
+Instructors feed course syllabi into academic GraphRAG assistants before term starts, yet automated extraction leaks recurring lab rows, table noise, and malformed prerequisites into study paths and retrieved context---while prior RAG UIs audit provenance only \emph{after} generation. We demonstrate \textbf{Archipelago F2 (\texttt{v9.0})}, a zero-token, CPU-only pre-flight auditing workbench (no chatbot) where curators verify verbatim quotes under honest review states and act on a \textbf{closed-loop counterfactual impact-ranked queue}. For each active edge, the queue temporarily removes it, measures the resulting shift in the \emph{Proposed Study Order} DAG and coupled GraphRAG context pack (35-concept CS SQLite snapshot plus syllabus quotes), and combines that impact with the edge's review-risk category. Every one-click quarantine, reinstatement, or promotion updates study order and exported context live without mutating SQLite (1.95\,ms median per syllabus; 3.19\,ms per recomputation in server-side CPU time, excluding browser latency). The workbench helps curators inspect emitted edges; it does not guarantee that missing prerequisites will be surfaced.
+
+On the \textbf{mixed-risk injected-hazard benchmark} (93 real multi-university syllabi, 3 injected hazards/course), the interactive queue reaches \textbf{0.927 AUBC} versus \textbf{0.920} for \textbf{Risk-Weight Only} (3.16 vs.\ 3.26 inspected edges, $p = 9.04 \times 10^{-5}$) and \textbf{0.821} static; the larger gain over flat API order (0.557 AUBC; 69.5\% fewer edges, $p = 5.57 \times 10^{-17}$) reflects both risk weighting and impact ranking. This benchmark tests queue ordering conditional on successful extraction of injected hazards; it does not measure discovery of naturally occurring errors or end-to-end curator accuracy. Under a strict \textbf{equal-risk stress test} ($w_{\text{risk}} = 2.6$, $N = 22$), Risk-Weight FIFO drops to \textbf{0.437 AUBC} (5.91 edges), while counterfactual blast rises to \textbf{0.766} interactive (3.45 edges, $p = 2.78 \times 10^{-4}$) and \textbf{0.803} static (2.86 edges)---supporting impact-based tie-breaking without establishing universal closed-loop superiority over static ranking.
+
+On \textbf{9 post-freeze disjoint international syllabi} (7 countries; Prose-Only: 0/9), \texttt{v9.0} achieved \textbf{26/39 (66.7\% micro / 75.4\% macro)} strict schedule validity (36/39 chronological; 49.1\% / 58.2\% recall; 0 lab leaks) and \textbf{1/2 (50.0\%)} prerequisite precision (\textbf{1/14 [7.1\%]} recall). A separate, read-only exploratory check on the \textbf{3} mixed-error unseen courses (5 natural errors across 26 edges) yielded \textbf{0.476} interactive and \textbf{0.509} static versus \textbf{0.589} Risk-Weight Only unweighted macro-AUBC. Instructor usability, manual recovery of unextracted prerequisites, and downstream QA remain future work.
+
+\vspace{0.35em}
+{\bfseries\color{AccentBlue} Public Resources (Zero Login, Zero API Keys)}
+\begin{itemize}[leftmargin=1.4em,itemsep=0.32em,topsep=0.30em]
+  \item \textbf{Live Workbench:} {\small\url{https://archipelago-sigir.vercel.app/v2}}
+  \item \textbf{Code, \texttt{v9.0} Reviewer Guide \& Appendix:} {\small\url{https://github.com/prataykarali/Archipelago-F2-}}
+  \item \textbf{Demo Video (\texttt{v6.0}):} {\small\url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v6.0-sigir2027}}
+\end{itemize}
+
+\vspace{0.25em}
+{\bfseries\color{AccentBlue} Keywords:} Interactive GraphRAG Auditing; Counterfactual Edge Ranking; Syllabus Knowledge Graphs; Reversible Quarantine.
+
+\end{document}

@@ -1,13 +1,15 @@
 {
-  "release": "Archipelago F2 v9.0 (Rev12 \u2014 SIGIR 2027 Demonstrations)",
+  "release": "Archipelago F2 v9.0 (Rev12 Clean Layout \u2014 SIGIR 2027 Demonstrations)",
   "v9_0_freeze_manifest_status": "10/10 SHA-256 PASS (zero frozen files modified)",
+  "paper_file": "sigir2027_v2_rev12/main.pdf",
   "paper_pages": 5,
+  "easychair_abstract_file": "sigir2027_v2_rev12/easychair-abstract.pdf",
   "easychair_abstract_pages": 1,
   "deliverables": [
     {
       "bundle_path": "sigir2027_v2_rev12/main.tex",
-      "bytes": 27397,
-      "sha256": "918e7691777ac68854c9ef5d2a07fd27233ebb3e79fb179704a2a65878647b8a"
+      "bytes": 24317,
+      "sha256": "1fa3f54c48a6ca293ca3caccb3c11b7309fe0c2c1f21a61b580108cd1cc15a04"
     },
     {
       "bundle_path": "sigir2027_v2_rev12/references.bib",
@@ -16,58 +18,48 @@
     },
     {
       "bundle_path": "sigir2027_v2_rev12/main.pdf",
-      "bytes": 1072742,
-      "sha256": "a8de2e5ff4b40c987b5b5a820bb1a33385f64bda3dadc71ffcfb88e0776164ff"
+      "bytes": 828675,
+      "sha256": "ea4ba1f6e1cf13d671bdd13b39171bc61dc47583ec00a2156c1b651d0abbaf1c"
     },
     {
-      "bundle_path": "sigir2027_v2_rev12/Archipelago_F2_SIGIR2027_Rev12_Paper.pdf",
-      "bytes": 1072742,
-      "sha256": "a8de2e5ff4b40c987b5b5a820bb1a33385f64bda3dadc71ffcfb88e0776164ff"
+      "bundle_path": "sigir2027_v2_rev12/easychair-abstract.tex",
+      "bytes": 4660,
+      "sha256": "df07bc415e84b398bedd583180599238966daef86366758e3671ff78ce98443e"
     },
     {
-      "bundle_path": "sigir2027_v2_rev12/easychair_abstract.tex",
-      "bytes": 5375,
-      "sha256": "cd679e24a922652170ba908aaacfac784480980b2f689da7b88efc03be9bd8bf"
-    },
-    {
-      "bundle_path": "sigir2027_v2_rev12/easychair_abstract.pdf",
-      "bytes": 221578,
-      "sha256": "61644d1aa3dbcc0f0cc6a059f2d9450df6b08068b970cf9b2bbb19f1b9736b74"
-    },
-    {
-      "bundle_path": "sigir2027_v2_rev12/Archipelago_F2_SIGIR2027_Rev12_EasyChair_Abstract.pdf",
-      "bytes": 221578,
-      "sha256": "61644d1aa3dbcc0f0cc6a059f2d9450df6b08068b970cf9b2bbb19f1b9736b74"
+      "bundle_path": "sigir2027_v2_rev12/easychair-abstract.pdf",
+      "bytes": 242454,
+      "sha256": "48cd43d35d35ed27b8f16e76e147e8f321867f355f339e2a4b182a108aa45092"
     },
     {
       "bundle_path": "sigir2027_v2_rev12/figures/fig1_v7_pipeline_and_ui.pdf",
-      "bytes": 634737,
-      "sha256": "3ad914e607b02ec9403204748b304c6cc4e5cd6aa335e12c8a2c001f1d604043"
+      "bytes": 415432,
+      "sha256": "261cd215b08d23663963c3e18cd883c8476dffdb4c25ef4496b154c1883c31ac"
     },
     {
       "bundle_path": "sigir2027_v2_rev12/figures/fig1_v7_pipeline_and_ui.png",
-      "bytes": 836116,
-      "sha256": "ca190d0832c2d3d26b6608db78a4dddb3a41924cbb12ac886650ed4cc20f4950"
+      "bytes": 624588,
+      "sha256": "2c4b5710c7690216af051e704ec23ec08af10ca0fd8d5fdb4bb912588652fd82"
     },
     {
       "bundle_path": "sigir2027_v2_rev12/figures/fig1_v7_pipeline_and_ui.svg",
-      "bytes": 985537,
-      "sha256": "6c67ce61e08b1598e187845c183e2138890320a2d3a117fc651c199454827ac9"
+      "bytes": 661791,
+      "sha256": "a64d0c3fb6b4b846df76c5bc1447798f9aac66a63d86cd3b5af26aa71344fbc1"
     },
     {
       "bundle_path": "sigir2027_v2_rev12/figures/fig2_v9_impact_queue_benchmark.pdf",
-      "bytes": 44889,
-      "sha256": "f2cefdc580cf4b36ea7eb4248d1fa619c8ed0a1063b43f518a7e2b75ac28c033"
+      "bytes": 44074,
+      "sha256": "384cf37b8053e42c2eb9597c3bdf62b35589c5bfcb7bb0395d47fd263a57229f"
     },
     {
       "bundle_path": "sigir2027_v2_rev12/figures/fig2_v9_impact_queue_benchmark.png",
-      "bytes": 320685,
-      "sha256": "63d2df718fd4d01297034b967a6278a2d01e0504ec2f5329079d6f284139f837"
+      "bytes": 302403,
+      "sha256": "98d7328ede618c65e9883873d800b06da88838f08aa2057c9f29e31f5c1c191d"
     },
     {
       "bundle_path": "sigir2027_v2_rev12/figures/fig2_v9_impact_queue_benchmark.svg",
-      "bytes": 133562,
-      "sha256": "c77c582e9c1cf69e4f32fc27b5fa197a33d9e362b95f80284e1e902d423ac8b1"
+      "bytes": 123214,
+      "sha256": "0a00518b1937b44515b50515b0728389d17b283183fcd3b43f7b8a5c63d8beb6"
     },
     {
       "bundle_path": "REVIEWER_GUIDE.md",
@@ -85,14 +77,29 @@
       "sha256": "c2f698ceef1213eebe79d1fa8f14f5bd329efba4b339016ac6fc591a1d2df0bc"
     },
     {
+      "bundle_path": "scripts/generate_v9_rev12_figures.py",
+      "bytes": 15530,
+      "sha256": "b9b739820492d138ca1870d2cc1d6f52359d83c56d9f5635b6fe3da76bdf6afa"
+    },
+    {
+      "bundle_path": "scripts/audit_v9_0_unseen_strict.py",
+      "bytes": 13463,
+      "sha256": "e4e0a76cd5ae171a381b9c38c7d6bdeff38b969091aa6a13dd6de782037b9d0a"
+    },
+    {
+      "bundle_path": "scripts/run_v9_0_unseen_eval.py",
+      "bytes": 12466,
+      "sha256": "6d8b1b3a11d6fb6b3c2a199ce0d5142e05883e2f78781b9ff8805a63d67b28a9"
+    },
+    {
       "bundle_path": "results/v9_0_eval/v9_0_natural_error_ranking_diagnostic.json",
       "bytes": 7255,
       "sha256": "617bbdf24ac0b242da6533c04c7abb76e4d89d656967b429c755eb10246019ab"
     },
     {
-      "bundle_path": "scripts/generate_v9_rev12_figures.py",
-      "bytes": 15061,
-      "sha256": "9c35f7066121b07bbc3cec2837d7ac7270ed085024a8741a71bc53b74325ec7d"
+      "bundle_path": "results/v9_0_eval/v9_0_equal_risk_ablation.json",
+      "bytes": 1597,
+      "sha256": "d3ffcf69fd7141468eeafc6bcaf38fe5942add2997f18b39fbe603400315bd31"
     }
   ]
 }
