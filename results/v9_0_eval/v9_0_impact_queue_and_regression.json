@@ -1,5 +1,6 @@
 {
   "parser_release": "v9.0",
+  "corpus_mode": "cache",
   "freeze_manifest_verified": true,
   "canonical_db_mutated": false,
   "part_a_regression_and_probes": {
@@ -20,7 +21,7 @@
             "Machine Learning"
           ]
         ],
-        "impact_rank_ms": 0.187
+        "impact_rank_ms": 0.164
       },
       "M1a_virtual_memory_os": {
         "n_edges": 1,
@@ -38,7 +39,7 @@
             "Operating Systems"
           ]
         ],
-        "impact_rank_ms": 0.249
+        "impact_rank_ms": 0.199
       },
       "M1b_conjunction_ml": {
         "n_edges": 2,
@@ -62,7 +63,7 @@
             "Machine Learning"
           ]
         ],
-        "impact_rank_ms": 0.244
+        "impact_rank_ms": 0.204
       },
       "M4_4module_os": {
         "n_edges": 10,
@@ -134,7 +135,7 @@
             "Paging"
           ]
         ],
-        "impact_rank_ms": 4.568
+        "impact_rank_ms": 1.612
       }
     },
     "v8_2_dev_regression": [
@@ -144,7 +145,7 @@
         "v9_0_prereq": 0,
         "v9_0_seq": 2,
         "lab_or_week_artifact_edges": 0,
-        "impact_rank_ms": 0.244
+        "impact_rank_ms": 0.275
       },
       {
         "source_file": "dtu_co327_ml.pdf",
@@ -152,7 +153,7 @@
         "v9_0_prereq": 0,
         "v9_0_seq": 35,
         "lab_or_week_artifact_edges": 0,
-        "impact_rank_ms": 19.328
+        "impact_rank_ms": 28.707
       },
       {
         "source_file": "itu_copenhagen_tid.html",
@@ -168,7 +169,7 @@
         "v9_0_prereq": 0,
         "v9_0_seq": 9,
         "lab_or_week_artifact_edges": 0,
-        "impact_rank_ms": 1.716
+        "impact_rank_ms": 4.361
       },
       {
         "source_file": "mcmaster_stats3ds3.html",
@@ -176,7 +177,7 @@
         "v9_0_prereq": 0,
         "v9_0_seq": 15,
         "lab_or_week_artifact_edges": 0,
-        "impact_rank_ms": 2.927
+        "impact_rank_ms": 3.757
       },
       {
         "source_file": "uconn_me2120.html",
@@ -184,7 +185,7 @@
         "v9_0_prereq": 2,
         "v9_0_seq": 0,
         "lab_or_week_artifact_edges": 0,
-        "impact_rank_ms": 0.293
+        "impact_rank_ms": 0.256
       }
     ]
   },
@@ -696,26 +697,41 @@
         "v9_static_oneshot": {
           "aubc": {
             "mean_diff": 0.1057,
+            "wins": 59,
+            "ties": 30,
+            "losses": 4,
             "wilcoxon_stat": 15.0,
             "p_value": 1.0500024102470858e-11
           },
           "recall_at_3": {
             "mean_diff": 0.3749,
+            "wins": 59,
+            "ties": 31,
+            "losses": 3,
             "wilcoxon_stat": 28.0,
             "p_value": 1.6388453141060064e-12
           },
           "recall_at_2": {
             "mean_diff": 0.1875,
+            "wins": 55,
+            "ties": 36,
+            "losses": 2,
             "wilcoxon_stat": 85.0,
             "p_value": 8.930777408880439e-11
           },
           "mrr": {
             "mean_diff": 0.0,
+            "wins": 0,
+            "ties": 93,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 1.0
           },
           "e_100": {
             "mean_diff": -7.2151,
+            "wins": 59,
+            "ties": 31,
+            "losses": 3,
             "wilcoxon_stat": 9.0,
             "p_value": 1.1410169621025411e-11
           }
@@ -723,26 +739,41 @@
         "risk_only": {
           "aubc": {
             "mean_diff": 0.0066,
+            "wins": 23,
+            "ties": 69,
+            "losses": 1,
             "wilcoxon_stat": 13.0,
             "p_value": 9.044731577919702e-05
           },
           "recall_at_3": {
             "mean_diff": 0.0072,
+            "wins": 3,
+            "ties": 89,
+            "losses": 1,
             "wilcoxon_stat": 2.5,
             "p_value": 0.31731050786291415
           },
           "recall_at_2": {
             "mean_diff": -0.0036,
+            "wins": 0,
+            "ties": 92,
+            "losses": 1,
             "wilcoxon_stat": 0.0,
             "p_value": 0.31731050786291415
           },
           "mrr": {
             "mean_diff": 0.0,
+            "wins": 0,
+            "ties": 93,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 1.0
           },
           "e_100": {
             "mean_diff": -0.0968,
+            "wins": 5,
+            "ties": 86,
+            "losses": 2,
             "wilcoxon_stat": 6.0,
             "p_value": 0.16052953514392299
           }
@@ -750,26 +781,41 @@
         "blast_only": {
           "aubc": {
             "mean_diff": 0.4235,
+            "wins": 93,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 5.558893623470038e-17
           },
           "recall_at_3": {
             "mean_diff": 0.8176,
+            "wins": 93,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 1.23033754492855e-17
           },
           "recall_at_2": {
             "mean_diff": 0.5563,
+            "wins": 93,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 7.076647638621033e-18
           },
           "mrr": {
             "mean_diff": 0.6154,
+            "wins": 71,
+            "ties": 22,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 2.290707100617427e-13
           },
           "e_100": {
             "mean_diff": -11.828,
+            "wins": 93,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 5.1481526223083847e-17
           }
@@ -777,26 +823,41 @@
         "fifo_doc_order": {
           "aubc": {
             "mean_diff": 0.3701,
+            "wins": 93,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 5.57123788405127e-17
           },
           "recall_at_3": {
             "mean_diff": 0.5466,
+            "wins": 88,
+            "ties": 5,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 1.2830372452947936e-17
           },
           "recall_at_2": {
             "mean_diff": 0.2892,
+            "wins": 80,
+            "ties": 13,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 9.937147818769805e-18
           },
           "mrr": {
             "mean_diff": 0.0072,
+            "wins": 1,
+            "ties": 92,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 0.31731050786291415
           },
           "e_100": {
             "mean_diff": -7.1935,
+            "wins": 93,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 5.148827324676095e-17
           }
@@ -804,26 +865,41 @@
         "random_baseline": {
           "aubc": {
             "mean_diff": 0.4274,
+            "wins": 93,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 5.5719648223844e-17
           },
           "recall_at_3": {
             "mean_diff": 0.7354,
+            "wins": 93,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 5.569420929930608e-17
           },
           "recall_at_2": {
             "mean_diff": 0.5102,
+            "wins": 93,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 5.565425599935023e-17
           },
           "mrr": {
             "mean_diff": 0.5664,
+            "wins": 93,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 5.5719648223844e-17
           },
           "e_100": {
             "mean_diff": -9.3587,
+            "wins": 93,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 5.570874448462588e-17
           }
@@ -1978,26 +2054,41 @@
         "v9_static_oneshot": {
           "aubc": {
             "mean_diff": 0.0717,
+            "wins": 5,
+            "ties": 2,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 0.0625
           },
           "recall_at_3": {
             "mean_diff": 0.3571,
+            "wins": 5,
+            "ties": 2,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 0.0625
           },
           "recall_at_2": {
             "mean_diff": 0.3571,
+            "wins": 5,
+            "ties": 2,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 0.0625
           },
           "mrr": {
             "mean_diff": 0.0,
+            "wins": 0,
+            "ties": 7,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 1.0
           },
           "e_100": {
             "mean_diff": -3.4286,
+            "wins": 5,
+            "ties": 2,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 0.0625
           }
@@ -2005,26 +2096,41 @@
         "risk_only": {
           "aubc": {
             "mean_diff": -0.0087,
+            "wins": 0,
+            "ties": 5,
+            "losses": 2,
             "wilcoxon_stat": 0.0,
             "p_value": 0.5
           },
           "recall_at_3": {
             "mean_diff": 0.0,
+            "wins": 0,
+            "ties": 7,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 1.0
           },
           "recall_at_2": {
             "mean_diff": -0.0714,
+            "wins": 0,
+            "ties": 6,
+            "losses": 1,
             "wilcoxon_stat": 0.0,
             "p_value": 1.0
           },
           "mrr": {
             "mean_diff": 0.0,
+            "wins": 0,
+            "ties": 7,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 1.0
           },
           "e_100": {
             "mean_diff": 0.4286,
+            "wins": 0,
+            "ties": 5,
+            "losses": 2,
             "wilcoxon_stat": 0.0,
             "p_value": 0.5
           }
@@ -2032,26 +2138,41 @@
         "fifo_doc_order": {
           "aubc": {
             "mean_diff": 0.3937,
+            "wins": 7,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 0.015625
           },
           "recall_at_3": {
             "mean_diff": 0.2143,
+            "wins": 3,
+            "ties": 4,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 0.25
           },
           "recall_at_2": {
             "mean_diff": 0.3571,
+            "wins": 5,
+            "ties": 2,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 0.0625
           },
           "mrr": {
             "mean_diff": 0.0952,
+            "wins": 1,
+            "ties": 6,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 1.0
           },
           "e_100": {
             "mean_diff": -1.8571,
+            "wins": 5,
+            "ties": 2,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 0.0625
           }
@@ -2059,26 +2180,41 @@
         "random_baseline": {
           "aubc": {
             "mean_diff": 0.3965,
+            "wins": 7,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 0.015625
           },
           "recall_at_3": {
             "mean_diff": 0.4964,
+            "wins": 7,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 0.015625
           },
           "recall_at_2": {
             "mean_diff": 0.5725,
+            "wins": 7,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 0.015625
           },
           "mrr": {
             "mean_diff": 0.4676,
+            "wins": 7,
+            "ties": 0,
+            "losses": 0,
             "wilcoxon_stat": 0.0,
             "p_value": 0.015625
           },
           "e_100": {
             "mean_diff": -2.8629,
+            "wins": 6,
+            "ties": 0,
+            "losses": 1,
             "wilcoxon_stat": 1.0,
             "p_value": 0.03125
           }
@@ -2709,14 +2845,14 @@
     },
     "latency_stats": {
       "n_clean_syllabi": 122,
-      "clean_median_ms": 1.946,
-      "clean_p95_ms": 7.273,
-      "clean_max_ms": 21.471,
+      "clean_median_ms": 2.564,
+      "clean_p95_ms": 9.286,
+      "clean_max_ms": 30.503,
       "n_interactive_recomputes": 377,
-      "interactive_median_ms": 3.193,
-      "interactive_p95_ms": 13.595,
-      "interactive_max_ms": 174.38
+      "interactive_median_ms": 4.016,
+      "interactive_p95_ms": 19.507,
+      "interactive_max_ms": 143.825
     },
-    "b1_per_course_csv": "results/v9_0_eval/impact_queue_b1_per_course.csv"
+    "b1_per_course_csv": "/home/sandbox/workspace/archipelago/results/v9_0_eval/impact_queue_b1_per_course.csv"
   }
 }

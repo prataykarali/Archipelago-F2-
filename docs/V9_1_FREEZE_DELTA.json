@@ -1,0 +1,53 @@
+{
+  "release": "v9.1-sigir2027-ui-api-delta",
+  "base_freeze_manifest": "docs/V9_0_FREEZE_MANIFEST.json",
+  "recorded_utc": "2027-01-02T09:20:58.281033+00:00",
+  "core_frozen_files_unchanged_count": 9,
+  "core_frozen_files_unchanged": {
+    "src/ingestion/syllabus_outline_v4.py": {
+      "sha256": "446a925647ddb5199bfa2518688f8e6db3cd4f3bf578c0fe849c5c6cd962f24b",
+      "size_bytes": 234180
+    },
+    "src/ingestion/impact_ranker.py": {
+      "sha256": "0507ff431c84a1160c058f463068cdc3712717bc1647a2e85c243698a29e23ad",
+      "size_bytes": 21916
+    },
+    "src/ingestion/pipeline_v2.py": {
+      "sha256": "1704b5dbbcd03af01fbca678f16c0cb57c812d6250b446b60d9690ee249e5d3c",
+      "size_bytes": 91914
+    },
+    "tests/test_v9_0_upgrades.py": {
+      "sha256": "be127b0ac02388d9c30e5dbfcf8a83550551e661fa1d9593b3660287009271d7",
+      "size_bytes": 15824
+    },
+    "examples/graphrag_consumer_demo.py": {
+      "sha256": "e44d2df8e79525c21310252b763cbfa4afaa9c1c7e6c1884237df7fe638c0025",
+      "size_bytes": 8565
+    },
+    "data/db/archipelago_f2_canonical.sqlite": {
+      "sha256": "25ba96079f57c20699f41d921491f8e8f162a0e7295e5a43c8fd4a6940995d50",
+      "size_bytes": 6144000
+    },
+    "data/db/archipelago_f2_v2.sqlite": {
+      "sha256": "a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c",
+      "size_bytes": 5750784
+    },
+    "data/db/v2_endpoint_guard_artifact.json": {
+      "sha256": "32ea22daf5b1e58cbdde415f5baf6a975abfeb35ebbed0ffbe850788e5eee01e",
+      "size_bytes": 108555
+    },
+    "data/db/v2_sufficiency_policy_dev60.json": {
+      "sha256": "3ba3da45072e7fb111251d95873985a660a4c28ed34ca7ea9175d1e12e55e203",
+      "size_bytes": 783
+    }
+  },
+  "updated_files": {
+    "src/api/syllabus_v2.py": {
+      "v9_0_sha256": "8aa51d46152bbe9f00c144360049e8d0d503f2d4cf8a793b793dc226f3a83db0",
+      "v9_1_sha256": "a836fe866edcc22716a39d93ca52bf31a026d977c19f9c92ed384bb464358173",
+      "size_bytes": 122134,
+      "scope": "UI/API-only v9.1 upgrade: POST /api/v2/syllabus/edge (manual CURATOR_ADDED edge creation), Step 1 +Add Missing Edge bar, / and /chat -> /v2 redirects, v9.1 release links, and create_default_app_v2(). Zero changes to frozen v9.0 parser, impact ranker, pipeline, v9.0 tests, consumer demo, or SQLite snapshots."
+    }
+  },
+  "canonical_db_mutated": false
+}

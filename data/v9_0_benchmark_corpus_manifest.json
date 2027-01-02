@@ -1,0 +1,1863 @@
+{
+  "schema_version": "v9.1-corpus-manifest-1.0",
+  "description": "Pinned 130-file pre-v9.0 multi-university syllabus benchmark corpus (excluding post-freeze heldout_syllabi_v9_0_unseen/) used for Protocol B1 (N=93) and Equal-Risk Stress Test.",
+  "n_total_files": 130,
+  "n_b1_qualifying": 93,
+  "n_with_public_url": 129,
+  "v8_2_dev_files": [
+    "brandeis_econ2a.pdf",
+    "dtu_co327_ml.pdf",
+    "itu_copenhagen_tid.html",
+    "iuj_dcc5230_methods.pdf",
+    "mcmaster_stats3ds3.html",
+    "uconn_me2120.html"
+  ],
+  "files": [
+    {
+      "index": 0,
+      "filename": "american_data413_syllabus.html",
+      "cohort": "heldout_syllabi_v7_4_unseen",
+      "relative_path": "data/heldout_syllabi_v7_4_unseen/american_data413_syllabus.html",
+      "bytes": 49806,
+      "sha256": "7a6868a42c9f447b84f971e4e9e932f81cd34a686ed5ad4fad1ff73225fc09f3",
+      "public_url": "https://raw.githubusercontent.com/data-science-master/lectures/main/docs/admin/syllabus.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "American University",
+        "course": "DATA-413/613 Data Science"
+      }
+    },
+    {
+      "index": 1,
+      "filename": "asu_crj605_networks_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_2_unseen",
+      "relative_path": "data/heldout_syllabi_v7_2_unseen/asu_crj605_networks_syllabus.pdf",
+      "bytes": 286355,
+      "sha256": "d323c4f717e3dadf32da29170f0f5ccc58adbd28255cec2e64be15e04310e1c6",
+      "public_url": "https://raw.githubusercontent.com/jacobtnyoung/SAND/main/CRJ-605-Networks-SYLLABUS.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Arizona State University",
+        "course": "CRJ 605 Statistical Analysis of Network Data",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 2,
+      "filename": "berkeley_cs188_sp24.html",
+      "cohort": "heldout_syllabi_v6_4",
+      "relative_path": "data/heldout_syllabi_v6_4/berkeley_cs188_sp24.html",
+      "bytes": 42479,
+      "sha256": "f62a3622e5bd668d9e97ba64717cd1db893ab7ec2282eeaf9a90b5ffba339e0f",
+      "public_url": "https://inst.eecs.berkeley.edu/~cs188/archive/sp24/",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 3,
+      "filename": "bocconi_30516_index.html",
+      "cohort": "heldout_syllabi_v7_0_unseen",
+      "relative_path": "data/heldout_syllabi_v7_0_unseen/bocconi_30516_index.html",
+      "bytes": 10988,
+      "sha256": "8ef09822a7769739a1e9ab49d25a84547639120370c74a322d881af8a82d4203",
+      "public_url": "https://raw.githubusercontent.com/lucatrevisan/lucatrevisan.github.io/master/30516/index.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Bocconi University"
+      }
+    },
+    {
+      "index": 4,
+      "filename": "bogazici_ling411_linguistic_methodology.pdf",
+      "cohort": "heldout_syllabi_v7_9_unseen",
+      "relative_path": "data/heldout_syllabi_v7_9_unseen/bogazici_ling411_linguistic_methodology.pdf",
+      "bytes": 173557,
+      "sha256": "adf5c6610c3b93b2f8911004812f81a7b828c7dcf7bdaf4e5a29d8f61bebf9ae",
+      "public_url": "https://raw.githubusercontent.com/kelesonur/kelesonur.github.io/master/folder/ling411.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Bo\u011fazi\u00e7i University",
+        "country": "Turkey",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 5,
+      "filename": "brainhackmtl_schedule.html",
+      "cohort": "heldout_syllabi_v7_5_unseen",
+      "relative_path": "data/heldout_syllabi_v7_5_unseen/brainhackmtl_schedule.html",
+      "bytes": 13854,
+      "sha256": "fbabe06d539913bb4a274dce4736b591228fb3d120f164e70bc9cbb03bcf73b0",
+      "public_url": "https://raw.githubusercontent.com/brainhackmtl/school2019/master/schedule.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "McGill University / Montr\u00e9al BrainHack",
+        "course": "Neuro-Data Science Bootcamp (BrainHack School 2019)"
+      }
+    },
+    {
+      "index": 6,
+      "filename": "brandeis_econ2a.pdf",
+      "cohort": "heldout_syllabi_v8_2_unseen",
+      "relative_path": "data/heldout_syllabi_v8_2_unseen/brandeis_econ2a.pdf",
+      "bytes": 119142,
+      "sha256": "d9d7ff9a2fd8750052c2346bad651197dc9dcd9356101e657c994b10dd051748",
+      "public_url": "https://raw.githubusercontent.com/omontti/orianamontti/gh-pages/Econ2A_Syllabus.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": true,
+      "metadata": {
+        "institution": "Brandeis University",
+        "country": "USA",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 7,
+      "filename": "brown_csci1680_f24_schedule.html",
+      "cohort": "heldout_syllabi_v6_3",
+      "relative_path": "data/heldout_syllabi_v6_3/brown_csci1680_f24_schedule.html",
+      "bytes": 22051,
+      "sha256": "745584f1b0709f21246f4648d627bd6de50b80af9aa3c622139d390f46464692",
+      "public_url": "https://cs.brown.edu/courses/csci1680/f24/schedule/",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 8,
+      "filename": "bu_cs599_sp26_schedule.html",
+      "cohort": "heldout_syllabi_v6_8_unseen",
+      "relative_path": "data/heldout_syllabi_v6_8_unseen/bu_cs599_sp26_schedule.html",
+      "bytes": 20985,
+      "sha256": "b062a7d9643dd2100f80b85d19fdac82b03e5c29dfd8819439dde2157954131d",
+      "public_url": "https://raw.githubusercontent.com/ankushdas/ankushdas.github.io/master/courses/CS599-S26.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Boston University"
+      }
+    },
+    {
+      "index": 9,
+      "filename": "buffalo_cse610_f20_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_8_unseen",
+      "relative_path": "data/heldout_syllabi_v6_8_unseen/buffalo_cse610_f20_syllabus.pdf",
+      "bytes": 59400,
+      "sha256": "3433749ece9a2f667c81974b7091899997eac58c29ae100db8f93d50f15ab63c",
+      "public_url": "https://raw.githubusercontent.com/zzm7000/zzm7000.github.io/master/teaching/2020fallcse610/syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University at Buffalo (SUNY Buffalo)"
+      }
+    },
+    {
+      "index": 10,
+      "filename": "caltech_bebi103a.html",
+      "cohort": "heldout_syllabi_v7_8_unseen",
+      "relative_path": "data/heldout_syllabi_v7_8_unseen/caltech_bebi103a.html",
+      "bytes": 68704,
+      "sha256": "db07f2f6f0d8f95ec7a8be727b8cd1ba6f2db4e869c61aef8ba40171da97a422",
+      "public_url": "https://raw.githubusercontent.com/bebi103a/bebi103a.github.io/main/schedule.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "California Institute of Technology (Caltech)",
+        "course": "BE/Bi 103a: Introduction to Data Analysis in the Biological Sciences",
+        "format": "html"
+      }
+    },
+    {
+      "index": 11,
+      "filename": "centre_eco220.pdf",
+      "cohort": "heldout_syllabi_v7_8_unseen",
+      "relative_path": "data/heldout_syllabi_v7_8_unseen/centre_eco220.pdf",
+      "bytes": 184505,
+      "sha256": "0993b322a0f4f666421186e8d92ad33436f648d589283d09a5fedac429330f86",
+      "public_url": "https://raw.githubusercontent.com/henriqueveras/henriqueveras.github.io/master/files/ECO%20220%20Spring%202022%20Syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Centre College",
+        "course": "ECO 220: Microeconomic Analysis",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 12,
+      "filename": "chungbuk_dg2.pdf",
+      "cohort": "heldout_syllabi_v7_6_unseen",
+      "relative_path": "data/heldout_syllabi_v7_6_unseen/chungbuk_dg2.pdf",
+      "bytes": 111123,
+      "sha256": "e3ddacbb8ddb9145af27ddf52cf0d7fe9c67bd2307c36f6b60e24277af9f1f13",
+      "public_url": "https://raw.githubusercontent.com/byungdo/byungdo.github.io/master/teaching/f2019_dg2/courseoutline.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Chungbuk National University",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 13,
+      "filename": "clark_geog246_syllabus.html",
+      "cohort": "heldout_syllabi_v7_4_unseen",
+      "relative_path": "data/heldout_syllabi_v7_4_unseen/clark_geog246_syllabus.html",
+      "bytes": 31755,
+      "sha256": "158b5cba24e414f737d399632eae1121bb78bd3c7a2e2bdf6f744b94c872c932",
+      "public_url": "https://raw.githubusercontent.com/agroimpacts/geospaar/gh-pages/articles/syllabus.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Clark University",
+        "course": "GEOG 246/346 Geospatial Analysis with R"
+      }
+    },
+    {
+      "index": 14,
+      "filename": "clemson_dsa8070.html",
+      "cohort": "heldout_syllabi_v8_1_unseen",
+      "relative_path": "data/heldout_syllabi_v8_1_unseen/clemson_dsa8070.html",
+      "bytes": 6627,
+      "sha256": "89e06deb6db09602e17eebef0d7cc63003f77297306c2a8fcde484a17f4f76bc",
+      "public_url": "https://raw.githubusercontent.com/whitneyhuang83/whitneyhuang83.github.io/master/DSA8070/Schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Clemson University",
+        "format": "html"
+      }
+    },
+    {
+      "index": 15,
+      "filename": "cmu_16824_f26_schedule.html",
+      "cohort": "heldout_syllabi_v6_4_unseen",
+      "relative_path": "data/heldout_syllabi_v6_4_unseen/cmu_16824_f26_schedule.html",
+      "bytes": 22096,
+      "sha256": "8dcd6e04533ef5be39bee57796637e8ea03419c0f0afe51a1baa5b0b4be43341",
+      "public_url": "https://visual-learning.cs.cmu.edu/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 16,
+      "filename": "columbia_coms4705_f26_home.html",
+      "cohort": "heldout_syllabi_v6_3",
+      "relative_path": "data/heldout_syllabi_v6_3/columbia_coms4705_f26_home.html",
+      "bytes": 31800,
+      "sha256": "96ce49de5c93f8a51ddc231e4d943e8de807851e4b9ea6456fe9f303c747624e",
+      "public_url": "https://www.cs.columbia.edu/~johnhew/coms4705/index.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 17,
+      "filename": "cornell_cs4780_sp24.html",
+      "cohort": "heldout_syllabi_v6_4",
+      "relative_path": "data/heldout_syllabi_v6_4/cornell_cs4780_sp24.html",
+      "bytes": 26578,
+      "sha256": "c4b7e28fef653e75f65f78095eafa52c75dd4d1cf1e8362d0279901509bcc1dc",
+      "public_url": "https://www.cs.cornell.edu/courses/cs4780/2024sp/",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 18,
+      "filename": "csu_ess330_ecosystem_data_science.html",
+      "cohort": "heldout_syllabi_v7_9_unseen",
+      "relative_path": "data/heldout_syllabi_v7_9_unseen/csu_ess330_ecosystem_data_science.html",
+      "bytes": 41180,
+      "sha256": "92d1bcd17ad54c44cbf3517cc95f4c7c42d9bb73a5d477ee1a2ef07e9da7c199",
+      "public_url": "https://raw.githubusercontent.com/mikejohnson51/csu-ess-330/main/docs/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Colorado State University",
+        "country": "USA",
+        "format": "html"
+      }
+    },
+    {
+      "index": 19,
+      "filename": "csu_stat451_sports2_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_3_unseen_staging",
+      "relative_path": "data/heldout_syllabi_v7_3_unseen_staging/csu_stat451_sports2_syllabus.pdf",
+      "bytes": 204880,
+      "sha256": "7b018801ecfe94effd32648f8ff7acd8f16457ae8d5b6b4cf03665c76cd1b645",
+      "public_url": null,
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 20,
+      "filename": "cuboulder_csci5444_f19_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_6_unseen",
+      "relative_path": "data/heldout_syllabi_v6_6_unseen/cuboulder_csci5444_f19_syllabus.pdf",
+      "bytes": 446758,
+      "sha256": "9f865ae98fe2bf2ac2845b6604634466d80718531361cb370b5a17b8d8f0d575",
+      "public_url": "https://www.colorado.edu/cs/media/141",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 21,
+      "filename": "cuhksz_csc4130.html",
+      "cohort": "heldout_syllabi_v7_6_unseen",
+      "relative_path": "data/heldout_syllabi_v7_6_unseen/cuhksz_csc4130.html",
+      "bytes": 10232,
+      "sha256": "aec4b8ad083627151cd0a497c95f9d1fa90d2420ea643ad0f1f287dea8ccce14",
+      "public_url": "https://raw.githubusercontent.com/stevenhan1991/CSC4130/master/syllabus.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Chinese University of Hong Kong, Shenzhen (CUHK-SZ)",
+        "format": "html"
+      }
+    },
+    {
+      "index": 22,
+      "filename": "dartmouth_cs31_s19_algorithms.html",
+      "cohort": "heldout_syllabi_v6_6_unseen",
+      "relative_path": "data/heldout_syllabi_v6_6_unseen/dartmouth_cs31_s19_algorithms.html",
+      "bytes": 17334,
+      "sha256": "7bf91161349573aa5087d0b992b1b2d493829133d2a99b3ce8563fcee917b865",
+      "public_url": "https://deeparnab.cs.dartmouth.edu/Courses/S19/CS31.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 23,
+      "filename": "droneslab_cse220_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_9_unseen",
+      "relative_path": "data/heldout_syllabi_v6_9_unseen/droneslab_cse220_syllabus.pdf",
+      "bytes": 149253,
+      "sha256": "ab9bee2cf6819054984e945a0e686f0a8c25753df33f8ad65f3c49edd3194c97",
+      "public_url": "https://raw.githubusercontent.com/droneslab/cse220/master/lectures/syllabus.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Stony Brook / DRONES Lab"
+      }
+    },
+    {
+      "index": 24,
+      "filename": "dtu_co327_ml.pdf",
+      "cohort": "heldout_syllabi_v8_2_unseen",
+      "relative_path": "data/heldout_syllabi_v8_2_unseen/dtu_co327_ml.pdf",
+      "bytes": 189104,
+      "sha256": "910d6e0586e940308231d0310e08fbaa494f03f2db3361a7d6fdc9d4424582d2",
+      "public_url": "https://raw.githubusercontent.com/garimachhikara128/garimachhikara128.github.io/master/teaching/material/ml/ML_Syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": true,
+      "metadata": {
+        "institution": "Delhi Technological University",
+        "country": "India",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 25,
+      "filename": "duke_ids705_schedule.html",
+      "cohort": "heldout_syllabi_v6_8_unseen",
+      "relative_path": "data/heldout_syllabi_v6_8_unseen/duke_ids705_schedule.html",
+      "bytes": 63220,
+      "sha256": "6f4fef37755a98253cbf70fa251d75c2b50ad2224233e5b3c51b7a9bf1f46146",
+      "public_url": "https://raw.githubusercontent.com/kylebradbury/ids705/main/docs/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Duke University"
+      }
+    },
+    {
+      "index": 26,
+      "filename": "emory_vis_index.html",
+      "cohort": "heldout_syllabi_v7_3_unseen_staging",
+      "relative_path": "data/heldout_syllabi_v7_3_unseen_staging/emory_vis_index.html",
+      "bytes": 48154,
+      "sha256": "01d68724873d967724ca2e80e5ea4a538122f873d36afdc85a3aae71fc0dbe7f",
+      "public_url": "https://raw.githubusercontent.com/emilywall/emilywall.github.io/master/vis/index.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Emory University",
+        "format": "html"
+      }
+    },
+    {
+      "index": 27,
+      "filename": "gatech_quantum_2026_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_6_unseen",
+      "relative_path": "data/heldout_syllabi_v6_6_unseen/gatech_quantum_2026_syllabus.pdf",
+      "bytes": 125970,
+      "sha256": "3092fffe7150995fe8a913e0272a7849b43e95adb437bc432f620d4d7a218a07",
+      "public_url": "https://syllabus.gatech.edu/sites/default/files/2026-12/GT_Quantum_Computing_Algorithms_and_Applications_Syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 28,
+      "filename": "gmu_cs747_sp23_index.html",
+      "cohort": "heldout_syllabi_v7_1_unseen",
+      "relative_path": "data/heldout_syllabi_v7_1_unseen/gmu_cs747_sp23_index.html",
+      "bytes": 6621,
+      "sha256": "a785b683baf1e6ba2ef64f12ee7d82cac9d6aeab507114414a28673d97434617",
+      "public_url": "https://raw.githubusercontent.com/mingrliu/mingrliu.github.io/master/teaching/CS747_Spring23/index.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "George Mason University",
+        "course": "CS 747 Deep Learning",
+        "format": "html"
+      }
+    },
+    {
+      "index": 29,
+      "filename": "gsu_csc4810_sp23_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_1_unseen",
+      "relative_path": "data/heldout_syllabi_v7_1_unseen/gsu_csc4810_sp23_syllabus.pdf",
+      "bytes": 205512,
+      "sha256": "7761d6fe1df7085d4669e8d7248cd0b8eb29a7c4b017503af5068490bd05e021",
+      "public_url": "https://raw.githubusercontent.com/murraypatterson/murraypatterson.github.io/master/spring2023/syllabus_4810.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Georgia State University",
+        "course": "CSC/DSCI 4810/6810",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 30,
+      "filename": "gwu_dats6001_sp26_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_3",
+      "relative_path": "data/heldout_syllabi_v6_3/gwu_dats6001_sp26_syllabus.pdf",
+      "bytes": 306827,
+      "sha256": "17115279403253df0d823601db7ae947c54dacbb72ba64a0d4a58e9a7f047dc4",
+      "public_url": "https://dats.columbian.gwu.edu/syllabi/pdfs/DATS%206001%20(26%20Spring)%20(1)%20-%20Sushovan%20Majhi.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 31,
+      "filename": "harvard_cs161_2022_schedule.html",
+      "cohort": "heldout_syllabi_v6_3",
+      "relative_path": "data/heldout_syllabi_v6_3/harvard_cs161_2022_schedule.html",
+      "bytes": 9626,
+      "sha256": "1ff05570659cdb1632bb9dc0999481adf398a19541e4d91340ad758768bdef3a",
+      "public_url": "https://read.seas.harvard.edu/cs161/2022/schedule/",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 32,
+      "filename": "hecmontreal_bayes.html",
+      "cohort": "heldout_syllabi_v7_7_unseen",
+      "relative_path": "data/heldout_syllabi_v7_7_unseen/hecmontreal_bayes.html",
+      "bytes": 40540,
+      "sha256": "6c8ccf917a938c627f637cc497beb42831e7715021637fd3abacb26be43b3678",
+      "public_url": "https://raw.githubusercontent.com/lbelzile/bayesmod/main/docs/syllabus.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "HEC Montreal",
+        "format": "html"
+      }
+    },
+    {
+      "index": 33,
+      "filename": "hmc_e155_lectures.html",
+      "cohort": "heldout_syllabi_v7_5_unseen",
+      "relative_path": "data/heldout_syllabi_v7_5_unseen/hmc_e155_lectures.html",
+      "bytes": 30710,
+      "sha256": "0a07106162266ac4ec38f8ebb7a02a69aadc2b35c3f153f7c9e044ac2004e659",
+      "public_url": "https://raw.githubusercontent.com/hmc-e155/hmc-e155.github.io/gh-pages/lecture/index.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Harvey Mudd College",
+        "course": "E155 Microprocessor-Based Systems"
+      }
+    },
+    {
+      "index": 34,
+      "filename": "hunter_csci127_f25_schedule.html",
+      "cohort": "heldout_syllabi_v6_8_unseen",
+      "relative_path": "data/heldout_syllabi_v6_8_unseen/hunter_csci127_f25_schedule.html",
+      "bytes": 39765,
+      "sha256": "25868ff25cb1c748820856eaf94633f339cd94b30dd145364f9d19571a15151f",
+      "public_url": "https://raw.githubusercontent.com/huntercsci127/huntercsci127.github.io/master/f25.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Hunter College (CUNY)"
+      }
+    },
+    {
+      "index": 35,
+      "filename": "iastate_coms578x_f19_index.html",
+      "cohort": "heldout_syllabi_v7_2_unseen",
+      "relative_path": "data/heldout_syllabi_v7_2_unseen/iastate_coms578x_f19_index.html",
+      "bytes": 34084,
+      "sha256": "266ceac0a2959dd016976bc3b83ee0c3fe303958598d8c82af53c539d228f142",
+      "public_url": "https://raw.githubusercontent.com/kevinliu-osu/kevinliu-osu.github.io/master/teaching/COMS578X_F19/index.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Iowa State University",
+        "course": "COMS 578X Optimization for Machine Learning",
+        "format": "html"
+      }
+    },
+    {
+      "index": 36,
+      "filename": "icu_algebra1.pdf",
+      "cohort": "heldout_syllabi_v7_7_unseen",
+      "relative_path": "data/heldout_syllabi_v7_7_unseen/icu_algebra1.pdf",
+      "bytes": 23598,
+      "sha256": "2ab40f6097b47a5056882300f6e64ddf3ad51661d84ca96ff446fafd5ad431f1",
+      "public_url": "https://raw.githubusercontent.com/icu-hsuzuki/icu-hsuzuki.github.io/master/science/class/algebra1/syllabus/syllabus2017.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "International Christian University (ICU)",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 37,
+      "filename": "iith_dl4cv.html",
+      "cohort": "heldout_syllabi_v7_8_unseen",
+      "relative_path": "data/heldout_syllabi_v7_8_unseen/iith_dl4cv.html",
+      "bytes": 45446,
+      "sha256": "0a8fe9449c5761d0cf04087b58a4124d442e593705793f2135b69f2735ad1a4a",
+      "public_url": "https://raw.githubusercontent.com/dl4cv-nptel/DL4CVBK/gh-pages/intro.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Indian Institute of Technology Hyderabad (NPTEL)",
+        "course": "Deep Learning for Computer Vision",
+        "format": "html"
+      }
+    },
+    {
+      "index": 38,
+      "filename": "isae_mva_rl_index.html",
+      "cohort": "heldout_syllabi_v7_2_unseen",
+      "relative_path": "data/heldout_syllabi_v7_2_unseen/isae_mva_rl_index.html",
+      "bytes": 14266,
+      "sha256": "a6f93361a2cc5891c0b4eb126d61b58e72431d7ab8098efd4dc31af1cbcda024",
+      "public_url": "https://raw.githubusercontent.com/erachelson/RLclass_MVA/gh-pages/index.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "ISAE-SUPAERO / ENS Paris-Saclay MVA",
+        "course": "Reinforcement Learning (MVA)",
+        "format": "html"
+      }
+    },
+    {
+      "index": 39,
+      "filename": "itu_copenhagen_tid.html",
+      "cohort": "heldout_syllabi_v8_2_unseen",
+      "relative_path": "data/heldout_syllabi_v8_2_unseen/itu_copenhagen_tid.html",
+      "bytes": 66586,
+      "sha256": "1c16cf74bbac10f93d7263dc24cc2b862539cb059fa074a100ab0443e37b3ae4",
+      "public_url": "https://raw.githubusercontent.com/itu-tid/lecture-notes/main/syllabus.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": true,
+      "metadata": {
+        "institution": "IT University of Copenhagen",
+        "country": "Denmark",
+        "format": "html"
+      }
+    },
+    {
+      "index": 40,
+      "filename": "iu_e370.pdf",
+      "cohort": "heldout_syllabi_v8_0_unseen",
+      "relative_path": "data/heldout_syllabi_v8_0_unseen/iu_e370.pdf",
+      "bytes": 94929,
+      "sha256": "98518a6e2b1618443401feeb4221f2e65ab3f2712a88445a1240b30d503f4629",
+      "public_url": "https://raw.githubusercontent.com/econ-seunghee/econ-seunghee.github.io/master/FA21_E370_Syllabus.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Indiana University Bloomington",
+        "country": "USA",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 41,
+      "filename": "iuj_dcc5230_methods.pdf",
+      "cohort": "heldout_syllabi_v8_2_unseen",
+      "relative_path": "data/heldout_syllabi_v8_2_unseen/iuj_dcc5230_methods.pdf",
+      "bytes": 63647,
+      "sha256": "308d5b0ce819c9c4de6bfc2786b4468f3d2fd9e14b716584c2a00a5118806c72",
+      "public_url": "https://raw.githubusercontent.com/yukiyanai/yukiyanai.github.io/master/teaching/methodology/docs/syllabus-methods-2017spring.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": true,
+      "metadata": {
+        "institution": "International University of Japan",
+        "country": "Japan",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 42,
+      "filename": "jhu_600641_materials.html",
+      "cohort": "heldout_syllabi_v6_4_unseen",
+      "relative_path": "data/heldout_syllabi_v6_4_unseen/jhu_600641_materials.html",
+      "bytes": 8133,
+      "sha256": "5faaf36e1e3f454bd2bf9d30a80979566a098b1b366662f4dc32ff0423f9b915",
+      "public_url": "https://www.cs.jhu.edu/~susan/600.641/materials.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 43,
+      "filename": "juba_dl_f25_schedule.html",
+      "cohort": "heldout_syllabi_v6_8_unseen",
+      "relative_path": "data/heldout_syllabi_v6_8_unseen/juba_dl_f25_schedule.html",
+      "bytes": 62368,
+      "sha256": "87fa2b95edd2433aec88c5176f1d85ed1388eb6e0d181f51be167a75896c9ca1",
+      "public_url": "https://raw.githubusercontent.com/uojai/deeplearning/main/schedule.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Juba"
+      }
+    },
+    {
+      "index": 44,
+      "filename": "kentstate_math50024_f19_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_4_unseen",
+      "relative_path": "data/heldout_syllabi_v7_4_unseen/kentstate_math50024_f19_syllabus.pdf",
+      "bytes": 145155,
+      "sha256": "ff140c00a11d30eed9bb378f89603222a39df9ba0b229c00ccedc40593e89972",
+      "public_url": "https://raw.githubusercontent.com/tsunghengtsai/tsunghengtsai.github.io/master/MATH50024-F19-syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Kent State University",
+        "course": "MATH 50024 (Fall 2019)"
+      }
+    },
+    {
+      "index": 45,
+      "filename": "lonestar_ethics.pdf",
+      "cohort": "heldout_syllabi_v7_8_unseen",
+      "relative_path": "data/heldout_syllabi_v7_8_unseen/lonestar_ethics.pdf",
+      "bytes": 96486,
+      "sha256": "d0d3d75a059f64f9a50e5053fe6cfd0cf10f7eb77f78ace9e0e6414ad2903e30",
+      "public_url": "https://raw.githubusercontent.com/paultranhoang/paultranhoang.github.io/master/Syllabus.Ethics.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Lone Star College",
+        "course": "Introduction to Ethics: Living Well, Morality, Justice",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 46,
+      "filename": "macalester_stat155_f22_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_2_unseen",
+      "relative_path": "data/heldout_syllabi_v7_2_unseen/macalester_stat155_f22_syllabus.pdf",
+      "bytes": 1973657,
+      "sha256": "4816ae9daf2fb25602b65539adba6cdb83e847265516e2c5a92cd64621026db8",
+      "public_url": "https://raw.githubusercontent.com/jamesnormington/jamesnormington.github.io/main/files/STAT%20155%20Fall%202022%20Sec%2002,%2003,%20and%2004%20Syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Macalester College",
+        "course": "STAT 155 Introduction to Statistical Modeling",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 47,
+      "filename": "marquette_mssc6040.pdf",
+      "cohort": "heldout_syllabi_v7_6_unseen",
+      "relative_path": "data/heldout_syllabi_v7_6_unseen/marquette_mssc6040.pdf",
+      "bytes": 140304,
+      "sha256": "a2d0e4e7c47c2f84a15ce8cee465c7e6fb13c8570456de60bc501569a42a04eb",
+      "public_url": "https://raw.githubusercontent.com/gregongie/gregongie.github.io/master/files/syllabi/linalg_f21.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Marquette University",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 48,
+      "filename": "mcmaster_stats3ds3.html",
+      "cohort": "heldout_syllabi_v8_2_unseen",
+      "relative_path": "data/heldout_syllabi_v8_2_unseen/mcmaster_stats3ds3.html",
+      "bytes": 33700,
+      "sha256": "9836ba29f332c846cbdf7c5dbaf5754e113b941d8d8f124bfbf2fdad40198403",
+      "public_url": "https://raw.githubusercontent.com/pratheepaj/pratheepaj.github.io/master/teaching/stats3ds3/index.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": true,
+      "metadata": {
+        "institution": "McMaster University",
+        "country": "Canada",
+        "format": "html"
+      }
+    },
+    {
+      "index": 49,
+      "filename": "mizzou_anthro_social.pdf",
+      "cohort": "heldout_syllabi_v8_1_unseen",
+      "relative_path": "data/heldout_syllabi_v8_1_unseen/mizzou_anthro_social.pdf",
+      "bytes": 3362752,
+      "sha256": "1804aeb8c3d4756a1acfa6ca8ecea086f032fcbc1b3bf3c20117e4d91d6312f6",
+      "public_url": "https://raw.githubusercontent.com/sprall/sprall.github.io/master/pubs/Prall_comp_social_org_syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Missouri",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 50,
+      "filename": "ncsu_csc226_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_5_unseen",
+      "relative_path": "data/heldout_syllabi_v7_5_unseen/ncsu_csc226_syllabus.pdf",
+      "bytes": 70402,
+      "sha256": "7a121d7c2b79f160d67566da1755649b05313e580c0fa23ca1cafdd32aece536",
+      "public_url": "https://raw.githubusercontent.com/jssmith1/jssmith1.github.io/master/assets/pdf/CSC_226_syllabus_Smith_2017.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "North Carolina State University",
+        "course": "CSC 226 Discrete Mathematics for Computer Scientists (Summer 2017)"
+      }
+    },
+    {
+      "index": 51,
+      "filename": "neu_cy5770.html",
+      "cohort": "heldout_syllabi_v7_7_unseen",
+      "relative_path": "data/heldout_syllabi_v7_7_unseen/neu_cy5770.html",
+      "bytes": 9008,
+      "sha256": "183b5dd7ca42f55c3cb29db8cdfc30cd710aca3eb88c167bdbe96f04e1c67d42",
+      "public_url": "https://raw.githubusercontent.com/zzm7000/zzm7000.github.io/master/teaching/2025springcy5770/index.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Northeastern University",
+        "format": "html"
+      }
+    },
+    {
+      "index": 52,
+      "filename": "northwestern_cs343_w21_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_5_unseen",
+      "relative_path": "data/heldout_syllabi_v6_5_unseen/northwestern_cs343_w21_syllabus.pdf",
+      "bytes": 177763,
+      "sha256": "a41fb45179e5f814e4fd451b6f5157cb0ea43cbde1a408b3566b2a356ff4e315",
+      "public_url": "https://users.cs.northwestern.edu/~pdinda/os-w21/syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 53,
+      "filename": "notredame_grad_open_macro_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_4_unseen",
+      "relative_path": "data/heldout_syllabi_v7_4_unseen/notredame_grad_open_macro_syllabus.pdf",
+      "bytes": 158045,
+      "sha256": "fcab50b06c1b633f3146957985afbbc549feb742c7e0ee45cf5c3f48957213cd",
+      "public_url": "https://raw.githubusercontent.com/sosapadilla/sosapadilla.github.io/master/files/teaching/ND/Grad_open_macro/IF_grad_syllabus_2020.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Notre Dame",
+        "course": "Graduate Open Economy Macroeconomics (2020)"
+      }
+    },
+    {
+      "index": 54,
+      "filename": "nus_cs1010_schedule.html",
+      "cohort": "heldout_syllabi_v6_9_unseen",
+      "relative_path": "data/heldout_syllabi_v6_9_unseen/nus_cs1010_schedule.html",
+      "bytes": 29366,
+      "sha256": "ef612e7070b3f1bfa1830f906fe6571e780cafe73b7b224ee5d9959405e3de9b",
+      "public_url": "https://raw.githubusercontent.com/nus-cs1010/2122-s1/gh-pages/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "National University of Singapore"
+      }
+    },
+    {
+      "index": 55,
+      "filename": "nwmissouri_cs44566_sp26_ml_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_7_unseen",
+      "relative_path": "data/heldout_syllabi_v6_7_unseen/nwmissouri_cs44566_sp26_ml_syllabus.pdf",
+      "bytes": 506887,
+      "sha256": "6a012eedec5bdbbbde6ba33713c1c8f176995ca5b26d978c137060887bea5738",
+      "public_url": "https://www.nwmissouri.edu/csis/msacs/PDF/syllabus/44-566-01-Machine-Learning-SP-26.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 56,
+      "filename": "nyu_csuy4793_f24_net_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_7_unseen",
+      "relative_path": "data/heldout_syllabi_v6_7_unseen/nyu_csuy4793_f24_net_syllabus.pdf",
+      "bytes": 213363,
+      "sha256": "b4256cda442c3fa4155f7b3f13a2cbfd97f0c337486011bce24cfec0ec720be1",
+      "public_url": "https://www.nyu.edu/content/dam/nyu/globalPrgms/documents/global-sites/paris/academics/Syllabi/fall-2024/Sample%20Syl_CS-UY%204793G_Insturctor_Fall_2024.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 57,
+      "filename": "osu_cse5526.pdf",
+      "cohort": "heldout_syllabi_v8_0_unseen",
+      "relative_path": "data/heldout_syllabi_v8_0_unseen/osu_cse5526.pdf",
+      "bytes": 18074,
+      "sha256": "656f62b66514688ac90be4e6ea3b338348cf4572fe105150b5a564e435916844",
+      "public_url": "https://raw.githubusercontent.com/drago1234/drago1234.github.io/master/cse5526/Syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Ohio State University",
+        "country": "USA",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 58,
+      "filename": "oxford_dpir_python_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_2_unseen",
+      "relative_path": "data/heldout_syllabi_v7_2_unseen/oxford_dpir_python_syllabus.pdf",
+      "bytes": 203149,
+      "sha256": "9ac52bfdfc7f9acb3a4387f19409e80f43609b2b050013288b113f273e67a9d6",
+      "public_url": "https://raw.githubusercontent.com/muhark/dpir-intro-python/master/syllabus.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Oxford",
+        "course": "DPIR Introduction to Python for Social Science",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 59,
+      "filename": "pacific_bio489.pdf",
+      "cohort": "heldout_syllabi_v8_1_unseen",
+      "relative_path": "data/heldout_syllabi_v8_1_unseen/pacific_bio489.pdf",
+      "bytes": 1223525,
+      "sha256": "1d22a86e4a3cf1df2d10ebe109631ddd20f9c61a414859301dbdef4fc12cd83d",
+      "public_url": "https://raw.githubusercontent.com/christempleton/christempleton.github.io/master/ewExternalFiles/Templeton_ARM%20Syllabus%20S2019.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Pacific University (Oregon)",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 60,
+      "filename": "pitt_cs1671_f26_index.html",
+      "cohort": "heldout_syllabi_v7_3_unseen_staging",
+      "relative_path": "data/heldout_syllabi_v7_3_unseen_staging/pitt_cs1671_f26_index.html",
+      "bytes": 54840,
+      "sha256": "d87b5b3421271213428723842ab0aeb305633eeecbf8ea7bb815594288d4c663",
+      "public_url": "https://raw.githubusercontent.com/michaelmilleryoder/cs1671_fall2026/main/docs/index.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Pittsburgh",
+        "format": "html"
+      }
+    },
+    {
+      "index": 61,
+      "filename": "princeton_cos226_sp24_lectures.html",
+      "cohort": "heldout_syllabi_v6_2",
+      "relative_path": "data/heldout_syllabi_v6_2/princeton_cos226_sp24_lectures.html",
+      "bytes": 14183,
+      "sha256": "6c41438a06574254566e5b9d83c6123bbafb12c6a92c66ff9939b9ac2aa79c39",
+      "public_url": "https://www.cs.princeton.edu/courses/archive/spring24/cos226/lectures.php",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 62,
+      "filename": "psu_cmpsc447_s24_swsec_schedule.html",
+      "cohort": "heldout_syllabi_v6_7_unseen",
+      "relative_path": "data/heldout_syllabi_v6_7_unseen/psu_cmpsc447_s24_swsec_schedule.html",
+      "bytes": 10570,
+      "sha256": "9c6a4eb6e99f0c9f7eb252784671d82274b6804da5e6b77c84954621229fffb8",
+      "public_url": "https://www.cse.psu.edu/~gxt29/teaching/cs447s24/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 63,
+      "filename": "purdue_cs251_f26_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_4_unseen",
+      "relative_path": "data/heldout_syllabi_v6_4_unseen/purdue_cs251_f26_syllabus.pdf",
+      "bytes": 203575,
+      "sha256": "540a4430805575fa91ef240139666d3cd092ca74720aaca4c1c6df3a0885284a",
+      "public_url": "https://www.cs.purdue.edu/homes/fcifuen/docs/cs251_fa26_syllabus.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 64,
+      "filename": "rit_it341_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_5_unseen",
+      "relative_path": "data/heldout_syllabi_v7_5_unseen/rit_it341_syllabus.pdf",
+      "bytes": 129038,
+      "sha256": "a574a56bc26724edec0a2c3c19411967d004f92505c6d68202fb85b2eecf4bf2",
+      "public_url": "https://raw.githubusercontent.com/xiaojuncao/xiaojuncao.github.io/master/Teaching/341-70-Syllabus20051.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Rochester Institute of Technology",
+        "course": "4002-341 Data Communications and Computer Networks"
+      }
+    },
+    {
+      "index": 65,
+      "filename": "rteu_cen206.html",
+      "cohort": "heldout_syllabi_v7_6_unseen",
+      "relative_path": "data/heldout_syllabi_v7_6_unseen/rteu_cen206.html",
+      "bytes": 155087,
+      "sha256": "d88e388d67e9a2e6e7bac9e666062a5b0d3c3cb65ce3b115d025a6bc511bef0e",
+      "public_url": "https://raw.githubusercontent.com/ucoruh/ce204-object-oriented-programming/gh-pages/syllabus/syllabus/index.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Recep Tayyip Erdogan University",
+        "format": "html"
+      }
+    },
+    {
+      "index": 66,
+      "filename": "rutgers_psych303_memory_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_5_unseen",
+      "relative_path": "data/heldout_syllabi_v7_5_unseen/rutgers_psych303_memory_syllabus.pdf",
+      "bytes": 133610,
+      "sha256": "c70157d0a34bb5fef464ded3238cf901cf07a708d663ac0a6cdc70c7ea4bd43e",
+      "public_url": "https://raw.githubusercontent.com/qiongzhang/qiongzhang.github.io/master/303_01_Memory_Syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Rutgers University",
+        "course": "830:303 Human Memory (Fall 2021)"
+      }
+    },
+    {
+      "index": 67,
+      "filename": "saic_webart.html",
+      "cohort": "heldout_syllabi_v8_1_unseen",
+      "relative_path": "data/heldout_syllabi_v8_1_unseen/saic_webart.html",
+      "bytes": 23473,
+      "sha256": "317db67bc2bca2f90e29c10ec25b639f2d54eff69df47c3fc55b251911133c35",
+      "public_url": "https://raw.githubusercontent.com/mikewesthad/saic-webart/gh-pages/schedule.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "School of the Art Institute of Chicago (SAIC)",
+        "format": "html"
+      }
+    },
+    {
+      "index": 68,
+      "filename": "seattleu_econ2110.pdf",
+      "cohort": "heldout_syllabi_v7_7_unseen",
+      "relative_path": "data/heldout_syllabi_v7_7_unseen/seattleu_econ2110.pdf",
+      "bytes": 114669,
+      "sha256": "56ccc921bde76255422671664ce22bdd3bced290738cd835b02776f9af381c90",
+      "public_url": "https://raw.githubusercontent.com/econjosh/econjosh.github.io/master/teaching/2110syllabus.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Seattle University",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 69,
+      "filename": "sjsu_cs271_f25_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_2",
+      "relative_path": "data/heldout_syllabi_v6_2/sjsu_cs271_f25_syllabus.pdf",
+      "bytes": 356563,
+      "sha256": "26918a3560688346cd6f1d4be2106fd0f9b0080c0f2594bb4e122f37cdbc896e",
+      "public_url": "https://www.sjsu.edu/cs/docs/syllabi/fall25/CS%20271%20Syllabus_Stamp.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 70,
+      "filename": "slu_soc1120_syllabus.html",
+      "cohort": "heldout_syllabi_v7_5_unseen",
+      "relative_path": "data/heldout_syllabi_v7_5_unseen/slu_soc1120_syllabus.html",
+      "bytes": 26369,
+      "sha256": "3fdd0124f0679da6d9cf4c33f1595e3f16e60f7c76cf62cf8af5741f00638f3f",
+      "public_url": "https://raw.githubusercontent.com/slu-soc1120/syllabus/master/docs/two-courses-one-goal.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Saint Louis University",
+        "course": "SOC 1120 Sociology: Diversity and Health"
+      }
+    },
+    {
+      "index": 71,
+      "filename": "stanford_cs229_home.html",
+      "cohort": "heldout_syllabi_v6_4",
+      "relative_path": "data/heldout_syllabi_v6_4/stanford_cs229_home.html",
+      "bytes": 17701,
+      "sha256": "bb8878d763416ce5085785d57af17b9c53b7db5c6dc2a35adeee79aacbdecf7e",
+      "public_url": "https://cs229.stanford.edu/",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 72,
+      "filename": "stanford_cs246_home.html",
+      "cohort": "heldout_syllabi_v6_2",
+      "relative_path": "data/heldout_syllabi_v6_2/stanford_cs246_home.html",
+      "bytes": 22406,
+      "sha256": "b720916e7053b6d3f492f3a1f4f0974d6661690eab5ec1242ee45cfbebd9ae81",
+      "public_url": "https://web.stanford.edu/class/cs246/",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 73,
+      "filename": "stevens_cs600_f20_index.html",
+      "cohort": "heldout_syllabi_v6_9_unseen",
+      "relative_path": "data/heldout_syllabi_v6_9_unseen/stevens_cs600_f20_index.html",
+      "bytes": 9545,
+      "sha256": "26c5c879165772ea45836caf002500d1ecba286c709669b0de546cf3ac966c49",
+      "public_url": "https://raw.githubusercontent.com/wangshusen/wangshusen.github.io/master/teaching/CS600A20Fall/index.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Stevens Institute of Technology"
+      }
+    },
+    {
+      "index": 74,
+      "filename": "syracuse_ist687_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_4_unseen",
+      "relative_path": "data/heldout_syllabi_v7_4_unseen/syracuse_ist687_syllabus.pdf",
+      "bytes": 164652,
+      "sha256": "a3f01b6bf3bc33662c89142cf48560cb3e6cc990cfb5d63413bbbfc830ae912f",
+      "public_url": "https://raw.githubusercontent.com/danielcaraway/danielcaraway.github.io/master/assets/portfolio/IST687/687syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Syracuse University",
+        "course": "IST 687 Applied Data Science"
+      }
+    },
+    {
+      "index": 75,
+      "filename": "taif_ds2023.html",
+      "cohort": "heldout_syllabi_v7_6_unseen",
+      "relative_path": "data/heldout_syllabi_v7_6_unseen/taif_ds2023.html",
+      "bytes": 15399,
+      "sha256": "e2c4310e8f5dec750b4d57c9be2a3496edb10317ee890883215906c1dc2df7aa",
+      "public_url": "https://raw.githubusercontent.com/emadalsuwat/emadalsuwat.github.io/master/datastructure-Fall2023.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Taif University",
+        "format": "html"
+      }
+    },
+    {
+      "index": 76,
+      "filename": "tamut_cs410_os_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_3",
+      "relative_path": "data/heldout_syllabi_v6_3/tamut_cs410_os_syllabus.pdf",
+      "bytes": 498603,
+      "sha256": "733daf5851acf434a2142b6a7aba67cae634c10ed10f7a545a8480e12bcf2f4c",
+      "public_url": "https://www.tamut.edu/faculty/syllabi/201520/20031.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 77,
+      "filename": "technion_mcv_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_3_unseen_staging",
+      "relative_path": "data/heldout_syllabi_v7_3_unseen_staging/technion_mcv_syllabus.pdf",
+      "bytes": 146329,
+      "sha256": "56b4d2159b97fcfbfc1ef8f20cf862d9f5c647583a152264c67ac378f65aeae4",
+      "public_url": "https://raw.githubusercontent.com/assafshocher/mcv/main/assets/syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Technion - Israel Institute of Technology",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 78,
+      "filename": "texastech_eco5316.pdf",
+      "cohort": "heldout_syllabi_v7_7_unseen",
+      "relative_path": "data/heldout_syllabi_v7_7_unseen/texastech_eco5316.pdf",
+      "bytes": 122828,
+      "sha256": "e7dec4cb60b98884a20ff0a5eef5f58182676c85719e1500485fabd4d9897d3c",
+      "public_url": "https://raw.githubusercontent.com/jduras/jduras.github.io/master/files/teaching/eco5316/syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Texas Tech University",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 79,
+      "filename": "tudelft_me41055.html",
+      "cohort": "heldout_syllabi_v8_0_unseen",
+      "relative_path": "data/heldout_syllabi_v8_0_unseen/tudelft_me41055.html",
+      "bytes": 27513,
+      "sha256": "600e3ae7b40e827e21b6fd9ac9ebd8a6fcef645b3885275a5fea5b74c00b02f4",
+      "public_url": "https://raw.githubusercontent.com/moorepants/me41055/gh-pages/schedule.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Delft University of Technology (TU Delft)",
+        "country": "Netherlands",
+        "format": "html"
+      }
+    },
+    {
+      "index": 80,
+      "filename": "tue_5xse0_it_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_3_unseen_staging",
+      "relative_path": "data/heldout_syllabi_v7_3_unseen_staging/tue_5xse0_it_syllabus.pdf",
+      "bytes": 121802,
+      "sha256": "7bdb98c8adaf5b419e2367debcf57cb8ee6244ab23a6d86a010463a9be88af9b",
+      "public_url": "https://raw.githubusercontent.com/h-joudeh/h-joudeh.github.io/main/IT_5XSE0_Syllabus.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Eindhoven University of Technology",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 81,
+      "filename": "tufts_comp150dl_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_9_unseen",
+      "relative_path": "data/heldout_syllabi_v6_9_unseen/tufts_comp150dl_syllabus.pdf",
+      "bytes": 294303,
+      "sha256": "48014a983a2998f5bcb99ac13d5988d3e3a71e16218603614429b0045ffbd545",
+      "public_url": "https://raw.githubusercontent.com/comp150dl/comp150dl.github.io/master/syllabus.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Tufts University"
+      }
+    },
+    {
+      "index": 82,
+      "filename": "uarizona_csc580_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_8_unseen",
+      "relative_path": "data/heldout_syllabi_v6_8_unseen/uarizona_csc580_syllabus.pdf",
+      "bytes": 237529,
+      "sha256": "805d7a52a12bf9b13c1c84065bfbf2225aff97d8f852061018cfc26008be7911",
+      "public_url": "https://raw.githubusercontent.com/kwangsungjun/kwangsungjun.github.io/master/teach/20.2.csc580/data/syllabus%20-%20CSC%20580.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Arizona"
+      }
+    },
+    {
+      "index": 83,
+      "filename": "ubc_cpsc330_25s1_schedule.html",
+      "cohort": "heldout_syllabi_v7_1_unseen",
+      "relative_path": "data/heldout_syllabi_v7_1_unseen/ubc_cpsc330_25s1_schedule.html",
+      "bytes": 49997,
+      "sha256": "85ad477ba46abb7aa49035b155f36f17242924befc67e9072aba49bdccc53097",
+      "public_url": "https://raw.githubusercontent.com/ubc-cs/cpsc330-2025S1/gh-pages/docs/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of British Columbia",
+        "course": "CPSC 330 Applied Machine Learning",
+        "format": "html"
+      }
+    },
+    {
+      "index": 84,
+      "filename": "ucdavis_crd230.html",
+      "cohort": "heldout_syllabi_v8_1_unseen",
+      "relative_path": "data/heldout_syllabi_v8_1_unseen/ucdavis_crd230.html",
+      "bytes": 24433,
+      "sha256": "97e72ca5c253da12f4fc43b1cbd68572026ad869987e65cb6a8f492c7281e9c5",
+      "public_url": "https://raw.githubusercontent.com/crd230/crd230.github.io/master/syllabus.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of California, Davis (UC Davis)",
+        "format": "html"
+      }
+    },
+    {
+      "index": 85,
+      "filename": "uchicago_cmsc35200_cal.html",
+      "cohort": "heldout_syllabi_v8_0_unseen",
+      "relative_path": "data/heldout_syllabi_v8_0_unseen/uchicago_cmsc35200_cal.html",
+      "bytes": 12551,
+      "sha256": "5ee61f44ec5e4ecee00e7dc73eee4a3d5e763f892f5b35bc4aee9e5c39a339db",
+      "public_url": "https://raw.githubusercontent.com/uchicago-cs/cmsc35200/gh-pages/calendar.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Chicago",
+        "country": "USA",
+        "format": "html"
+      }
+    },
+    {
+      "index": 86,
+      "filename": "uci_ics6d_w11_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_5_unseen",
+      "relative_path": "data/heldout_syllabi_v6_5_unseen/uci_ics6d_w11_syllabus.pdf",
+      "bytes": 325407,
+      "sha256": "d47638909563c26bbefd406da87c7d9eae87aa8ff81040294f74528853407cb8",
+      "public_url": "https://www.ics.uci.edu/~wayne/courses/ics6d/Syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 87,
+      "filename": "ucla_cs134_s20_schedule.html",
+      "cohort": "heldout_syllabi_v6_4_unseen",
+      "relative_path": "data/heldout_syllabi_v6_4_unseen/ucla_cs134_s20_schedule.html",
+      "bytes": 4125,
+      "sha256": "6f7cce05e6a2d27e94c90a42f09c1244a115997a08940fc334be83e65348ab47",
+      "public_url": "https://web.cs.ucla.edu/~ravi/CS134_S20/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 88,
+      "filename": "ucm_cs4700_index.html",
+      "cohort": "heldout_syllabi_v7_1_unseen",
+      "relative_path": "data/heldout_syllabi_v7_1_unseen/ucm_cs4700_index.html",
+      "bytes": 36580,
+      "sha256": "a15b6b0bd51348b6beddb7a33e34c3424972f73738a8edcd283ed092a8281f1b",
+      "public_url": "https://raw.githubusercontent.com/ucm-cs4700/ucm-cs4700.github.io/master/index.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Central Missouri",
+        "course": "CS 4700 Artificial Intelligence",
+        "format": "html"
+      }
+    },
+    {
+      "index": 89,
+      "filename": "uconn_me2120.html",
+      "cohort": "heldout_syllabi_v8_2_unseen",
+      "relative_path": "data/heldout_syllabi_v8_2_unseen/uconn_me2120.html",
+      "bytes": 56387,
+      "sha256": "2957cf620c0c8d7ac459b3fcfeec79bcbdd61626f278e7eec852ebfbd39041d9",
+      "public_url": "https://raw.githubusercontent.com/cooperrc/engineering-dynamics/gh-pages/syllabus.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": true,
+      "metadata": {
+        "institution": "University of Connecticut",
+        "country": "USA",
+        "format": "html"
+      }
+    },
+    {
+      "index": 90,
+      "filename": "ucsb_cs140_w26_schedule.html",
+      "cohort": "heldout_syllabi_v6_6_unseen",
+      "relative_path": "data/heldout_syllabi_v6_6_unseen/ucsb_cs140_w26_schedule.html",
+      "bytes": 9689,
+      "sha256": "ff4c93fe812cd5e20770a336f1140602b9eded00fc6ad95e4aa1f3dbb27c2994",
+      "public_url": "https://sites.cs.ucsb.edu/~tyang_class/140w26/refer.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 91,
+      "filename": "ucsd_cse120_sp25_schedule.html",
+      "cohort": "heldout_syllabi_v6_3",
+      "relative_path": "data/heldout_syllabi_v6_3/ucsd_cse120_sp25_schedule.html",
+      "bytes": 10037,
+      "sha256": "56ea3ef2afadb5a56bc2a60a0e4638d499992fcef9fe3547a6ebb8f99f384996",
+      "public_url": "https://cseweb.ucsd.edu/classes/sp25/cse120-a/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 92,
+      "filename": "udel_math829_index.html",
+      "cohort": "heldout_syllabi_v6_9_unseen",
+      "relative_path": "data/heldout_syllabi_v6_9_unseen/udel_math829_index.html",
+      "bytes": 17033,
+      "sha256": "e9394ca5ce0772dcda6fb48705d40f03f14eacb3176b374306cb6dc63bee4215",
+      "public_url": "https://raw.githubusercontent.com/dominiqueguillot/dominiqueguillot.github.io/master/teaching/MATH829/index.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Delaware"
+      }
+    },
+    {
+      "index": 93,
+      "filename": "ufl_cop3530_su20_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_0_unseen",
+      "relative_path": "data/heldout_syllabi_v7_0_unseen/ufl_cop3530_su20_syllabus.pdf",
+      "bytes": 361751,
+      "sha256": "39a786cd9d49b67848a3fa5dde0eaf7ed928ffeb5689aa80cf0866a6b0fe0041",
+      "public_url": "https://raw.githubusercontent.com/kapooramanpreet/kapooramanpreet.github.io/master/documents/teaching/cop3530su20/COP3530_Syllabus_Summer2020.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Florida"
+      }
+    },
+    {
+      "index": 94,
+      "filename": "uga_geog4921_s23_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_3_unseen_staging",
+      "relative_path": "data/heldout_syllabi_v7_3_unseen_staging/uga_geog4921_s23_syllabus.pdf",
+      "bytes": 1052001,
+      "sha256": "b2d17f9f85f9d8d603240d7970d34e5107081fc359a1097abf65ea1593bbaa34",
+      "public_url": "https://raw.githubusercontent.com/gengchenmai/gengchenmai.github.io/master/teaching/2023Spring-GEOG4921-692_Syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Georgia",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 95,
+      "filename": "uic_mcs401_f25_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_2",
+      "relative_path": "data/heldout_syllabi_v6_2/uic_mcs401_f25_syllabus.pdf",
+      "bytes": 85611,
+      "sha256": "cd1752e2cb9082fa21272e7f5fce941601ea46e962fa081392372a58776c7e8b",
+      "public_url": "https://homepages.math.uic.edu/~lreyzin/f25_mcs401/syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 96,
+      "filename": "uiowa_psy5330.html",
+      "cohort": "heldout_syllabi_v8_0_unseen",
+      "relative_path": "data/heldout_syllabi_v8_0_unseen/uiowa_psy5330.html",
+      "bytes": 283123,
+      "sha256": "7a31ccef1dadd2892749088a04e62fe66709153e535144937ac8702532756c99",
+      "public_url": "https://raw.githubusercontent.com/isaactpetersen/psy-5330-2026-spring/gh-pages/syllabus.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Iowa",
+        "country": "USA",
+        "format": "html"
+      }
+    },
+    {
+      "index": 97,
+      "filename": "uiuc_cs438_sp10_lectures.html",
+      "cohort": "heldout_syllabi_v6_5_unseen",
+      "relative_path": "data/heldout_syllabi_v6_5_unseen/uiuc_cs438_sp10_lectures.html",
+      "bytes": 17863,
+      "sha256": "180e564dcb6d00e4182031489512f833b2411533d99dc3548f3f1e40827f5007",
+      "public_url": "https://courses.grainger.illinois.edu/cs438/sp2010/lectures.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 98,
+      "filename": "umass_cs514_f22_schedule.html",
+      "cohort": "heldout_syllabi_v6_6_unseen",
+      "relative_path": "data/heldout_syllabi_v6_6_unseen/umass_cs514_f22_schedule.html",
+      "bytes": 21655,
+      "sha256": "245739696bcbc6783dd9e9f4e9cb78b5d56329beb3755fcbe137820ec3260c10",
+      "public_url": "https://people.cs.umass.edu/~cmusco/CS514F22/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 99,
+      "filename": "umb_biol607.html",
+      "cohort": "heldout_syllabi_v7_8_unseen",
+      "relative_path": "data/heldout_syllabi_v7_8_unseen/umb_biol607.html",
+      "bytes": 32081,
+      "sha256": "62971663842d8cb37029f0606e217cf140e36661eb764bdf9f4bd9bf5a81ca9d",
+      "public_url": "https://raw.githubusercontent.com/biol607/biol607.github.io/master/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Massachusetts Boston",
+        "course": "BIOL 607: Introduction to Biological Data Analysis",
+        "format": "html"
+      }
+    },
+    {
+      "index": 100,
+      "filename": "umd_inst326_f20_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_0_unseen",
+      "relative_path": "data/heldout_syllabi_v7_0_unseen/umd_inst326_f20_syllabus.pdf",
+      "bytes": 343185,
+      "sha256": "6c86afb9ccc8d4729fbda5d3f3540a7d3ef156fac5519b0d8570447134ce19e3",
+      "public_url": "https://raw.githubusercontent.com/umd-ischool-inst326/inst326-public/master/syllabus/INST326_Syllabus_Fall2020_Cruz_AUG29.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Maryland"
+      }
+    },
+    {
+      "index": 101,
+      "filename": "umich_eecs485_home.html",
+      "cohort": "heldout_syllabi_v6_2",
+      "relative_path": "data/heldout_syllabi_v6_2/umich_eecs485_home.html",
+      "bytes": 42019,
+      "sha256": "f8a51cce947a18a3532585019e50dcfd1f7bd4615af076266fe7aabd60dda20b",
+      "public_url": "https://eecs485.org/",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 102,
+      "filename": "uml_eece4810_sp18_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_1_unseen",
+      "relative_path": "data/heldout_syllabi_v7_1_unseen/uml_eece4810_sp18_syllabus.pdf",
+      "bytes": 181956,
+      "sha256": "4f25794a0d85d091208320eeb174f883cf617ae5fd4c0297dca62ed449b7109f",
+      "public_url": "https://raw.githubusercontent.com/mjgeiger/mjgeiger.github.io/master/OS/prev/sp18/OSsp18_syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Massachusetts Lowell",
+        "course": "EECE 4810/5730 Operating Systems",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 103,
+      "filename": "umn_csci4211_f20_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_0_unseen",
+      "relative_path": "data/heldout_syllabi_v7_0_unseen/umn_csci4211_f20_syllabus.pdf",
+      "bytes": 266263,
+      "sha256": "386be9936865e36974fd71b7b8bba1adfed1628903f2c0f349ff29aaf69752c8",
+      "public_url": "https://raw.githubusercontent.com/feng-qian/feng-qian.github.io/master/4211_fall20.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Minnesota"
+      }
+    },
+    {
+      "index": 104,
+      "filename": "unc_stor320_index.html",
+      "cohort": "heldout_syllabi_v7_2_unseen",
+      "relative_path": "data/heldout_syllabi_v7_2_unseen/unc_stor320_index.html",
+      "bytes": 77823,
+      "sha256": "13b49e749c8b501918f23e5d4e8080c496a05c5e6c394de14d470469f59260c5",
+      "public_url": "https://raw.githubusercontent.com/liyao880/stor320/master/index.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of North Carolina at Chapel Hill",
+        "course": "STOR 320.2 Introduction to Data Science",
+        "format": "html"
+      }
+    },
+    {
+      "index": 105,
+      "filename": "unr_nres746_schedule.html",
+      "cohort": "heldout_syllabi_v7_0_unseen",
+      "relative_path": "data/heldout_syllabi_v7_0_unseen/unr_nres746_schedule.html",
+      "bytes": 30036,
+      "sha256": "0d4768ba4f44e29bbc3c947c366d8a3460339d4ba4606cc85712b76f5c095288",
+      "public_url": "https://raw.githubusercontent.com/kevintshoemaker/NRES-746/gh-pages/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Nevada Reno"
+      }
+    },
+    {
+      "index": 106,
+      "filename": "unt_csce5218_sp24_index.html",
+      "cohort": "heldout_syllabi_v7_0_unseen",
+      "relative_path": "data/heldout_syllabi_v7_0_unseen/unt_csce5218_sp24_index.html",
+      "bytes": 40522,
+      "sha256": "545c10206d2e2b627dc8b9931f977a7a72dbf6fb8870350281fb5dfd5633f8ad",
+      "public_url": "https://raw.githubusercontent.com/hengfan2010/hengfan2010.github.io/master/teaching/24S-5218/index.htm",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of North Texas"
+      }
+    },
+    {
+      "index": 107,
+      "filename": "uofsc_csce585_mls_syllabus.pdf",
+      "cohort": "heldout_syllabi_v7_1_unseen",
+      "relative_path": "data/heldout_syllabi_v7_1_unseen/uofsc_csce585_mls_syllabus.pdf",
+      "bytes": 110594,
+      "sha256": "c01b9ff02961afbfee4cadfffbda6fdb9e9a539d34c065c834e263fcc62b2457",
+      "public_url": "https://raw.githubusercontent.com/pooyanjamshidi/mls/master/syllabus/CSCE585-MLSystems.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of South Carolina",
+        "course": "CSCE 585 ML Systems",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 108,
+      "filename": "uoregon_edld654_ml_schedule.html",
+      "cohort": "heldout_syllabi_v7_9_unseen",
+      "relative_path": "data/heldout_syllabi_v7_9_unseen/uoregon_edld654_ml_schedule.html",
+      "bytes": 16996,
+      "sha256": "f005713a22af28d5fcaadf814afbf4b2596054a4c32695c174984c086ec64288",
+      "public_url": "https://raw.githubusercontent.com/uo-datasci-specialization/c4-ml-fall-2020/master/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Oregon",
+        "country": "USA",
+        "format": "html"
+      }
+    },
+    {
+      "index": 109,
+      "filename": "updiliman_econ181_labor_economics.pdf",
+      "cohort": "heldout_syllabi_v7_9_unseen",
+      "relative_path": "data/heldout_syllabi_v7_9_unseen/updiliman_econ181_labor_economics.pdf",
+      "bytes": 104869,
+      "sha256": "63b0e0c9f69e14963917601422ffd96722725099977f1755b9b3142e45cf17eb",
+      "public_url": "https://raw.githubusercontent.com/vincentrramos/vincentrramos.github.io/master/files/E181_syllabus%20Fall%202022_v2.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of the Philippines Diliman",
+        "country": "Philippines",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 110,
+      "filename": "upenn_cit592_f14_schedule.html",
+      "cohort": "heldout_syllabi_v6_4_unseen",
+      "relative_path": "data/heldout_syllabi_v6_4_unseen/upenn_cit592_f14_schedule.html",
+      "bytes": 12376,
+      "sha256": "39cc84333a397313705ad2213f2b4a0388bbb47602cb9b439d0b206323ec8ef0",
+      "public_url": "https://www.cis.upenn.edu/~bhusnur4/cit592_fall2014/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 111,
+      "filename": "upf_micro1.pdf",
+      "cohort": "heldout_syllabi_v7_8_unseen",
+      "relative_path": "data/heldout_syllabi_v7_8_unseen/upf_micro1.pdf",
+      "bytes": 145751,
+      "sha256": "107eab646ddb7eb16529b7df703001927a491547481277a85452025faf1a009e",
+      "public_url": "https://raw.githubusercontent.com/sebastianellingsen/sebastianellingsen.github.io/master/teaching/Syllabus%20Micro%20I%20UPF.1617.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Universitat Pompeu Fabra (UPF)",
+        "course": "Microeconomics I (20836)",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 112,
+      "filename": "ursinus_cs477_index.html",
+      "cohort": "heldout_syllabi_v7_4_unseen",
+      "relative_path": "data/heldout_syllabi_v7_4_unseen/ursinus_cs477_index.html",
+      "bytes": 85302,
+      "sha256": "f185d6827a5886731cb0cf8801c974a1c36bdf1eaa7b1746082a2d0e1b209d1b",
+      "public_url": "https://raw.githubusercontent.com/ursinus-cs477-f2023/CoursePage/main/index.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Ursinus College",
+        "course": "CS 477 Artificial Intelligence And Machine Learning (Fall 2023)"
+      }
+    },
+    {
+      "index": 113,
+      "filename": "usc_csci444_s26_nlp_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_7_unseen",
+      "relative_path": "data/heldout_syllabi_v6_7_unseen/usc_csci444_s26_nlp_syllabus.pdf",
+      "bytes": 391815,
+      "sha256": "fdf94d9b0465c6c1d9266a6927c35f0d8eee80b6efbd71c7614224ac611d4dd9",
+      "public_url": "https://inklab.usc.edu/cs444_s26/details/resources/syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 114,
+      "filename": "usu_wild3810_population_ecology.html",
+      "cohort": "heldout_syllabi_v7_9_unseen",
+      "relative_path": "data/heldout_syllabi_v7_9_unseen/usu_wild3810_population_ecology.html",
+      "bytes": 40792,
+      "sha256": "b8ccadbdd8f800120d49140b263cd2dca16b1a41dd2289bac7c3ee1eaf92f37a",
+      "public_url": "https://raw.githubusercontent.com/rushinglab/WILD3810/master/docs/articles/syllabus.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Utah State University",
+        "country": "USA",
+        "format": "html"
+      }
+    },
+    {
+      "index": 115,
+      "filename": "uta_cse3380.html",
+      "cohort": "heldout_syllabi_v7_7_unseen",
+      "relative_path": "data/heldout_syllabi_v7_7_unseen/uta_cse3380.html",
+      "bytes": 331999,
+      "sha256": "26f31ef2b8d84155c26fcd858f8391024eee9b3fa75da710dbac56e2bfa8def9",
+      "public_url": "https://raw.githubusercontent.com/ajdillhoff/ajdillhoff.github.io/master/courses/cse3380/index.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Texas at Arlington",
+        "format": "html"
+      }
+    },
+    {
+      "index": 116,
+      "filename": "utah_cs6960_alignment_schedule.html",
+      "cohort": "heldout_syllabi_v6_6_unseen",
+      "relative_path": "data/heldout_syllabi_v6_6_unseen/utah_cs6960_alignment_schedule.html",
+      "bytes": 14852,
+      "sha256": "f79bd3b2107198a0699ba6fa94132e67409b94f8306680f20bf9a12569e420f1",
+      "public_url": "https://users.cs.utah.edu/~dsbrown/cs6960.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 117,
+      "filename": "utexas_ml_f24_syllabus.pdf",
+      "cohort": "heldout_syllabi_v6_4_unseen",
+      "relative_path": "data/heldout_syllabi_v6_4_unseen/utexas_ml_f24_syllabus.pdf",
+      "bytes": 1085004,
+      "sha256": "dea217f2f459bbed745dddff09fe03e02842d17ecebeeb8c5cefd53e48bd98b2",
+      "public_url": "https://www.cs.utexas.edu/~beasley/syllabus/2024%20Fall%20Machine%20Learning%20Syllabus.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 118,
+      "filename": "utoronto_csc2515_f20_lectures.html",
+      "cohort": "heldout_syllabi_v6_5_unseen",
+      "relative_path": "data/heldout_syllabi_v6_5_unseen/utoronto_csc2515_f20_lectures.html",
+      "bytes": 24292,
+      "sha256": "cd2716ce485fd123db70dd08175b3f7aa18a3297f9c43fa699584b0b387c83ff",
+      "public_url": "https://www.cs.toronto.edu/~huang/courses/csc2515_2020f/Lectures.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 119,
+      "filename": "uva_cs4501_sp26_cv_schedule.html",
+      "cohort": "heldout_syllabi_v6_7_unseen",
+      "relative_path": "data/heldout_syllabi_v6_7_unseen/uva_cs4501_sp26_cv_schedule.html",
+      "bytes": 25894,
+      "sha256": "307a70bd9bf633457272ceb50ead58dcc11f0b81f87edabcd38a66c96fcae079",
+      "public_url": "https://cvlab.cs.virginia.edu/teaching/cv_spring26/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 120,
+      "filename": "uw_cse332_sp24_calendar.html",
+      "cohort": "heldout_syllabi_v6_2",
+      "relative_path": "data/heldout_syllabi_v6_2/uw_cse332_sp24_calendar.html",
+      "bytes": 26986,
+      "sha256": "10a8a846f9c7f978645528a55e8315bee8069999a55d414b101a90bcbbb4f88c",
+      "public_url": "https://courses.cs.washington.edu/courses/cse332/24sp/calendar/calendar.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 121,
+      "filename": "uw_cse444_calendar.html",
+      "cohort": "heldout_syllabi_v6_4",
+      "relative_path": "data/heldout_syllabi_v6_4/uw_cse444_calendar.html",
+      "bytes": 18915,
+      "sha256": "b709d936888e4ebeef380ad52efa72d626b99d2ae28ed1493ea67fa8416b8362",
+      "public_url": "https://courses.cs.washington.edu/courses/cse444/24sp/calendar/calendar.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 122,
+      "filename": "uzh_afe2024.pdf",
+      "cohort": "heldout_syllabi_v8_0_unseen",
+      "relative_path": "data/heldout_syllabi_v8_0_unseen/uzh_afe2024.pdf",
+      "bytes": 125566,
+      "sha256": "171235098e76e84763cbb8a24a950b55012053215dc4b11047f72c9e0b0a91a1",
+      "public_url": "https://raw.githubusercontent.com/yangycpku/yangycpku.github.io/master/files/AFE2024_Syllabus.pdf",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "University of Zurich",
+        "country": "Switzerland",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 123,
+      "filename": "waterloo_cs889_f26_hci_schedule.html",
+      "cohort": "heldout_syllabi_v6_7_unseen",
+      "relative_path": "data/heldout_syllabi_v6_7_unseen/waterloo_cs889_f26_hci_schedule.html",
+      "bytes": 30334,
+      "sha256": "5ffd886f6d3a98024dccbedc82e3825b7e531b261da3f883412a713b7dd3d9e1",
+      "public_url": "https://cs.uwaterloo.ca/~jianzhao/cs889/docs/schedule.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 124,
+      "filename": "western_macro9604.pdf",
+      "cohort": "heldout_syllabi_v7_6_unseen",
+      "relative_path": "data/heldout_syllabi_v7_6_unseen/western_macro9604.pdf",
+      "bytes": 168979,
+      "sha256": "7bdf075241979764a5c0bad0ccbbcfd136e916999b9f867c599ee6c961d11bff",
+      "public_url": "https://raw.githubusercontent.com/ocamp020/ocamp020.github.io/master/PhD_Macro/9604_syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Western University (University of Western Ontario)",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 125,
+      "filename": "wisc_cs537_os_syllabus.html",
+      "cohort": "heldout_syllabi_v6_5_unseen",
+      "relative_path": "data/heldout_syllabi_v6_5_unseen/wisc_cs537_os_syllabus.html",
+      "bytes": 17155,
+      "sha256": "2233786212ff8fcf631533b7e50c5ce264f6ff1fa9244fea3827ac2257c13a54",
+      "public_url": "https://pages.cs.wisc.edu/~solomon/cs537.html",
+      "in_b1_n93": false,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 126,
+      "filename": "wm_govt203_comparative_politics.pdf",
+      "cohort": "heldout_syllabi_v7_9_unseen",
+      "relative_path": "data/heldout_syllabi_v7_9_unseen/wm_govt203_comparative_politics.pdf",
+      "bytes": 133600,
+      "sha256": "a8b929b9335be388603923f9ff5529a80c59974aa369a49bab2cc491d092c833",
+      "public_url": "https://raw.githubusercontent.com/harishsp01/harishsp01.github.io/master/syllabus/IntroComparative_Spring2020Syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "William & Mary",
+        "country": "USA",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 127,
+      "filename": "wsu_enviroarch.pdf",
+      "cohort": "heldout_syllabi_v8_1_unseen",
+      "relative_path": "data/heldout_syllabi_v8_1_unseen/wsu_enviroarch.pdf",
+      "bytes": 93887,
+      "sha256": "3947c604c5f7db90cc8d0e480ec68609a6c6341617cfbd7fa4105ee86173a25c",
+      "public_url": "https://raw.githubusercontent.com/wolfalders/wolfalders.github.io/master/files/carney_enviroarch_syllabus.pdf",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Washington State University",
+        "format": "pdf"
+      }
+    },
+    {
+      "index": 128,
+      "filename": "yale_cs365_sp17_schedule.html",
+      "cohort": "heldout_syllabi_v6_5_unseen",
+      "relative_path": "data/heldout_syllabi_v6_5_unseen/yale_cs365_sp17_schedule.html",
+      "bytes": 6670,
+      "sha256": "219848fc2fb3f0b54687c7780dab2929db3e9c7b4fd9500f63e0e8ad67d0b4aa",
+      "public_url": "https://www.cs.yale.edu/homes/spielman/365/schedule.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {}
+    },
+    {
+      "index": 129,
+      "filename": "ytu_mtm4502_s25_index.html",
+      "cohort": "heldout_syllabi_v7_3_unseen_staging",
+      "relative_path": "data/heldout_syllabi_v7_3_unseen_staging/ytu_mtm4502_s25_index.html",
+      "bytes": 8286,
+      "sha256": "136d347968fdd94f8935b47a7a9a90c40930df70604d5db963b124e7340988c3",
+      "public_url": "https://raw.githubusercontent.com/gokhangoksu/gokhangoksu.github.io/main/MTM4502/index.html",
+      "in_b1_n93": true,
+      "in_v8_2_dev_part_a": false,
+      "metadata": {
+        "institution": "Yildiz Technical University",
+        "format": "html"
+      }
+    }
+  ]
+}

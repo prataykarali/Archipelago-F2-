@@ -1,0 +1,169 @@
+{
+  "release": "v9.1-sigir2027",
+  "revision": "Rev13",
+  "frozen_v9_0_core_files_modified": 0,
+  "frozen_v9_0_core_files_verified": 9,
+  "file_count": 32,
+  "files": [
+    {
+      "path": "src/api/syllabus_v2.py",
+      "bytes": 122134,
+      "sha256": "a836fe866edcc22716a39d93ca52bf31a026d977c19f9c92ed384bb464358173"
+    },
+    {
+      "path": "src/api/v2_server.py",
+      "bytes": 450,
+      "sha256": "3e0746b21ea0df912076c97420f37f632cb47b2ac66a7c94178096f07ae79f35"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 354,
+      "sha256": "3288dbffe083e9a65088f9e83bafed71f48213f6fbcbc36cecede3b30c38abce"
+    },
+    {
+      "path": "data/v9_0_benchmark_corpus_manifest.json",
+      "bytes": 75912,
+      "sha256": "6cc4f95919bb1cb433a58d746e0ee253e7e243967faf707818497c29424f20d9"
+    },
+    {
+      "path": "data/v9_0_benchmark_structural_cache.json.gz",
+      "bytes": 432512,
+      "sha256": "3339c7e47db612ea3e0b057556e25651f3712e6cde8a34ce38dabe39b65d6cb4"
+    },
+    {
+      "path": "scripts/fetch_v9_0_corpus.py",
+      "bytes": 3947,
+      "sha256": "17d55107e1822eb236732af72cd7d7b672d70127562546b1ac7e6df0537c457c"
+    },
+    {
+      "path": "scripts/eval_v9_0_impact_queue_and_regression.py",
+      "bytes": 36832,
+      "sha256": "7dfc1a931b673eddd00c7efb78bf724567d9c1abe2e9382cde0b73ba60552b57"
+    },
+    {
+      "path": "scripts/eval_v9_0_equal_risk_ablation.py",
+      "bytes": 16576,
+      "sha256": "b1cd91706fa0d328ef4162c73acd3dcc0afe1932cd7c0044df887f74b671b187"
+    },
+    {
+      "path": "scripts/verify_v9_1_freeze_delta.py",
+      "bytes": 3084,
+      "sha256": "c9f90e029ab97681ef98b2e8e8ca72e239ef7013f47943d54cb45702de926bac"
+    },
+    {
+      "path": "scripts/generate_v9_1_rev13_figures.py",
+      "bytes": 15416,
+      "sha256": "b6f073495581b1a544db9a9833a3b3f8674ce3fbdf5fda860445c573069586ef"
+    },
+    {
+      "path": "tests/test_v9_1_manual_edge.py",
+      "bytes": 7167,
+      "sha256": "272e378613fd578a55b97f369584adb246b28a00ee0c37b4426df90ebd9e0c29"
+    },
+    {
+      "path": "results/v9_0_eval/v9_0_impact_queue_and_regression.json",
+      "bytes": 59957,
+      "sha256": "d94737bf4e408113d275e57923c44cd4cb67eca0f3dded3f0c3c0608f8f699af"
+    },
+    {
+      "path": "results/v9_0_eval/impact_queue_b1_per_course.csv",
+      "bytes": 13439,
+      "sha256": "160c7ac4b186dba6e1370b6f6bc69358df4e392e8f57f90b4b13de8fc28cdb0e"
+    },
+    {
+      "path": "results/v9_0_eval/v9_0_equal_risk_ablation.json",
+      "bytes": 3461,
+      "sha256": "51541d71875f43caf94ecd73bb47f7d33d313eae66f5b402431f906b751c1bd4"
+    },
+    {
+      "path": "results/v9_0_eval/v9_0_equal_risk_ablation_per_course.csv",
+      "bytes": 7658,
+      "sha256": "816a7279a92667edf7fa96f9371cc9008734db386829a2dc6384e2ee9bee3970"
+    },
+    {
+      "path": "docs/V9_1_FREEZE_DELTA.json",
+      "bytes": 2322,
+      "sha256": "e1a624141a6306b44500bd601a947628e214a27259c8dddd1ee40a89ef8e6d7c"
+    },
+    {
+      "path": "docs/TECHNICAL_APPENDIX.md",
+      "bytes": 25327,
+      "sha256": "0280a4a33aa98afcc4d0ffcd083558f1f72ab421d1f4d5626e36124407efe991"
+    },
+    {
+      "path": "docs/PILOT_USER_STUDY_PROTOCOL.md",
+      "bytes": 5763,
+      "sha256": "60fbecbf4d325badbcf14e81cb9992dea5575435839c47374458ac0fedcad844"
+    },
+    {
+      "path": "REVIEWER_GUIDE.md",
+      "bytes": 9666,
+      "sha256": "16942795b403d6e7d03bfec3b7fe5ec3601dd0234f2a731de5ff39a0edbc8284"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8134,
+      "sha256": "ba0af4058143264a1706b89b402e19e2ea00741d119bcba22491a057a9947fdc"
+    },
+    {
+      "path": "sigir2027_v2_rev13/main.tex",
+      "bytes": 24864,
+      "sha256": "29d360cecbc1d6dfd1656819ed976a237c2bb06d388453b98ea6f239c4c1e47f"
+    },
+    {
+      "path": "sigir2027_v2_rev13/main.pdf",
+      "bytes": 847240,
+      "sha256": "19263babed0d0aa882ee04edf22555151ada588268318c73a92be59e163a68fd"
+    },
+    {
+      "path": "sigir2027_v2_rev13/easychair-abstract.tex",
+      "bytes": 4932,
+      "sha256": "8616ad9d81a5164a843ca7733a139f48af28d9cec307387839cd1f61f69298eb"
+    },
+    {
+      "path": "sigir2027_v2_rev13/easychair-abstract.pdf",
+      "bytes": 246061,
+      "sha256": "5dffd2ee491f1f438d53c5d515f213415394cdf9e4aa020e07c42bb415aeae1f"
+    },
+    {
+      "path": "sigir2027_v2_rev13/references.bib",
+      "bytes": 8060,
+      "sha256": "678987e0c10777ecfe8f1e81657065c1052f7f83f7b922620da59af18b04f3de"
+    },
+    {
+      "path": "sigir2027_v2_rev13/PAPER_MAP_AUDIT.md",
+      "bytes": 5717,
+      "sha256": "315a83ef4b13a5334a60f7b7a4b0c0fd927cdcc740c6a1b15dcf33399ff9f78e"
+    },
+    {
+      "path": "sigir2027_v2_rev13/figures/fig1_v9_1_pipeline_and_ui.pdf",
+      "bytes": 423451,
+      "sha256": "b0b659f8e52c19dbce886e848acebbb7f5e95800e33d8eda34aab4914e1eeb22"
+    },
+    {
+      "path": "sigir2027_v2_rev13/figures/fig1_v9_1_pipeline_and_ui.png",
+      "bytes": 641850,
+      "sha256": "2a244ed270218398c07fa196ede3be72f7ff64a87c0417380f4225e1f0a850d1"
+    },
+    {
+      "path": "sigir2027_v2_rev13/figures/fig1_v9_1_pipeline_and_ui.svg",
+      "bytes": 676557,
+      "sha256": "91d595729e16d5cc7cb685f197a49575822adb2f0efd8bd11ca52fd85812f2a0"
+    },
+    {
+      "path": "sigir2027_v2_rev13/figures/fig2_v9_1_impact_queue_benchmark.pdf",
+      "bytes": 47764,
+      "sha256": "f36848db41ad4be5961d7fb95aac9b55501b5d3885829a72d137545f00f30460"
+    },
+    {
+      "path": "sigir2027_v2_rev13/figures/fig2_v9_1_impact_queue_benchmark.png",
+      "bytes": 302206,
+      "sha256": "9f873483c6de4a2d391f0513515cad5805fb2dd1b100ae71cd5d16907b706d6b"
+    },
+    {
+      "path": "sigir2027_v2_rev13/figures/fig2_v9_1_impact_queue_benchmark.svg",
+      "bytes": 128889,
+      "sha256": "2fccc77b9e0fc249d26a6b271a3f4b8e2175c3ead76e7caa205b405f230f21c7"
+    }
+  ]
+}

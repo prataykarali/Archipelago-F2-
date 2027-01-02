@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
 """
-Archipelago F2 v9.0 — Quantitative Evaluation Script (Post-Freeze)
+Archipelago F2 v9.0 / v9.1 — Quantitative Evaluation Script (Fresh-Clone Reproducible)
 
-Runs deterministic, zero-LLM-token, read-only-SQLite evaluations on frozen v9.0:
+Runs deterministic, zero-LLM-token, read-only-SQLite evaluations:
   1. Part A: Dev/Regression Delta on data/heldout_syllabi_v8_2_unseen/ (6 syllabi) + exact Reviewer 2 live probes.
-  2. Part B1: Interactive Closed-Loop & Static Pre-Flight Triage Benchmark across N real multi-university syllabi
-     (end-to-end text-injected off-domain DB poison + reversed cycle + spurious prose prerequisite, structural_only).
-  3. Part B2: Equal-Risk Explicit-Prerequisite Disambiguation Benchmark (separating high-blast GraphRAG poison
-     and cycle prerequisites from benign unchecked explicit-prose prerequisites within the same risk tier,
-     where risk-weight-only scoring ties).
+  2. Part B1: Interactive Closed-Loop & Static Pre-Flight Triage Benchmark across N=93 real multi-university syllabi
+     (end-to-end text-injected off-domain DB poison + reversed cycle + spurious prose prerequisite, structural_only),
+     explicitly reporting wins/ties/losses against Risk-Weight Only alongside paired Wilcoxon signed-rank tests.
+  3. Part B2: Legacy in-script equal-risk prerequisite subset (see standalone scripts/eval_v9_0_equal_risk_ablation.py
+     for the strict w_risk = 2.6 equal-risk stress test across all qualifying courses).
 
-Asserts all 10 SHA-256 checksums in docs/V9_0_FREEZE_MANIFEST.json before and after execution,
-and asserts canonical SQLite DBs remain byte-for-byte unchanged.
+Supports three corpus modes so fresh git clones reproduce N=93 identically without committing third-party PDFs:
+  --mode auto  (default): use raw files if all 130 manifest syllabi exist locally; else replay
+                          data/v9_0_benchmark_structural_cache.json.gz with SHA-256 verification.
+  --mode raw            : require all 130 raw syllabus PDF/HTML files under data/heldout_syllabi_*/.
+  --mode cache          : replay deterministically from data/v9_0_benchmark_structural_cache.json.gz.
+
+By default, reruns write to a non-overwriting directory (results/v9_0_eval_rerun/) so git status stays clean;
+pass --out-dir <path> to customize or --write-committed to overwrite results/v9_0_eval/.
 """
 from __future__ import annotations
 
+import argparse
 import csv
+import gzip
 import hashlib
 import json
 import random
@@ -44,21 +52,34 @@ from src.ingestion.syllabus_outline_v4 import (
     extract_structured_text_from_pdf,
 )
 
-OUT_DIR = REPO_ROOT / "results" / "v9_0_eval"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+MANIFEST_PATH = REPO_ROOT / "data" / "v9_0_benchmark_corpus_manifest.json"
+CACHE_PATH = REPO_ROOT / "data" / "v9_0_benchmark_structural_cache.json.gz"
+CORE_FREEZE_EXCEPTIONS_DELTA = REPO_ROOT / "docs" / "V9_1_FREEZE_DELTA.json"
 
 
 def verify_freeze_manifest() -> dict[str, str]:
+    """Verify all frozen v9.0 core files; allow documented v9.1 UI/API-only delta if present."""
     manifest_path = REPO_ROOT / "docs" / "V9_0_FREEZE_MANIFEST.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     files_dict = manifest.get("files", {})
+
+    delta_allowed: dict[str, str] = {}
+    if CORE_FREEZE_EXCEPTIONS_DELTA.exists():
+        delta = json.loads(CORE_FREEZE_EXCEPTIONS_DELTA.read_text(encoding="utf-8"))
+        for rel, dinfo in delta.get("updated_files", {}).items():
+            if isinstance(dinfo, dict) and dinfo.get("v9_1_sha256"):
+                delta_allowed[rel] = str(dinfo["v9_1_sha256"])
+
     hashes: dict[str, str] = {}
     for rel, info in files_dict.items():
         p = REPO_ROOT / rel
-        expected = info["sha256"] if isinstance(info, dict) else info
+        expected_v90 = info["sha256"] if isinstance(info, dict) else info
         actual = hashlib.sha256(p.read_bytes()).hexdigest()
-        if actual != expected:
-            raise RuntimeError(f"FREEZE INTEGRITY VIOLATION on {rel}: expected {expected}, got {actual}")
+        if actual != expected_v90:
+            if rel in delta_allowed and actual == delta_allowed[rel]:
+                hashes[rel] = actual
+                continue
+            raise RuntimeError(f"FREEZE INTEGRITY VIOLATION on {rel}: expected {expected_v90}, got {actual}")
         hashes[rel] = actual
     return hashes
 
@@ -70,6 +91,76 @@ def load_syllabus_text(path: Path) -> str:
     if suf == ".pdf":
         return extract_structured_text_from_pdf(path)
     return path.read_text(encoding="utf-8", errors="replace")
+
+
+def load_benchmark_corpus(mode: str) -> tuple[str, list[dict[str, Any]]]:
+    """Load the exact 130 pinned pre-v9.0 syllabi in deterministic filename order."""
+    if not MANIFEST_PATH.exists():
+        raise FileNotFoundError(f"Missing corpus manifest: {MANIFEST_PATH}")
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    m_entries = manifest.get("files", manifest.get("entries", []))
+
+    def _raw_paths_available() -> list[tuple[dict[str, Any], Path]] | None:
+        resolved: list[tuple[dict[str, Any], Path]] = []
+        for ent in m_entries:
+            p = REPO_ROOT / "data" / ent["cohort"] / ent["filename"]
+            if not p.exists():
+                return None
+            resolved.append((ent, p))
+        return resolved
+
+    raw_resolved = _raw_paths_available() if mode in ("auto", "raw") else None
+    if mode == "raw" and raw_resolved is None:
+        raise FileNotFoundError(
+            "Requested --mode raw, but not all 130 manifest syllabi exist locally. "
+            "Run scripts/fetch_v9_0_corpus.py or pass --mode cache (or --mode auto)."
+        )
+
+    if raw_resolved is not None:
+        items: list[dict[str, Any]] = []
+        for ent, p in raw_resolved:
+            try:
+                txt = load_syllabus_text(p)
+            except Exception:
+                txt = ""
+            items.append({
+                "filename": ent["filename"],
+                "stem": p.stem,
+                "cohort": ent["cohort"],
+                "in_v8_2_dev_part_a": bool(ent.get("in_v8_2_dev_part_a")),
+                "extracted_text": txt,
+            })
+        return "raw", items
+
+    if not CACHE_PATH.exists():
+        raise FileNotFoundError(f"Missing structural replay cache: {CACHE_PATH}")
+    cache = json.loads(gzip.decompress(CACHE_PATH.read_bytes()).decode("utf-8"))
+    c_entries = cache.get("entries", [])
+    if len(c_entries) != len(m_entries):
+        raise RuntimeError(f"Cache entry count ({len(c_entries)}) != manifest count ({len(m_entries)})")
+
+    items = []
+    for m_ent, c_ent in zip(m_entries, c_entries):
+        if m_ent["filename"] != c_ent["filename"]:
+            raise RuntimeError(f"Manifest/cache order mismatch: {m_ent['filename']} != {c_ent['filename']}")
+        if m_ent.get("sha256") and c_ent.get("raw_sha256") and m_ent["sha256"] != c_ent["raw_sha256"]:
+            raise RuntimeError(
+                f"Cache raw SHA-256 mismatch for {m_ent['filename']}: {c_ent['raw_sha256']} != {m_ent['sha256']}"
+            )
+        txt = str(c_ent.get("extracted_text") or "")
+        got_sha = hashlib.sha256(txt.encode("utf-8")).hexdigest()
+        if c_ent.get("text_sha256") and got_sha != c_ent["text_sha256"]:
+            raise RuntimeError(
+                f"Cache text SHA-256 mismatch for {m_ent['filename']}: {got_sha} != {c_ent['text_sha256']}"
+            )
+        items.append({
+            "filename": c_ent["filename"],
+            "stem": c_ent["stem"],
+            "cohort": c_ent["cohort"],
+            "in_v8_2_dev_part_a": bool(c_ent.get("in_v8_2_dev_part_a")),
+            "extracted_text": txt,
+        })
+    return "cache", items
 
 
 def compute_ranking_metrics(
@@ -167,10 +258,6 @@ def simulate_interactive_closed_loop(
     concept_passage_stats: dict[str, dict[str, Any]],
     hazard_ids: set[str],
 ) -> tuple[list[str], list[float]]:
-    """Simulate Archipelago F2's live closed-loop curator triage:
-    at each step, inspect highest-priority uninspected edge; if it is a hazard,
-    quarantine it and recompute the counterfactual queue live on CPU.
-    """
     working_edges = [dict(e) for e in active_edges]
     inspected_order: list[str] = []
     inspected_set: set[str] = set()
@@ -201,7 +288,6 @@ def simulate_interactive_closed_loop(
         inspected_order.append(next_id)
         inspected_set.add(next_id)
         if next_id in hazard_ids:
-            # Curator clicks Quarantine -> live CPU recompute of impact queue
             for e in working_edges:
                 if e["relationship_id"] == next_id:
                     e["qualification_state"] = "REVERSIBLY_QUARANTINED"
@@ -246,6 +332,14 @@ def summarize_and_test(
             a_vals = np.array([rec["metrics"][primary_policy][mname] for rec in per_course_records])
             b_vals = np.array([rec["metrics"][base][mname] for rec in per_course_records])
             diff = a_vals - b_vals
+            tol = 1e-12
+            if mname == "e_100":
+                wins = int(np.sum(diff < -tol))
+                losses = int(np.sum(diff > tol))
+            else:
+                wins = int(np.sum(diff > tol))
+                losses = int(np.sum(diff < -tol))
+            ties = int(len(diff) - wins - losses)
             if np.allclose(diff, 0.0):
                 stat, pval = 0.0, 1.0
             else:
@@ -253,6 +347,9 @@ def summarize_and_test(
                 stat, pval = float(res_w.statistic), float(res_w.pvalue)
             wilcoxon_tests[base][mname] = {
                 "mean_diff": round(float(np.mean(diff)), 4),
+                "wins": wins,
+                "ties": ties,
+                "losses": losses,
                 "wilcoxon_stat": round(stat, 2),
                 "p_value": pval,
             }
@@ -269,8 +366,10 @@ def summarize_and_test(
         )
     print(f"\n--- Paired Wilcoxon Signed-Rank Tests ({primary_policy} vs Baselines) ---")
     for base, d_w in wilcoxon_tests.items():
+        au = d_w["aubc"]
         print(
-            f"  vs {base:22s}: ΔAUBC={d_w['aubc']['mean_diff']:+.4f} (p={d_w['aubc']['p_value']:.2e}), "
+            f"  vs {base:22s}: ΔAUBC={au['mean_diff']:+.4f} "
+            f"(W/T/L={au['wins']}/{au['ties']}/{au['losses']}, p={au['p_value']:.2e}), "
             f"ΔRec@3={d_w['recall_at_3']['mean_diff']:+.4f} (p={d_w['recall_at_3']['p_value']:.2e}), "
             f"ΔE_100={d_w['e_100']['mean_diff']:+.2f} edges (p={d_w['e_100']['p_value']:.2e})"
         )
@@ -287,7 +386,10 @@ def summarize_and_test(
     }
 
 
-def run_part_a_regression_and_probes(client: TestClient) -> dict[str, Any]:
+def run_part_a_regression_and_probes(
+    client: TestClient,
+    corpus_items: list[dict[str, Any]],
+) -> dict[str, Any]:
     print("\n=== PART A: v9.0 vs v8.2 Dev/Regression Audit + Reviewer 2 Live Probes ===")
     probes = [
         ("M1a_linear_algebra_ml", "Linear Algebra is a prerequisite for Machine Learning."),
@@ -319,12 +421,14 @@ def run_part_a_regression_and_probes(client: TestClient) -> dict[str, Any]:
         }
         print(f"  [PROBE {name}] edges={len(edges)} (prereq={probe_results[name]['n_prereq']}, seq={probe_results[name]['n_seq']}), nodes={len(nodes)}, rank_ms={probe_results[name]['impact_rank_ms']}")
 
-    v82_dir = REPO_ROOT / "data" / "heldout_syllabi_v8_2_unseen"
-    v82_files = sorted(p for p in v82_dir.iterdir() if p.suffix.lower() in (".pdf", ".html", ".htm"))
+    v82_items = sorted(
+        [it for it in corpus_items if it.get("in_v8_2_dev_part_a")],
+        key=lambda x: x["filename"],
+    )
     v82_rows: list[dict[str, Any]] = []
-    for fpath in v82_files:
-        txt = load_syllabus_text(fpath)
-        r = client.post("/api/v2/syllabus/analyze", json={"syllabus_text": txt, "title": fpath.stem, "allow_open_discovery": True})
+    for item in v82_items:
+        txt = item["extracted_text"]
+        r = client.post("/api/v2/syllabus/analyze", json={"syllabus_text": txt, "title": item["stem"], "allow_open_discovery": True})
         assert r.status_code == 200, r.text
         d = r.json()
         edges = d["edges"]
@@ -339,7 +443,7 @@ def run_part_a_regression_and_probes(client: TestClient) -> dict[str, Any]:
             or "week " in e["tail"].lower()
         ]
         row = {
-            "source_file": fpath.name,
+            "source_file": item["filename"],
             "v9_0_total_edges": len(edges),
             "v9_0_prereq": n_prereq,
             "v9_0_seq": n_seq,
@@ -348,24 +452,19 @@ def run_part_a_regression_and_probes(client: TestClient) -> dict[str, Any]:
         }
         v82_rows.append(row)
         print(
-            f"  [v8.2-dev {fpath.name:28s}] total={len(edges):2d} (prereq={n_prereq:2d}, seq={n_seq:2d}), "
+            f"  [v8.2-dev {item['filename']:28s}] total={len(edges):2d} (prereq={n_prereq:2d}, seq={n_seq:2d}), "
             f"lab/week_artifacts={len(lab_hits)}, rank_ms={row['impact_rank_ms']:.3f}"
         )
     return {"probes": probe_results, "v8_2_dev_regression": v82_rows}
 
 
-def run_part_b_benchmarks(client: TestClient, cstats: dict[str, dict[str, Any]]) -> dict[str, Any]:
+def run_part_b_benchmarks(
+    client: TestClient,
+    cstats: dict[str, dict[str, Any]],
+    corpus_items: list[dict[str, Any]],
+    out_dir: Path,
+) -> dict[str, Any]:
     print("\n=== PART B: Quantitative IR Benchmarks of Counterfactual Impact-Ranked Queue ===")
-    data_root = REPO_ROOT / "data"
-    by_name: dict[str, Path] = {}
-    for d in sorted(data_root.glob("heldout_syllabi_*")):
-        if not d.is_dir():
-            continue
-        for p in sorted(d.iterdir()):
-            if p.is_file() and p.suffix.lower() in (".pdf", ".html", ".htm"):
-                by_name[p.name] = p
-    unique_files = sorted(by_name.values(), key=lambda x: x.name)
-
     grid = np.linspace(0.0, 1.0, 101)
     b1_policies = [
         "v9_interactive_closed",
@@ -394,11 +493,8 @@ def run_part_b_benchmarks(client: TestClient, cstats: dict[str, dict[str, Any]])
     def norm_s(s: str) -> str:
         return " ".join(str(s or "").lower().split())
 
-    for idx_f, fpath in enumerate(unique_files):
-        try:
-            raw_txt = load_syllabus_text(fpath)
-        except Exception:
-            continue
+    for idx_f, item in enumerate(corpus_items):
+        raw_txt = item["extracted_text"]
         if len(raw_txt.strip()) < 60:
             continue
 
@@ -406,7 +502,7 @@ def run_part_b_benchmarks(client: TestClient, cstats: dict[str, dict[str, Any]])
             "/api/v2/syllabus/analyze",
             json={
                 "syllabus_text": raw_txt,
-                "title": fpath.stem,
+                "title": item["stem"],
                 "screening_mode": "structural_only",
                 "allow_open_discovery": True,
             },
@@ -466,7 +562,7 @@ def run_part_b_benchmarks(client: TestClient, cstats: dict[str, dict[str, Any]])
             "/api/v2/syllabus/analyze",
             json={
                 "syllabus_text": perturbed_txt,
-                "title": fpath.stem,
+                "title": item["stem"],
                 "screening_mode": "structural_only",
                 "allow_open_discovery": True,
                 "target_concept": capstone_name,
@@ -544,20 +640,14 @@ def run_part_b_benchmarks(client: TestClient, cstats: dict[str, dict[str, Any]])
             for pname, pm in pmap.items():
                 b1_curves[pname].append(interpolate_curve(pm["curve_y"], grid))
             b1_records.append({
-                "source_file": fpath.name,
-                "cohort": fpath.parent.name,
+                "source_file": item["filename"],
+                "cohort": item["cohort"],
                 "n_active_edges": len(queue_rows),
                 "n_hazards": len(hazard_ids),
                 "metrics": {pname: {k: v for k, v in pm.items() if k != "curve_y"} for pname, pm in pmap.items()},
             })
 
-        # --- PROTOCOL B2: Equal-Risk Explicit-Prerequisite Disambiguation ---
-        # Realistic course with 5 benign unchecked explicit prerequisites (targeting early/peripheral
-        # or non-capstone topics, all w_risk = 2.6) + 2 high-blast unchecked explicit prerequisite
-        # hazards targeting the capstone/chain (indexed DB poison + capstone->foundation cycle).
-        # Every single one of the 7 explicit prerequisites sits in the SAME NEEDS_CURATOR_CHECK
-        # EXPLICIT_PROSE tier (w_risk=2.6 for non-conflicting prose), testing counterfactual
-        # disambiguation when risk-weight alone ties!
+        # --- PROTOCOL B2: Legacy in-script explicit-prerequisite subset ---
         benign_pairs = [
             ("Calculus Foundations", "Syllabus Overview"),
             ("Discrete Notation", "Problem Solving"),
@@ -576,7 +666,7 @@ def run_part_b_benchmarks(client: TestClient, cstats: dict[str, dict[str, Any]])
             "/api/v2/syllabus/analyze",
             json={
                 "syllabus_text": b2_txt,
-                "title": fpath.stem,
+                "title": item["stem"],
                 "screening_mode": "structural_only",
                 "allow_open_discovery": True,
                 "target_concept": capstone_name,
@@ -590,9 +680,6 @@ def run_part_b_benchmarks(client: TestClient, cstats: dict[str, dict[str, Any]])
         active2_doc = [e for e in d2["edges"] if e.get("qualification_state") != "REVERSIBLY_QUARANTINED"]
         doc2_map = {e["relationship_id"]: i for i, e in enumerate(active2_doc)}
 
-        # Restrict evaluation to ALL unchecked EXPLICIT_PROSE prerequisite_of edges in this course
-        # (so Risk-Only evaluates strictly on the prerequisite review queue where benign & hazardous
-        # prerequisites compete head-to-head!)
         prereq_rows = [r for r in q2_rows if r["relation_type"] == "prerequisite_of"]
         prereq_id_set = {r["relationship_id"] for r in prereq_rows}
         haz2_weights: dict[str, float] = {}
@@ -616,7 +703,6 @@ def run_part_b_benchmarks(client: TestClient, cstats: dict[str, dict[str, Any]])
                 haz2_weights[rid] = 0.0
 
         if len(haz2_ids) == 2 and len(prereq_rows) >= 6:
-            # Interactive closed-loop projected onto prerequisite_of candidates
             full_inter2, _ = simulate_interactive_closed_loop(
                 active2_doc,
                 d2["concepts_detected"],
@@ -626,7 +712,6 @@ def run_part_b_benchmarks(client: TestClient, cstats: dict[str, dict[str, Any]])
             )
             ids2_inter = [rid for rid in full_inter2 if rid in prereq_id_set]
             ids2_static = [r["relationship_id"] for r in prereq_rows]
-            # Equal-risk baseline: sort by risk_weight only (ties broken by FIFO doc order, simulating Risk-Only)
             ids2_risk = [
                 r["relationship_id"]
                 for r in sorted(prereq_rows, key=lambda x: (-x["risk_weight"], doc2_map.get(x["relationship_id"], 99999)))
@@ -644,7 +729,7 @@ def run_part_b_benchmarks(client: TestClient, cstats: dict[str, dict[str, Any]])
             for pname, pm in pmap2.items():
                 b2_curves[pname].append(interpolate_curve(pm["curve_y"], grid))
             b2_records.append({
-                "source_file": fpath.name,
+                "source_file": item["filename"],
                 "n_prereq_edges": len(prereq_rows),
                 "n_hazards": len(haz2_ids),
                 "metrics": {pname: {k: v for k, v in pm.items() if k != "curve_y"} for pname, pm in pmap2.items()},
@@ -656,7 +741,7 @@ def run_part_b_benchmarks(client: TestClient, cstats: dict[str, dict[str, Any]])
     )
     b2_summary = summarize_and_test(
         b2_records, b2_policies, "v9_interactive_closed", b2_curves, grid,
-        "PROTOCOL B2: Equal-Risk Explicit-Prerequisite Triage (2 High-Blast Hazards vs 5+ Benign Prereqs)",
+        "PROTOCOL B2 (Legacy Subset): Explicit-Prerequisite Triage (see eval_v9_0_equal_risk_ablation.py for strict w_risk=2.6)",
     )
 
     latency_stats = {
@@ -672,8 +757,7 @@ def run_part_b_benchmarks(client: TestClient, cstats: dict[str, dict[str, Any]])
     print("\n--- CPU Latency (impact_rank_ms, 0 LLM tokens) ---")
     print(" ", json.dumps(latency_stats))
 
-    # Save per-course CSV for B1
-    csv_b1 = OUT_DIR / "impact_queue_b1_per_course.csv"
+    csv_b1 = out_dir / "impact_queue_b1_per_course.csv"
     with open(csv_b1, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow([
@@ -696,17 +780,32 @@ def run_part_b_benchmarks(client: TestClient, cstats: dict[str, dict[str, Any]])
             ])
 
     return {
-        "n_syllabi_scanned": len(unique_files),
+        "n_syllabi_scanned": len(corpus_items),
         "protocol_b1_full_syllabus": b1_summary,
         "protocol_b2_equal_risk_prereqs": b2_summary,
         "latency_stats": latency_stats,
-        "b1_per_course_csv": str(csv_b1.relative_to(REPO_ROOT)),
+        "b1_per_course_csv": str(csv_b1),
     }
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description="Archipelago F2 v9.0/v9.1 N=93 Impact Queue Benchmark")
+    ap.add_argument("--mode", choices=["auto", "raw", "cache"], default="auto",
+                    help="Corpus source: auto (raw if complete, else verified structural cache), raw, or cache.")
+    ap.add_argument("--out-dir", type=Path, default=None,
+                    help="Output directory for rerun artifacts (default: /tmp/archipelago_v9_eval_rerun).")
+    ap.add_argument("--write-committed", action="store_true",
+                    help="Explicitly write outputs to results/v9_0_eval/ instead of a non-overwriting directory.")
+    args = ap.parse_args()
+
+    out_dir = (REPO_ROOT / "results" / "v9_0_eval") if args.write_committed else (args.out_dir or Path(tempfile.gettempdir()) / "archipelago_v9_eval_rerun")
+    out_dir.mkdir(parents=True, exist_ok=True)
+
     hashes_before = verify_freeze_manifest()
     print(f"Pre-run freeze integrity check: PASS ({len(hashes_before)} frozen files verified)")
+
+    resolved_mode, corpus_items = load_benchmark_corpus(args.mode)
+    print(f"Loaded benchmark corpus: mode={resolved_mode}, n_syllabi={len(corpus_items)}")
 
     v2_db = REPO_ROOT / "data" / "db" / "archipelago_f2_v2.sqlite"
     v2_policy = REPO_ROOT / "data" / "db" / "v2_sufficiency_policy_dev60.json"
@@ -715,8 +814,8 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as td:
         app = create_app_v2(v2_db, Path(td) / "arts", v2_policy_path=v2_policy)
         client = TestClient(app)
-        part_a = run_part_a_regression_and_probes(client)
-        part_b = run_part_b_benchmarks(client, cstats)
+        part_a = run_part_a_regression_and_probes(client, corpus_items)
+        part_b = run_part_b_benchmarks(client, cstats, corpus_items, out_dir)
 
     hashes_after = verify_freeze_manifest()
     assert hashes_before == hashes_after, "Post-run freeze hash mismatch!"
@@ -724,14 +823,15 @@ def main() -> None:
 
     out_payload = {
         "parser_release": "v9.0",
+        "corpus_mode": resolved_mode,
         "freeze_manifest_verified": True,
         "canonical_db_mutated": False,
         "part_a_regression_and_probes": part_a,
         "part_b_impact_queue_ir_benchmark": part_b,
     }
-    out_json = OUT_DIR / "v9_0_impact_queue_and_regression.json"
+    out_json = out_dir / "v9_0_impact_queue_and_regression.json"
     out_json.write_text(json.dumps(out_payload, indent=2), encoding="utf-8")
-    print(f"Saved full evaluation artifact -> {out_json}")
+    print(f"Saved evaluation artifact -> {out_json}")
 
 
 if __name__ == "__main__":

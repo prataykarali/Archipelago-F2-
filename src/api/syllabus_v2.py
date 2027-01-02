@@ -30,11 +30,11 @@ import tempfile
 import time
 from collections import OrderedDict, deque
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 from fastapi import APIRouter, FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 try:
@@ -250,6 +250,16 @@ class ExportGraphRequest(BaseModel):
     edges: list[dict[str, Any]] | None = None
     concepts_detected: list[dict[str, Any]] | None = None
     audit_log: list[dict[str, Any]] | None = None
+
+
+class ManualEdgeRequest(BaseModel):
+    session_id: str = Field(..., min_length=1, max_length=128)
+    head: str = Field(..., min_length=1, max_length=160)
+    tail: str = Field(..., min_length=1, max_length=160)
+    relation_type: Literal["prerequisite_of", "precedes_in_syllabus"] = "prerequisite_of"
+    quote_span: str = Field(default="", max_length=500)
+    actor: str = Field(default="curator_demo", max_length=64)
+    reason: str = Field(default="Curator added missing syllabus edge", max_length=240)
 
 
 STUDY_ORDER_HONESTY_NOTE = (
@@ -1309,6 +1319,132 @@ class SyllabusAnalyzerService:
         })
         return self._format_session_response(sess)
 
+    def _resolve_or_register_concept(
+        self,
+        sess: dict[str, Any],
+        raw_name: str,
+    ) -> dict[str, Any]:
+        """Resolve concept name against session concepts, indexed catalog, or create OPEN_DISCOVERED."""
+        cleaned = " ".join(str(raw_name or "").strip().split())
+        if not cleaned:
+            raise HTTPException(status_code=400, detail="Concept name cannot be empty.")
+        low = cleaned.lower()
+
+        for c in sess["concepts_detected"]:
+            if str(c.get("canonical_name") or "").strip().lower() == low:
+                return c
+
+        indexed_hit_id = None
+        indexed_hit_name = None
+        for cname, cid in CONCEPT_ID_BY_NAME_V2.items():
+            if cname.lower() == low:
+                indexed_hit_id = cid
+                indexed_hit_name = cname
+                break
+
+        if indexed_hit_id is not None and indexed_hit_name is not None:
+            dom = CONCEPT_DOMAIN_BY_ID_V2.get(indexed_hit_id, "OPEN")
+            c_rec = {
+                "concept_id": indexed_hit_id,
+                "canonical_name": indexed_hit_name,
+                "domain": dom,
+                "taxonomy_status": "INDEXED_REF",
+                "mentions_in_syllabus": 0,
+            }
+        else:
+            cid = stable_id("open", low)
+            c_rec = {
+                "concept_id": cid,
+                "canonical_name": cleaned,
+                "domain": "OPEN",
+                "taxonomy_status": "OPEN_DISCOVERED",
+                "mentions_in_syllabus": 0,
+            }
+        sess["concepts_detected"].append(c_rec)
+        return c_rec
+
+    def add_manual_edge(self, req: ManualEdgeRequest) -> dict[str, Any]:
+        """Manually add a missing syllabus link inside an active session without mutating SQLite."""
+        if req.session_id not in self._sessions:
+            raise HTTPException(status_code=404, detail=f"Syllabus session_id not found: {req.session_id}")
+        sess = self._sessions[req.session_id]
+
+        head_clean = " ".join(req.head.strip().split())
+        tail_clean = " ".join(req.tail.strip().split())
+        if not head_clean or not tail_clean:
+            raise HTTPException(status_code=400, detail="Both head and tail concept names are required.")
+        if head_clean.lower() == tail_clean.lower():
+            raise HTTPException(status_code=400, detail="Head and tail concepts must be distinct.")
+
+        head_c = self._resolve_or_register_concept(sess, head_clean)
+        tail_c = self._resolve_or_register_concept(sess, tail_clean)
+        hid = head_c["concept_id"]
+        tid = tail_c["concept_id"]
+
+        for existing in sess["edges"]:
+            if (
+                existing["head_concept_id"] == hid
+                and existing["tail_concept_id"] == tid
+                and existing["relation_type"] == req.relation_type
+                and existing["qualification_state"] != "REVERSIBLY_QUARANTINED"
+            ):
+                raise HTTPException(
+                    status_code=409,
+                    detail=f"Active edge already exists: {head_c['canonical_name']} --{req.relation_type}--> {tail_c['canonical_name']}",
+                )
+
+        ep_cos: float | None = None
+        if hid in self.concept_centroids and tid in self.concept_centroids:
+            v1 = self.concept_centroids[hid]
+            v2 = self.concept_centroids[tid]
+            denom = float(np.linalg.norm(v1) * np.linalg.norm(v2))
+            if denom > 0:
+                ep_cos = round(float(np.dot(v1, v2) / denom), 4)
+
+        quote = req.quote_span.strip() or (
+            f"Manual curator entry ({req.actor}): {head_c['canonical_name']} --{req.relation_type}--> {tail_c['canonical_name']}"
+        )
+        next_rev = sess["session_rev"] + 1
+        rid = stable_id("cur_edge", f"{sess['session_id']}|{hid}|{req.relation_type}|{tid}|{next_rev}")
+        new_edge = {
+            "relationship_id": rid,
+            "head_concept_id": hid,
+            "head": head_c["canonical_name"],
+            "head_domain": head_c.get("domain", "OPEN"),
+            "head_taxonomy_status": head_c.get("taxonomy_status", "OPEN_DISCOVERED"),
+            "tail_concept_id": tid,
+            "tail": tail_c["canonical_name"],
+            "tail_domain": tail_c.get("domain", "OPEN"),
+            "tail_taxonomy_status": tail_c.get("taxonomy_status", "OPEN_DISCOVERED"),
+            "relation_type": req.relation_type,
+            "original_relation_type": req.relation_type,
+            "promoted_by_curator": False,
+            "evidence_channel": "CURATOR_MANUAL",
+            "qualification_state": "CURATOR_ADDED",
+            "trigger_reason": "CURATOR_ADDED_MISSING_EDGE",
+            "endpoint_cosine": ep_cos,
+            "edge_origin": "curator_manual",
+            "quote_span": quote,
+            "corroborated_by_curated_db": False,
+            "curated_conflict_detail": self._check_curated_conflict(hid, tid, req.relation_type),
+            "prompt_injection_flagged": False,
+        }
+        sess["edges"].append(new_edge)
+        sess["session_rev"] = next_rev
+        sess["audit_log"].append({
+            "session_rev": next_rev,
+            "relationship_id": rid,
+            "action": "CURATOR_ADDED",
+            "previous_relation_type": None,
+            "new_relation_type": req.relation_type,
+            "previous_state": None,
+            "new_state": "CURATOR_ADDED",
+            "actor": req.actor,
+            "reason": req.reason,
+            "timestamp": utc_now(),
+        })
+        return self._format_session_response(sess)
+
     def query_with_session(self, req: V2QueryRequest, use_cache: bool = True) -> dict[str, Any]:
         """Run CPU pre-flight sufficiency query and bind active (non-quarantined) session graph context."""
         res = self.inf.query(
@@ -1534,6 +1670,7 @@ class SyllabusAnalyzerService:
         needs_check = [e for e in edges if e["qualification_state"] == "NEEDS_CURATOR_CHECK"]
         screened_active = [e for e in edges if e["qualification_state"] == "SCREENED_ACTIVE"]
         reinstated = [e for e in edges if e["qualification_state"] == "CURATOR_REINSTATED"]
+        curator_added = [e for e in edges if e["qualification_state"] == "CURATOR_ADDED"]
         contested = [e for e in edges if e["qualification_state"] == "CONTESTED_ACTIVE"]
         quarantined = [e for e in edges if e["qualification_state"] == "REVERSIBLY_QUARANTINED"]
 
@@ -1569,6 +1706,7 @@ class SyllabusAnalyzerService:
             "screening_scope_note": (
                 "Upstream graph auditing and pre-generation sufficiency workbench (no LLM answer generation). "
                 "Single-source prose edges and syllabus-sequence links enter NEEDS_CURATOR_CHECK (never VERIFIED). "
+                "Curators can also add missing edges manually (CURATOR_ADDED, reversible quarantine) without mutating SQLite. "
                 "Domain-Aware Hybrid hard-quarantines cross-domain outliers (< tau=0.354) and soft-warns same-domain "
                 "low-cosine edges; Strict Global Cosine hard-quarantines all uncorroborated edges < tau=0.354; "
                 "Structural-Only checks cycles, bursts, and prompt-injection taint only. "
@@ -1584,10 +1722,11 @@ class SyllabusAnalyzerService:
                 "syllabus_sequence_edges": len(seq_edges),
                 "precedes_in_syllabus_edges": len(precedes_edges),
                 "prerequisite_of_edges": len(prereq_edges),
-                "active_edges": len(needs_check) + len(screened_active) + len(reinstated),
+                "active_edges": len(needs_check) + len(screened_active) + len(reinstated) + len(curator_added),
                 "needs_curator_check_edges": len(needs_check),
                 "screened_active_edges": len(screened_active),
                 "curator_reinstated_edges": len(reinstated),
+                "curator_added_edges": len(curator_added),
                 "contested_edges": len(contested),
                 "quarantined_edges": len(quarantined),
                 "same_domain_soft_warn_edges": len(soft_warn_edges),
@@ -1683,13 +1822,17 @@ V2_BOOTH_HTML = """<!DOCTYPE html>
   .SCREENED_ACTIVE { background: rgba(16,185,129,0.20); color: #6ee7b7; border-color: rgba(16,185,129,0.45); }
   .NEEDS_CURATOR_CHECK { background: rgba(56,189,248,0.18); color: #bae6fd; border-color: rgba(56,189,248,0.45); }
   .CURATOR_REINSTATED { background: rgba(139,92,246,0.24); color: #ddd6fe; border-color: rgba(167,139,250,0.5); }
+  .CURATOR_ADDED { background: rgba(20,184,166,0.22); color: #99f6e4; border-color: rgba(45,212,191,0.5); }
   .CONTESTED_ACTIVE { background: rgba(245,158,11,0.22); color: #fde68a; border-color: rgba(251,191,36,0.5); }
   .REVERSIBLY_QUARANTINED { background: rgba(239,68,68,0.22); color: #fca5a5; border-color: rgba(248,113,113,0.48); }
   .CHAN_PROSE { background: rgba(168,85,247,0.22); color: #e9d5ff; border-color: rgba(192,132,252,0.45); }
   .CHAN_SEQ { background: rgba(148,163,184,0.18); color: #e2e8f0; border-color: rgba(148,163,184,0.4); }
+  .CHAN_MANUAL { background: rgba(20,184,166,0.20); color: #99f6e4; border-color: rgba(45,212,191,0.45); }
   .TAX_OPEN { background: rgba(234,179,8,0.20); color: #fef08a; border-color: rgba(250,204,21,0.45); }
   .edge-card { border-bottom: 1px solid #1e293b; padding: 10px 0; color: #f1f5f9; }
   .muted { color: #cbd5e1; font-size: 13px; }
+  .hdr-links a { color: #c4b5fd; text-decoration: none; font-size: 12.5px; font-weight: 600; margin-left: 12px; border: 1px solid #334155; padding: 4px 9px; border-radius: 999px; background: rgba(30,41,59,0.75); }
+  .hdr-links a:hover { border-color: #818cf8; color: #f8fafc; }
   .tradeoff-bar { background: rgba(30,41,59,0.78); border: 1px solid #334155; border-left: 4px solid #818cf8; border-radius: 8px; padding: 9px 12px; font-size: 12.5px; color: #f1f5f9; margin: 10px 0; }
   .cycle-banner { background: rgba(127,29,29,0.35); border: 1px solid rgba(248,113,113,0.55); border-left: 4px solid #ef4444; border-radius: 8px; padding: 10px 12px; color: #fecaca; font-size: 13px; margin: 10px 0; }
   .step-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border: 1px solid #263449; border-radius: 8px; margin-bottom: 6px; background: #0b1220; color: #f1f5f9; font-size: 13px; }
@@ -1707,8 +1850,14 @@ V2_BOOTH_HTML = """<!DOCTYPE html>
 </head>
 <body>
 <header>
-  <div><strong>Archipelago F2</strong> — CPU Graph Auditing, Reversible Quarantine &amp; Sufficiency Pre-Flight Workbench</div>
-  <div id="healthInfo" class="muted" style="color:#6ee7b7;font-family:ui-monospace,monospace;">Loading snapshot...</div>
+  <div><strong>Archipelago F2 (v9.1)</strong> — CPU Graph Auditing, Reversible Quarantine &amp; Sufficiency Pre-Flight Workbench</div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div id="healthInfo" class="muted" style="color:#6ee7b7;font-family:ui-monospace,monospace;">Loading snapshot...</div>
+    <div class="hdr-links">
+      <a href="https://github.com/prataykarali/Archipelago-F2-/releases/tag/v9.1-sigir2027" target="_blank" rel="noopener">Paper PDF &amp; Video (v9.1)</a>
+      <a href="https://github.com/prataykarali/Archipelago-F2-" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </div>
 </header>
 <main>
   <div class="panel" id="step1Panel">
@@ -1733,6 +1882,18 @@ V2_BOOTH_HTML = """<!DOCTYPE html>
       <button onclick="analyzeSyllabus()">Analyze Syllabus (0 LLM Tokens)</button>
     </div>
     <textarea id="syllabusText" placeholder="Paste any CS course syllabus, week-by-week outline, or lecture notes..."></textarea>
+    <div class="row" id="manualEdgeBar" style="margin-top:10px;padding:8px 10px;border:1px dashed #2dd4bf;border-radius:10px;background:rgba(15,118,110,0.12);">
+      <span class="muted" style="font-weight:700;color:#99f6e4;">+ Add Missing Edge (v9.1):</span>
+      <input id="manualHead" type="text" placeholder="Prerequisite / earlier topic (e.g., Linear Algebra)" style="flex:1;min-width:170px;" />
+      <select id="manualRel">
+        <option value="prerequisite_of">prerequisite_of</option>
+        <option value="precedes_in_syllabus">precedes_in_syllabus</option>
+      </select>
+      <input id="manualTail" type="text" placeholder="Dependent / later topic (e.g., Text Technologies)" style="flex:1;min-width:170px;" />
+      <input id="manualQuote" type="text" placeholder="Optional syllabus quote / provenance note" style="flex:1;min-width:180px;" />
+      <button id="addManualEdgeBtn" class="secondary" onclick="addManualEdge()">+ Add Missing Edge</button>
+    </div>
+    <div id="manualEdgeMsg" class="muted" style="margin-bottom:6px;"></div>
     <div id="syllabusOut"></div>
   </div>
   <div class="panel" id="step1bPanel">
@@ -2025,11 +2186,11 @@ function renderSession(d) {
     html += `</div>`;
   }
   if (!d.edges || d.edges.length === 0) {
-    html += `<div class="honesty-note"><strong>0 edges extracted (Honest Abstention — Manual Review Required):</strong> The deterministic outline and prerequisite parser recognized no structured schedule table, numbered week list, or explicit prerequisite clause in this text (a known Stage 1 recall boundary, e.g., non-table CSS cards such as ITU Copenhagen TID 0/12). Rather than hallucinating links, Archipelago F2 abstains and hands this syllabus to the curator.</div>`;
+    html += `<div class="honesty-note"><strong>0 edges extracted (Honest Abstention — Manual Review Required):</strong> The deterministic outline and prerequisite parser recognized no structured schedule table, numbered week list, or explicit prerequisite clause in this text (a known Stage 1 recall boundary, e.g., non-table CSS cards such as ITU Copenhagen TID 0/12 or table-formatted math prerequisites such as Edinburgh INFR11277). Rather than hallucinating links, Archipelago F2 abstains and lets the curator add missing edges manually above (<code>+ Add Missing Edge</code>).</div>`;
   }
   for (const e of d.edges) {
     const nextAct = e.qualification_state === 'REVERSIBLY_QUARANTINED' ? 'REINSTATED' : 'QUARANTINED';
-    const chanCls = e.evidence_channel === 'EXPLICIT_PROSE' ? 'CHAN_PROSE' : 'CHAN_SEQ';
+    const chanCls = e.evidence_channel === 'EXPLICIT_PROSE' ? 'CHAN_PROSE' : (e.evidence_channel === 'CURATOR_MANUAL' ? 'CHAN_MANUAL' : 'CHAN_SEQ');
     const openBadge = (e.head_taxonomy_status === 'OPEN_DISCOVERED' || e.tail_taxonomy_status === 'OPEN_DISCOVERED')
       ? `<span class="badge TAX_OPEN">OPEN_CONCEPT</span>` : '';
     const promotedBadge = e.promoted_by_curator ? `<span class="badge CURATOR_REINSTATED">CURATOR_PROMOTED</span>` : '';
@@ -2054,6 +2215,43 @@ function renderSession(d) {
   }
   document.getElementById('syllabusOut').innerHTML = html;
 }
+async function addManualEdge() {
+  const msg = document.getElementById('manualEdgeMsg');
+  if (!CURRENT_SESSION) {
+    msg.textContent = 'Run Analyze Syllabus first to initialize a session before adding a manual edge.';
+    return;
+  }
+  const head = (document.getElementById('manualHead').value || '').trim();
+  const tail = (document.getElementById('manualTail').value || '').trim();
+  const relation_type = document.getElementById('manualRel').value;
+  const quote_span = (document.getElementById('manualQuote').value || '').trim();
+  if (!head || !tail) {
+    msg.textContent = 'Enter both prerequisite (head) and dependent (tail) concept names.';
+    return;
+  }
+  if (CURRENT_STUDY_DATA && CURRENT_STUDY_DATA.active_order) {
+    PREV_STUDY_ORDER = CURRENT_STUDY_DATA.active_order;
+  }
+  document.getElementById('studyCompareSelect').value = 'previous_rev';
+  const res = await fetch('/api/v2/syllabus/edge', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ session_id: CURRENT_SESSION.session_id, head, tail, relation_type, quote_span })
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({detail: res.statusText}));
+    msg.textContent = `Could not add edge: ${err.detail || res.statusText}`;
+    return;
+  }
+  const d = await res.json();
+  msg.textContent = `Added CURATOR_ADDED edge (${head} --${relation_type}--> ${tail}) in Session Rev #${d.session_rev}.`;
+  document.getElementById('manualHead').value = '';
+  document.getElementById('manualTail').value = '';
+  document.getElementById('manualQuote').value = '';
+  renderSession(d);
+  populateTargets(d, true);
+  await refreshStudyOrder(true);
+  if (LAST_QUERY_RUN) await runQuery();
+}
 init();
 </script>
 </body>
@@ -2063,6 +2261,14 @@ init();
 
 def build_syllabus_v2_router(service: SyllabusAnalyzerService) -> APIRouter:
     router = APIRouter()
+
+    @router.get("/", include_in_schema=False)
+    def root_redirect() -> RedirectResponse:
+        return RedirectResponse(url="/v2", status_code=307)
+
+    @router.get("/chat", include_in_schema=False)
+    def chat_redirect() -> RedirectResponse:
+        return RedirectResponse(url="/v2", status_code=307)
 
     @router.get("/v2", response_class=HTMLResponse)
     def v2_home() -> HTMLResponse:
@@ -2074,7 +2280,10 @@ def build_syllabus_v2_router(service: SyllabusAnalyzerService) -> APIRouter:
             "status": "ok",
             "version": "2.5.0-f2-v6",
             "parser_release": "v9.0",
+            "ui_api_release": "v9.1",
             "impact_ranker_enabled": True,
+            "manual_edge_creation_enabled": True,
+            "canonical_db_mutated": False,
             "active_epoch_id": service.active_epoch_id,
             "v2_db_sha256": service.v2_db_sha256,
             "tau_endpoint_cosine_p10": service.tau_endpoint_cosine,
@@ -2097,6 +2306,10 @@ def build_syllabus_v2_router(service: SyllabusAnalyzerService) -> APIRouter:
     @router.post("/api/v2/syllabus/quarantine")
     def mutate_syllabus_quarantine(req: SyllabusQuarantineRequest) -> dict[str, Any]:
         return service.mutate_session_quarantine(req)
+
+    @router.post("/api/v2/syllabus/edge")
+    def add_syllabus_manual_edge(req: ManualEdgeRequest) -> dict[str, Any]:
+        return service.add_manual_edge(req)
 
     @router.post("/api/v2/syllabus/study-order")
     def compute_study_order(req: StudyOrderRequest) -> dict[str, Any]:
@@ -2138,3 +2351,14 @@ def create_app_v2(
     app.include_router(build_syllabus_v2_router(service))
     app.state.v2_service = service
     return app
+
+
+def create_default_app_v2(artifacts_dir: Path | None = None) -> FastAPI:
+    """Zero-argument factory using repo-pinned read-only v2 SQLite and policy artifacts."""
+    repo_root = Path(__file__).resolve().parents[2]
+    v2_db = repo_root / "data" / "db" / "archipelago_f2_v2.sqlite"
+    v2_policy = repo_root / "data" / "db" / "v2_sufficiency_policy_dev60.json"
+    arts = artifacts_dir or (Path(tempfile.gettempdir()) / "archipelago_f2_v2_runtime_artifacts")
+    arts.mkdir(parents=True, exist_ok=True)
+    return create_app_v2(v2_db, arts, v2_policy_path=v2_policy)
+

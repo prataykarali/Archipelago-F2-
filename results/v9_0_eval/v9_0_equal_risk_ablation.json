@@ -1,72 +1,151 @@
 {
-  "n_courses": 22,
+  "generator": "scripts/eval_v9_0_equal_risk_ablation.py",
+  "corpus_mode": "cache",
+  "n_courses": 57,
   "strict_equal_risk_weight": 2.6,
   "summary_unweighted": {
     "inter": {
-      "hit_at_1": 0.8182,
-      "recall_at_2": 0.6591,
-      "aubc_mean": 0.7497,
-      "e_100_mean": 3.4545,
-      "e_100_sd": 2.0639,
-      "e_100_frac": 0.4468
+      "hit_at_1": 0.4737,
+      "recall_at_2": 0.7193,
+      "aubc_mean": 0.7878,
+      "aubc_sd": 0.0735,
+      "e_100_mean": 2.5789,
+      "e_100_sd": 0.5328,
+      "e_100_frac": 0.3521
     },
     "static": {
-      "hit_at_1": 0.8182,
-      "recall_at_2": 0.75,
-      "aubc_mean": 0.7897,
-      "e_100_mean": 2.8636,
-      "e_100_sd": 1.7538,
-      "e_100_frac": 0.3669
+      "hit_at_1": 0.4737,
+      "recall_at_2": 0.7193,
+      "aubc_mean": 0.7878,
+      "aubc_sd": 0.0735,
+      "e_100_mean": 2.5789,
+      "e_100_sd": 0.5328,
+      "e_100_frac": 0.3521
     },
     "risk_fifo": {
-      "hit_at_1": 0.0909,
-      "recall_at_2": 0.0909,
-      "aubc_mean": 0.4428,
-      "e_100_mean": 5.9091,
-      "e_100_sd": 1.0193,
-      "e_100_frac": 0.781
+      "hit_at_1": 0.0,
+      "recall_at_2": 0.0,
+      "aubc_mean": 0.2962,
+      "aubc_sd": 0.0453,
+      "e_100_mean": 6.2456,
+      "e_100_sd": 0.9312,
+      "e_100_frac": 0.8414
     },
     "rand": {
-      "hit_at_1": 0.2768,
-      "recall_at_2": 0.2769,
-      "aubc_mean": 0.5002,
-      "e_100_mean": 5.7643,
-      "e_100_sd": 1.2045,
-      "e_100_frac": 0.7567
+      "hit_at_1": 0.2789,
+      "recall_at_2": 0.2776,
+      "aubc_mean": 0.5023,
+      "aubc_sd": 0.0139,
+      "e_100_mean": 5.6211,
+      "e_100_sd": 0.8311,
+      "e_100_frac": 0.7553
     }
   },
   "summary_weighted": {
     "inter": {
-      "hit_at_1": 0.8182,
-      "recall_at_2": 0.6591,
-      "aubc_mean": 0.7659,
-      "e_100_mean": 3.4545,
-      "e_100_sd": 2.0639,
-      "e_100_frac": 0.4468
+      "hit_at_1": 0.4737,
+      "recall_at_2": 0.7193,
+      "aubc_mean": 0.7884,
+      "aubc_sd": 0.0743,
+      "e_100_mean": 2.5789,
+      "e_100_sd": 0.5328,
+      "e_100_frac": 0.3521
     },
     "static": {
-      "hit_at_1": 0.8182,
-      "recall_at_2": 0.75,
-      "aubc_mean": 0.8032,
-      "e_100_mean": 2.8636,
-      "e_100_sd": 1.7538,
-      "e_100_frac": 0.3669
+      "hit_at_1": 0.4737,
+      "recall_at_2": 0.7193,
+      "aubc_mean": 0.7884,
+      "aubc_sd": 0.0743,
+      "e_100_mean": 2.5789,
+      "e_100_sd": 0.5328,
+      "e_100_frac": 0.3521
     },
     "risk_fifo": {
-      "hit_at_1": 0.0909,
-      "recall_at_2": 0.0909,
-      "aubc_mean": 0.4366,
-      "e_100_mean": 5.9091,
-      "e_100_sd": 1.0193,
-      "e_100_frac": 0.781
+      "hit_at_1": 0.0,
+      "recall_at_2": 0.0,
+      "aubc_mean": 0.2955,
+      "aubc_sd": 0.0457,
+      "e_100_mean": 6.2456,
+      "e_100_sd": 0.9312,
+      "e_100_frac": 0.8414
     },
     "rand": {
-      "hit_at_1": 0.2768,
-      "recall_at_2": 0.2769,
-      "aubc_mean": 0.5001,
-      "e_100_mean": 5.7643,
-      "e_100_sd": 1.2045,
-      "e_100_frac": 0.7567
+      "hit_at_1": 0.2789,
+      "recall_at_2": 0.2776,
+      "aubc_mean": 0.5024,
+      "aubc_sd": 0.0139,
+      "e_100_mean": 5.6211,
+      "e_100_sd": 0.8311,
+      "e_100_frac": 0.7553
     }
-  }
+  },
+  "wilcoxon_unweighted": {
+    "inter_vs_risk_fifo": {
+      "mean_diff": 0.4916,
+      "wins": 57,
+      "ties": 0,
+      "losses": 0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 2.555887209032571e-11
+    },
+    "inter_vs_rand": {
+      "mean_diff": 0.2855,
+      "wins": 57,
+      "ties": 0,
+      "losses": 0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 5.142859256651099e-11
+    },
+    "static_vs_risk_fifo": {
+      "mean_diff": 0.4916,
+      "wins": 57,
+      "ties": 0,
+      "losses": 0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 2.555887209032571e-11
+    },
+    "static_vs_inter": {
+      "mean_diff": 0.0,
+      "wins": 0,
+      "ties": 57,
+      "losses": 0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 1.0
+    }
+  },
+  "wilcoxon_weighted": {
+    "inter_vs_risk_fifo": {
+      "mean_diff": 0.4929,
+      "wins": 57,
+      "ties": 0,
+      "losses": 0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 2.6291775850027713e-11
+    },
+    "inter_vs_rand": {
+      "mean_diff": 0.286,
+      "wins": 57,
+      "ties": 0,
+      "losses": 0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 5.142859256651099e-11
+    },
+    "static_vs_risk_fifo": {
+      "mean_diff": 0.4929,
+      "wins": 57,
+      "ties": 0,
+      "losses": 0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 2.6291775850027713e-11
+    },
+    "static_vs_inter": {
+      "mean_diff": 0.0,
+      "wins": 0,
+      "ties": 57,
+      "losses": 0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 1.0
+    }
+  },
+  "per_course_csv": "/home/sandbox/workspace/archipelago/results/v9_0_eval/v9_0_equal_risk_ablation_per_course.csv"
 }

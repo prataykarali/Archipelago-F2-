@@ -1,0 +1,254 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[sigconf,nonacm,screen]{acmart}
+
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{amsmath}
+
+\emergencystretch=2.0em
+
+\definecolor{SigirHdrBg}{HTML}{EAF2F8}
+\definecolor{SigirHiRow}{HTML}{EDF7ED}
+\definecolor{SigirLinkBlue}{HTML}{1B4F72}
+
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[SIGIR '27]{50th International ACM SIGIR Conference on Research and Development in Information Retrieval}{July 19--24, 2027}{San Jose, CA, USA}
+\acmYear{2027}
+\acmDOI{}
+\acmISBN{}
+
+\textfloatsep=5.5pt plus 2pt minus 2pt
+\dbltextfloatsep=6.5pt plus 2pt minus 2pt
+\dblfloatsep=5pt plus 2pt minus 2pt
+\abovecaptionskip=3pt
+\belowcaptionskip=1.5pt
+
+\begin{document}
+\hypersetup{colorlinks=true,linkcolor=SigirLinkBlue,citecolor=SigirLinkBlue,urlcolor=SigirLinkBlue}
+
+\title{Archipelago F2: Counterfactual Impact-Ranked Pre-Flight Auditing of Syllabus Knowledge Graphs for Academic GraphRAG}
+
+\author{Pratay Karali}
+\affiliation{%
+  \institution{Institute of Engineering and Management (IEM), New Town}
+  \city{Kolkata}
+  \state{West Bengal}
+  \country{India}
+}
+\email{pratay.karali2005@gmail.com}
+
+\renewcommand{\shortauthors}{Pratay Karali}
+\renewcommand{\shorttitle}{Archipelago F2: Counterfactual Impact-Ranked Pre-Flight Syllabus Graph Auditing}
+
+\begin{abstract}
+Instructors feed syllabi into academic GraphRAG assistants before term starts, yet extraction leaks lab rows, holiday tokens, and spurious prerequisites into study paths and context---while prior RAG UIs audit provenance only \emph{after} generation. We demonstrate \textbf{Archipelago F2 (\texttt{v9.1} UI/API on frozen \texttt{v9.0} core)}, a zero-token, CPU-only pre-flight workbench (no runtime chatbot; \texttt{/} and \texttt{/chat} redirect to \texttt{/v2}) where curators verify verbatim quotes under honest review states, triage links via a \textbf{closed-loop counterfactual impact-ranked queue}, and recover missed prerequisites with \textbf{\texttt{+ Add Missing Edge}}. Leave-one-out ablation over the \emph{Proposed Study Order} DAG and coupled context runs in \textbf{2.56\,ms} median server-side CPU time (\textbf{4.02\,ms}/recompute, excluding browser latency) without mutating SQLite.
+
+On the mixed-risk benchmark ($N{=}93$ real syllabi, fresh-clone reproducible via a 422\,KB replay cache), Eq.~\eqref{eq:impact} provides bounded \textbf{impact-aware tie-breaking}: \textbf{0.927 AUBC} vs.\ \textbf{0.920} \emph{Risk-Weight Only} (\textbf{23W/69T/1L}, $p{=}9.04{\times}10^{-5}$), \textbf{0.821} static, and \textbf{0.557} flat API ($-69.5\%$ edges). On our committed equal-risk ablation ($w_{\text{risk}}{=}2.6$, $N{=}57$), blast lifts weighted AUBC from \textbf{0.502} (Random) to \textbf{0.788} (57/0/0 wins, $-54.1\%$ effort). On 9 post-freeze unseen syllabi (7 countries; \emph{Prose-Only}: 0/9), \texttt{v9.0} achieved \textbf{26/39 (66.7\%)} strict schedule validity (36/39 chrono; 0 lab leaks) and \textbf{1/2 (50.0\%)} prerequisite precision at \textbf{7.1\% (1/14)} recall; a read-only natural-error check ($N{=}3$, 5/26 errors) yielded \textbf{0.476} interactive / \textbf{0.509} static vs.\ \textbf{0.589} Risk-Weight Only. Usability (pilot kit provided) and downstream QA remain future work. {\raggedright Demo: \url{https://archipelago-sigir.vercel.app/v2}; code \& \texttt{v9.1} release/video: \url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v9.1-sigir2027}.\par}
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10002951.10003317.10003338</concept_id>
+       <concept_desc>Information systems~Retrieval models and ranking</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10002951.10003317.10003331</concept_id>
+       <concept_desc>Information systems~Users and interactive retrieval</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10002978.10003022</concept_id>
+       <concept_desc>Security and privacy~Software and application security</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Information systems~Retrieval models and ranking}
+\ccsdesc[500]{Information systems~Users and interactive retrieval}
+\ccsdesc[300]{Security and privacy~Software and application security}
+
+\keywords{Interactive GraphRAG Auditing; Counterfactual Edge Ranking; Syllabus Knowledge Graphs; Reversible Quarantine}
+
+\makeatletter
+\let\orig@nolinkurl\nolinkurl
+\renewcommand{\nolinkurl}[1]{\href{mailto:#1}{\orig@nolinkurl{#1}}}
+\maketitle
+\let\nolinkurl\orig@nolinkurl
+\makeatother
+
+\section{Introduction}
+\label{sec:intro}
+
+Before term starts, instructors load syllabi into academic GraphRAG assistants~\cite{han2026ragvsgraphrag,he2024gretriever,kasela2025park} to guide prerequisites and lecture order~\cite{ain2025coursemapper,li2018lecturebank,liang2017prereq,pan2017prereq}. Yet automated extractors absorb lab rows, leak holiday labels or policy prose as false prerequisites, or inject cross-domain cycles that distort multi-hop retrieval~\cite{edemacu2025,liang2026graphrag,wen2025fewwords}. Flat extraction order wastes curator effort on benign sequence edges while high-blast anomalies hide deep in the list.
+
+\textbf{Core Contribution.} Whereas prior RAG UIs audit provenance \emph{after} generation~\cite{martinboyle2026papertrail,ragvue2026eacl} and educational KG pipelines run offline~\cite{ain2025coursemapper}, \textbf{Archipelago F2 (\texttt{v9.1} on frozen \texttt{v9.0} core)} provides \emph{counterfactual impact-ranked pre-flight auditing} on CPU (0 LLM tokens):
+\begin{enumerate}[leftmargin=1.15em,itemsep=0.8pt,topsep=1.2pt]
+  \item \textbf{Impact-Aware Tie-Breaking Queue:} Exact leave-one-out ablation ranks active edges by epistemic risk modulated by cycle, study-order, and context blast, recomputing live per click.
+  \item \textbf{Live Diffs \& Manual Recovery (\texttt{v9.1}):} One-click quarantine, reinstatement, promotion, and \textbf{\texttt{+ Add Missing Edge}} (\texttt{CURATOR\_ADDED}) update the \emph{Proposed Study Order} DAG and exported context live without mutating SQLite.
+  \item \textbf{Dual-Channel Extraction:} Separates explicit prerequisites from weekly schedules and filters lab rows, addressing low automated prerequisite recall (7.1\% unseen) honestly via manual recovery.
+\end{enumerate}
+
+\begin{table}[t]
+  \centering
+  \caption{Positioning Archipelago F2 (\texttt{v9.1}). Zero-token CPU parsing trades automated prerequisite recall against learned/LLM extractors.}
+  \label{tab:positioning}
+  \footnotesize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \rowcolor{SigirHdrBg}
+    \textbf{System / Family} & \textbf{Stage} & \textbf{1-Clk} & \textbf{Queue} & \textbf{0-Tok} \\
+    \midrule
+    CourseMapper/EduKG~\cite{ain2025coursemapper} & Offline & No & No & Part. \\
+    CleanGraph/Prot\'eg\'e~\cite{bikaun2024cleangraph,horridge2019webprotege} & KG Edit & Part. & No & Part. \\
+    SciKGDash~\cite{john2025scikgdash} & Monitor & No & No & Yes \\
+    RAGVUE/PaperTrail~\cite{martinboyle2026papertrail,ragvue2026eacl} & Post-gen & No & No & No \\
+    Self-RAG/CRAG~\cite{asai2024selfrag,yan2026crag} & LLM loop & No & No & No \\
+    FilterGraphRAG/RobustRAG~\cite{guo2025filtergraphrag,xiang2026robustrag} & Auto & No & Auto & No \\
+    \rowcolor{SigirHiRow}
+    \textbf{Archipelago F2 (\texttt{v9.1})} & \textbf{Pre-flt} & \textbf{Yes} & \textbf{CF-CPU} & \textbf{Yes} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Related Work.} Four families motivate our design (Table~\ref{tab:positioning}): offline educational KG extractors~\cite{ain2025coursemapper,li2018lecturebank,liang2017prereq,pan2017prereq} without retrieval coupling; KG curation UIs~\cite{bikaun2024cleangraph,horridge2019webprotege,john2025scikgdash,shahriari2025nledit} lacking RAG blast simulation; post-hoc RAG UIs~\cite{he2025transparency,martinboyle2026papertrail,ragvue2026eacl} inspecting citations after generation; and automated defenses~\cite{asai2024selfrag,edemacu2025,guo2025filtergraphrag,xiang2026robustrag,yan2026crag} relying on LLM critique or non-reversible filters against GraphRAG poisoning~\cite{liang2026graphrag,wen2025fewwords}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/fig1_v9_1_pipeline_and_ui.pdf}
+  \caption{Archipelago F2 (\texttt{v9.1} UI/API on frozen \texttt{v9.0} core; 0 LLM tokens). \textbf{(A)} Four-stage CPU pipeline with live Eq.~\eqref{eq:impact} recompute on quarantine or manual add. \textbf{(B)} Step~1 queue (\emph{Database Internals}, \emph{Domain-Aware Hybrid}): \textbf{[1]} flagged edge, honest state, and quote; \textbf{[2]} 1-click \emph{Quarantine}/\emph{Reinstate} (paired with \texttt{v9.1} \texttt{+ Add Missing Edge}). \textbf{(C)} \textbf{[3]} Step~1b study-order diff aligned before vs.\ after quarantine (\emph{Query Opt.}\ $\#3{\leftrightarrow}\#4$).}
+  \label{fig:arch}
+\end{figure*}
+
+\section{Architecture \& Impact Queue}
+\label{sec:system}
+
+\textbf{Workflow \& Entry Point.} The sole live interface is \texttt{/v2} (\texttt{/} and \texttt{/chat} redirect \texttt{307} to \texttt{/v2}; zero LLMs at runtime). Curators inspect a flagged edge and verbatim quote (Fig.~\ref{fig:arch}, \textbf{[1]}), quarantine it in one click (\textbf{[2]}), optionally add unextracted links via \texttt{+ Add Missing Edge} (\texttt{POST /api/v2/syllabus/edge}), and verify the live study-order and context diff (\textbf{[3]}). Sessions edit isolated in-memory revisions over a frozen, read-only SQLite snapshot (230 CS documents, 2,067 passages, 35 canonical CS concepts across \emph{IR/ML}, \emph{Distributed Systems}, and \emph{Databases}).
+
+\subsection{Dual-Channel Extraction, States \& Recovery}
+Stage~1 separates \textbf{Explicit Prose} (\texttt{prerequisite\_of}; taint-isolated paragraphs, six typed relations, standalone open-domain prose, conjunction splitting) from \textbf{Filtered Schedules} (\texttt{precedes\_in\_syllabus}; text, PDF, and HTML tables dropping holidays, exams, boilerplate, and recurring lab rows; reclassifiable via \emph{Promote}/\emph{Demote}).
+
+\textbf{Honest States, Modes \& \texttt{v9.1} Manual Edges.} Automated links are never labeled ``verified'': unverified edges enter \emph{Needs Curator Check}; corroborated explicit prose ($\ge 2$ sources or 13 curated CS edges) enters \texttt{SCREENED\_ACTIVE} (never schedules); conflicts enter \emph{Contested Active}; blocked anomalies enter \emph{Reversibly Quarantined}. To offset low automated prerequisite recall honestly, \texttt{v9.1} adds Step~1's \textbf{\texttt{+ Add Missing Edge}} bar: curator-entered edges carry \texttt{CURATOR\_ADDED} provenance (\texttt{CURATOR\_MANUAL}), enforce HTTP~409 duplicate guards, support reversible quarantine, and trigger live DAG, context, and queue recomputation with zero SQLite mutation. Stage~2 offers \emph{Structural-Only} (taint, cycles, hub-bursts), \emph{Strict Global Cosine} ($\tau{=}0.354$, 192-D TF-IDF+SVD), and \emph{Domain-Aware Hybrid} (default; quarantines cross-domain CS pairs $<\tau$, soft-warns same-domain; open-domain bypasses cosine gating). Stage~4 runs a frozen 6-feature CPU logistic verifier (\texttt{SUPPORTED}, \texttt{INSUFFICIENT\_ABSTAIN}, \texttt{CORPUS\_GAP}).
+
+\subsection{Counterfactual Impact Ranking}
+\label{sec:impact_queue}
+For each active edge $e \in E_{\text{act}}$, leave-one-out ablation removes $e$, measures study-order and context shifts over capstone targets $T$ (union primary target $t^*$), and combines blast with review risk:
+\begin{multline}
+  R(e) = w_{\text{risk}}(e)\bigl(1 + 0.45\hat{\Delta}_{\text{ord}}(e) \\
+  + 0.45\hat{\Delta}_{\text{ctx}}(e) + 2.5\mathbb{I}[c_{\text{brk}}(e) > 0]\bigr).
+  \label{eq:impact}
+\end{multline}
+Here $w_{\text{risk}}(e)$ encodes epistemic risk (\emph{Contested} $=4.0$; high-risk unchecked $=3.2$; uncorroborated \texttt{prerequisite\_of} $=2.6$; other prose $=1.8$; \texttt{precedes\_in\_syllabus} $=1.0$; screened/reinstated/curator-added $=0.4$). Cycle breaking $c_{\text{brk}}(e)$ counts eliminated Tarjan SCCs. Max-normalized $\hat{\Delta}_{\text{ord}}, \hat{\Delta}_{\text{ctx}} \in [0,1]$ capture ancestor/rank shifts and coupled SQLite ($P_{\text{db}}$, 0 non-CS) + quote passage/word blast, keeping blast active open-domain (\texttt{TECHNICAL\_APPENDIX.md}, \S0.1).
+
+\textbf{Calibration \& Runtime.} Weighting non-cycle terms at $0.45$ caps acyclic schedules at $1.90 < 2.60$, preserving risk tiers while using blast for bounded \emph{impact-aware tie-breaking} (isolated in Fig.~\ref{fig:benchmark}B). Every click recomputes Eq.~\eqref{eq:impact} live, clearing $c_{\text{brk}}$ spillover from clean cycle edges. Cache-replay runtime was \textbf{2.56\,ms} median/syllabus (p95: $9.29$\,ms, $n{=}122$) and \textbf{4.02\,ms}/recompute (p95: $19.51$\,ms, 377 recomputes) on CPU (server-side algorithm time, excluding browser latency).
+
+\section{Walkthrough \& Booth Plan}
+\label{sec:walkthrough}
+
+\textbf{Coupled Quarantine Walkthrough (Fig.~\ref{fig:arch}, [1]--[3]).} Figure~\ref{fig:arch} demonstrates that one-click quarantine reverses study-order distortion immediately on CPU without mutating SQLite, proving curators can audit downstream GraphRAG impact before export. On \emph{Database Internals} (\emph{Domain-Aware Hybrid}), reinstating \emph{Raft Consensus $\to$ B-Tree Indexing} places it at Rank~1 with chip \texttt{-2 DB psg (97w)} (\textbf{[1]}), shifts \emph{Query Optimization} ($\#3{\to}\#4$), and exports 4 nodes, 4 edges, and 8 passages (384 words, 2 off-domain) to our NetworkX consumer. Clicking \emph{Quarantine} (\textbf{[2]}) snaps study order back ($\#4{\to}\#3$, \textbf{[3]}) and trims \texttt{schema v1} context to 3 nodes, 3 edges, and 6 passages (287 words, $-25.3\%$, 0.55\,ms).
+
+\textbf{Unseen Failures \& Manual Recovery.} As Table~\ref{tab:unseen_v9} shows, unseen syllabi expose both emitted false positives (\emph{Virginia Tech CS~4204}'s \emph{Previous Project $\to$ Each Project Is Designed}; \emph{KAIST EE209}'s \emph{Children's Day}) and missed prerequisites (\emph{Edinburgh INFR11277}'s 4 math prerequisites, 0 emitted). Visitors quarantine VT/KAIST errors via quotes in one click, then use \texttt{v9.1} \textbf{\texttt{+ Add Missing Edge}} on Edinburgh to add \emph{Linear Algebra $\to$ Foundations of Data Science} (\texttt{CURATOR\_ADDED}) and see the DAG update live.
+
+\textbf{Four-Minute Booth Plan.} On \href{https://archipelago-sigir.vercel.app/v2}{\texttt{/v2}} (or locally via \texttt{uvicorn src.api.v2\_server:app}): (1)~\textbf{Primary ($\sim$2\,min):} inspect Rank~1 (\textbf{[1]}), toggle \emph{Raft $\to$ B-Tree} (\textbf{[2]}), and inspect the Step~1b snap-back ($\#4{\to}\#3$, \textbf{[3]}) and Step~2 context diff; (2)~\textbf{Follow-On A ($\sim$1\,min):} quarantine VT CS~4204's Rank~1 error and add a missing Edinburgh prerequisite via \texttt{+ Add Missing Edge}; (3)~\textbf{Follow-On B ($\sim$1\,min):} toggle modes and probe \emph{``SQLite WAL''} vs.\ \emph{``CRISPR Cas9''} in the CPU sufficiency gate.
+
+\section{Evaluation \& Boundaries}
+\label{sec:eval}
+
+All runs execute deterministically on CPU (0 LLM tokens), backed by \textbf{136 passing tests} (127 baseline + 6 \texttt{v9.0} + 3 \texttt{v9.1}) and cryptographic freeze checks (\texttt{docs/\allowbreak V9\_1\_\allowbreak FREEZE\_\allowbreak DELTA.json}: all 9 core \texttt{v9.0} files byte-identical + \texttt{v9.1} UI/API delta). Because third-party PDFs are excluded from git, we commit a 130-file URL+SHA-256 manifest, downloader (\texttt{scripts/\allowbreak fetch\_v9\_0\_corpus.py}), and 422\,KB structural replay cache so fresh clones reproduce $N{=}93$ and $N{=}57$ via \texttt{--mode cache} (or \texttt{--mode raw}) without dirtying committed outputs (\texttt{REVIEWER\_GUIDE.md}).
+
+\begin{table}[t]
+  \centering
+  \caption{Mixed-risk queue ranking ($N{=}93$ syllabi, 3 injected hazards/course, fresh-clone reproducible). Paired Wilcoxon $p$ on AUBC (\texttt{v9.0 Inter.}\ vs.\ baseline) and course-level Win/Tie/Loss (W/T/L).}
+  \label{tab:impact_bench}
+  \footnotesize
+  \setlength{\tabcolsep}{1.5pt}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \rowcolor{SigirHdrBg}
+    \textbf{Queue Policy} & \textbf{Rec@3} & \textbf{AUBC} & \textbf{$E_{100}$ (edg.)} & \textbf{W/T/L} & \textbf{$p$ (AUBC)} \\
+    \midrule
+    \rowcolor{SigirHiRow}
+    \textbf{v9.0 Inter.} & \textbf{0.951} & \textbf{0.927} & \textbf{3.16$\pm$0.60} & --- & --- \\
+    Risk-Wt.\ Only & 0.943 & 0.920 & 3.26$\pm$0.90 & 23/69/1 & $9.04{\times}10^{-5}$ \\
+    v9.0 Static & 0.576 & 0.821 & 10.38$\pm$7.45 & 59/30/4 & $1.05{\times}10^{-11}$ \\
+    Flat API (\texttt{v8.2}) & 0.404 & 0.557 & 10.35$\pm$4.21 & 93/0/0 & $5.57{\times}10^{-17}$ \\
+    Blast-Rad.\ Only & 0.133 & 0.504 & 14.99$\pm$5.81 & 93/0/0 & $5.56{\times}10^{-17}$ \\
+    Random (200$\times$) & 0.215 & 0.500 & 12.52$\pm$4.43 & 93/0/0 & $5.57{\times}10^{-17}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/fig2_v9_1_impact_queue_benchmark.pdf}
+  \caption{Fresh-clone reproducible counterfactual queue benchmarks (0 LLM tokens). \textbf{(A)} Mixed-risk capture across $N{=}93$ syllabi (3 hazards/course): bounded impact-aware tie-breaking vs.\ \emph{Risk-Weight Only} (23W/69T/1L) and $-69.5\%$ effort vs.\ Flat API. \textbf{(B)} Committed strict equal-risk ablation ($w_{\text{risk}}{=}2.6$, $N{=}57$): blast lifts weighted AUBC from 0.502 (Random) to 0.788 (57/0/0 wins, $-54.1\%$ effort). \textsuperscript{*}Risk FIFO (0.296) sits below Random due to deterministic API ordering.}
+  \label{fig:benchmark}
+\end{figure*}
+
+\subsection{Impact-Aware Tie-Breaking Benchmarks}
+\textbf{Metrics.} \textbf{AUBC} (Area Under the Blast Capture curve) integrates cumulative normalized hazard severity over inspected active-edge fraction $k/|E_{\text{act}}|$ ($1.0$ = all hazards first). Because AUBC shares blast features with Eq.~\eqref{eq:impact}, we co-report unweighted \textbf{Rec@3} and \textbf{$E_{100}$} (inspected edges and graph fraction to 100\% capture).
+
+\textbf{Mixed-Risk ($N{=}93$, Table~\ref{tab:impact_bench}, Fig.~\ref{fig:benchmark}A).} Of 130 archived syllabi, 122 parsed non-empty and $N{=}93$ qualified ($\ge 6$ clean edges, $\ge 2$ hazards, $\ge 8$ active edges) under \emph{Structural-Only} with three random-line hazards (indexed DB prerequisite to $t^*$, reversed cycle, open-domain prerequisite). \textbf{This tests queue ordering conditional on injected-hazard extraction, not natural-error discovery or curator accuracy.} Table~\ref{tab:impact_bench} confirms \textbf{impact-aware tie-breaking}: \texttt{v9.0} Interactive reaches \textbf{0.927 AUBC} ($E_{100}{=}3.16$ [22.1\%]) vs.\ \textbf{0.920} ($3.26$ [22.5\%]) for \emph{Risk-Weight Only}, tying on 69 courses and winning \textbf{23/24 non-tied courses} (1 loss, $p{=}9.04{\times}10^{-5}$). Live recompute removes $c_{\text{brk}}$ spillover vs.\ \emph{Static} (0.821, 59/30/4, $p{=}1.05{\times}10^{-11}$), and risk tiering plus blast cuts effort 69.5\% vs.\ \emph{Flat API} (0.557, 93/0/0).
+
+\textbf{Committed Equal-Risk Ablation ($N{=}57$, Fig.~\ref{fig:benchmark}B).} \texttt{scripts/\allowbreak eval\_v9\_0\_equal\_risk\_ablation.py} injects 5 peripheral benign open-domain prerequisites alongside 2 capstone hazards, asserting $w_{\text{risk}}{=}2.6$ on every competing edge across $N{=}57$ courses. Because deterministic API ordering drops \emph{Risk FIFO} (0.296, $E_{100}{=}6.25$) below chance, we evaluate against \textbf{Random (200$\times$)}: blast lifts weighted AUBC from \textbf{0.502$\pm$0.014} (unwt.\ 0.502, Hit@1 $=0.279$, Rec@2 $=0.278$, $E_{100}{=}5.62$ [75.5\%]) to \textbf{0.788$\pm$0.074} (unwt.\ 0.788, Hit@1 $=0.474$, Rec@2 $=0.719$, $E_{100}{=}2.58$ [35.2\%]), winning \textbf{57/0/0} ($p{=}5.14{\times}10^{-11}$, $-54.1\%$ effort). Interactive and Static tie (0/57/0) on acyclic ties, isolating closed-loop recompute's gain to cyclic graphs.
+
+\begin{table}[t]
+  \centering
+  \caption{Post-freeze \texttt{v9.0} unseen audit on 9 disjoint syllabi (7 countries; 14 GT prerequisites; closed-catalog Prose-Only: 0/9; author-audited; 0 edits).}
+  \label{tab:unseen_v9}
+  \footnotesize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \rowcolor{SigirHdrBg}
+    \textbf{University (CC)} & \textbf{Seq Val} & \textbf{Seq Rec} & \textbf{Chrono} & \textbf{Prereq (GT)} \\
+    \midrule
+    Edinburgh (UK) & 0/0 & --- & --- & 0/0 (4) \\
+    EPFL (CH) & 0/0 & --- & --- & 0/0 (3) \\
+    IIT Bombay (IN) & 0/0 & --- & --- & 0/0 (1) \\
+    UNSW Sydney (AU) & 7/9 & 87.5\% & 7/9 & 0/0 (4) \\
+    Virginia Tech (US) & 8/9 & 61.5\% & 9/9 & 0/1 (1) \\
+    Yukon Univ.\ (CA) & 2/2 & 25.0\% & 2/2 & 0/0 (0) \\
+    KAIST (KR) & 0/9 & 0.0\% & 9/9 & 0/0 (0) \\
+    Univ.\ Alberta (CA) & 6/7 & 75.0\% & 6/7 & 0/0 (0) \\
+    Univ.\ Sask.\ (CA) & 3/3 & 100.0\% & 3/3 & 1/1 (1) \\
+    \midrule
+    \rowcolor{SigirHiRow}
+    \textbf{Total (Strict)} & \textbf{26/39} & \textbf{49.1\%} & \textbf{36/39} & \textbf{1/2 (7.1\% R)} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Unseen Audit, Natural Errors \& Limits}
+On 9 post-freeze disjoint syllabi (Table~\ref{tab:unseen_v9}; 48--471\,ms/file; 41 audited edges, 0 edits):
+\begin{itemize}[leftmargin=1.15em,itemsep=0.8pt,topsep=1.2pt]
+  \item \textbf{Schedule \& KAIST:} 3/3 abstentions, \textbf{0 lab leaks}, \textbf{26/39} (66.7\% micro / 75.4\% macro; CI [51.0\%, 79.4\%]) strict validity at 49.1\%/58.2\% recall, and \textbf{36/39 (92.3\%)} chrono order. \textbf{KAIST EE209 (0/9 strict vs.\ 9/9 chrono)} causes 9/13 strict errors: weekly order holds, but HTML date-stripping left \texttt{()} tokens, duplicate twice-weekly labels, and leaked \emph{``Children's Day''}/\emph{``Lecture 18''}.
+  \item \textbf{Prerequisites \& ``Prose-Only: 0/9'':} Closed-catalog \emph{Prose-Only} emitted \textbf{0/9} because none matched the 35 CS concepts in prose. Open-domain \texttt{v9.0} emitted \textbf{1/2 (50.0\%)} valid (USask \texttt{AREC~315$\to$440}; 1 VT FP) at \textbf{7.1\% (1/14)} recall---still 7.1\% even after \texttt{v9.1} manual recovery.
+\end{itemize}
+
+\textbf{Natural-Error Check ($N{=}3$, 5/26 Errors, Read-Only).} On UNSW (2/9), VT (2/10), and UAlberta (1/7) without retuning (Appendix~\S0.2), unweighted macro-AUBC was \textbf{0.476} interactive (Rec@3 $=0.167$, $E_{100}{=}5.33$) and \textbf{0.509} static (Rec@3 $=0.333$, $E_{100}{=}4.67$) vs.\ \textbf{0.589} \emph{Risk-Weight Only} and \textbf{0.573} \emph{Flat API}. Eq.~\eqref{eq:impact} caught VT's false prerequisite at Rank~1 (VT static \texttt{[1, 2]}: 0.900 vs.\ 0.800), while peripheral stubs (UAlberta Rank~7) score below central valid lectures.
+
+\textbf{Limitations \& Future Work.} As Table~\ref{tab:positioning} establishes, zero-token CPU execution trades automated prerequisite recall against learned/LLM extractors---explaining Table~\ref{tab:unseen_v9}'s 7.1\% recall and \texttt{v9.1}'s manual edge bar. The audit is single-author ($N{=}3$ natural-error contrast), cosine triage covers 35 CS concepts, and \textbf{no formal user study has been run yet}; we provide a turnkey 10-minute pilot protocol (\texttt{docs/\allowbreak PILOT\_\allowbreak USER\_\allowbreak STUDY\_\allowbreak PROTOCOL.md}) alongside planned multi-annotator $\kappa$, CourseMapper/LectureBank comparisons, and downstream LLM QA.
+
+\section{Generative AI Disclosure}
+\label{sec:genai}
+Anthropic Claude and Google Gemini assisted with Python/FastAPI refactoring, unit tests, LaTeX editing, and the legacy 65-item CS pool (100\% human-adjudicated). \textbf{Archipelago F2 invokes zero LLMs at runtime} (0 tokens). The author designed Eq.~\eqref{eq:impact}, froze core \texttt{v9.0} pre-collection, audited all 41 unseen edges, and verified all metrics.
+
+\section{Conclusion}
+\label{sec:conclusion}
+Archipelago F2 (\texttt{v9.1} on frozen \texttt{v9.0} core) couples 1-click quarantine and manual edge recovery with a zero-token CPU counterfactual queue over read-only SQLite snapshots. Table~\ref{tab:impact_bench} confirms bounded impact-aware tie-breaking on mixed-risk syllabi (23W/69T/1L vs.\ Risk-Only; $-69.5\%$ effort vs.\ Flat API), Figure~\ref{fig:benchmark}B proves $+0.286$ AUBC gain over Random at tied $w_{\text{risk}}{=}2.6$ ($N{=}57$), and Table~\ref{tab:unseen_v9} defines real-world boundaries (66.7\% strict / 92.3\% chrono schedule validity, 7.1\% prerequisite recall) guiding future usability, natural-error, and GraphRAG QA studies.
+
+\clearpage
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

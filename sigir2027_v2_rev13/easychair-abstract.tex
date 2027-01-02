@@ -1,0 +1,49 @@
+\documentclass[10pt]{article}
+\usepackage[top=0.80in,bottom=0.80in,left=0.88in,right=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{enumitem}
+\definecolor{AccentBlue}{HTML}{1B4F72}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\usepackage[colorlinks=true,urlcolor=AccentBlue,linkcolor=AccentBlue,citecolor=AccentBlue]{hyperref}
+\pagenumbering{gobble}
+\linespread{1.16}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.68em}
+\emergencystretch=1.8em
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{AccentBlue} Archipelago F2: Counterfactual Impact-Ranked Pre-Flight Auditing\\[0.16em]
+  of Syllabus Knowledge Graphs for Academic GraphRAG}\\[0.52em]
+  {\normalsize\bfseries Pratay Karali}\\[0.14em]
+  {\small Institute of Engineering and Management (IEM), New Town, Kolkata, West Bengal, India}\\[0.10em]
+  {\small\href{mailto:pratay.karali2005@gmail.com}{\texttt{pratay.karali2005@gmail.com}}}
+\end{center}
+
+\vspace{0.06em}
+{\color{RuleGray}\rule{\linewidth}{0.7pt}}
+\vspace{0.26em}
+
+Before a new semester begins, university instructors and teaching assistants feed course syllabi into academic GraphRAG assistants to build prerequisite maps and study guides. Automated syllabus parsing frequently leaks recurring lab rows, holiday tokens, or spurious prerequisites into the graph while missing genuine prerequisites---yet existing RAG interfaces inspect provenance only \emph{after} an LLM answers. At the SIGIR demo booth, a visitor opens \textbf{Archipelago F2 (\texttt{v9.1})}, pastes or loads a real university syllabus, inspects the highest-impact flagged edge alongside its verbatim quote, clicks \emph{Quarantine} (or adds a missing prerequisite with \emph{+ Add Missing Edge}), and watches both the \emph{Proposed Study Order} DAG and the exported GraphRAG context update live on CPU with zero LLM tokens and zero SQLite mutation.
+
+Built on a frozen \texttt{v9.0} extraction and ranking core with a \texttt{v9.1} UI/API layer (no runtime chatbot; \texttt{/} and \texttt{/chat} redirect to \texttt{/v2}), Archipelago F2 separates explicit prerequisites from weekly schedules, assigns honest review states (never auto-stamped ``verified''), and ranks active edges via exact leave-one-out counterfactual ablation. Temporarily removing an edge measures how much the study-order DAG and coupled GraphRAG context shift, modulating each edge's epistemic risk tier as \textbf{impact-aware tie-breaking} in \textbf{2.6\,ms} median server-side CPU time (\textbf{4.0\,ms} per live click, excluding browser latency). On our \emph{Database Internals} walkthrough, quarantining one off-domain link snaps \emph{Query Optimization} back from step \#4 to \#3 and removes 2 off-domain passages ($-25\%$ context words).
+
+Across 93 real multi-university syllabi (3 injected hazards/course, fresh-clone reproducible via a 422\,KB structural replay cache), the interactive queue reaches \textbf{0.93 AUBC} versus \textbf{0.92} for \emph{Risk-Weight Only} (\textbf{23 wins, 69 ties, 1 loss}), \textbf{0.82} for static one-shot impact, and \textbf{0.56} for flat extraction order ($-70\%$ inspected edges). When competing prerequisites share identical risk ($w_{\text{risk}}{=}2.6$, committed $N{=}57$ ablation), counterfactual blast raises weighted AUBC from \textbf{0.50} (Random) to \textbf{0.79} across all 57 courses, cutting effort by 54\% (2.6 vs.\ 5.6 edges). On 9 post-freeze unseen international syllabi (7 countries; closed-catalog \emph{Prose-Only}: 0/9), extraction achieves \textbf{26/39 (67\%)} strict schedule validity (\textbf{36/39 [92\%]} chronological; 0 lab leaks) and \textbf{1/2 (50\%)} prerequisite precision at \textbf{7.1\% (1/14)} automated recall---addressed interactively in \texttt{v9.1} via \emph{+ Add Missing Edge}. On the 3 mixed-error unseen courses (5 natural errors across 26 edges), unweighted macro-AUBC is \textbf{0.48} interactive and \textbf{0.51} static versus \textbf{0.59} Risk-Weight Only, reflecting high-blast prioritization over peripheral schedule stubs. Instructor usability (turnkey pilot kit included) and downstream QA remain future work.
+
+\vspace{0.30em}
+{\bfseries\color{AccentBlue} Public Resources (Zero Login, Zero API Keys)}
+\begin{itemize}[leftmargin=1.4em,itemsep=0.28em,topsep=0.26em]
+  \item \textbf{Live Workbench (\texttt{/v2}):} {\small\url{https://archipelago-sigir.vercel.app/v2}}
+  \item \textbf{Tagged Release, Code \& Fresh-Clone Reviewer Guide (\texttt{v9.1}):} {\small\url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v9.1-sigir2027}}
+  \item \textbf{Demo Video (\texttt{v9.1}):} {\small\url{https://github.com/prataykarali/Archipelago-F2-/releases/tag/v9.1-sigir2027}}
+\end{itemize}
+
+\vspace{0.20em}
+{\bfseries\color{AccentBlue} Keywords:} Interactive GraphRAG Auditing; Counterfactual Edge Ranking; Syllabus Knowledge Graphs; Reversible Quarantine.
+
+\end{document}

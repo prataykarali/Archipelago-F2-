@@ -1,14 +1,14 @@
-# Archipelago F2 — Technical Appendix (`v9.0` Rev12 + Archived `v8.2` / SIGIR 2027 Demo)
+# Archipelago F2 — Technical Appendix (`v9.1` Rev13 on Frozen `v9.0` Core + Archived `v8.2` / SIGIR 2027 Demo)
 
-This appendix supplements the 4-page ACM SIGIR 2027 Demonstrations manuscript (`sigir2027_v2_rev12/main.pdf`) with implementation micro-details for the **`v9.0`** Closed-Loop Counterfactual Impact-Ranked Queue (Section 0.1), the separately labeled read-only exploratory ranking diagnostic on naturally occurring emitted errors (Section 0.2), and the archived historical `v8.2`, `v6.3`, and `v6.2` evaluations, offline defense ablations, sufficiency verifier tables, and legacy reference-pool provenance (Sections 1–4). Every number below is computed deterministically at **0 LLM tokens** on local CPU against the frozen read-only reference snapshot (`data/db/archipelago_f2_v2.sqlite`, SHA-256 `a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c`) without mutating any file in `docs/V9_0_FREEZE_MANIFEST.json` (`10/10` SHA-256 verified).
+This appendix supplements the 4-page ACM SIGIR 2027 Demonstrations manuscript (`sigir2027_v2_rev13/main.pdf`) with implementation micro-details for the frozen **`v9.0`** Closed-Loop Counterfactual Impact-Ranked Queue (Section 0.1), the separately labeled read-only exploratory ranking diagnostic on naturally occurring emitted errors (Section 0.2), the **`v9.1`** UI/API manual-edge upgrade, fresh-clone `N = 93` replay cache, and committed `N = 57` strict equal-risk tie-breaking ablation (Section 0.3), plus archived historical `v8.2`, `v6.3`, and `v6.2` evaluations, offline defense ablations, sufficiency verifier tables, and legacy reference-pool provenance (Sections 1–4). Every number below is computed deterministically at **0 LLM tokens** on local CPU against the frozen read-only reference snapshot (`data/db/archipelago_f2_v2.sqlite`, SHA-256 `a73f760cb5c5a85f6ad458ae0a0b27995b9b9d48cfd297e3b550d248d811ab4c`) without mutating any of the 9 core frozen `v9.0` files in `docs/V9_1_FREEZE_DELTA.json` (`9/9` SHA-256 verified).
 
 ---
 
-## 0. Frozen `v9.0` (Rev12) Counterfactual Impact Queue Details & Natural-Error Diagnostic
+## 0. Frozen `v9.0` Core & `v9.1` (Rev13) Counterfactual Impact Queue, Equal-Risk Ablation & Manual Recovery
 
 ### 0.1 Eq. (1) Implementation Details (`src/ingestion/impact_ranker.py`)
 
-In Section 2.3 of the manuscript, every active edge $e \in E_{\text{act}}$ is scored via exact leave-one-out ablation:
+In Section 2.2 of the manuscript, every active edge $e \in E_{\text{act}}$ is scored via exact leave-one-out ablation:
 $$R(e) = w_{\text{risk}}(e)\Bigl(1 + 0.45\,\hat{\Delta}_{\text{ord}}(e) + 0.45\,\hat{\Delta}_{\text{ctx}}(e) + 2.5\,\mathbb{I}[c_{\text{brk}}(e) > 0]\Bigr).$$
 
 The exact implementation specifications moved from the main text for readability are:
@@ -20,7 +20,7 @@ The exact implementation specifications moved from the main text for readability
    - Uncorroborated `prerequisite_of`: `2.6`
    - Other unchecked explicit-prose relations (`part_of`, `uses_method`, `extends`, `implements`, `contrasts_with`): `1.8`
    - Schedule sequence links (`precedes_in_syllabus`): `1.0`
-   - `SCREENED_ACTIVE` or `CURATOR_REINSTATED`: `0.4`
+   - `SCREENED_ACTIVE`, `CURATOR_REINSTATED`, or `CURATOR_ADDED`: `0.4`
 3. **Raw Order Blast ($\Delta_{\text{ord}}^{\text{raw}}(e)$):**
    $$\Delta_{\text{ord}}^{\text{raw}}(e) = 2\Delta V(t^*) + \sum_{t \in T} \Delta V(t) + 0.25 \sum_{t \in T} \Delta\text{rank}_{L_1}(t),$$
    where $\Delta V(t)$ is the change in reachable ancestor count for target $t$ upon removing $e$, and $\Delta\text{rank}_{L_1}(t)$ is the $L_1$ displacement in `order_effective`. When active cycles block Kahn's topological sort, `order_effective` falls back deterministically to lexicographical ancestor ordering, matching `examples/graphrag_consumer_demo.py`.
@@ -33,7 +33,7 @@ The exact implementation specifications moved from the main text for readability
 
 ### 0.2 Separately Labeled Exploratory Natural-Error Ranking Diagnostic (`N = 3` Post-Freeze Mixed-Error Courses, Read-Only)
 
-To test queue behavior on **naturally occurring emitted extraction errors** without modifying or retuning frozen `v9.0` code (`docs/V9_0_FREEZE_MANIFEST.json`, `10/10` SHA-256 PASS), `scripts/eval_v9_0_natural_errors_readonly.py` evaluates unweighted early-retrieval performance over the already-annotated post-freeze 9-university unseen cohort (`results/v9_0_eval/v9_0_unseen_9univ_strict_audit.csv`; output saved in `results/v9_0_eval/v9_0_natural_error_ranking_diagnostic.json`).
+To test queue behavior on **naturally occurring emitted extraction errors** without modifying or retuning frozen `v9.0` core code (`docs/V9_1_FREEZE_DELTA.json`, `9/9` core SHA-256 PASS), `scripts/eval_v9_0_natural_errors_readonly.py` evaluates unweighted early-retrieval performance over the already-annotated post-freeze 9-university unseen cohort (`results/v9_0_eval/v9_0_unseen_9univ_strict_audit.csv`; output saved in `results/v9_0_eval/v9_0_natural_error_ranking_diagnostic.json`).
 
 **Cohort Filtering (`N = 3` Qualified Mixed-Error Courses; 26 Edges, 5 Natural Errors):**
 - **Included (`3/9`):** `unsw_tele3118_networks` (`2/9` errors), `vt_cs4204_graphics` (`2/10` errors: 1 policy-prose false prerequisite + 1 schedule duplication), `ualberta_renr690_ml` (`1/7` error: low-blast schedule stub).
@@ -58,6 +58,18 @@ To test queue behavior on **naturally occurring emitted extraction errors** with
 | `ualberta_renr690_ml` (1 / 7) | `[7]` (0.071) | `[7]` (0.071) | **`[5]` (0.357)** | `[5]` (0.357) |
 
 *Key Diagnostic Takeaway:* On this small exploratory set (`N = 3`), counterfactual blast ranking does **not** outperform `Risk-Weight Only` in macro-mean unweighted AUBC (`0.476` interactive / `0.509` static vs. `0.589`). The per-course ranks clarify why: Eq. (1) is explicitly designed to prioritize **high-blast structural/prerequisite hazards** (catching Virginia Tech's policy-prose false prerequisite at Rank #1, and in static mode catching VT's second schedule error at Rank #2 for `Rec@3 = 1.000` vs. `0.500` for `Risk-Weight Only`), whereas **low-blast schedule-stub errors** (such as UAlberta RENR 690's peripheral link at Rank #7) affect fewer downstream ancestors than central valid lectures and therefore intentionally receive lower blast scores. A larger multi-annotator natural-error benchmark remains future work.
+
+---
+
+### 0.3 Fresh-Clone Reproducibility (`N = 93`), Committed Equal-Risk Ablation (`N = 57`), and `v9.1` Manual Edge Creation
+
+1. **Fresh-Clone `N = 93` Replay (`data/v9_0_benchmark_corpus_manifest.json` + `v9_0_benchmark_structural_cache.json.gz`):** Because third-party syllabus PDFs are excluded from git (`*.pdf`), the repository commits a 130-file URL + SHA-256 manifest, an optional downloader (`scripts/fetch_v9_0_corpus.py`), and a 422.4 KB gzipped structural text replay cache. Running `scripts/eval_v9_0_impact_queue_and_regression.py --mode cache` reproduces all `N = 93` courses (`v9.0 Interactive = 0.927` vs. `Risk-Weight Only = 0.920`, `23` wins / `69` ties / `1` loss, `p = 9.04e-5`) from a fresh clone without dirtying git status.
+2. **Committed Strict Equal-Risk Tie-Breaking Ablation (`N = 57`, `scripts/eval_v9_0_equal_risk_ablation.py`):** Injects 5 peripheral benign open-domain prerequisite pairs (`Art History -> Museum Curation`, `Fluid Mechanics -> Aerodynamic Drag`, `Organic Chemistry -> Polymer Synthesis`, `Plate Tectonics -> Seismic Stratigraphy`, `Urban Geography -> Regional Planning`) alongside 2 high-blast open-domain hazards targeting capstone sinks $t^*, u^*$, asserting **`w_risk == 2.6`** on every competing prerequisite edge. Across `N = 57` qualifying courses (`results/v9_0_eval/v9_0_equal_risk_ablation.json`):
+   - `v9.0 Interactive & Static`: weighted AUBC **`0.7884 ± 0.0743`** (unweighted `0.7878 ± 0.0735`), `Hit@1 = 0.4737`, `Rec@2 = 0.7193`, `E_100 = 2.58 ± 0.53` (`35.2%`).
+   - `Random (200x)` (unbiased equal-risk tie-break): weighted AUBC **`0.5024 ± 0.0139`** (unweighted `0.5023 ± 0.0139`), `Hit@1 = 0.2789`, `Rec@2 = 0.2776`, `E_100 = 5.62 ± 0.83` (`75.5%`); **`57/0/0` wins**, paired Wilcoxon `p = 5.14e-11`.
+   - `Risk-Weight FIFO` (API-order tie-break): weighted AUBC `0.2955 ± 0.0457` (`E_100 = 6.25 ± 0.93`, `84.1%`, `57/0/0` wins, `p = 2.63e-11`).
+   - `Interactive vs. Static`: `0/57/0` (`p = 1.00`), confirming closed-loop recomputation is specifically needed when cycles create `c_brk` spillover (`B1`).
+3. **`v9.1` UI/API Manual Edge Creation & Redirects (`src/api/syllabus_v2.py`, `src/api/v2_server.py`, `vercel.json`):** Adds `POST /api/v2/syllabus/edge` (`CURATOR_ADDED` state, `CURATOR_MANUAL` channel, `HTTP 409` duplicate guard, reversible quarantine, live DAG/context/queue recompute, zero SQLite mutation), Step 1's `+ Add Missing Edge` bar, `/` and `/chat` $\to$ `/v2` `307` redirects, and one-line local launch (`PYTHONPATH=. uvicorn src.api.v2_server:app --host 127.0.0.1 --port 8000`). Verified by `tests/test_v9_1_manual_edge.py` (`136/136` passing) and `docs/V9_1_FREEZE_DELTA.json` (`9/9` core frozen `v9.0` files byte-identical).
 
 ---
 
